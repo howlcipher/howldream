@@ -152,4 +152,29 @@ and temperature frontiers.
 5. **Promotion Reassessment**: Reassessed Milestone Three to **PROMOTE WITH CONDITIONS**
    pending independent human review.
 
+## WoW Forever creative dogfood and remediation (2026-12-02)
+
+Real-world creative exploration (`dogfood/wow-forever-2026-12-02/`) used native HowlDream cycles
+(`hd-20261202-211220-17b3b5f9ccf2`, `hd-20261202-212359-a4e1a613de05`,
+`hd-20261202-212544-274ef1f6c0a0`, `hd-20261202-212803-d64edae40c8e` -> `213002`,
+`hd-20261202-214543-759fd1b3f36a`, `hd-20261202-214656-055d603f142a`), external clustering
+(`hdx-85446a380698`), and specialist synthesis (`WOW_FOREVER_HOWLDREAM_BUILDS.md`, 40 Alliance
+builds with strict `Skyborne` exclusion and explicit provenance tags) to stress-test the tool
+without modifying raw original outputs.
+
+Post-remediation checks (`dogfood/wow-forever-2026-12-02/post_improvement_runs/`):
+- **External clustering (`hdx-85446a380698` -> `hdx-c6ae96611bda`):** `11` -> `22` clusters
+  (`repeated_family_ratio` `0.542 -> 0.083`), `context_echo_ratio` `0.625 -> 0.0`,
+  `DISCOVERY_ANCHORING_HIGH` eliminated, and `IDEA: IDEA:` prefix doubling resolved.
+- **Rogue discovery (`17b3b5f9ccf2` -> `67097ca435f7`):** `4/15` -> `7/10` clusters
+  (`repeated_family_ratio` `0.733 -> 0.300`), `evidence_echo_ratio` `1.0 -> 0.0`,
+  `novel_concept_ratio` `0.400 -> 0.800`, readable domain `compact_families()` labels, zero
+  sibling leakage on `howldream export`, and clean `howldream trace` on atomic unit IDs.
+- **Command replay (`d64edae40c8e` -> `79c2e1a9953b`):** `howldream replay --allow-remote
+  --command-config` succeeded (`COMPLETE`), improving Cycle 1D clustering from `3/33`
+  (`repeated_family_ratio: 0.909`) to `13/18` (`repeated_family_ratio: 0.278`).
+
+Full findings and traceability: [HOWLDREAM_WOW_FOREVER_DOGFOOD.md](../dogfood/wow-forever-2026-12-02/HOWLDREAM_WOW_FOREVER_DOGFOOD.md)
+and [HOWLDREAM_WOW_FOREVER_IMPROVEMENTS.md](../dogfood/wow-forever-2026-12-02/HOWLDREAM_WOW_FOREVER_IMPROVEMENTS.md).
+
 

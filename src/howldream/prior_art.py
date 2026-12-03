@@ -53,9 +53,24 @@ def extract_idea_line(text: str) -> str:
     return text.strip().splitlines()[0] if text.strip() else ""
 
 
-def concept_query(text: str) -> str:
-    """Extract a concise search query representing the core technical concept."""
-    idea = extract_idea_line(text)
+def extract_idea_lines(text: str) -> list[str]:
+    """Extract distinct IDEA propositions from multi-idea output, falling back to line one."""
+    ideas: list[str] = []
+    seen: set[str] = set()
+    for line in text.splitlines():
+        stripped = line.strip()
+        if stripped.startswith("IDEA:"):
+            prop = stripped[5:].strip()
+            if prop and prop not in seen:
+                seen.add(prop)
+                ideas.append(prop)
+    if ideas:
+        return ideas
+    fallback = extract_idea_line(text)
+    return [fallback] if fallback else []
+
+
+def _query_from_idea(idea: str) -> str:
     raw_tokens = concept_tokens(idea)
     words = [w.lower() for w in re.findall(r"[a-zA-Z0-9_-]+", idea) if w.lower() in raw_tokens]
     if not words:
@@ -63,6 +78,20 @@ def concept_query(text: str) -> str:
             w.lower() for w in re.findall(r"[a-zA-Z0-9_-]+", idea) if w.lower() not in STOP_WORDS
         ]
     return " ".join(words[:8])
+
+
+def concept_query(text: str) -> str:
+    """Extract a concise search query representing the core technical concept."""
+    return _query_from_idea(extract_idea_line(text))
+
+
+def _unique_idea_queries(text: str, limit: int = 25) -> list[str]:
+    queries: list[str] = []
+    for idea in extract_idea_lines(text)[:limit]:
+        query = _query_from_idea(idea)
+        if query and query not in queries:
+            queries.append(query)
+    return queries
 
 
 class MockPriorArt:
@@ -76,12 +105,21 @@ class MockPriorArt:
         self.database[keyword_or_phrase.lower()] = match
 
     def research(self, text: str, objective: str = "") -> PriorArtMatch | None:
-        query = concept_query(text).lower()
-        self.queries_received.append(query)
-        idea = extract_idea_line(text).lower()
+        ideas = extract_idea_lines(text)
+        queries = [q for q in (_query_from_idea(idea).lower() for idea in ideas) if q]
+        if not queries and text.strip():
+            queries = [""]
+        for query in queries:
+            self.queries_received.append(query)
+        ideas_lower = [i.lower() for i in ideas]
+        has_idea_prefix = any(line.strip().startswith("IDEA:") for line in text.splitlines())
         full_text = text.lower()
         for key, match in self.database.items():
-            if key in query or key in idea or key in full_text:
+            if (
+                any(key in q for q in queries)
+                or any(key in i for i in ideas_lower)
+                or (not has_idea_prefix and key in full_text)
+            ):
                 return match
         return None
 
@@ -93,23 +131,25 @@ class LedgerPriorArt:
         self.prior_entries = prior_entries
 
     def research(self, text: str, objective: str = "") -> PriorArtMatch | None:
-        idea_tokens = concept_tokens(extract_idea_line(text))
-        if not idea_tokens:
-            return None
-        for entry in self.prior_entries:
-            concept = entry.get("concept") or entry.get("text") or entry.get("title") or ""
-            entry_tokens = concept_tokens(concept)
-            intersection = idea_tokens & entry_tokens
-            if len(intersection) >= 2 or (
-                len(entry_tokens) > 0 and len(intersection) / len(entry_tokens) >= 0.5
-            ):
-                return PriorArtMatch(
-                    title=entry.get("id") or concept[:80],
-                    source_ref=entry.get("source_ref") or "local_ledger",
-                    summary=concept,
-                    matched_terms=sorted(intersection),
-                    confidence="MEDIUM",
-                )
+        ideas = extract_idea_lines(text)
+        for idea in ideas:
+            idea_tokens = concept_tokens(idea)
+            if not idea_tokens:
+                continue
+            for entry in self.prior_entries:
+                concept = entry.get("concept") or entry.get("text") or entry.get("title") or ""
+                entry_tokens = concept_tokens(concept)
+                intersection = idea_tokens & entry_tokens
+                if len(intersection) >= 2 or (
+                    len(entry_tokens) > 0 and len(intersection) / len(entry_tokens) >= 0.5
+                ):
+                    return PriorArtMatch(
+                        title=entry.get("id") or concept[:80],
+                        source_ref=entry.get("source_ref") or "local_ledger",
+                        summary=concept,
+                        matched_terms=sorted(intersection),
+                        confidence="MEDIUM",
+                    )
         return None
 
 
@@ -135,31 +175,29 @@ class CommandPriorArt:
         self.timeout_seconds = timeout_seconds
 
     def research(self, text: str, objective: str = "") -> PriorArtMatch | None:
-        query = concept_query(text)
-        if not query:
-            return None
-        argv = [part.format(query=query, raw_query=query) for part in self.argv_template]
-        try:
-            res = subprocess.run(
-                argv,
-                capture_output=True,
-                text=True,
-                timeout=self.timeout_seconds,
-                check=False,
-            )
-            if res.returncode != 0 or not res.stdout.strip():
-                return None
-            data = json.loads(res.stdout)
-            if isinstance(data, dict) and (data.get("captured") or data.get("matched")):
-                return PriorArtMatch(
-                    title=data.get("title", "Prior Art"),
-                    source_ref=data.get("source_ref") or data.get("url", "unknown"),
-                    summary=data.get("summary", ""),
-                    matched_terms=data.get("matched_terms", query.split()),
-                    confidence=data.get("confidence", "HIGH"),
+        for query in _unique_idea_queries(text):
+            argv = [part.format(query=query, raw_query=query) for part in self.argv_template]
+            try:
+                res = subprocess.run(
+                    argv,
+                    capture_output=True,
+                    text=True,
+                    timeout=self.timeout_seconds,
+                    check=False,
                 )
-        except (subprocess.TimeoutExpired, json.JSONDecodeError, OSError):
-            return None
+                if res.returncode != 0 or not res.stdout.strip():
+                    continue
+                data = json.loads(res.stdout)
+                if isinstance(data, dict) and (data.get("captured") or data.get("matched")):
+                    return PriorArtMatch(
+                        title=data.get("title", "Prior Art"),
+                        source_ref=data.get("source_ref") or data.get("url", "unknown"),
+                        summary=data.get("summary", ""),
+                        matched_terms=data.get("matched_terms", query.split()),
+                        confidence=data.get("confidence", "HIGH"),
+                    )
+            except (subprocess.TimeoutExpired, json.JSONDecodeError, OSError):
+                continue
         return None
 
 
@@ -178,37 +216,39 @@ class WebSearchPriorArt:
         self.timeout_seconds = timeout_seconds
 
     def research(self, text: str, objective: str = "") -> PriorArtMatch | None:
-        query = concept_query(text)
-        if not query:
-            return None
-        url = f"{self.endpoint_url}?q={urllib.parse.quote(query)}&format=json"
-        req = urllib.request.Request(
-            url,
-            headers={
-                "User-Agent": "HowlDream-PriorArt/0.4.5 (+https://github.com/howlcipher/howldream)",
-                "Accept": "application/json",
-            },
-        )
-        try:
-            # Scheme is restricted to http(s) in __init__.
-            with urllib.request.urlopen(req, timeout=self.timeout_seconds) as resp:  # nosec B310
-                body = resp.read(100_000)
-            data = json.loads(body.decode("utf-8"))
-            results = data.get("results") or data.get("hits") or []
-            q_terms = set(query.lower().split())
-            for hit in results[:5]:
-                title = hit.get("title", "")
-                snippet = hit.get("content") or hit.get("snippet", "")
-                hit_tokens = set(re.findall(r"[a-z0-9]+", (title + " " + snippet).lower()))
-                common = q_terms & hit_tokens
-                if len(common) >= max(2, len(q_terms) // 2):
-                    return PriorArtMatch(
-                        title=title[:120],
-                        source_ref=hit.get("url", self.endpoint_url),
-                        summary=snippet[:250],
-                        matched_terms=sorted(common),
-                        confidence="MEDIUM",
-                    )
-        except (urllib.error.URLError, TimeoutError, json.JSONDecodeError, OSError):
-            return None
+        for query in _unique_idea_queries(text):
+            url = f"{self.endpoint_url}?q={urllib.parse.quote(query)}&format=json"
+            req = urllib.request.Request(
+                url,
+                headers={
+                    "User-Agent": (
+                        "HowlDream-PriorArt/0.4.5 (+https://github.com/howlcipher/howldream)"
+                    ),
+                    "Accept": "application/json",
+                },
+            )
+            try:
+                # Scheme is restricted to http(s) in __init__.
+                with urllib.request.urlopen(  # nosec B310
+                    req, timeout=self.timeout_seconds
+                ) as resp:
+                    body = resp.read(100_000)
+                data = json.loads(body.decode("utf-8"))
+                results = data.get("results") or data.get("hits") or []
+                q_terms = set(query.lower().split())
+                for hit in results[:5]:
+                    title = hit.get("title", "")
+                    snippet = hit.get("content") or hit.get("snippet", "")
+                    hit_tokens = set(re.findall(r"[a-z0-9]+", (title + " " + snippet).lower()))
+                    common = q_terms & hit_tokens
+                    if len(common) >= max(2, len(q_terms) // 2):
+                        return PriorArtMatch(
+                            title=title[:120],
+                            source_ref=hit.get("url", self.endpoint_url),
+                            summary=snippet[:250],
+                            matched_terms=sorted(common),
+                            confidence="MEDIUM",
+                        )
+            except (urllib.error.URLError, TimeoutError, json.JSONDecodeError, OSError):
+                continue
         return None

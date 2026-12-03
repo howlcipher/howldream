@@ -1,5 +1,6 @@
 """Lossless advisory exports and scoped reviews; no generated assertion becomes evidence."""
 
+from collections import Counter
 from copy import deepcopy
 from pathlib import Path
 
@@ -46,10 +47,33 @@ def export_candidate(run_path: Path, candidate_id: str) -> CandidateHandoff:
 
         parent = export_candidate(run_path, unit["candidate_id"])
         value = parent.model_dump()
+
+        def _prop(text: str) -> str:
+            s = text.strip()
+            return s[5:].strip() if s.startswith("IDEA:") else s
+
+        own_prop = _prop(unit["text"])
+        other_counts = Counter(
+            _prop(u["text"])
+            for u in artifacts.get("discovery", {}).get("units", [])
+            if u["candidate_id"] == unit["candidate_id"] and u["id"] != unit["id"]
+        )
+        # Keep the selected unit's own claim even if a sibling line happened to duplicate it.
+        kept_own = False
+        filtered_issues: list[str] = []
+        for issue in value.get("unresolved_issues", []):
+            if issue == own_prop and not kept_own:
+                kept_own = True
+                filtered_issues.append(issue)
+            elif other_counts.get(issue, 0) > 0:
+                other_counts[issue] -= 1
+            else:
+                filtered_issues.append(issue)
         value.update(
             candidate_id=unit["id"],
             text=unit["text"],
             claims=extract(unit["text"], unit["id"]),
+            unresolved_issues=filtered_issues,
             verified_constraints=[],
         )
         provenance = value["provenance"]

@@ -10,7 +10,7 @@ from collections.abc import Sequence
 from hashlib import sha256
 from itertools import pairwise
 
-from howldream.scoring import STOP_WORDS, tokens
+from howldream.scoring import STOP_WORDS
 
 ALIASES = {
     "detect": "detection",
@@ -66,30 +66,80 @@ BOILERPLATE = STOP_WORDS | {
     "should",
     "meaningful",
     "opportunities",
+    "concept",
+    "concepts",
+    "variant",
+    "variants",
+    "draft",
+    "phase",
+    "level",
+    "lvl",
+    "pt",
+    "pts",
+    "point",
+    "points",
+    "cap",
+    "at",
+    "via",
+    "vs",
+    "per",
+    "using",
+    "within",
+    "without",
+    "instead",
+    "across",
 }
 
 
+def _filtered_words(text: str) -> list[str]:
+    words: list[str] = []
+    for raw in re.findall(r"[a-z0-9]+", text.lower()):
+        if raw.isdigit():
+            continue
+        norm = ALIASES.get(raw, raw)
+        if raw in BOILERPLATE or norm in BOILERPLATE or norm.isdigit():
+            continue
+        words.append(norm)
+    return words
+
+
+def ordered_concept_tokens(text: str) -> list[str]:
+    """Return distinct normalized concept tokens in appearance order."""
+    return list(dict.fromkeys(_filtered_words(text)))
+
+
 def concept_tokens(text: str) -> set[str]:
-    return {ALIASES.get(t, t) for t in tokens(text) - BOILERPLATE}
+    return set(_filtered_words(text))
 
 
 def leading_phrases(text: str, limit: int = 16) -> set[tuple[str, str]]:
     """Leading content phrases approximate problem families, not logical equivalence.
 
     Limit to 16 words to avoid joining ideas merely because their long explanations
-    mention the same general topic. Generic subject terms cannot create a phrase link.
+    mention the same general topic. Generic subject terms and bare numbers cannot
+    create a phrase link.
     """
-    words = [
-        ALIASES.get(t, t) for t in re.findall(r"[a-z0-9]+", text.lower()) if t not in BOILERPLATE
-    ][:limit]
-    return set(pairwise(words))
+    return set(pairwise(_filtered_words(text)[:limit]))
 
 
 def similarity(a: str, b: str) -> float:
     left, right = concept_tokens(a), concept_tokens(b)
-    jaccard = len(left & right) / len(left | right) if left | right else 0.0
-    phrase_link = bool(leading_phrases(a, 8) & leading_phrases(b, 8))
-    return max(jaccard, 0.5 if phrase_link else 0.0)
+    shared = left & right
+    jaccard = len(shared) / len(left | right) if left | right else 0.0
+    containment = (
+        len(shared) / min(len(left), len(right))
+        if left and right and min(len(left), len(right)) >= 4
+        else 0.0
+    )
+    shared_phrases = leading_phrases(a, 8) & leading_phrases(b, 8)
+    phrase_words = {word for pair in shared_phrases for word in pair}
+    extra_shared = len(shared - phrase_words)
+    # Require >=2 independent shared tokens outside opening bigrams so a 2- or 3-word
+    # prefix (e.g. race/class/framing header) never collapses otherwise unrelated ideas.
+    phrase_link = (
+        bool(shared_phrases) and extra_shared >= 2 and (len(shared_phrases) >= 2 or jaccard >= 0.18)
+    )
+    return max(jaccard, 0.5 if (phrase_link or containment >= 0.8) else 0.0)
 
 
 def idea_units(candidates: list[dict]) -> list[dict]:
@@ -98,14 +148,17 @@ def idea_units(candidates: list[dict]) -> list[dict]:
         offset = 0
         index = 0
         for line in candidate["text"].splitlines(keepends=True):
-            if line.startswith("IDEA:"):
+            raw_line = line.rstrip("\r\n")
+            leading_len = len(raw_line) - len(raw_line.lstrip())
+            stripped = raw_line[leading_len:]
+            if stripped.startswith("IDEA:") and stripped[5:].strip():
                 index += 1
                 units.append(
                     {
                         "id": f"{candidate['id']}/idea/{index}",
                         "candidate_id": candidate["id"],
-                        "text": line.rstrip("\r\n"),
-                        "source_span": [offset, offset + len(line.rstrip("\r\n"))],
+                        "text": stripped,
+                        "source_span": [offset + leading_len, offset + len(raw_line)],
                         "source_hash": sha256(candidate["text"].encode()).hexdigest(),
                     }
                 )
@@ -114,10 +167,10 @@ def idea_units(candidates: list[dict]) -> list[dict]:
 
 
 def compact_families(candidates: list[dict]) -> list[str]:
-    """Short labels only, never entire prior provider output or claim ledgers."""
+    """Short appearance-ordered concept labels only, never full output or ledgers."""
     labels = []
     for unit in idea_units(candidates):
-        label = ", ".join(sorted(concept_tokens(unit["text"]))[:8])
+        label = ", ".join(ordered_concept_tokens(unit["text"])[:8])
         if label and label not in labels:
             labels.append(label)
     return labels[:100]
@@ -130,6 +183,8 @@ def analyze_discovery(
     evidence: list[dict],
     explored_families: list[str],
     ranking_criteria: Sequence[str],
+    *,
+    purpose: str = "development",
 ) -> dict:
     units = idea_units(candidates)
     clusters: list[dict] = []
@@ -145,7 +200,7 @@ def analyze_discovery(
                 "id": f"cluster-{len(clusters) + 1}",
                 "representative": unit["id"],
                 "representative_text": unit["text"],
-                "label": ", ".join(sorted(concept_tokens(unit["text"]))[:8]),
+                "label": ", ".join(ordered_concept_tokens(unit["text"])[:8]),
                 "members": [],
             }
             clusters.append(match)
@@ -158,7 +213,14 @@ def analyze_discovery(
             else 1.0,
         )
         match["members"].append(unit["id"])
-    source_texts = [e["text"] + " " + " ".join(e["facts"].values()) for e in evidence]
+    # In discovery mode, evidence was intentionally withheld from generation prompts;
+    # also ignore synthetic objective_context echoes so they do not double-count as evidence.
+    effective_evidence = (
+        []
+        if purpose == "discovery"
+        else [e for e in evidence if e.get("id") != "objective_context"]
+    )
+    source_texts = [e["text"] + " " + " ".join(e["facts"].values()) for e in effective_evidence]
     source_sentences = [
         sentence for text in source_texts for sentence in re.split(r"(?<=[.!?])\s+|\n+", text)
     ]
@@ -171,11 +233,15 @@ def analyze_discovery(
         denominator = len(terms) or 1
         unit["evidence_token_overlap"] = len(terms & evidence_terms) / denominator
         unit["context_token_overlap"] = len(terms & context_terms) / denominator
-        unit["evidence_family_echo"] = any(
-            leading_phrases(unit["text"]) & leading_phrases(t) for t in source_sentences
+        unit["evidence_family_echo"] = (
+            len(terms & evidence_terms) >= 3
+            and unit["evidence_token_overlap"] >= 0.20
+            and any(leading_phrases(unit["text"]) & leading_phrases(t) for t in source_sentences)
         )
-        unit["context_family_echo"] = any(
-            leading_phrases(unit["text"]) & leading_phrases(t) for t in context_texts
+        unit["context_family_echo"] = (
+            len(terms & context_terms) >= 3
+            and unit["context_token_overlap"] >= 0.20
+            and any(leading_phrases(unit["text"]) & leading_phrases(t) for t in context_texts)
         )
         counts["evidence"] += unit["evidence_token_overlap"] >= 0.6 or unit["evidence_family_echo"]
         counts["context"] += unit["context_token_overlap"] >= 0.6 or unit["context_family_echo"]

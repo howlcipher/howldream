@@ -159,11 +159,21 @@ def cluster_external(payload: dict, ranking_criteria: tuple[str, ...] = ()) -> d
         if not isinstance(text, str) or not text.strip() or len(text) > MAX_IDEA_CHARS:
             raise ValueError(f"ideas[{index - 1}] needs text of 1 to {MAX_IDEA_CHARS} characters")
         supplied = idea.get("id") if isinstance(idea, dict) else None
+        cleaned_lines = []
+        for raw_line in text.splitlines():
+            line = raw_line.strip()
+            while line[:5].lower() == "idea:":
+                line = line[5:].strip()
+            if line:
+                cleaned_lines.append(line)
+        normalized = " ".join(" ".join(cleaned_lines).split())
+        if not normalized or len(normalized) > MAX_IDEA_CHARS:
+            raise ValueError(f"ideas[{index - 1}] needs text of 1 to {MAX_IDEA_CHARS} characters")
         candidates.append(
             {
                 "id": f"ext-{index}",
                 "supplied_id": supplied if isinstance(supplied, str) else None,
-                "text": "IDEA: " + " ".join(text.split()),
+                "text": f"IDEA: {normalized}",
             }
         )
     discovery = analyze_discovery(candidates, [], objective, [], [], ranking_criteria)

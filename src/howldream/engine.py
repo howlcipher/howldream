@@ -3,6 +3,7 @@
 import copy
 import json
 import subprocess
+import sys
 from datetime import UTC, datetime
 from pathlib import Path
 from typing import Literal
@@ -26,7 +27,15 @@ from howldream.evidence import ReportEvidence, audit_report
 from howldream.interop import candidate_participation
 from howldream.participation import run_participation
 from howldream.prior_art import PriorArtResearcher
-from howldream.providers import Provider, make_provider, sampling_record
+from howldream.providers import (
+    HTTPProvider,
+    MockProvider,
+    Provider,
+    RemoteCommandProvider,
+    local_endpoint,
+    make_provider,
+    sampling_record,
+)
 from howldream.schema import Evidence, Experiment, Generation, Perturbation, ProviderConfig
 from howldream.scoring import metrics, score_group
 from howldream.verification import extract, verify
@@ -263,6 +272,7 @@ def analyze(artifacts: dict, experiment: Experiment):
         [e.model_dump() for e in experiment.evidence],
         experiment.explored_families,
         experiment.ranking_criteria,
+        purpose=experiment.purpose,
     )
     artifacts["discovery"]["participation"] = run_participation(
         artifacts["candidates"], artifacts["discovery"]
@@ -357,6 +367,48 @@ def installed_commit() -> str | None:
     return commit if isinstance(commit, str) else None
 
 
+def _provider_is_remote(provider_override: Provider | None) -> bool:
+    if isinstance(provider_override, RemoteCommandProvider):
+        return bool(provider_override.adapter.config.remote)
+    if isinstance(provider_override, HTTPProvider):
+        return bool(
+            provider_override.config.allow_remote or not local_endpoint(provider_override.base)
+        )
+    return False
+
+
+def resolve_provider_config(
+    base_config: ProviderConfig, provider_override: Provider | None
+) -> ProviderConfig:
+    """Resolve effective persisted ProviderConfig for an explicit provider override."""
+    config = base_config.model_copy()
+    if provider_override is None:
+        return config
+    if isinstance(provider_override, RemoteCommandProvider):
+        config.kind = "command"
+        config.allow_remote = bool(provider_override.adapter.config.remote)
+        config.model = provider_override.adapter.config.model or "command"
+        config.base_url = None
+        return config
+    if isinstance(provider_override, HTTPProvider):
+        return provider_override.config.model_copy()
+    if isinstance(provider_override, MockProvider):
+        config.kind = "mock"
+        config.allow_remote = False
+        config.model = "fixture-v1"
+        config.base_url = None
+        return config
+    config.allow_remote = False
+    return config
+
+
+def apply_provider_override(experiment: Experiment, provider_override: Provider | None) -> None:
+    """Apply an explicit operator provider override onto an Experiment spec."""
+    if provider_override is None:
+        return
+    experiment.provider = resolve_provider_config(experiment.provider, provider_override)
+
+
 def run(
     experiment: Experiment,
     root: Path,
@@ -364,6 +416,7 @@ def run(
     parent: str | None = None,
     provider_override: Provider | None = None,
     prior_art_researcher: PriorArtResearcher | None = None,
+    progress: bool = False,
 ) -> Path:
     provider = provider_override or make_provider(experiment.provider)
     path = new_path(root)
@@ -443,6 +496,13 @@ def run(
                 seed = experiment.seed + trial * 100 + index + attempt
                 try:
                     call_count += 1
+                    if progress:
+                        print(
+                            f"[howldream] call {call_count}/{experiment.max_calls} "
+                            f"{group}[{index}] ({condition})",
+                            file=sys.stderr,
+                            flush=True,
+                        )
                     response = provider.generate(prompt, condition, index, config.temperature, seed)
 
                     prior_art_match = None
@@ -545,6 +605,18 @@ def run(
         }
         for row in artifacts["metrics"].values():
             row["failure_rate"] = None
+    completed_slots = {
+        (c["trial"], c["index"])
+        for c in artifacts["candidates"]
+        if c.get("status") != "WHEEL_REINVENTED" or c.get("retries", 0) >= 3
+    }
+    if (
+        artifacts["manifest"].get("stop_reason") == "BUDGET_EXHAUSTED"
+        and len(completed_slots) < experiment.generation.candidates * experiment.trials
+    ):
+        warn = "EXPLORATION_BUDGET_INSUFFICIENT_FOR_CANDIDATES"
+        if warn not in artifacts["manifest"]["warnings"]:
+            artifacts["manifest"]["warnings"].append(warn)
     artifacts["manifest"]["status"] = (
         "PARTIAL" if artifacts["manifest"]["errors"] else "COMPLETE" if wake_now else "GENERATED"
     )
@@ -552,21 +624,36 @@ def run(
     return path
 
 
-def replay(path: Path, root: Path, allow_remote: bool = False) -> Path:
+def replay(
+    path: Path,
+    root: Path,
+    allow_remote: bool = False,
+    provider_override: Provider | None = None,
+    progress: bool = False,
+) -> Path:
     artifacts = load_run(path)
     if not artifacts["manifest"]["replay_available"]:
         raise ValueError("replay unavailable: retention disabled or redaction changed input")
     experiment = Experiment.model_validate(artifacts["experiment"])
     if (
         experiment.provider.kind == "mock"
+        and provider_override is None
         and artifacts["manifest"].get("implementation_hash") != implementation_hash()
     ):
         raise ValueError("exact mock replay requires the recorded implementation revision")
-    if experiment.provider.allow_remote and not allow_remote:
+    needs_remote = experiment.provider.allow_remote or _provider_is_remote(provider_override)
+    if needs_remote and not allow_remote:
         raise ValueError(
             "remote replay requires --allow-remote after reviewing stored endpoint and input"
         )
-    return run(experiment, root, parent=path.name)
+    apply_provider_override(experiment, provider_override)
+    return run(
+        experiment,
+        root,
+        parent=path.name,
+        provider_override=provider_override,
+        progress=progress,
+    )
 
 
 def wake(path: Path, root: Path) -> Path:
@@ -593,6 +680,7 @@ def explore(
     root: Path,
     provider_override: Provider | None = None,
     prior_art_researcher: PriorArtResearcher | None = None,
+    progress: bool = False,
 ) -> tuple[Path, ExplorationResult]:
     """Execute bounded exploration request and emit versioned result with DescentDAG."""
     if request.authority.executable or request.authority.type != "ADVISORY":
@@ -621,16 +709,26 @@ def explore(
     cand_count = max(1, min(request.budget.max_candidates, 50))
     trials = max(1, min(request.budget.max_trials, 10))
 
-    provider_config = ProviderConfig.model_validate(request.provider or {"kind": "mock"})
+    base_cfg = ProviderConfig.model_validate(request.provider or {"kind": "mock"})
+    provider_config = resolve_provider_config(base_cfg, provider_override)
+    provider_kind = provider_config.kind
+    if (
+        isinstance(provider_override, HTTPProvider)
+        and request.budget.forbid_local_inference
+        and local_endpoint(provider_override.base)
+    ):
+        raise ValueError("local_inference_forbidden: forbid_local_inference blocks loopback")
+
     if request.budget.forbid_local_inference:
         provider_config.forbid_local_inference = True
     provider_config.allow_local_inference = (
         provider_config.allow_local_inference and request.budget.allow_local_inference
     )
-    provider_kind = provider_config.kind
     if provider_kind not in request.budget.provider_allowlist:
         raise ValueError("requested provider is not in exploration provider_allowlist")
-    if request.budget.local_only and provider_kind in {"openai_compatible", "command"}:
+    if request.budget.local_only and (
+        provider_kind in {"openai_compatible", "command"} or _provider_is_remote(provider_override)
+    ):
         raise ValueError("local_only budget forbids remote inference")
     provider_config.timeout_seconds = request.budget.max_duration_seconds
     provider_config.max_tokens = request.budget.max_tokens
@@ -664,6 +762,7 @@ def explore(
         parent=request.parent_run_id,
         provider_override=provider_override,
         prior_art_researcher=prior_art_researcher,
+        progress=progress,
     )
     artifacts = load_run(run_dir)
 
@@ -718,16 +817,6 @@ def explore(
         dag.add_node(cand_node)
         dag.add_edge(dream_node.node_id, cand_node.node_id, "generated")
 
-        challenge_id = f"{cand_id}/challenge"
-        challenge_node = DescentNode(
-            node_id=challenge_id,
-            node_type="NIGHTMARE_CHALLENGE",
-            label=f"Nightmare Challenge for Candidate {c['index']}",
-            details={"perturbations": [p.kind for p in perturbations]},
-        )
-        dag.add_node(challenge_node)
-        dag.add_edge(cand_node.node_id, challenge_node.node_id, "challenged_by")
-
         wake_id = f"{cand_id}/wake"
         wake_node = DescentNode(
             node_id=wake_id,
@@ -736,7 +825,19 @@ def explore(
             details={"trust": "UNVERIFIED"},
         )
         dag.add_node(wake_node)
-        dag.add_edge(challenge_node.node_id, wake_node.node_id, "verified_at")
+        if perturbations:
+            challenge_id = f"{cand_id}/challenge"
+            challenge_node = DescentNode(
+                node_id=challenge_id,
+                node_type="NIGHTMARE_CHALLENGE",
+                label=f"Nightmare Challenge for Candidate {c['index']}",
+                details={"perturbations": [p.kind for p in perturbations]},
+            )
+            dag.add_node(challenge_node)
+            dag.add_edge(cand_node.node_id, challenge_node.node_id, "challenged_by")
+            dag.add_edge(challenge_node.node_id, wake_node.node_id, "verified_at")
+        else:
+            dag.add_edge(cand_node.node_id, wake_node.node_id, "verified_at")
 
         extracted = extract(c["text"], c["id"])
         cand_assumptions = [cl["text"] for cl in extracted if cl.get("kind") == "ASSUMPTION"]
@@ -891,10 +992,15 @@ def explore(
                 "run_id": run_dir.name,
                 "producer_component": "howldream",
                 "producer_version": __version__,
-                "observation_kind": "SIMULATED"
-                if all((c.get("execution") or {}).get("mocked") for c in artifacts["candidates"])
-                and artifacts["candidates"]
-                else "EXTERNALLY_OBSERVED",
+                "observation_kind": (
+                    "SIMULATED"
+                    if all(
+                        (c.get("execution") or {}).get("mocked") for c in artifacts["candidates"]
+                    )
+                    else "EXTERNALLY_OBSERVED"
+                )
+                if artifacts["candidates"]
+                else None,
                 "created_at": datetime.now(UTC).isoformat(),
                 "transformations": ["explored"],
                 # legacy/context keys, retained as unvalidated extras

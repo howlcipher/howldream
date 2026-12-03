@@ -151,3 +151,37 @@ stays reproducible rather than becoming another point-in-time claim.
 
 **Acceptance:** the dogfood script runs successfully on a machine that is not this
 one, producing an equivalent `SUMMARY.md`.
+
+### 5. Sibling `howl-provider-core` CLI adapter & timeout classification gaps (from 2026-12-02 dogfooding)
+
+**Symptom:** Running `agy` (`gemini-4-hydrogen-*`) directly through `CommandConfig` requires an
+external Python wrapper because `howl-provider-core` only delivers prompts over `stdin`
+(whereas `agy -p=<prompt>` takes an argument or stream-json) and lacks an `agy-json` JSON
+adapter (`{"status": "SUCCESS", "response": "...", "usage": ...}`). Additionally,
+`howl_provider_core.classify_failure()` substring-matches `"timeout"` inside `exit_code: 2` CLI
+help/usage output containing `--print-timeout`, misclassifying an immediate usage error
+(`0.195s` in `repro_runs/hd-20261202-211200-11ddf7fb71dc`) as `TIMEOUT` / `RETRYABLE`.
+
+**Fix:** Owned by `howl-provider-core` — add optional `prompt_mode` (`stdin` / `arg_template`)
+plus `agy-json` response extraction, and avoid classifying immediate non-timeout exit codes as
+`TIMEOUT` merely for mentioning flag names like `--print-timeout`.
+
+### 6. Local environment `.venv` mount drift, dependency CVEs, & Playwright revision (`from 2026-12-02 dogfooding`)
+
+**Symptom:** Cross-mount paths (`/run/media/howlcipher/tallgeese` vs container `/run/host/...`)
+break `.venv/bin/howldream` shebangs (`tests/test_quickstart.py` and `howlplane doctor`);
+`pip-audit --skip-editable` reports 19 CVEs across 4 stale `.venv` deps (`certifi`,
+`filelock`, `msgpack`, `urllib3`); and `scripts/check_site.py` expects Chromium headless
+shell `1234` while `~/.cache/ms-playwright/` holds `1223`/`1243`/`1255`.
+
+**Fix:** Refresh `.venv` in the target host environment (`pip install -e '.[dev]'`, upgrade
+transitive deps, and run `python -m playwright install chromium`) cleanly outside git commits.
+
+### 7. Optional `explore --from-candidate` + request-file config merging
+
+**Symptom:** `cli.py` enforces `bool(args.target) == bool(args.from_candidate)`, preventing CLI
+operators from pairing a base `request.json` (`constraints`, `purpose`, `budget.max_candidates`)
+directly with `--from-candidate candidate.json`.
+
+**Fix:** Allow optional request JSON template flags alongside `--from-candidate` in a follow-up
+UX refinement while preserving candidate source-reference provenance.

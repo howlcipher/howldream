@@ -15,7 +15,7 @@ from howldream.artifacts import load_run, scrub
 from howldream.benchmark import benchmark, list_benchmarks
 from howldream.contracts import CandidateHandoff, DescentDAG, ExplorationRequest
 from howldream.dreamvalue import evaluate
-from howldream.engine import explore, replay, run, wake
+from howldream.engine import apply_provider_override, explore, replay, run, wake
 from howldream.interop import exploration_from_candidate, export_candidate, review_candidate
 from howldream.interop_descriptor import describe
 from howldream.providers import RemoteCommandProvider
@@ -141,6 +141,13 @@ def build_parser() -> argparse.ArgumentParser:
         commands.choices[name].add_argument("--max-calls", type=int)
         commands.choices[name].add_argument("--command-config", type=Path)
         commands.choices[name].add_argument("--allow-remote", action="store_true")
+        commands.choices[name].add_argument(
+            "--progress", action="store_true", help="print per-call progress to stderr"
+        )
+    commands.choices["replay"].add_argument("--command-config", type=Path)
+    commands.choices["replay"].add_argument(
+        "--progress", action="store_true", help="print per-call progress to stderr"
+    )
     return parser
 
 
@@ -316,30 +323,63 @@ def main() -> int:
                 args.output,
                 provider_override=provider_override,
                 prior_art_researcher=prior_art_researcher,
+                progress=bool(getattr(args, "progress", False)),
             )
             print(exp_res.model_dump_json(indent=2))
             return 1 if load_run(_run_dir)["manifest"]["status"] == "PARTIAL" else 0
         if args.command == "trace":
             target_run_dir = args.run_dir
+            chain = None
+
+            def _trace_in_dir(run_dir: Path, target_id: str) -> list:
+                env_data = json.loads((run_dir / "exploration_envelope.json").read_text())
+                if not isinstance(env_data, dict):
+                    raise TypeError("invalid exploration envelope")
+                dag = DescentDAG.model_validate(env_data["descent_dag"])
+                lookup = target_id
+                if target_id not in dag.nodes and "/idea/" in target_id:
+                    cand_part, idea_suffix = target_id.rsplit("/idea/", 1)
+                    if idea_suffix.isdigit() and int(idea_suffix) > 0:
+                        lookup = cand_part
+                return dag.trace(lookup)
+
             if target_run_dir is None and args.output.exists():
                 cand_id = args.target_id
                 prefix = cand_id.split("/")[0]
-                possible = args.output / prefix
-                if possible.is_dir() and (possible / "exploration_envelope.json").exists():
-                    target_run_dir = possible
-                else:
+                if prefix and prefix not in {".", ".."} and "\\" not in prefix:
+                    possible = args.output / prefix
+                    if (
+                        not possible.is_symlink()
+                        and possible.is_dir()
+                        and possible.resolve().is_relative_to(args.output.resolve())
+                        and (possible / "exploration_envelope.json").exists()
+                    ):
+                        target_run_dir = possible
+                if target_run_dir is None:
                     for p in sorted(args.output.iterdir(), reverse=True):
-                        if p.is_dir() and (p / "exploration_envelope.json").exists():
+                        env_file = p / "exploration_envelope.json"
+                        if not p.is_dir() or not env_file.exists():
+                            continue
+                        try:
+                            candidate_chain = _trace_in_dir(p, args.target_id)
+                        except (OSError, ValueError, KeyError, TypeError, json.JSONDecodeError):
+                            continue
+                        if candidate_chain:
                             target_run_dir = p
+                            chain = candidate_chain
                             break
             if (
                 target_run_dir is None
                 or not (target_run_dir / "exploration_envelope.json").exists()
             ):
                 raise ValueError(f"cannot find exploration envelope for target '{args.target_id}'")
-            env_data = json.loads((target_run_dir / "exploration_envelope.json").read_text())
-            dag = DescentDAG.model_validate(env_data["descent_dag"])
-            chain = dag.trace(args.target_id)
+            if chain is None:
+                chain = _trace_in_dir(target_run_dir, args.target_id)
+            if not chain:
+                raise ValueError(
+                    f"unknown node or candidate ID '{args.target_id}' in {target_run_dir}; "
+                    f"pass a node ID such as '{target_run_dir.name}/candidates/0/0'"
+                )
             print(json.dumps([n.model_dump() for n in chain], indent=2))
             return 0
         if args.command == "compare":
@@ -353,7 +393,13 @@ def main() -> int:
         else:
             if args.command in {"wake", "replay"}:
                 path = (
-                    replay(args.target, args.output, args.allow_remote)
+                    replay(
+                        args.target,
+                        args.output,
+                        args.allow_remote,
+                        provider_override=provider_override,
+                        progress=bool(getattr(args, "progress", False)),
+                    )
                     if args.command == "replay"
                     else wake(args.target, args.output)
                 )
@@ -367,17 +413,13 @@ def main() -> int:
                 if args.max_calls is not None:
                     experiment.max_calls = args.max_calls
                     experiment = type(experiment).model_validate(experiment.model_dump())
-                if provider_override:
-                    experiment.provider.kind = "command"
-                    experiment.provider.allow_remote = True
-                    experiment.provider.model = (
-                        getattr(provider_override.adapter.config, "model", None) or "command"
-                    )
+                apply_provider_override(experiment, provider_override)
                 path = run(
                     experiment,
                     args.output,
                     wake_now=args.command == "run",
                     provider_override=provider_override,
+                    progress=bool(getattr(args, "progress", False)),
                 )
             artifacts = load_run(path)
             result = {

@@ -172,6 +172,7 @@ scores; new runs record the corrected implementation hash.
 * [Ecosystem audit and contracts](docs/ecosystem.md)
 * [Roadmap](ROADMAP.md)
 * [Verification evidence](docs/validation.md)
+* [Dogfood studies](docs/dogfood.md)
 * [Open backlog](issues.md)
 
 ## Development
@@ -319,3 +320,23 @@ With HowlLoop installed in the same Python environment, run
 `howldream advise-improvement candidate.json` for one evidence-linked hypothesis,
 experiment, tradeoff, and regression checklist. This operation makes zero provider
 calls. All output remains advisory.
+
+### WoW Forever creative dogfooding and clustering/replay hardening
+
+Real-world multi-cycle dogfooding
+([dogfood report](dogfood/wow-forever-2026-12-02/HOWLDREAM_WOW_FOREVER_DOGFOOD.md),
+[improvements matrix](dogfood/wow-forever-2026-12-02/HOWLDREAM_WOW_FOREVER_IMPROVEMENTS.md))
+improved HowlDream's practical usability while keeping non-authority guarantees intact:
+
+- `howldream replay <run_dir> --allow-remote --command-config profile.json` now replays
+  stored `command`-provider runs with an explicitly reviewed operator profile (and still
+  fails closed without `--allow-remote` or `--command-config`, including in the Python API).
+- `howldream explore --from-candidate`, `run`, `dream`, `nightmare`, and `replay` accept
+  `--progress` for live per-call progress on stderr without altering stdout/exit-2 JSON.
+- `howldream trace` resolves atomic `.../idea/<n>` unit IDs, tolerates malformed/non-dict
+  envelopes during multi-run lookups, and raises actionable errors on missing nodes.
+- Discovery clustering and `compact_families()` preserve domain-concept token order without
+  bare digits/template boilerplate, prevent single generic prefix bigrams from collapsing
+  unrelated builds, ignore withheld `discovery`-mode evidence and `objective_context` echoes,
+  and normalize `IDEA:` prefixes across `cluster --external`, `export`, and multi-`IDEA`
+  prior-art research (`MockPriorArt`, `LedgerPriorArt`, `CommandPriorArt`, `WebSearchPriorArt`).

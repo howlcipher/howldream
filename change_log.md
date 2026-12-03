@@ -2,6 +2,36 @@
 
 ## Unreleased
 
+WoW Forever real-world dogfooding and engine/discovery/CLI hardening
+(`dogfood/wow-forever-2026-12-02/`):
+- **Command replay & override security (`cli.py`, `engine.py`):** Added `--command-config`
+  to `howldream replay`, added `resolve_provider_config()` and `_provider_is_remote()`, and
+  enforced `allow_remote`, `budget.local_only`, `budget.provider_allowlist`, and
+  `forbid_local_inference` across both CLI and direct Python `replay()` / `explore()` calls.
+- **Discovery clustering & anchoring accuracy (`discovery.py`, `participation.py`):** Added
+  `_filtered_words()` and `ordered_concept_tokens()` to remove bare digits and framing
+  boilerplate (`concept`, `variant`, `level`, `pts`, etc.) from `compact_families()` and
+  cluster labels; tightened `similarity()` with containment paraphrase support (`>= 0.8`,
+  `min_len >= 4`) and extra-shared token checks (`>= 2`) so unrelated concepts sharing only a
+  2- or 3-word prefix no longer collapse; suppressed false `DISCOVERY_ANCHORING_HIGH` alarms
+  when `purpose == "discovery"` or `objective_context` overlaps are generic; normalized repeated
+  case-insensitive `IDEA:` prefixes and rejected empty bodies in `cluster_external()`.
+- **Export, DAG, prior-art, & CLI ergonomics (`interop.py`, `prior_art.py`, `engine.py`, `cli.py`):**
+  Filtered sibling `IDEA:` texts from `unresolved_issues` during atomic unit `export` via
+  occurrence counting (keeping the unit's own claim and batch `ASSUMPTION` items); added
+  multi-`IDEA` parity (`extract_idea_lines()`, `_unique_idea_queries()`) across `MockPriorArt`,
+  `LedgerPriorArt`, `CommandPriorArt`, and `WebSearchPriorArt`; omitted empty
+  `NIGHTMARE_CHALLENGE` nodes from pure `dream` DAGs; recorded `observation_kind = None` when
+  `candidates` is empty; emitted `EXPLORATION_BUDGET_INSUFFICIENT_FOR_CANDIDATES` across
+  starved candidate slots (`completed_slots`); added opt-in `--progress` stderr reporting;
+  hardened `howldream trace` for atomic `.../idea/<n>` units, prefix validation, and malformed
+  envelope resilience.
+- **Regression suite & dogfood deliverables (`tests/test_wow_dogfood_regressions.py`):**
+  Added adversarial/regression coverage reconciled across independent Test-Falsifier and
+  Architecture/Security reviews, preserved original raw dogfood runs untouched, and verified
+  post-improvement metrics via live `explore`, `replay --command-config`, `cluster --external`,
+  `export`, and `trace`.
+
 Fix CI on `main`, red since the claim bundle schema work. `ruff format --check` failed on
 seven files and hid four lines over flake8's 100 characters. Files are formatted and lines
 wrapped. The re-dream prompt text is unchanged.
