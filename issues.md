@@ -15,6 +15,9 @@ against the live repos before starting — this audit is a point-in-time snapsho
 | 2 | [Close the HowlPlane-side CI-exercise gap for `howldream`](#2-close-the-howlplane-side-ci-exercise-gap-for-howldream) | Closed (2026-09-12) | howlplane |
 | 3 | [Merge the HowlFrame candidate_evaluator branch](#3-merge-the-howlframe-candidate_evaluator-branch) | Closed (2026-09-11) | howlframe |
 | 4 | [Replace the one-off dogfood run with a repeatable, path-agnostic reproduction](#4-replace-the-one-off-dogfood-run-with-a-repeatable-path-agnostic-reproduction) | Open | howldream |
+| 5 | [Sibling `howl-provider-core` CLI adapter & timeout classification gaps](#5-sibling-howl-provider-core-cli-adapter--timeout-classification-gaps-from-2026-12-02-dogfooding) | Closed locally (`howl-provider-core@4931128`, unpushed) | howl-provider-core |
+| 6 | [Local environment `.venv` mount drift, dependency CVEs, & Playwright revision](#6-local-environment-venv-mount-drift-dependency-cves--playwright-revision-from-2026-12-02-dogfooding) | Partial (CVEs & Chromium fixed; container/host mount drift host-side) | local env |
+| 7 | [Optional `explore --from-candidate` + request-file config merging](#7-optional-explore---from-candidate--request-file-config-merging) | Open | howldream |
 
 ## Details
 
@@ -166,6 +169,16 @@ help/usage output containing `--print-timeout`, misclassifying an immediate usag
 plus `agy-json` response extraction, and avoid classifying immediate non-timeout exit codes as
 `TIMEOUT` merely for mentioning flag names like `--print-timeout`.
 
+**Closed locally (2026-12-02, `howl-provider-core@4931128`, pending `git push`):** Added
+`CommandConfig.prompt_mode` (`"stdin"` default or `"argv"` requiring `{prompt}` in `argv[1:]`,
+using `stdin=DEVNULL`, rejecting NUL bytes and synthesized local flags, and wrapping `E2BIG` /
+`OSError` cleanly), `AgyJSONAdapter` (`"agy-json"` registered in `ADAPTERS` and
+`reported_metadata()`), and regex/CLI-usage boundary hardening in `classify_failure()` so
+`--print-timeout` and `exit_code == 2` CLI usage output stay `PROCESS_FAILURE` (`NON_RETRYABLE`).
+Verified with `howl-provider-core` checks (`ruff`, `flake8`, `74 passed`, `python -m build`) and
+`howldream` tests (`331 passed, 10 skipped, 1 deselected` under `-k "not quickstart"` with
+`PYTHONPATH` pointed at `howl-provider-core/src`).
+
 ### 6. Local environment `.venv` mount drift, dependency CVEs, & Playwright revision (`from 2026-12-02 dogfooding`)
 
 **Symptom:** Cross-mount paths (`/run/media/howlcipher/tallgeese` vs container `/run/host/...`)
@@ -176,6 +189,14 @@ shell `1234` while `~/.cache/ms-playwright/` holds `1223`/`1243`/`1255`.
 
 **Fix:** Refresh `.venv` in the target host environment (`pip install -e '.[dev]'`, upgrade
 transitive deps, and run `python -m playwright install chromium`) cleanly outside git commits.
+
+**Partial update (2026-12-02):** Upgraded `.venv` wheels (`certifi-2026.11.20`, `filelock-4.3.2`,
+`msgpack-1.2.4`, `urllib3-2.8.0`) clearing all 19 `pip-audit --skip-editable` CVEs with
+`pip check` clean, and installed Playwright Chromium `1234` (`chromium_headless_shell-1234`) so
+`scripts/check_site.py` passes across `375px`, `768px`, and `1440px`. Left host `.venv`
+shebangs and editable `.pth` files pointed at `/run/media/howlcipher/tallgeese/dev/*` rather than
+overwriting them for the container `/run/host/...` mount; run `test_quickstart.py` on the host
+or via `python -m howldream` in the container.
 
 ### 7. Optional `explore --from-candidate` + request-file config merging
 

@@ -31,6 +31,10 @@ WoW Forever real-world dogfooding and engine/discovery/CLI hardening
   Architecture/Security reviews, preserved original raw dogfood runs untouched, and verified
   post-improvement metrics via live `explore`, `replay --command-config`, `cluster --external`,
   `export`, and `trace`.
+- **Follow-up backlog status (`issues.md`):** Recorded local resolution of sibling
+  `howl-provider-core` Item 5 (`4931128`: `prompt_mode="argv"`, `"agy-json"`, CLI usage
+  classification hardening) and environment Item 6 partial completion (`.venv` CVE upgrades,
+  `chromium-1234` site check pass; host mount `.venv` shebangs preserved for host execution).
 
 Fix CI on `main`, red since the claim bundle schema work. `ruff format --check` failed on
 seven files and hid four lines over flake8's 100 characters. Files are formatted and lines
