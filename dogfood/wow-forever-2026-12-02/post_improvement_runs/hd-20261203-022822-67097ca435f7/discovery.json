@@ -1,0 +1,375 @@
+{
+  "context_echo_ratio": 0.0,
+  "evidence_echo_ratio": 0.0,
+  "novel_concept_ratio": 0.8,
+  "repeated_family_ratio": 0.3,
+  "idea_count": 10,
+  "cluster_count": 7,
+  "units": [
+    {
+      "id": "hd-20261203-022822-67097ca435f7/candidates/0/0/idea/1",
+      "candidate_id": "hd-20261203-022822-67097ca435f7/candidates/0/0",
+      "text": "IDEA: Dwarf Rogue — Counter-Duelist Riposte Bruiser — Subtlety/Combat hybrid (Setup, Deflection, Riposte, Ghostly Strike, Hemorrhage, Rupture) that baits melee swings to trigger parry-counterattacks, disarms, and combo-point generation while using Stoneform to clear opposing bleeds and poisons mid-trade — Slow main-hand Mace or Fist Weapon paired with a fast off-hand Dagger — Engineering and Mining.",
+      "source_span": [
+        0,
+        402
+      ],
+      "source_hash": "ec02fab2582d4543ed5f88b45d7c5442c5721a031deaa0fcb512a35352ad2f9e",
+      "cluster": "cluster-1",
+      "representative": "hd-20261203-022822-67097ca435f7/candidates/0/0/idea/1",
+      "similar_to": null,
+      "similarity_to_representative": 1.0,
+      "evidence_token_overlap": 0.0,
+      "context_token_overlap": 0.18181818181818182,
+      "evidence_family_echo": false,
+      "context_family_echo": false
+    },
+    {
+      "id": "hd-20261203-022822-67097ca435f7/candidates/0/0/idea/2",
+      "candidate_id": "hd-20261203-022822-67097ca435f7/candidates/0/0",
+      "text": "IDEA: Dwarf Rogue — Shinobi Saboteur & Poison-Trap Infiltrator — Assassination/Subtlety build leveraging Shank/Venom poison synergy, Master of Deception, Sap, Distract, and Find Treasure/Lockpicking for stealth route control, chest contesting, and ambush-into-blind resets in US PvP — Dual fast Daggers — Engineering and Herbalism.",
+      "source_span": [
+        403,
+        734
+      ],
+      "source_hash": "ec02fab2582d4543ed5f88b45d7c5442c5721a031deaa0fcb512a35352ad2f9e",
+      "cluster": "cluster-2",
+      "representative": "hd-20261203-022822-67097ca435f7/candidates/0/0/idea/2",
+      "similar_to": null,
+      "similarity_to_representative": 1.0,
+      "evidence_token_overlap": 0.0,
+      "context_token_overlap": 0.3611111111111111,
+      "evidence_family_echo": false,
+      "context_family_echo": false
+    },
+    {
+      "id": "hd-20261203-022822-67097ca435f7/candidates/0/0/idea/3",
+      "candidate_id": "hd-20261203-022822-67097ca435f7/candidates/0/0",
+      "text": "IDEA: Dwarf Rogue — Stoneform Anti-Attrition Poison-Brewer — Deep Assassination build (Improved Poisons, Vile Poisons, Seal Fate) built around Shank/Venom poison upkeep and Stoneform immunity windows to outlast DoT-heavy duelists without relying on haste racials — Fast main-hand Dagger paired with a fast off-hand Dagger or Mace — Alchemy and Herbalism.",
+      "source_span": [
+        735,
+        1089
+      ],
+      "source_hash": "ec02fab2582d4543ed5f88b45d7c5442c5721a031deaa0fcb512a35352ad2f9e",
+      "cluster": "cluster-3",
+      "representative": "hd-20261203-022822-67097ca435f7/candidates/0/0/idea/3",
+      "similar_to": null,
+      "similarity_to_representative": 1.0,
+      "evidence_token_overlap": 0.0,
+      "context_token_overlap": 0.21621621621621623,
+      "evidence_family_echo": false,
+      "context_family_echo": false
+    },
+    {
+      "id": "hd-20261203-022822-67097ca435f7/candidates/0/0/idea/4",
+      "candidate_id": "hd-20261203-022822-67097ca435f7/candidates/0/0",
+      "text": "IDEA: Gnome Rogue — Eureka! Energy-Pooling Burst Assassin — Combines Expansive Mind (+5% max energy) with Vigor and Preparation to pool energy, then dumps back-to-back Backstab/Ambush/Eviscerate finishers inside the Eureka! (-10% cost / +10% damage) window while using Escape Artist to stick to kiting targets — High-damage slow main-hand Dagger and stat/proc off-hand Dagger — Engineering and Enchanting.",
+      "source_span": [
+        1090,
+        1495
+      ],
+      "source_hash": "ec02fab2582d4543ed5f88b45d7c5442c5721a031deaa0fcb512a35352ad2f9e",
+      "cluster": "cluster-4",
+      "representative": "hd-20261203-022822-67097ca435f7/candidates/0/0/idea/4",
+      "similar_to": null,
+      "similarity_to_representative": 1.0,
+      "evidence_token_overlap": 0.0,
+      "context_token_overlap": 0.2926829268292683,
+      "evidence_family_echo": false,
+      "context_family_echo": false
+    },
+    {
+      "id": "hd-20261203-022822-67097ca435f7/candidates/0/0/idea/5",
+      "candidate_id": "hd-20261203-022822-67097ca435f7/candidates/0/0",
+      "text": "IDEA: Gnome Rogue — Gadget-Kiting Bleed & Poison Skirmisher — Hit-and-run Subtlety/Assassination attrition concept pairing Garrote, Rupture, and Crippling Poison with Escape Artist, Vanish resets, and Engineering crowd-control gadgets to kite and bleed down heavy-armor melee targets — Dual fast Fist Weapons or Daggers with an Engineering ranged launcher — Engineering and Alchemy.",
+      "source_span": [
+        1496,
+        1878
+      ],
+      "source_hash": "ec02fab2582d4543ed5f88b45d7c5442c5721a031deaa0fcb512a35352ad2f9e",
+      "cluster": "cluster-5",
+      "representative": "hd-20261203-022822-67097ca435f7/candidates/0/0/idea/5",
+      "similar_to": null,
+      "similarity_to_representative": 1.0,
+      "evidence_token_overlap": 0.0,
+      "context_token_overlap": 0.23684210526315788,
+      "evidence_family_echo": false,
+      "context_family_echo": false
+    },
+    {
+      "id": "hd-20261203-022822-67097ca435f7/candidates/0/1/idea/1",
+      "candidate_id": "hd-20261203-022822-67097ca435f7/candidates/0/1",
+      "text": "IDEA: Dwarf Rogue — Vault-Breacher & Node-Hijacker archetype using Find Treasure, Lockpicking, Sap, Blind, Distract, Preparation, and Stoneform (to purge DoTs/bleeds/poisons before Vanish) for non-lethal stealth contesting of chests, lockboxes, and gathering nodes, wielding a slow main-hand Mace and fast off-hand Dagger with Mining and Engineering (Seaforium charges, Goblin Rocket Boots, and Gnomish Cloaking Device).",
+      "source_span": [
+        0,
+        420
+      ],
+      "source_hash": "dd21ec67811e3fd1b3ee3774b56ada384a5679385ad6851cc65c3942200d4e89",
+      "cluster": "cluster-1",
+      "representative": "hd-20261203-022822-67097ca435f7/candidates/0/0/idea/1",
+      "similar_to": "hd-20261203-022822-67097ca435f7/candidates/0/0/idea/1",
+      "similarity_to_representative": 0.5,
+      "evidence_token_overlap": 0.0,
+      "context_token_overlap": 0.1702127659574468,
+      "evidence_family_echo": false,
+      "context_family_echo": false
+    },
+    {
+      "id": "hd-20261203-022822-67097ca435f7/candidates/0/1/idea/2",
+      "candidate_id": "hd-20261203-022822-67097ca435f7/candidates/0/1",
+      "text": "IDEA: Dwarf Rogue — Anti-Plate Chokepoint Disruptor archetype combining Improved Expose Armor, Mace Specialization stun-locks, Ghostly Strike, Riposte, Evasion, and Stoneform to shred heavy-armor targets and briefly off-tank physical chokepoints in small-scale PvP or 5-man dungeons, wielding dual Maces or Mace/Sword with Blacksmithing and Mining (armor-piercing sharpening stones, shield/armor spikes analogs, and heavy mithril/thorium consumables).",
+      "source_span": [
+        811,
+        1262
+      ],
+      "source_hash": "dd21ec67811e3fd1b3ee3774b56ada384a5679385ad6851cc65c3942200d4e89",
+      "cluster": "cluster-6",
+      "representative": "hd-20261203-022822-67097ca435f7/candidates/0/1/idea/2",
+      "similar_to": null,
+      "similarity_to_representative": 1.0,
+      "evidence_token_overlap": 0.0,
+      "context_token_overlap": 0.16666666666666666,
+      "evidence_family_echo": false,
+      "context_family_echo": false
+    },
+    {
+      "id": "hd-20261203-022822-67097ca435f7/candidates/0/1/idea/3",
+      "candidate_id": "hd-20261203-022822-67097ca435f7/candidates/0/1",
+      "text": "IDEA: Dwarf Rogue — Shank/Venom Rapid-Application Poison Assassin archetype compensating for the lack of haste racials by pairing ultra-fast dual Daggers with Improved Poisons, Vile Poisons, Cold Blood, and Kidney Shot to stack and detonate Shank/Venom poison synergies while using Stoneform to win mirror poison trades, supported by Herbalism and Alchemy (swiftness/free-action/anti-venom potions and poison-support consumables).",
+      "source_span": [
+        1638,
+        2068
+      ],
+      "source_hash": "dd21ec67811e3fd1b3ee3774b56ada384a5679385ad6851cc65c3942200d4e89",
+      "cluster": "cluster-3",
+      "representative": "hd-20261203-022822-67097ca435f7/candidates/0/0/idea/3",
+      "similar_to": "hd-20261203-022822-67097ca435f7/candidates/0/0/idea/3",
+      "similarity_to_representative": 0.5,
+      "evidence_token_overlap": 0.0,
+      "context_token_overlap": 0.23255813953488372,
+      "evidence_family_echo": false,
+      "context_family_echo": false
+    },
+    {
+      "id": "hd-20261203-022822-67097ca435f7/candidates/0/1/idea/4",
+      "candidate_id": "hd-20261203-022822-67097ca435f7/candidates/0/1",
+      "text": "IDEA: Gnome Rogue — Sticky Anti-Caster Reflector & Interrupt Specialist archetype leveraging Escape Artist to break Frost Nova and Entangling Roots, Expansive Mind (+5% max energy) and Eureka! (-10% cost/+10% damage window) to chain Kick, Gouge, and Kidney Shot with Mind-Numbing Poison against healers and casters, wielding a fast Dagger main-hand and Sword/Dagger off-hand with Engineering (Hyper-Radiant Flame Reflector, Gyrofreeze Ice Reflector, Shadow Reflector, Net-o-Matic) and Enchanting (self-disenchanting and weapon/resistance enchants).",
+      "source_span": [
+        2443,
+        2991
+      ],
+      "source_hash": "dd21ec67811e3fd1b3ee3774b56ada384a5679385ad6851cc65c3942200d4e89",
+      "cluster": "cluster-4",
+      "representative": "hd-20261203-022822-67097ca435f7/candidates/0/0/idea/4",
+      "similar_to": "hd-20261203-022822-67097ca435f7/candidates/0/0/idea/4",
+      "similarity_to_representative": 0.5,
+      "evidence_token_overlap": 0.0,
+      "context_token_overlap": 0.25862068965517243,
+      "evidence_family_echo": false,
+      "context_family_echo": false
+    },
+    {
+      "id": "hd-20261203-022822-67097ca435f7/candidates/0/1/idea/5",
+      "candidate_id": "hd-20261203-022822-67097ca435f7/candidates/0/1",
+      "text": "IDEA: Gnome Rogue — Twin-Fist On-Hit Proc & Buff-Stacker archetype pairing Expansive Mind (+5% max energy) and Eureka! (-10% cost/+10% damage window) with Combat Adrenaline Rush, Blade Flurry, and Slice and Dice to maximize per-minute proc rolls for Instant/Wound Poison and weapon enchants, wielding fast Fist Weapons (or fast Fist/Dagger) with Enchanting and Alchemy (Crusader, Fiery Weapon, or Lifestealing enchants paired with self-brewed Agility/Strength/Mongoose-tier elixirs).",
+      "source_span": [
+        3374,
+        3857
+      ],
+      "source_hash": "dd21ec67811e3fd1b3ee3774b56ada384a5679385ad6851cc65c3942200d4e89",
+      "cluster": "cluster-7",
+      "representative": "hd-20261203-022822-67097ca435f7/candidates/0/1/idea/5",
+      "similar_to": null,
+      "similarity_to_representative": 1.0,
+      "evidence_token_overlap": 0.0,
+      "context_token_overlap": 0.3,
+      "evidence_family_echo": false,
+      "context_family_echo": false
+    }
+  ],
+  "clusters": [
+    {
+      "id": "cluster-1",
+      "representative": "hd-20261203-022822-67097ca435f7/candidates/0/0/idea/1",
+      "representative_text": "IDEA: Dwarf Rogue — Counter-Duelist Riposte Bruiser — Subtlety/Combat hybrid (Setup, Deflection, Riposte, Ghostly Strike, Hemorrhage, Rupture) that baits melee swings to trigger parry-counterattacks, disarms, and combo-point generation while using Stoneform to clear opposing bleeds and poisons mid-trade — Slow main-hand Mace or Fist Weapon paired with a fast off-hand Dagger — Engineering and Mining.",
+      "label": "dwarf, rogue, counter, duelist, riposte, bruiser, subtlety, combat",
+      "members": [
+        "hd-20261203-022822-67097ca435f7/candidates/0/0/idea/1",
+        "hd-20261203-022822-67097ca435f7/candidates/0/1/idea/1"
+      ]
+    },
+    {
+      "id": "cluster-2",
+      "representative": "hd-20261203-022822-67097ca435f7/candidates/0/0/idea/2",
+      "representative_text": "IDEA: Dwarf Rogue — Shinobi Saboteur & Poison-Trap Infiltrator — Assassination/Subtlety build leveraging Shank/Venom poison synergy, Master of Deception, Sap, Distract, and Find Treasure/Lockpicking for stealth route control, chest contesting, and ambush-into-blind resets in US PvP — Dual fast Daggers — Engineering and Herbalism.",
+      "label": "dwarf, rogue, shinobi, saboteur, poison, trap, infiltrator, assassination",
+      "members": [
+        "hd-20261203-022822-67097ca435f7/candidates/0/0/idea/2"
+      ]
+    },
+    {
+      "id": "cluster-3",
+      "representative": "hd-20261203-022822-67097ca435f7/candidates/0/0/idea/3",
+      "representative_text": "IDEA: Dwarf Rogue — Stoneform Anti-Attrition Poison-Brewer — Deep Assassination build (Improved Poisons, Vile Poisons, Seal Fate) built around Shank/Venom poison upkeep and Stoneform immunity windows to outlast DoT-heavy duelists without relying on haste racials — Fast main-hand Dagger paired with a fast off-hand Dagger or Mace — Alchemy and Herbalism.",
+      "label": "dwarf, rogue, stoneform, anti, attrition, poison, brewer, deep",
+      "members": [
+        "hd-20261203-022822-67097ca435f7/candidates/0/0/idea/3",
+        "hd-20261203-022822-67097ca435f7/candidates/0/1/idea/3"
+      ]
+    },
+    {
+      "id": "cluster-4",
+      "representative": "hd-20261203-022822-67097ca435f7/candidates/0/0/idea/4",
+      "representative_text": "IDEA: Gnome Rogue — Eureka! Energy-Pooling Burst Assassin — Combines Expansive Mind (+5% max energy) with Vigor and Preparation to pool energy, then dumps back-to-back Backstab/Ambush/Eviscerate finishers inside the Eureka! (-10% cost / +10% damage) window while using Escape Artist to stick to kiting targets — High-damage slow main-hand Dagger and stat/proc off-hand Dagger — Engineering and Enchanting.",
+      "label": "gnome, rogue, eureka, energy, pooling, burst, assassin, combines",
+      "members": [
+        "hd-20261203-022822-67097ca435f7/candidates/0/0/idea/4",
+        "hd-20261203-022822-67097ca435f7/candidates/0/1/idea/4"
+      ]
+    },
+    {
+      "id": "cluster-5",
+      "representative": "hd-20261203-022822-67097ca435f7/candidates/0/0/idea/5",
+      "representative_text": "IDEA: Gnome Rogue — Gadget-Kiting Bleed & Poison Skirmisher — Hit-and-run Subtlety/Assassination attrition concept pairing Garrote, Rupture, and Crippling Poison with Escape Artist, Vanish resets, and Engineering crowd-control gadgets to kite and bleed down heavy-armor melee targets — Dual fast Fist Weapons or Daggers with an Engineering ranged launcher — Engineering and Alchemy.",
+      "label": "gnome, rogue, gadget, kiting, bleed, poison, skirmisher, hit",
+      "members": [
+        "hd-20261203-022822-67097ca435f7/candidates/0/0/idea/5"
+      ]
+    },
+    {
+      "id": "cluster-6",
+      "representative": "hd-20261203-022822-67097ca435f7/candidates/0/1/idea/2",
+      "representative_text": "IDEA: Dwarf Rogue — Anti-Plate Chokepoint Disruptor archetype combining Improved Expose Armor, Mace Specialization stun-locks, Ghostly Strike, Riposte, Evasion, and Stoneform to shred heavy-armor targets and briefly off-tank physical chokepoints in small-scale PvP or 5-man dungeons, wielding dual Maces or Mace/Sword with Blacksmithing and Mining (armor-piercing sharpening stones, shield/armor spikes analogs, and heavy mithril/thorium consumables).",
+      "label": "dwarf, rogue, anti, plate, chokepoint, disruptor, archetype, combining",
+      "members": [
+        "hd-20261203-022822-67097ca435f7/candidates/0/1/idea/2"
+      ]
+    },
+    {
+      "id": "cluster-7",
+      "representative": "hd-20261203-022822-67097ca435f7/candidates/0/1/idea/5",
+      "representative_text": "IDEA: Gnome Rogue — Twin-Fist On-Hit Proc & Buff-Stacker archetype pairing Expansive Mind (+5% max energy) and Eureka! (-10% cost/+10% damage window) with Combat Adrenaline Rush, Blade Flurry, and Slice and Dice to maximize per-minute proc rolls for Instant/Wound Poison and weapon enchants, wielding fast Fist Weapons (or fast Fist/Dagger) with Enchanting and Alchemy (Crusader, Fiery Weapon, or Lifestealing enchants paired with self-brewed Agility/Strength/Mongoose-tier elixirs).",
+      "label": "gnome, rogue, twin, fist, hit, proc, buff, stacker",
+      "members": [
+        "hd-20261203-022822-67097ca435f7/candidates/0/1/idea/5"
+      ]
+    }
+  ],
+  "ranking": [
+    {
+      "cluster": "cluster-7",
+      "representative": "hd-20261203-022822-67097ca435f7/candidates/0/1/idea/5",
+      "score": 0.5118702052664317,
+      "criteria": {
+        "novelty": 0.9010989010989011,
+        "objective_fit": 0.12264150943396226
+      },
+      "rationale": "Equal-weight concept-token overlap/distance; no execution authority"
+    },
+    {
+      "cluster": "cluster-6",
+      "representative": "hd-20261203-022822-67097ca435f7/candidates/0/1/idea/2",
+      "score": 0.4977680026067123,
+      "criteria": {
+        "novelty": 0.931899641577061,
+        "objective_fit": 0.06363636363636363
+      },
+      "rationale": "Equal-weight concept-token overlap/distance; no execution authority"
+    },
+    {
+      "cluster": "cluster-3",
+      "representative": "hd-20261203-022822-67097ca435f7/candidates/0/0/idea/3",
+      "score": 0.4931064028664901,
+      "criteria": {
+        "novelty": 0.9045801526717557,
+        "objective_fit": 0.08163265306122448
+      },
+      "rationale": "Equal-weight concept-token overlap/distance; no execution authority"
+    },
+    {
+      "cluster": "cluster-5",
+      "representative": "hd-20261203-022822-67097ca435f7/candidates/0/0/idea/5",
+      "score": 0.48777883246321785,
+      "criteria": {
+        "novelty": 0.8837209302325582,
+        "objective_fit": 0.09183673469387756
+      },
+      "rationale": "Equal-weight concept-token overlap/distance; no execution authority"
+    },
+    {
+      "cluster": "cluster-1",
+      "representative": "hd-20261203-022822-67097ca435f7/candidates/0/0/idea/1",
+      "score": 0.4803872889771599,
+      "criteria": {
+        "novelty": 0.8947368421052632,
+        "objective_fit": 0.0660377358490566
+      },
+      "rationale": "Equal-weight concept-token overlap/distance; no execution authority"
+    },
+    {
+      "cluster": "cluster-2",
+      "representative": "hd-20261203-022822-67097ca435f7/candidates/0/0/idea/2",
+      "score": 0.32065217391304346,
+      "criteria": {
+        "novelty": 0.5,
+        "objective_fit": 0.14130434782608695
+      },
+      "rationale": "Equal-weight concept-token overlap/distance; no execution authority"
+    },
+    {
+      "cluster": "cluster-4",
+      "representative": "hd-20261203-022822-67097ca435f7/candidates/0/0/idea/4",
+      "score": 0.3112244897959184,
+      "criteria": {
+        "novelty": 0.5,
+        "objective_fit": 0.12244897959183673
+      },
+      "rationale": "Equal-weight concept-token overlap/distance; no execution authority"
+    }
+  ],
+  "warnings": [],
+  "explored_families": [
+    "dwarf, rogue, counter, duelist, riposte, bruiser, subtlety, combat",
+    "dwarf, rogue, shinobi, saboteur, poison, trap, infiltrator, assassination",
+    "dwarf, rogue, stoneform, anti, attrition, poison, brewer, deep",
+    "gnome, rogue, eureka, energy, pooling, burst, assassin, combines",
+    "gnome, rogue, gadget, kiting, bleed, poison, skirmisher, hit",
+    "dwarf, rogue, anti, plate, chokepoint, disruptor, archetype, combining",
+    "gnome, rogue, twin, fist, hit, proc, buff, stacker"
+  ],
+  "method": "concept_tokens_and_leading_phrases/v3; Jaccard cluster threshold 0.5 or first-8-content-word phrase link; echo coverage 0.6 or first-16-word phrase link",
+  "measurement_type": "ADVISORY_HEURISTIC",
+  "limitations": "Not semantic equivalence, calibrated novelty, entailment or usefulness",
+  "participation": [
+    {
+      "operation": "GENERATED",
+      "transforming_component": "howldream",
+      "origin_component": "howldream",
+      "origin_provider": "agy",
+      "origin_model": "gemini-4-hydrogen-medium",
+      "subject_count": 2,
+      "inference_occurred": true,
+      "note": "Dream prompted the provider; the provider authored the text."
+    },
+    {
+      "operation": "CLUSTERED",
+      "transforming_component": "howldream",
+      "origin_component": "howldream",
+      "origin_provider": null,
+      "origin_model": null,
+      "subject_count": 10,
+      "inference_occurred": false,
+      "note": "Deterministic concept-token clustering; no inference."
+    },
+    {
+      "operation": "RANKED",
+      "transforming_component": "howldream",
+      "origin_component": "howldream",
+      "origin_provider": null,
+      "origin_model": null,
+      "subject_count": 7,
+      "inference_occurred": false,
+      "note": "Advisory heuristic ranking; no execution authority."
+    }
+  ]
+}

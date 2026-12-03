@@ -1,0 +1,106 @@
+{
+  "objective": "World of Warcraft Forever (US PvP, Alliance only, Level 60 max, Skyborne EXCLUDED): cluster unconventional specialist and cross-pollination Alliance character build ideas across all 9 non-Skyborne classes and 4 races.",
+  "origin": {
+    "component": "agy-creative-specialists",
+    "provider": "google-antigravity",
+    "model": "gemini-4-hydrogen"
+  },
+  "ideas": [
+    {
+      "id": "cross_pollination_part2-01",
+      "text": "IDEA: Dwarf Warrior \u2014 Stoneform Weaponmaster Counter-Juggernaut (Level 60, 51 pts: 26 Arms / 0 Fury / 25 Protection) borrowing Rogue Deflection-Riposte attrition and Shaman shield-anchor tempo via Bloodthrill Rend-to-Overpower, Improved Tactical Mastery, Defiance (7/13/20%) atop 80% Defensive Stance threat, Defensive Thunder Clap, Stoneform bleed/poison cleansing (-10% phys DR), Artisan's Precision (+1% hit), and Find Treasure chest-disenchants feeding Leatherworking (Bracer Armor Kits, Speed Saddles, Camp Tent) plus Enchanting (Crusader, Ring Enchants, Stat Shrines) with First Aid curatives and Waylaid Crates."
+    },
+    {
+      "id": "cross_pollination_part2-02",
+      "text": "IDEA: Dwarf Priest \u2014 Iron-Scripture Multi-School Siege Inquisitor (Level 60, 51 pts: 21 Discipline / 16 Holy / 14 Shadow) borrowing Paladin Holy Shock burst and Rogue Saboteur anti-lockout school-swapping via baseline Fear Ward, Devouring Plague, Divine Spirit, and Shadow Word: Death alongside Power in Light, Twin Disciplines, Penance, Searing Light Holy Nova, Artisan's Precision (+1% all-spell hit), Stoneform poison/bleed immunity, Big Game Hunter pet-shredding, and Tailoring (Cloth Scavenging, Cloak Embroidery, Spirit Banner) plus Blacksmithing (Belt Socket Buckles, Dungeon Resistance Patterns, Portable Repair All) for cloth-wearer frontline sustain."
+    },
+    {
+      "id": "cross_pollination_part2-03",
+      "text": "IDEA: Human Warrior \u2014 Lantern-Watch Spirit-Battery Tactician (Level 60, 51 pts: 21 Arms / 30 Fury / 0 Protection) borrowing Warlock Spirit-battery uptime and Mage anti-stealth spell-breaker pacing via The Human Spirit (+10% Spirit) paired with baseline Victory Rush, Gore Drinker, Lingering Rage, Ruthless (+1% crit triggering +100% Rage on crits), Flurry (without Death Wish), Bloodthrill, Perception stealth-Charge, Will to Survive stun breaks, and Alchemy (Mixology, Philosopher's Stone, AP Flasks, Reputation Elixirs) plus Enchanting (Ring Enchants, Lifestealing/Crusader, Resistance Shrines) for zero-downtime marathon soloing and Waylaid Crate progression."
+    },
+    {
+      "id": "cross_pollination_part2-04",
+      "text": "IDEA: Night Elf Priest \u2014 Eclipse-Veil Shadowform Starcaller (Level 60, 51 pts: 16 Discipline / 0 Holy / 35 Shadow) borrowing Druid alternating-school Eclipse cadence and Hunter Outrider mobility via reworked Shadowform, Devouring Contagion, Early Demise, Improved Mind Flay, Twin Disciplines Shadow Word: Death, Arcane Starshards, Elune's Grace, Elune's Light (+10% crit 15s), combat-usable Shadowmeld target breaks, Quickness (+1% Dodge, +2% move speed stacking with mounts), and Skinning (Critical Strike Camp) plus Leatherworking (Speed Saddles, LW Bags, Camp Tent) with First Aid curatives."
+    },
+    {
+      "id": "cross_pollination_part2-05",
+      "text": "IDEA: Dwarf Shaman \u2014 Totemic Trap-Lure Quartermaster (Level 60, 51 pts: 16 Elemental / 19 Enhancement / 16 Restoration, explicitly NOT a formal raid-tank role) synthesizing native Cycle 1C Totemic Projection bruiser seeds with Survival Hunter deadzone trap-baiting via 5-minute raid-wide totems flung 30 yards onto snared foes, Totemic Recall refunds, 60-minute Frostbrand/Rockbiter imbues stacked with sharpening stones, Water Shield, Stoneform, Find Treasure, and Engineering (custom Tinkers, Target Dummies, Land Mines, Deployable Camp components) plus Mining (Melee AP Camp, Waylaid Crate bars)."
+    },
+    {
+      "id": "cross_pollination_part2-06",
+      "text": "IDEA: Gnome Rogue \u2014 Necrotic Apothecary-Thief & Eureka Vial-Saboteur (Level 60, 51 pts: 21 Assassination / 14 Combat / 16 Subtlety) synthesizing Cycle 1A/1D Rogue Shank-Venom seeds with Warlock dual-DoT/curative attrition and Mage Eureka! cost compression via Expansive Mind (+5% max Energy), Escape Artist, Eureka! (-10% cost / +10% non-periodic dmg), Blood Splatter extended Garrote/Rupture, Shank triggering Venom on AP-scaling critting Poisons stacked with Sharpening Stones, Deflection/Riposte, Setup/Ghostly Strike, and Alchemy (Mixology, Philosopher's Stone, AP Flasks, Reputation Elixirs) plus Tailoring (Cloth Scavenging feeding First Aid curatives/Toxin Study, Cloak Embroidery, Spirit Banner, zero Engineering)."
+    },
+    {
+      "id": "hybrid_part2-07",
+      "text": "IDEA: Dwarf Shaman (Level 60, Alliance) \u2014 Voltaic Totem-Projector (21 Ele / 30 Enh) weaving 60-min Windfury+Flametongue imbues stacked with Wizard Oils/Sharpening Stones, Elemental Devastation crits, Maelstrom Weapon instants, 5-min raid-wide totems flung via Totemic Projection, Stoneform physical DR, and Alchemy+Engineering."
+    },
+    {
+      "id": "hybrid_part2-08",
+      "text": "IDEA: Dwarf Shaman (Level 60, Alliance) \u2014 Rockbiter Shield Bulwark (0/32/19, explicitly 5-man off-tank/peeler NOT formal raid tank) pairing Toughness, Rockbiter+Earth Shock threat, Artisan's Precision (+1% hit), Water/Earth Shield, Maelstrom Weapon instant Chain Heal, and Blacksmithing+Leatherworking buckles, armor kits, and speed saddles."
+    },
+    {
+      "id": "hybrid_part2-09",
+      "text": "IDEA: Gnome Warrior (Level 60, Alliance) \u2014 Crimson Alchemical Bleed-Weaver (31 Arms / 20 Fury) pairing Expansive Mind (+5% max Rage), Eureka! (-10% Rage cost/+10% non-periodic dmg), Escape Artist, baseline Tactical Mastery+Victory Rush, Weaponmaster+Bloodthrill Rend-to-Overpower, Boundless/Lingering Rage, and Herbalism+Alchemy (zero Engineering)."
+    },
+    {
+      "id": "hybrid_part2-10",
+      "text": "IDEA: Human Paladin (Level 60, Alliance) \u2014 Spell-Catcher Shieldsworn Duelist (0/35/16) exploiting non-consumed Seals, Holy Strike shield-strikes, Seal of Fury 10-yd taunt, Shieldsworn spell-blocking restoring mana and stacking Reckoning, Ruthless (+1% crit), Will to Survive, and Blacksmithing+Enchanting belt buckles, ring enchants, and Wizard Oil."
+    },
+    {
+      "id": "hybrid_part2-11",
+      "text": "IDEA: Night Elf Druid (Level 60, Alliance) \u2014 Shifting Eclipse Tri-Hybrid (25 Balance / 26 Feral) cycling Eclipse Arcane/Nature casts and 16-pt Insect Swarm into Shifting Power (mana->energy in form) and Crusader-enchanted weapon-DPS claws while using potions, Mixology elixirs, Elune's Light, and Shadowmeld without shifting out."
+    },
+    {
+      "id": "hybrid_part2-12",
+      "text": "IDEA: Gnome Priest (Level 60, Alliance) \u2014 Eureka Mana-Circuit Saboteur (31 Disc / 20 Shadow) pairing Expansive Mind (+5% max mana), Eureka! (-10% cost/+10% non-periodic dmg/heal), Escape Artist, baseline Fear Ward/Devouring Plague/SW:Death, Power in Light->Penance, Shadow Weaving, and Tailoring Scavenging+Alchemy Mixology (zero Engineering)."
+    },
+    {
+      "id": "mage_builds-13",
+      "text": "IDEA: Gnome Mage Polymorph-Failure Decoy & Liminal Courier pairs deliberate 8-second Comprehension Failure self-sheep triggers in contested US PvP zones alongside cosmetic polymorphs, Escape Artist, Scroll of Liminal Passage party teleports, and Leatherworking Speed Saddles + Camp Tents to bait overconfident ambushers or rescue stranded dungeon groups."
+    },
+    {
+      "id": "mage_builds-14",
+      "text": "IDEA: Gnome Mage Pure-Wand Quickening Tempo Pacifist stacks Arcane Wand Specialization, Arcane Concentration, Expansive Mind, Eureka!, and a Staff imbued with Scroll of Imbue Quickening plus Enchanting Ring Enchants and Tailoring Spirit Banner camping to weave minimal single chill triggers solely to maintain accelerated five-second-rule wand bursts with zero drinking."
+    },
+    {
+      "id": "mage_builds-15",
+      "text": "IDEA: Gnome Mage Wit's Edge Arcane-Explosion Melee Bruiser couples Scholomance's Wit's Edge (15% Clearcasting on melee hit) with Arcane Shielding, Ice Barrier, Blacksmithing belt socket stamina, and First Aid healing potions/curatives to weave physical sword swings directly between point-blank Arcane Explosions and Fire Blasts in chaotic group skirmishes."
+    },
+    {
+      "id": "mage_builds-16",
+      "text": "IDEA: Human Mage Three-Corners Waylaid Quartermaster & Mixology Scholar combines Human Perception and Will to Survive with Alchemy Reputation-Gain Elixirs, Philosopher's Stone, First Aid curatives, Fishing Fish Bowls, and Cooking 10-slot Collaborative Campfires alongside Stormwind Library Study bundles to turn Azeroth Commerce Authority supply runs and open-world campfire buffing into an economy-driven support Mage."
+    },
+    {
+      "id": "remaining_part2-17",
+      "text": "IDEA: Human Warlock \u2014 Collaborative Camp Logistics & Fishing-Fueled Drain Tank bridging Affliction Wrack and Demonology Demonic Energies with Alchemy (Mixology + Reputation Elixirs) and Tailoring (Cloth Scavenging + Cloak Embroidery), using Fishing Fish Bowls and Spirit-scaling Life Tap boosted by The Human Spirit (+10% Spirit) to sustain endless multi-camp Waylaid Crate farming."
+    },
+    {
+      "id": "remaining_part2-18",
+      "text": "IDEA: Gnome Warlock \u2014 Fel-Iron Field Engineer & Soul-Link Decimation Bruiser combining Expansive Mind (+5% max mana), Eureka! (-10% non-periodic cost/+10% output), and Escape Artist with Demonology Soul Link/Demonic Pact and Destruction Bane of Havoc, pairing Blacksmithing (Belt Socket Buckles + Repair All) with Engineering (Gnome Engineering Specialization tinkers + deployable camp repair) as a cloth-armored siege support caster."
+    },
+    {
+      "id": "remaining_part2-19",
+      "text": "IDEA: Dwarf Hunter \u2014 Stoneform Dual-Trap Quartermaster bridging Survival Lacerating Strikes and Beast Mastery Summon Hawk (16-pt milestone) with Blacksmithing (Sharpening Stones, Belt Buckles, Repair All) and Enchanting (Ring Enchants + Melee/Stat Oils), weaving Mongoose Bite bleeds with Big Game Hunter (+5% vs Beasts) and Artisan's Precision (+1% hit) around fortified Collaborative Camp choke points."
+    },
+    {
+      "id": "remaining_part2-20",
+      "text": "IDEA: Night Elf Hunter \u2014 Quickness Speed-Saddle Courier & Mid-Combat Shadowmeld Trapper pairing Survival Strider Kick (or Lone Wolf) with Leatherworking (Speed Saddles stacking with Quickness +2% passive move speed, Bracer Armor Kits) and Skinning (Camp Critical Strike aura + beast-leather Waylaid Crate runs via Elune's Light +10% crit), turning contested-zone crate escort and interception into a high-mobility skirmish loop."
+    },
+    {
+      "id": "rogue_part3-21",
+      "text": "IDEA: Dwarf Rogue | Thrown-Weapon Kite & Shank-Venom Skirmisher | Within 51 talent points at level 60 (16 Assassination / 5 Combat / 30 Subtlety), pair Artisan's Precision (+1% hit) and Stoneform (cleanse + 10% DR) with Blood Splatter bleeds, Dirty Tricks, Endurance Sprint resets, and Crippling/Mind-Numbing Poison melee-tags followed by ranged Throw kiting around terrain pillars while Blacksmithing + Mining supply Poison-stacking Weightstones, Belt Socket Buckles, and thrown-slot sustain without Engineering."
+    },
+    {
+      "id": "rogue_part3-22",
+      "text": "IDEA: Dwarf Rogue | Evasion-Riposte Dungeon Off-Peeler (Non-Tank Role) | Within 51 talent points at level 60 (0 Assassination / 35 Combat / 16 Subtlety), leverage Deflection (6% Parry) -> Riposte (6s Disarm), Lightning Reflexes, Endurance (60% CD reduction on Evasion/Sprint), Ghostly Strike, Setup (45% CP on dodge), and Stoneform (-10% physical DR) to intercept stray dungeon melee adds off healers without claiming a formal tank role, wielding dual 1H Maces (Hack and Slash Armor Penetration) paired with Leatherworking + First Aid curatives for Stamina Bracer Kits, camp Stamina, and bleed/poison cleanses."
+    },
+    {
+      "id": "rogue_part3-23",
+      "text": "IDEA: Gnome Rogue | Pick-Pocket & Waylaid-Crate Syndicate Financier | Within 51 talent points at level 60 (21 Assassination / 0 Combat / 30 Subtlety), fuse Expansive Mind (+5% max Energy), Eureka! (-10% cost), Master of Deception, Dirty Tricks (cheap Sap/Blind), and Vigor/Blood Splatter stealth clears to harvest humanoid strongholds via Pick Pocket + Tailoring Cloth Scavenging + Lockpicking, channeling self-crafted greens into Enchanting Ring Enchants/Shard Transmutations and rapid Azeroth Commerce Authority Waylaid Crate turns for Merchant's Favor recipe monopolies."
+    },
+    {
+      "id": "rogue_part3-24",
+      "text": "IDEA: Human Rogue | Human Spirit & Collaborative Camp Marathon Soloer | Within 51 talent points at level 60 (16 Assassination / 35 Combat / 0 Subtlety), test stacking The Human Spirit (+10% Spirit) and Ruthless (+1% crit) with Will to Survive, Flash of Steel Shank battery, Hack and Slash Axes/Swords, Alchemy Mixology/Philosopher's Stone, Herbalism, Cooking Campfire upgrades, and First Aid curatives to eliminate eating/bandaging downtime across continuous solo-elite leveling and contested-zone farming loops."
+    }
+  ]
+}

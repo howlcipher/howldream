@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "name": "wow_forever_profession_identities",
+  "objective": "World of Warcraft Forever (US PvP, Alliance, level 60 max, Skyborne EXCLUDED). Propose 3 distinct character concepts per response where primary professions (Alchemy Mixology/Philosopher's Stone, Leatherworking kits/saddles, Tailoring Scavenging/Embroidery, Blacksmithing Repair/buckles, Enchanting rings/oils, Engineering tinkers), Collaborative Camping buffs, First Aid curatives, and Azeroth Commerce Authority Waylaid Crates define combat loops and economic identity. Avoid always defaulting to Engineering. Use IDEA and ASSUMPTION lines.",
+  "hypothesis": "Divergent prompting with diversity memory uncovers non-Engineering profession-central character identities.",
+  "mode": "dream",
+  "purpose": "discovery",
+  "constraints": [
+    "Alliance only: Human, Dwarf, Gnome, Night Elf",
+    "Skyborne strictly excluded",
+    "Max 2 primary professions per character"
+  ],
+  "explored_families": [
+    "engineering gadgets and bombs on every character"
+  ],
+  "diversity_memory": true,
+  "ranking_criteria": [
+    "novelty",
+    "objective_fit"
+  ],
+  "provider": {
+    "kind": "command",
+    "model": "gemini-4-hydrogen-medium",
+    "base_url": null,
+    "allow_remote": true,
+    "allow_local_inference": false,
+    "forbid_local_inference": false,
+    "timeout_seconds": 240,
+    "max_tokens": 2048
+  },
+  "baseline": {
+    "candidates": 1,
+    "temperature": 0.2
+  },
+  "generation": {
+    "candidates": 2,
+    "temperature": 1.2
+  },
+  "max_calls": 3,
+  "trials": 1,
+  "seed": 42,
+  "evidence": [
+    {
+      "id": "wow_forever_professions",
+      "text": "Max 2 primary professions; First Aid makes curatives and basic healing potions; Alchemy Mixology extends elixirs/flasks and Philosopher's Stone; Camping buffs stack professions; Azeroth Commerce Authority Waylaid Crates reward Merchant's Favor.",
+      "facts": {
+        "max_primary_professions": "2",
+        "camping_system": "collaborative_profession_upgrades"
+      },
+      "provenance": {
+        "source_type": "UNCLASSIFIED",
+        "produced_by": "unknown",
+        "source_ref": "",
+        "independent_of_implementation": false,
+        "represents_observed_reality": false
+      },
+      "acquisition": null,
+      "methodology_quote": ""
+    }
+  ],
+  "context": [],
+  "speculative_candidates": [],
+  "perturbations": [],
+  "retain_text": true
+}

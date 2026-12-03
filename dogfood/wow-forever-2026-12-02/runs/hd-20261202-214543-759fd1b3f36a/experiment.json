@@ -1,0 +1,318 @@
+{
+  "schema_version": 1,
+  "name": "exp-candidate-716ee5a6af2f",
+  "objective": "Expand this Dwarf Rogue Shinobi Poison-Saboteur seed for WoW Forever (US PvP, Alliance, lvl 60, 51 talent pts, 16-pt milestones, max 2 primary professions, Skyborne EXCLUDED; no haste racials, no Vanilla gun skill/Frost Resist). Produce 3 IDEA variants exploring (1) Shank/Venom/Boot Knife dual-dagger infiltration + Engineering/Tailoring, (2) non-Engineering Alchemy/Leatherworking poison-apothecary Speed Saddle build, and (3) First Aid curative & Find Treasure chest-economy saboteur, detailing Combat Loop, Leveling Milestones, Professions+Waylaid Crates+Camping, and ASSUMPTION lines.",
+  "hypothesis": "",
+  "mode": "dream",
+  "purpose": "verification",
+  "constraints": [
+    "Alliance only: Human, Dwarf, Gnome, Night Elf",
+    "Skyborne strictly excluded",
+    "Max level 60, max 51 talent points, max 2 primary professions",
+    "No invented combat simulation stats or DPS claims"
+  ],
+  "explored_families": [],
+  "diversity_memory": false,
+  "ranking_criteria": [],
+  "provider": {
+    "kind": "command",
+    "model": "gemini-4-hydrogen-medium",
+    "base_url": null,
+    "allow_remote": true,
+    "allow_local_inference": false,
+    "forbid_local_inference": true,
+    "timeout_seconds": 120,
+    "max_tokens": 512
+  },
+  "baseline": {
+    "candidates": 1,
+    "temperature": 0.2
+  },
+  "generation": {
+    "candidates": 2,
+    "temperature": 1.1
+  },
+  "max_calls": 3,
+  "trials": 1,
+  "seed": 42,
+  "evidence": [
+    {
+      "id": "wow_forever_scope_constraints",
+      "text": "Target environment is WoW Forever US PvP Alliance up to level 60 with 51 talent points, 16-point talent milestones, max 2 primary professions, and Skyborne strictly excluded.",
+      "facts": {
+        "faction": "Alliance",
+        "max_level": "60",
+        "talent_points": "51",
+        "max_primary_professions": "2",
+        "skyborne": "excluded",
+        "dual_spec_level": "40"
+      },
+      "provenance": {
+        "source_type": "EXTERNAL_OBSERVATION",
+        "produced_by": "wow-forever-mission-spec-and-web-research",
+        "source_ref": "wowforevertalents.com / method.gg / user-mission-spec (2026-12-02)",
+        "independent_of_implementation": true,
+        "represents_observed_reality": true
+      },
+      "acquisition": null,
+      "methodology_quote": ""
+    },
+    {
+      "id": "wow_forever_alliance_races_and_classes",
+      "text": "Alliance races are Human (Warrior, Paladin, Hunter, Rogue, Priest, Mage, Warlock), Dwarf (Warrior, Paladin, Hunter, Rogue, Priest, Shaman), Gnome (Warrior, Rogue, Priest, Mage, Warlock), and Night Elf (Warrior, Hunter, Rogue, Priest, Druid).",
+      "facts": {
+        "human_classes": "Warrior,Paladin,Hunter,Rogue,Priest,Mage,Warlock",
+        "dwarf_classes": "Warrior,Paladin,Hunter,Rogue,Priest,Shaman",
+        "gnome_classes": "Warrior,Rogue,Priest,Mage,Warlock",
+        "night_elf_classes": "Warrior,Hunter,Rogue,Priest,Druid",
+        "dwarf_shaman": "legal",
+        "human_hunter": "legal",
+        "gnome_priest": "legal"
+      },
+      "provenance": {
+        "source_type": "EXTERNAL_OBSERVATION",
+        "produced_by": "wowforevertalents.com / buyboost.com / conquestcapped.com",
+        "source_ref": "wowforevertalents.com (retrieved 2026-12-02)",
+        "independent_of_implementation": true,
+        "represents_observed_reality": true
+      },
+      "acquisition": null,
+      "methodology_quote": ""
+    },
+    {
+      "id": "wow_forever_racials_2026",
+      "text": "WoW Forever replaced weapon skill and resistance racials: Human has Will to Survive, Perception, Ruthless (+1% crit), The Human Spirit (+10% Spirit); Dwarf has Stoneform (10% phys DR + cleanse), Find Treasure, Artisan's Precision (+1% hit), Big Game Hunter (+5% beast dmg); Gnome has Escape Artist, Eureka! (8s -10% cost / +10% dmg or heal), Expansive Mind (+5% mana/rage/energy), Engineering Spec; Night Elf has Elune's Light (+10% crit 15s), Shadowmeld (combat drop), Quickness (+1% dodge, +2% speed), Wisp Spirit.",
+      "facts": {
+        "human_weapon_skill": "removed",
+        "dwarf_stoneform_dr": "10_percent_physical_8s",
+        "dwarf_hit_racial": "Artisans_Precision_1_percent",
+        "gnome_eureka": "8s_minus_10pct_cost_plus_10pct_output",
+        "gnome_expansive_mind": "plus_5pct_mana_rage_energy",
+        "night_elf_quickness": "1pct_dodge_2pct_speed"
+      },
+      "provenance": {
+        "source_type": "EXTERNAL_OBSERVATION",
+        "produced_by": "method.gg / lfcarry.com / wowforevertalents.com",
+        "source_ref": "wowforevertalents.com & method.gg (retrieved 2026-12-02)",
+        "independent_of_implementation": true,
+        "represents_observed_reality": true
+      },
+      "acquisition": null,
+      "methodology_quote": ""
+    },
+    {
+      "id": "wow_forever_class_mechanics_2026",
+      "text": "Key WoW Forever class mechanics: Rogue gains Shank baseline at level 24 (5 Energy offhand refunding 15/25 Energy) and Assassination Venom (+30% poison dmg, +20% apply chance for 6s); Mage gains Comprehension secondary skill at level 6 (Comprehend Scroll, Imbue Blade -> Coldflame Saber +98 Fire dmg to Frozen targets, weapon imbue scrolls); Warlock splits Banes from Curses; Dwarf Shaman has 5-min totems, Totemic Projection/Recall, 60-min imbues stacking with oils/stones, Maelstrom Weapon, Elemental Devastation; Druid uses potions/racials in form; Paladin Judgement does not consume Seals and Prot has Shieldsworn spell blocking; Survival Hunter is melee/bleed/trap; Priests all get Fear Ward & Devouring Plague baseline at 20.",
+      "facts": {
+        "rogue_shank_level": "24",
+        "mage_comprehension": "secondary_skill_level_6",
+        "coldflame_saber_bonus": "98_fire_damage_vs_frozen",
+        "warlock_banes_vs_curses": "separate_slots",
+        "shaman_imbue_duration": "60_minutes_stacks_with_oils_stones",
+        "druid_form_consumables": "usable_without_shifting"
+      },
+      "provenance": {
+        "source_type": "EXTERNAL_OBSERVATION",
+        "produced_by": "wowforever.be / zockify.com / conquestcapped.com / mobalytics.gg",
+        "source_ref": "wowforever.be & conquestcapped.com (retrieved 2026-12-02)",
+        "independent_of_implementation": true,
+        "represents_observed_reality": true
+      },
+      "acquisition": null,
+      "methodology_quote": ""
+    },
+    {
+      "id": "wow_forever_professions_camping_2026",
+      "text": "Professions add 900+ recipes, Azeroth Commerce Authority Waylaid Crates, and collaborative Campfires. First Aid crafts healing potions and bleed/poison/disease curatives; Alchemy has Mixology, upgradeable Philosopher's Stone, and reputation elixirs; Enchanting adds ring enchants; Leatherworking adds bracer armor kits and speed saddles; Tailoring adds Cloth Scavenging and cloak embroidery; Blacksmithing adds Repair All and belt buckles.",
+      "facts": {
+        "camping_system": "collaborative_profession_upgrades",
+        "first_aid_curatives": "clears_bleeds_poisons_diseases",
+        "alchemy_mixology": "extended_elixir_flask_and_philosopher_stone",
+        "enchanting_rings": "supported"
+      },
+      "provenance": {
+        "source_type": "EXTERNAL_OBSERVATION",
+        "produced_by": "mobalytics.gg / mmopixel.com / conquestcapped.com",
+        "source_ref": "mmopixel.com & mobalytics.gg (retrieved 2026-12-02)",
+        "independent_of_implementation": true,
+        "represents_observed_reality": true
+      },
+      "acquisition": null,
+      "methodology_quote": ""
+    }
+  ],
+  "context": [],
+  "speculative_candidates": [
+    {
+      "schema_version": "howl.candidate/v1",
+      "candidate_id": "hd-20261202-211220-17b3b5f9ccf2/candidates/0/0/idea/2",
+      "source_run_id": "hd-20261202-211220-17b3b5f9ccf2",
+      "parent_request_id": "wow-forever-c1a-rogues",
+      "objective": "World of Warcraft Forever (US PvP, Alliance, level 60 max, Skyborne EXCLUDED). Discover 4 to 5 materially distinct, unconventional Rogue concepts each pass, prioritizing Dwarf Rogue (Shank/Venom poison synergy without haste racials, Stoneform, Find Treasure/Lockpicking, bleed/parry/Riposte counterattacking, shinobi infiltration, Engineering sabotage) and Gnome Rogue (Expansive Mind +5% max energy, Eureka! -10% cost/+10% dmg window, Escape Artist, rapid attacks, gadgets, unusual weapons). Output 4 to 5 IDEA lines per response (each naming race, archetype, core mechanics, weapons, and integrated professions) plus ASSUMPTION lines for unverified interactions. Avoid cookie-cutter raid Sword Combat.",
+      "text": "IDEA: Dwarf Rogue | Shinobi Poison-Saboteur Infiltrator | Within the 51-talent-point cap at level 60, pair deep stealth control (Sap, Distract, Vanish/Preparation resets) with Shank/Venom poison layering (Wound, Mind-Numbing, Crippling) to disrupt backline healers and casters without haste racials, using Stoneform to shed Blind/DoTs on disengage | Dual fast Daggers for rapid Shank/Venom application and Ambush/Backstab openers plus a Bow or Gun for pulls | Engineering and Mining for sabotage explosives, sapper charges, grenades, and stealth-utility goggles.",
+      "condition": "dream",
+      "trust": "UNVERIFIED",
+      "status": "UNRESOLVED",
+      "authority": {
+        "type": "ADVISORY",
+        "executable": false
+      },
+      "claims": [
+        {
+          "id": "hd-20261202-211220-17b3b5f9ccf2/candidates/0/0/idea/2/claim/1",
+          "candidate_id": "hd-20261202-211220-17b3b5f9ccf2/candidates/0/0/idea/2",
+          "kind": "IDEA",
+          "text": "Dwarf Rogue | Shinobi Poison-Saboteur Infiltrator | Within the 51-talent-point cap at level 60, pair deep stealth control (Sap, Distract, Vanish/Preparation resets) with Shank/Venom poison layering (Wound, Mind-Numbing, Crippling) to disrupt backline healers and casters without haste racials, using Stoneform to shed Blind/DoTs on disengage | Dual fast Daggers for rapid Shank/Venom application and Ambush/Backstab openers plus a Bow or Gun for pulls | Engineering and Mining for sabotage explosives, sapper charges, grenades, and stealth-utility goggles.",
+          "status": "UNVERIFIED",
+          "extractor": "line_grammar/v1"
+        }
+      ],
+      "evidence_refs": [
+        "wow_forever_scope_constraints",
+        "wow_forever_alliance_races_and_classes",
+        "wow_forever_racials_2026",
+        "wow_forever_class_mechanics_2026",
+        "wow_forever_professions_camping_2026"
+      ],
+      "assumptions": [
+        "World of Warcraft Forever's Dwarf Shank/Venom synergy is unverified—its trigger conditions, weapon-speed scaling, and vulnerability to Stoneform or poison dispels may fail to compensate for lacking a haste racial.",
+        "Combining deep parry/Riposte counterattacking with bleed scaling and Subtlety disengage tools may not fit efficiently inside a 51-talent-point cap, and PvP anti-disarm mechanics or cleanse effects could neutralize the core disarm/bleed loop.",
+        "Pairing Herbalism and Mining with Dwarf Find Treasure assumes rapid tracking-aura toggling is practical in contested PvP and assumes Lockpicking/chest returns justify losing direct combat professions like Engineering or Alchemy.",
+        "Blacksmithing and Mining on a level-60 Rogue assumes WoW Forever Blacksmithing offers meaningful level-60 weightstone, weapon-chain, or BoP 1H Mace advantages over standard PvP drops without prohibitive recipe gating.",
+        "Gnome Expansive Mind (+5% max energy) may not cross a meaningful extra-ability threshold in a single opener unless base energy, rounding rules, and energy-refund talents align cleanly with the Eureka! -10% cost window.",
+        "Syncing Gnome Eureka! (-10% cost/+10% dmg window) with rapid strikes and Engineering burst gadgets assumes the +10% damage modifier applies to gadget/poison damage as well as weapon hits and has a short enough PvP cooldown to align with stuns or Escape Artist.",
+        "Relying on dual fast Fist Weapons or elemental-proc 1H Maces assumes WoW Forever provides viable level-60 PvP itemization across unusual weapon classes without hidden weapon-skill training penalties or nerfed proc coefficients.",
+        "Layering Engineering gadgets with Escape Artist and Alchemy anti-CC potions (or running dual crafting professions like Engineering and Enchanting without a gathering profession) assumes gadgets, trinkets, and potions do not share lockout cooldowns or PvP restrictions and remain economically sustainable on a US PvP server.",
+        "All stealth infiltration, disengage, and anti-stealth concepts assume WoW Forever preserves baseline stealth-detection formulas, diminishing returns, and Alliance-only faction balance with Skyborne strictly excluded."
+      ],
+      "unresolved_issues": [
+        "World of Warcraft Forever's Dwarf Shank/Venom synergy is unverified—its trigger conditions, weapon-speed scaling, and vulnerability to Stoneform or poison dispels may fail to compensate for lacking a haste racial.",
+        "Combining deep parry/Riposte counterattacking with bleed scaling and Subtlety disengage tools may not fit efficiently inside a 51-talent-point cap, and PvP anti-disarm mechanics or cleanse effects could neutralize the core disarm/bleed loop.",
+        "Pairing Herbalism and Mining with Dwarf Find Treasure assumes rapid tracking-aura toggling is practical in contested PvP and assumes Lockpicking/chest returns justify losing direct combat professions like Engineering or Alchemy.",
+        "Blacksmithing and Mining on a level-60 Rogue assumes WoW Forever Blacksmithing offers meaningful level-60 weightstone, weapon-chain, or BoP 1H Mace advantages over standard PvP drops without prohibitive recipe gating.",
+        "Gnome Expansive Mind (+5% max energy) may not cross a meaningful extra-ability threshold in a single opener unless base energy, rounding rules, and energy-refund talents align cleanly with the Eureka! -10% cost window.",
+        "Syncing Gnome Eureka! (-10% cost/+10% dmg window) with rapid strikes and Engineering burst gadgets assumes the +10% damage modifier applies to gadget/poison damage as well as weapon hits and has a short enough PvP cooldown to align with stuns or Escape Artist.",
+        "Relying on dual fast Fist Weapons or elemental-proc 1H Maces assumes WoW Forever provides viable level-60 PvP itemization across unusual weapon classes without hidden weapon-skill training penalties or nerfed proc coefficients.",
+        "Layering Engineering gadgets with Escape Artist and Alchemy anti-CC potions (or running dual crafting professions like Engineering and Enchanting without a gathering profession) assumes gadgets, trinkets, and potions do not share lockout cooldowns or PvP restrictions and remain economically sustainable on a US PvP server.",
+        "All stealth infiltration, disengage, and anti-stealth concepts assume WoW Forever preserves baseline stealth-detection formulas, diminishing returns, and Alliance-only faction balance with Skyborne strictly excluded.",
+        "Dwarf Rogue | Parry-Riposte Bleed Attrition Duelist | Within the 51-talent-point cap at level 60, combine parry/avoidance Riposte disarms, Garrote and Rupture bleeds, Shank/Venom poison pressure without haste racials, and Stoneform to cleanse enemy poisons/bleeds during melee trades | Dual slow 1H Maces (or slow main-hand 1H Mace and fast off-hand 1H Mace) plus a Gun for mid-range tags | Blacksmithing and Mining for blunt-weapon weightstones, anti-disarm utility, crafted 1H Maces, and resistance crafts.",
+        "Dwarf Rogue | Shinobi Poison-Saboteur Infiltrator | Within the 51-talent-point cap at level 60, pair deep stealth control (Sap, Distract, Vanish/Preparation resets) with Shank/Venom poison layering (Wound, Mind-Numbing, Crippling) to disrupt backline healers and casters without haste racials, using Stoneform to shed Blind/DoTs on disengage | Dual fast Daggers for rapid Shank/Venom application and Ambush/Backstab openers plus a Bow or Gun for pulls | Engineering and Mining for sabotage explosives, sapper charges, grenades, and stealth-utility goggles.",
+        "Dwarf Rogue | Subterranean Scavenger and Objective-Denial Raider | Within the 51-talent-point cap at level 60, leverage Find Treasure, Lockpicking, stealth movement speed, and Sap/Blind/Stoneform escape loops to contest open-world chests, lockboxes, and resource routes in US PvP instead of committing to straight duels | Main-hand Fist Weapon for positional control paired with a fast off-hand Dagger for Crippling Poison tags plus a Gun for mob-leashing | Herbalism and Mining to pair with Find Treasure for stealth-monopolizing PvP herbs, Blinding/Vanish reagents, and ore veins.",
+        "Gnome Rogue | Eureka! Energy-Compression Rapid-Strike Assassin | Within the 51-talent-point cap at level 60, combine Expansive Mind (+5% max energy) with energy-refund talents and Eureka! (-10% cost/+10% dmg window) to pack extra rapid-attack openers, finishers, and poison triggers into a compressed burst window while using Escape Artist to deny roots | Dual ultra-fast Fist Weapons (unusual Rogue pairing for rapid attack cadence and on-hit/poison triggers) plus a Thrown weapon | Engineering and Enchanting for burst-window gadgets synced with Eureka! plus dual weapon-proc enchants and defensive trinket utility.",
+        "Gnome Rogue | Escape-Artist Gadget Skirmisher and Control Kiter | Within the 51-talent-point cap at level 60, chain Escape Artist, Improved Sprint, Gouge, Kidney Shot, and Blind resets to kite melee and pressure casters while weaving Eureka! windows into item bursts and stun/proc fishing | On-hit elemental or spell-proc main-hand 1H Mace paired with a fast off-hand Dagger and an Engineering-crafted Gun/Thrown kiter | Engineering and Alchemy for shrink/reflector/net gadgets layered with Free Action, Swiftness, and anti-stealth potions."
+      ],
+      "contradictions": [],
+      "verified_constraints": [],
+      "provenance": {
+        "run_id": "hd-20261202-211220-17b3b5f9ccf2",
+        "producer_component": "howldream",
+        "producer_version": "0.4.5",
+        "model_or_provider": "gemini-4-hydrogen-xhigh",
+        "observation_kind": "EXTERNALLY_OBSERVED",
+        "created_at": "2026-12-02T21:22:29.124672+00:00",
+        "transformations": [
+          "generated",
+          "idea_unit_selection"
+        ],
+        "participation": [
+          {
+            "operation": "GENERATED",
+            "transforming_component": "howldream",
+            "origin_component": "howldream",
+            "origin_provider": "agy",
+            "origin_model": "gemini-4-hydrogen-xhigh",
+            "subject_count": 1,
+            "inference_occurred": true,
+            "note": "Dream prompted the provider; the provider authored the text."
+          },
+          {
+            "operation": "CLUSTERED",
+            "transforming_component": "howldream",
+            "origin_component": "howldream",
+            "origin_provider": null,
+            "origin_model": null,
+            "subject_count": 15,
+            "inference_occurred": false,
+            "note": "Deterministic concept-token clustering; no inference."
+          },
+          {
+            "operation": "SELECTED",
+            "transforming_component": "howldream",
+            "origin_component": "howldream",
+            "origin_provider": "agy",
+            "origin_model": "gemini-4-hydrogen-xhigh",
+            "subject_count": 1,
+            "inference_occurred": false,
+            "note": "Operator selected this idea unit through `howldream export`."
+          }
+        ],
+        "prior_art_checked": true,
+        "prior_art_match": null,
+        "novelty_status": "UNCAPTURED_PRIOR_ART",
+        "request_id": "wow-forever-c1a-rogues",
+        "originating_component": "howldream-dogfood",
+        "execution": {
+          "requested_provider": "command",
+          "selected_provider": "command",
+          "actual_provider": "agy",
+          "adapter": "generic-json",
+          "model": "gemini-4-hydrogen-xhigh",
+          "requested_model": "gemini-4-hydrogen-xhigh",
+          "deterministic": false,
+          "mocked": false,
+          "inference_occurred": true,
+          "remote": true,
+          "remote_observation": "OPERATOR_DECLARED",
+          "fallback_reason": null,
+          "elapsed_seconds": 120.00800009607337,
+          "usage": {
+            "input_tokens": 19146,
+            "output_tokens": 19142,
+            "thinking_tokens": 17868,
+            "cache_read_tokens": 27275,
+            "total_tokens": 38288
+          },
+          "cost": null,
+          "request_id": "1c92b45b-989b-41dc-a56c-e68a9d93d64e",
+          "raw_output_received": true,
+          "parse_status": "VALID",
+          "repair_attempted": false,
+          "sampling": null
+        },
+        "source_candidate_refs": [],
+        "source_candidates_location": "exploration_envelope.json#/provenance/source_candidates",
+        "hard_constraints": [
+          "Alliance only: Human, Dwarf, Gnome, Night Elf",
+          "Skyborne strictly excluded",
+          "Max level 60, max 51 talent points, max 2 primary professions",
+          "No invented combat simulation stats or DPS claims"
+        ],
+        "constraint_scope": "UNVERIFIED_GENERATION_GUIDANCE",
+        "purpose": "discovery",
+        "candidate_index": 0,
+        "trial": 0,
+        "prompt_hash": "bfec38d4bfea313a31bff7dd1896bd17a66f89a9c668dd4f788112acbb8ca3a5",
+        "output_hash": "bfa325fee65ec354c19ec350ffe8fd5ea85be8713ab2fd17c67daa6f6b5218a1",
+        "selection": {
+          "selected_by": "operator",
+          "operation": "SELECTED",
+          "via": "howldream export"
+        },
+        "parent_candidate_id": "hd-20261202-211220-17b3b5f9ccf2/candidates/0/0",
+        "source_unit": {
+          "id": "hd-20261202-211220-17b3b5f9ccf2/candidates/0/0/idea/2",
+          "source_span": [
+            515,
+            1077
+          ],
+          "source_hash": "bfa325fee65ec354c19ec350ffe8fd5ea85be8713ab2fd17c67daa6f6b5218a1",
+          "cluster": "cluster-1"
+        },
+        "parent_verification_ref": "verification.jsonl#candidate=hd-20261202-211220-17b3b5f9ccf2/candidates/0/0",
+        "unit_selection_scope": "Single IDEA line; batch assumptions/unresolved issues retained without claim-specific association. Parent rejection/contradiction gates retained."
+      }
+    }
+  ],
+  "perturbations": [],
+  "retain_text": true
+}

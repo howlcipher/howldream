@@ -1,0 +1,864 @@
+{
+  "schema": "howldream.external_discovery/v1",
+  "discovery_id": "hdx-85446a380698",
+  "created_at": "2026-12-02T21:45:10.820222+00:00",
+  "objective": "World of Warcraft Forever (US PvP, Alliance only, Level 60 max, Skyborne EXCLUDED): cluster unconventional specialist and cross-pollination Alliance character build ideas across all 9 non-Skyborne classes and 4 races.",
+  "origin": {
+    "component": "agy-creative-specialists",
+    "provider": "google-antigravity",
+    "model": "gemini-4-hydrogen"
+  },
+  "authority": "NONE",
+  "participation": [
+    {
+      "operation": "CLUSTERED",
+      "transforming_component": "howldream",
+      "origin_component": "agy-creative-specialists",
+      "origin_provider": "google-antigravity",
+      "origin_model": "gemini-4-hydrogen",
+      "subject_count": 24,
+      "inference_occurred": false,
+      "note": "Externally supplied ideas; Dream clustered them and generated none."
+    },
+    {
+      "operation": "RANKED",
+      "transforming_component": "howldream",
+      "origin_component": "agy-creative-specialists",
+      "origin_provider": "google-antigravity",
+      "origin_model": "gemini-4-hydrogen",
+      "subject_count": 11,
+      "inference_occurred": false,
+      "note": ""
+    }
+  ],
+  "generated_by_howldream": 0,
+  "context_echo_ratio": 0.625,
+  "evidence_echo_ratio": 0.0,
+  "novel_concept_ratio": 1.0,
+  "repeated_family_ratio": 0.5416666666666666,
+  "idea_count": 24,
+  "cluster_count": 11,
+  "units": [
+    {
+      "id": "ext-1/idea/1",
+      "candidate_id": "ext-1",
+      "text": "IDEA: IDEA: Dwarf Warrior \u2014 Stoneform Weaponmaster Counter-Juggernaut (Level 60, 51 pts: 26 Arms / 0 Fury / 25 Protection) borrowing Rogue Deflection-Riposte attrition and Shaman shield-anchor tempo via Bloodthrill Rend-to-Overpower, Improved Tactical Mastery, Defiance (7/13/20%) atop 80% Defensive Stance threat, Defensive Thunder Clap, Stoneform bleed/poison cleansing (-10% phys DR), Artisan's Precision (+1% hit), and Find Treasure chest-disenchants feeding Leatherworking (Bracer Armor Kits, Speed Saddles, Camp Tent) plus Enchanting (Crusader, Ring Enchants, Stat Shrines) with First Aid curatives and Waylaid Crates.",
+      "source_span": [
+        0,
+        624
+      ],
+      "source_hash": "45f38972785ef29d0951fe5fc12db2bf1b0afc5d831e0df0ab9672d3c884ca7f",
+      "cluster": "cluster-1",
+      "representative": "ext-1/idea/1",
+      "similar_to": null,
+      "similarity_to_representative": 1.0,
+      "evidence_token_overlap": 0.0,
+      "context_token_overlap": 0.02531645569620253,
+      "evidence_family_echo": false,
+      "context_family_echo": true,
+      "origin": {
+        "component": "agy-creative-specialists",
+        "provider": "google-antigravity",
+        "model": "gemini-4-hydrogen"
+      },
+      "supplied_id": "cross_pollination_part2-01"
+    },
+    {
+      "id": "ext-2/idea/1",
+      "candidate_id": "ext-2",
+      "text": "IDEA: IDEA: Dwarf Priest \u2014 Iron-Scripture Multi-School Siege Inquisitor (Level 60, 51 pts: 21 Discipline / 16 Holy / 14 Shadow) borrowing Paladin Holy Shock burst and Rogue Saboteur anti-lockout school-swapping via baseline Fear Ward, Devouring Plague, Divine Spirit, and Shadow Word: Death alongside Power in Light, Twin Disciplines, Penance, Searing Light Holy Nova, Artisan's Precision (+1% all-spell hit), Stoneform poison/bleed immunity, Big Game Hunter pet-shredding, and Tailoring (Cloth Scavenging, Cloak Embroidery, Spirit Banner) plus Blacksmithing (Belt Socket Buckles, Dungeon Resistance Patterns, Portable Repair All) for cloth-wearer frontline sustain.",
+      "source_span": [
+        0,
+        666
+      ],
+      "source_hash": "80fd86d3ab939995f40f750c8736171e0e7104213323c4c22b8846771dd8e8eb",
+      "cluster": "cluster-2",
+      "representative": "ext-2/idea/1",
+      "similar_to": null,
+      "similarity_to_representative": 1.0,
+      "evidence_token_overlap": 0.0,
+      "context_token_overlap": 0.0375,
+      "evidence_family_echo": false,
+      "context_family_echo": true,
+      "origin": {
+        "component": "agy-creative-specialists",
+        "provider": "google-antigravity",
+        "model": "gemini-4-hydrogen"
+      },
+      "supplied_id": "cross_pollination_part2-02"
+    },
+    {
+      "id": "ext-3/idea/1",
+      "candidate_id": "ext-3",
+      "text": "IDEA: IDEA: Human Warrior \u2014 Lantern-Watch Spirit-Battery Tactician (Level 60, 51 pts: 21 Arms / 30 Fury / 0 Protection) borrowing Warlock Spirit-battery uptime and Mage anti-stealth spell-breaker pacing via The Human Spirit (+10% Spirit) paired with baseline Victory Rush, Gore Drinker, Lingering Rage, Ruthless (+1% crit triggering +100% Rage on crits), Flurry (without Death Wish), Bloodthrill, Perception stealth-Charge, Will to Survive stun breaks, and Alchemy (Mixology, Philosopher's Stone, AP Flasks, Reputation Elixirs) plus Enchanting (Ring Enchants, Lifestealing/Crusader, Resistance Shrines) for zero-downtime marathon soloing and Waylaid Crate progression.",
+      "source_span": [
+        0,
+        668
+      ],
+      "source_hash": "cd90c08c1a7e3c0133905f61f6536f189ad3725b9542c5391628c79593de8532",
+      "cluster": "cluster-3",
+      "representative": "ext-3/idea/1",
+      "similar_to": null,
+      "similarity_to_representative": 1.0,
+      "evidence_token_overlap": 0.0,
+      "context_token_overlap": 0.025974025974025976,
+      "evidence_family_echo": false,
+      "context_family_echo": true,
+      "origin": {
+        "component": "agy-creative-specialists",
+        "provider": "google-antigravity",
+        "model": "gemini-4-hydrogen"
+      },
+      "supplied_id": "cross_pollination_part2-03"
+    },
+    {
+      "id": "ext-4/idea/1",
+      "candidate_id": "ext-4",
+      "text": "IDEA: IDEA: Night Elf Priest \u2014 Eclipse-Veil Shadowform Starcaller (Level 60, 51 pts: 16 Discipline / 0 Holy / 35 Shadow) borrowing Druid alternating-school Eclipse cadence and Hunter Outrider mobility via reworked Shadowform, Devouring Contagion, Early Demise, Improved Mind Flay, Twin Disciplines Shadow Word: Death, Arcane Starshards, Elune's Grace, Elune's Light (+10% crit 15s), combat-usable Shadowmeld target breaks, Quickness (+1% Dodge, +2% move speed stacking with mounts), and Skinning (Critical Strike Camp) plus Leatherworking (Speed Saddles, LW Bags, Camp Tent) with First Aid curatives.",
+      "source_span": [
+        0,
+        600
+      ],
+      "source_hash": "282c5433882a9a8eb9e687264e1b717fdaa1ac0a6b90137a2d7df16aef95e3a0",
+      "cluster": "cluster-4",
+      "representative": "ext-4/idea/1",
+      "similar_to": null,
+      "similarity_to_representative": 1.0,
+      "evidence_token_overlap": 0.0,
+      "context_token_overlap": 0.0273972602739726,
+      "evidence_family_echo": false,
+      "context_family_echo": true,
+      "origin": {
+        "component": "agy-creative-specialists",
+        "provider": "google-antigravity",
+        "model": "gemini-4-hydrogen"
+      },
+      "supplied_id": "cross_pollination_part2-04"
+    },
+    {
+      "id": "ext-5/idea/1",
+      "candidate_id": "ext-5",
+      "text": "IDEA: IDEA: Dwarf Shaman \u2014 Totemic Trap-Lure Quartermaster (Level 60, 51 pts: 16 Elemental / 19 Enhancement / 16 Restoration, explicitly NOT a formal raid-tank role) synthesizing native Cycle 1C Totemic Projection bruiser seeds with Survival Hunter deadzone trap-baiting via 5-minute raid-wide totems flung 30 yards onto snared foes, Totemic Recall refunds, 60-minute Frostbrand/Rockbiter imbues stacked with sharpening stones, Water Shield, Stoneform, Find Treasure, and Engineering (custom Tinkers, Target Dummies, Land Mines, Deployable Camp components) plus Mining (Melee AP Camp, Waylaid Crate bars).",
+      "source_span": [
+        0,
+        605
+      ],
+      "source_hash": "b75852108ce49bf91bbd54f1ecfa6147b6c461933beba4a5f2b6cfafc6cca5cb",
+      "cluster": "cluster-1",
+      "representative": "ext-1/idea/1",
+      "similar_to": "ext-1/idea/1",
+      "similarity_to_representative": 0.5,
+      "evidence_token_overlap": 0.0,
+      "context_token_overlap": 0.027777777777777776,
+      "evidence_family_echo": false,
+      "context_family_echo": true,
+      "origin": {
+        "component": "agy-creative-specialists",
+        "provider": "google-antigravity",
+        "model": "gemini-4-hydrogen"
+      },
+      "supplied_id": "cross_pollination_part2-05"
+    },
+    {
+      "id": "ext-6/idea/1",
+      "candidate_id": "ext-6",
+      "text": "IDEA: IDEA: Gnome Rogue \u2014 Necrotic Apothecary-Thief & Eureka Vial-Saboteur (Level 60, 51 pts: 21 Assassination / 14 Combat / 16 Subtlety) synthesizing Cycle 1A/1D Rogue Shank-Venom seeds with Warlock dual-DoT/curative attrition and Mage Eureka! cost compression via Expansive Mind (+5% max Energy), Escape Artist, Eureka! (-10% cost / +10% non-periodic dmg), Blood Splatter extended Garrote/Rupture, Shank triggering Venom on AP-scaling critting Poisons stacked with Sharpening Stones, Deflection/Riposte, Setup/Ghostly Strike, and Alchemy (Mixology, Philosopher's Stone, AP Flasks, Reputation Elixirs) plus Tailoring (Cloth Scavenging feeding First Aid curatives/Toxin Study, Cloak Embroidery, Spirit Banner, zero Engineering).",
+      "source_span": [
+        0,
+        728
+      ],
+      "source_hash": "b78bcb884dd690d50c3d24208fd78b285940c0fbe829dc44de5279f41374d2bd",
+      "cluster": "cluster-5",
+      "representative": "ext-6/idea/1",
+      "similar_to": null,
+      "similarity_to_representative": 1.0,
+      "evidence_token_overlap": 0.0,
+      "context_token_overlap": 0.04597701149425287,
+      "evidence_family_echo": false,
+      "context_family_echo": true,
+      "origin": {
+        "component": "agy-creative-specialists",
+        "provider": "google-antigravity",
+        "model": "gemini-4-hydrogen"
+      },
+      "supplied_id": "cross_pollination_part2-06"
+    },
+    {
+      "id": "ext-7/idea/1",
+      "candidate_id": "ext-7",
+      "text": "IDEA: IDEA: Dwarf Shaman (Level 60, Alliance) \u2014 Voltaic Totem-Projector (21 Ele / 30 Enh) weaving 60-min Windfury+Flametongue imbues stacked with Wizard Oils/Sharpening Stones, Elemental Devastation crits, Maelstrom Weapon instants, 5-min raid-wide totems flung via Totemic Projection, Stoneform physical DR, and Alchemy+Engineering.",
+      "source_span": [
+        0,
+        333
+      ],
+      "source_hash": "d3f2d73fdf7d84d0ce3007050fd7ff5b669cfbc86685969170377ad702efee18",
+      "cluster": "cluster-1",
+      "representative": "ext-1/idea/1",
+      "similar_to": "ext-1/idea/1",
+      "similarity_to_representative": 0.5,
+      "evidence_token_overlap": 0.0,
+      "context_token_overlap": 0.07317073170731707,
+      "evidence_family_echo": false,
+      "context_family_echo": true,
+      "origin": {
+        "component": "agy-creative-specialists",
+        "provider": "google-antigravity",
+        "model": "gemini-4-hydrogen"
+      },
+      "supplied_id": "hybrid_part2-07"
+    },
+    {
+      "id": "ext-8/idea/1",
+      "candidate_id": "ext-8",
+      "text": "IDEA: IDEA: Dwarf Shaman (Level 60, Alliance) \u2014 Rockbiter Shield Bulwark (0/32/19, explicitly 5-man off-tank/peeler NOT formal raid tank) pairing Toughness, Rockbiter+Earth Shock threat, Artisan's Precision (+1% hit), Water/Earth Shield, Maelstrom Weapon instant Chain Heal, and Blacksmithing+Leatherworking buckles, armor kits, and speed saddles.",
+      "source_span": [
+        0,
+        347
+      ],
+      "source_hash": "f35c5596f310e31794b7d7aca505b30ab9f2e68c697ee6f37b7940051b56cda7",
+      "cluster": "cluster-1",
+      "representative": "ext-1/idea/1",
+      "similar_to": "ext-1/idea/1",
+      "similarity_to_representative": 0.5,
+      "evidence_token_overlap": 0.0,
+      "context_token_overlap": 0.07142857142857142,
+      "evidence_family_echo": false,
+      "context_family_echo": true,
+      "origin": {
+        "component": "agy-creative-specialists",
+        "provider": "google-antigravity",
+        "model": "gemini-4-hydrogen"
+      },
+      "supplied_id": "hybrid_part2-08"
+    },
+    {
+      "id": "ext-9/idea/1",
+      "candidate_id": "ext-9",
+      "text": "IDEA: IDEA: Gnome Warrior (Level 60, Alliance) \u2014 Crimson Alchemical Bleed-Weaver (31 Arms / 20 Fury) pairing Expansive Mind (+5% max Rage), Eureka! (-10% Rage cost/+10% non-periodic dmg), Escape Artist, baseline Tactical Mastery+Victory Rush, Weaponmaster+Bloodthrill Rend-to-Overpower, Boundless/Lingering Rage, and Herbalism+Alchemy (zero Engineering).",
+      "source_span": [
+        0,
+        354
+      ],
+      "source_hash": "223562a7adf584be3208ed2bfb882c5428a981e232dd57f688a0d14bc8150ab4",
+      "cluster": "cluster-1",
+      "representative": "ext-1/idea/1",
+      "similar_to": "ext-1/idea/1",
+      "similarity_to_representative": 0.5,
+      "evidence_token_overlap": 0.0,
+      "context_token_overlap": 0.11904761904761904,
+      "evidence_family_echo": false,
+      "context_family_echo": true,
+      "origin": {
+        "component": "agy-creative-specialists",
+        "provider": "google-antigravity",
+        "model": "gemini-4-hydrogen"
+      },
+      "supplied_id": "hybrid_part2-09"
+    },
+    {
+      "id": "ext-10/idea/1",
+      "candidate_id": "ext-10",
+      "text": "IDEA: IDEA: Human Paladin (Level 60, Alliance) \u2014 Spell-Catcher Shieldsworn Duelist (0/35/16) exploiting non-consumed Seals, Holy Strike shield-strikes, Seal of Fury 10-yd taunt, Shieldsworn spell-blocking restoring mana and stacking Reckoning, Ruthless (+1% crit), Will to Survive, and Blacksmithing+Enchanting belt buckles, ring enchants, and Wizard Oil.",
+      "source_span": [
+        0,
+        355
+      ],
+      "source_hash": "2d461df46b7e8e484bd8d30288c666cc8b460b2787dc31caf5f84650ac9c1ff5",
+      "cluster": "cluster-1",
+      "representative": "ext-1/idea/1",
+      "similar_to": "ext-1/idea/1",
+      "similarity_to_representative": 0.5,
+      "evidence_token_overlap": 0.0,
+      "context_token_overlap": 0.09302325581395349,
+      "evidence_family_echo": false,
+      "context_family_echo": true,
+      "origin": {
+        "component": "agy-creative-specialists",
+        "provider": "google-antigravity",
+        "model": "gemini-4-hydrogen"
+      },
+      "supplied_id": "hybrid_part2-10"
+    },
+    {
+      "id": "ext-11/idea/1",
+      "candidate_id": "ext-11",
+      "text": "IDEA: IDEA: Night Elf Druid (Level 60, Alliance) \u2014 Shifting Eclipse Tri-Hybrid (25 Balance / 26 Feral) cycling Eclipse Arcane/Nature casts and 16-pt Insect Swarm into Shifting Power (mana->energy in form) and Crusader-enchanted weapon-DPS claws while using potions, Mixology elixirs, Elune's Light, and Shadowmeld without shifting out.",
+      "source_span": [
+        0,
+        335
+      ],
+      "source_hash": "190eac59eae203a51d034e1ecbf85ad7c9b6914b20be1b7656cf7ee3d904f311",
+      "cluster": "cluster-1",
+      "representative": "ext-1/idea/1",
+      "similar_to": "ext-1/idea/1",
+      "similarity_to_representative": 0.5,
+      "evidence_token_overlap": 0.0,
+      "context_token_overlap": 0.07142857142857142,
+      "evidence_family_echo": false,
+      "context_family_echo": true,
+      "origin": {
+        "component": "agy-creative-specialists",
+        "provider": "google-antigravity",
+        "model": "gemini-4-hydrogen"
+      },
+      "supplied_id": "hybrid_part2-11"
+    },
+    {
+      "id": "ext-12/idea/1",
+      "candidate_id": "ext-12",
+      "text": "IDEA: IDEA: Gnome Priest (Level 60, Alliance) \u2014 Eureka Mana-Circuit Saboteur (31 Disc / 20 Shadow) pairing Expansive Mind (+5% max mana), Eureka! (-10% cost/+10% non-periodic dmg/heal), Escape Artist, baseline Fear Ward/Devouring Plague/SW:Death, Power in Light->Penance, Shadow Weaving, and Tailoring Scavenging+Alchemy Mixology (zero Engineering).",
+      "source_span": [
+        0,
+        349
+      ],
+      "source_hash": "41f199035ba4e043a01b16da3a6616265bfc32a7cb0742c7bfc20a79935eb3e5",
+      "cluster": "cluster-1",
+      "representative": "ext-1/idea/1",
+      "similar_to": "ext-1/idea/1",
+      "similarity_to_representative": 0.5,
+      "evidence_token_overlap": 0.0,
+      "context_token_overlap": 0.11627906976744186,
+      "evidence_family_echo": false,
+      "context_family_echo": true,
+      "origin": {
+        "component": "agy-creative-specialists",
+        "provider": "google-antigravity",
+        "model": "gemini-4-hydrogen"
+      },
+      "supplied_id": "hybrid_part2-12"
+    },
+    {
+      "id": "ext-13/idea/1",
+      "candidate_id": "ext-13",
+      "text": "IDEA: IDEA: Gnome Mage Polymorph-Failure Decoy & Liminal Courier pairs deliberate 8-second Comprehension Failure self-sheep triggers in contested US PvP zones alongside cosmetic polymorphs, Escape Artist, Scroll of Liminal Passage party teleports, and Leatherworking Speed Saddles + Camp Tents to bait overconfident ambushers or rescue stranded dungeon groups.",
+      "source_span": [
+        0,
+        360
+      ],
+      "source_hash": "df14de244267f2edd8d1d86ffbc5d6481a733809bd8c4a727882ab2ce9bfafd3",
+      "cluster": "cluster-6",
+      "representative": "ext-13/idea/1",
+      "similar_to": null,
+      "similarity_to_representative": 1.0,
+      "evidence_token_overlap": 0.0,
+      "context_token_overlap": 0.05,
+      "evidence_family_echo": false,
+      "context_family_echo": false,
+      "origin": {
+        "component": "agy-creative-specialists",
+        "provider": "google-antigravity",
+        "model": "gemini-4-hydrogen"
+      },
+      "supplied_id": "mage_builds-13"
+    },
+    {
+      "id": "ext-14/idea/1",
+      "candidate_id": "ext-14",
+      "text": "IDEA: IDEA: Gnome Mage Pure-Wand Quickening Tempo Pacifist stacks Arcane Wand Specialization, Arcane Concentration, Expansive Mind, Eureka!, and a Staff imbued with Scroll of Imbue Quickening plus Enchanting Ring Enchants and Tailoring Spirit Banner camping to weave minimal single chill triggers solely to maintain accelerated five-second-rule wand bursts with zero drinking.",
+      "source_span": [
+        0,
+        376
+      ],
+      "source_hash": "bed0d09b7cf619ac93d75ce3919522755dfd842b264a935f1d6ac2ac25bd88a5",
+      "cluster": "cluster-6",
+      "representative": "ext-13/idea/1",
+      "similar_to": "ext-13/idea/1",
+      "similarity_to_representative": 0.5,
+      "evidence_token_overlap": 0.0,
+      "context_token_overlap": 0.0,
+      "evidence_family_echo": false,
+      "context_family_echo": false,
+      "origin": {
+        "component": "agy-creative-specialists",
+        "provider": "google-antigravity",
+        "model": "gemini-4-hydrogen"
+      },
+      "supplied_id": "mage_builds-14"
+    },
+    {
+      "id": "ext-15/idea/1",
+      "candidate_id": "ext-15",
+      "text": "IDEA: IDEA: Gnome Mage Wit's Edge Arcane-Explosion Melee Bruiser couples Scholomance's Wit's Edge (15% Clearcasting on melee hit) with Arcane Shielding, Ice Barrier, Blacksmithing belt socket stamina, and First Aid healing potions/curatives to weave physical sword swings directly between point-blank Arcane Explosions and Fire Blasts in chaotic group skirmishes.",
+      "source_span": [
+        0,
+        363
+      ],
+      "source_hash": "b426e08b13afb780b99d5960159d18f671d5be3c9a90356962217d8335b78b50",
+      "cluster": "cluster-6",
+      "representative": "ext-13/idea/1",
+      "similar_to": "ext-13/idea/1",
+      "similarity_to_representative": 0.5,
+      "evidence_token_overlap": 0.0,
+      "context_token_overlap": 0.0,
+      "evidence_family_echo": false,
+      "context_family_echo": false,
+      "origin": {
+        "component": "agy-creative-specialists",
+        "provider": "google-antigravity",
+        "model": "gemini-4-hydrogen"
+      },
+      "supplied_id": "mage_builds-15"
+    },
+    {
+      "id": "ext-16/idea/1",
+      "candidate_id": "ext-16",
+      "text": "IDEA: IDEA: Human Mage Three-Corners Waylaid Quartermaster & Mixology Scholar combines Human Perception and Will to Survive with Alchemy Reputation-Gain Elixirs, Philosopher's Stone, First Aid curatives, Fishing Fish Bowls, and Cooking 10-slot Collaborative Campfires alongside Stormwind Library Study bundles to turn Azeroth Commerce Authority supply runs and open-world campfire buffing into an economy-driven support Mage.",
+      "source_span": [
+        0,
+        425
+      ],
+      "source_hash": "574c49957392e05f10d7f0a0cb8f6415cb02bcaf9bb020e7952ee292eeac5488",
+      "cluster": "cluster-7",
+      "representative": "ext-16/idea/1",
+      "similar_to": null,
+      "similarity_to_representative": 1.0,
+      "evidence_token_overlap": 0.0,
+      "context_token_overlap": 0.02040816326530612,
+      "evidence_family_echo": false,
+      "context_family_echo": false,
+      "origin": {
+        "component": "agy-creative-specialists",
+        "provider": "google-antigravity",
+        "model": "gemini-4-hydrogen"
+      },
+      "supplied_id": "mage_builds-16"
+    },
+    {
+      "id": "ext-17/idea/1",
+      "candidate_id": "ext-17",
+      "text": "IDEA: IDEA: Human Warlock \u2014 Collaborative Camp Logistics & Fishing-Fueled Drain Tank bridging Affliction Wrack and Demonology Demonic Energies with Alchemy (Mixology + Reputation Elixirs) and Tailoring (Cloth Scavenging + Cloak Embroidery), using Fishing Fish Bowls and Spirit-scaling Life Tap boosted by The Human Spirit (+10% Spirit) to sustain endless multi-camp Waylaid Crate farming.",
+      "source_span": [
+        0,
+        388
+      ],
+      "source_hash": "3ccc01b4a369f79be0e46eb2fddcec9761a30b47f8432707874407c1db060902",
+      "cluster": "cluster-8",
+      "representative": "ext-17/idea/1",
+      "similar_to": null,
+      "similarity_to_representative": 1.0,
+      "evidence_token_overlap": 0.0,
+      "context_token_overlap": 0.0,
+      "evidence_family_echo": false,
+      "context_family_echo": false,
+      "origin": {
+        "component": "agy-creative-specialists",
+        "provider": "google-antigravity",
+        "model": "gemini-4-hydrogen"
+      },
+      "supplied_id": "remaining_part2-17"
+    },
+    {
+      "id": "ext-18/idea/1",
+      "candidate_id": "ext-18",
+      "text": "IDEA: IDEA: Gnome Warlock \u2014 Fel-Iron Field Engineer & Soul-Link Decimation Bruiser combining Expansive Mind (+5% max mana), Eureka! (-10% non-periodic cost/+10% output), and Escape Artist with Demonology Soul Link/Demonic Pact and Destruction Bane of Havoc, pairing Blacksmithing (Belt Socket Buckles + Repair All) with Engineering (Gnome Engineering Specialization tinkers + deployable camp repair) as a cloth-armored siege support caster.",
+      "source_span": [
+        0,
+        440
+      ],
+      "source_hash": "8392d37b3def8e60ee39ba219389c6b56da9de61aebe64532eb96a8a6670a8e6",
+      "cluster": "cluster-9",
+      "representative": "ext-18/idea/1",
+      "similar_to": null,
+      "similarity_to_representative": 1.0,
+      "evidence_token_overlap": 0.0,
+      "context_token_overlap": 0.06382978723404255,
+      "evidence_family_echo": false,
+      "context_family_echo": false,
+      "origin": {
+        "component": "agy-creative-specialists",
+        "provider": "google-antigravity",
+        "model": "gemini-4-hydrogen"
+      },
+      "supplied_id": "remaining_part2-18"
+    },
+    {
+      "id": "ext-19/idea/1",
+      "candidate_id": "ext-19",
+      "text": "IDEA: IDEA: Dwarf Hunter \u2014 Stoneform Dual-Trap Quartermaster bridging Survival Lacerating Strikes and Beast Mastery Summon Hawk (16-pt milestone) with Blacksmithing (Sharpening Stones, Belt Buckles, Repair All) and Enchanting (Ring Enchants + Melee/Stat Oils), weaving Mongoose Bite bleeds with Big Game Hunter (+5% vs Beasts) and Artisan's Precision (+1% hit) around fortified Collaborative Camp choke points.",
+      "source_span": [
+        0,
+        410
+      ],
+      "source_hash": "666eb121ee33d79819722f0b54ed73869f2f4e1424340dbdfbc5a2ef8309b24c",
+      "cluster": "cluster-10",
+      "representative": "ext-19/idea/1",
+      "similar_to": null,
+      "similarity_to_representative": 1.0,
+      "evidence_token_overlap": 0.0,
+      "context_token_overlap": 0.02,
+      "evidence_family_echo": false,
+      "context_family_echo": false,
+      "origin": {
+        "component": "agy-creative-specialists",
+        "provider": "google-antigravity",
+        "model": "gemini-4-hydrogen"
+      },
+      "supplied_id": "remaining_part2-19"
+    },
+    {
+      "id": "ext-20/idea/1",
+      "candidate_id": "ext-20",
+      "text": "IDEA: IDEA: Night Elf Hunter \u2014 Quickness Speed-Saddle Courier & Mid-Combat Shadowmeld Trapper pairing Survival Strider Kick (or Lone Wolf) with Leatherworking (Speed Saddles stacking with Quickness +2% passive move speed, Bracer Armor Kits) and Skinning (Camp Critical Strike aura + beast-leather Waylaid Crate runs via Elune's Light +10% crit), turning contested-zone crate escort and interception into a high-mobility skirmish loop.",
+      "source_span": [
+        0,
+        434
+      ],
+      "source_hash": "e3a89bd45321433f33fba476725bd3b656143823927d21be76ca73a783c297d7",
+      "cluster": "cluster-4",
+      "representative": "ext-4/idea/1",
+      "similar_to": "ext-4/idea/1",
+      "similarity_to_representative": 0.5,
+      "evidence_token_overlap": 0.0,
+      "context_token_overlap": 0.0,
+      "evidence_family_echo": false,
+      "context_family_echo": false,
+      "origin": {
+        "component": "agy-creative-specialists",
+        "provider": "google-antigravity",
+        "model": "gemini-4-hydrogen"
+      },
+      "supplied_id": "remaining_part2-20"
+    },
+    {
+      "id": "ext-21/idea/1",
+      "candidate_id": "ext-21",
+      "text": "IDEA: IDEA: Dwarf Rogue | Thrown-Weapon Kite & Shank-Venom Skirmisher | Within 51 talent points at level 60 (16 Assassination / 5 Combat / 30 Subtlety), pair Artisan's Precision (+1% hit) and Stoneform (cleanse + 10% DR) with Blood Splatter bleeds, Dirty Tricks, Endurance Sprint resets, and Crippling/Mind-Numbing Poison melee-tags followed by ranged Throw kiting around terrain pillars while Blacksmithing + Mining supply Poison-stacking Weightstones, Belt Socket Buckles, and thrown-slot sustain without Engineering.",
+      "source_span": [
+        0,
+        519
+      ],
+      "source_hash": "c7bfa15ee28d890e54e3b4217191175487e91b6e88e72a6ed3f97f3930ce0089",
+      "cluster": "cluster-11",
+      "representative": "ext-21/idea/1",
+      "similar_to": null,
+      "similarity_to_representative": 1.0,
+      "evidence_token_overlap": 0.0,
+      "context_token_overlap": 0.03076923076923077,
+      "evidence_family_echo": false,
+      "context_family_echo": true,
+      "origin": {
+        "component": "agy-creative-specialists",
+        "provider": "google-antigravity",
+        "model": "gemini-4-hydrogen"
+      },
+      "supplied_id": "rogue_part3-21"
+    },
+    {
+      "id": "ext-22/idea/1",
+      "candidate_id": "ext-22",
+      "text": "IDEA: IDEA: Dwarf Rogue | Evasion-Riposte Dungeon Off-Peeler (Non-Tank Role) | Within 51 talent points at level 60 (0 Assassination / 35 Combat / 16 Subtlety), leverage Deflection (6% Parry) -> Riposte (6s Disarm), Lightning Reflexes, Endurance (60% CD reduction on Evasion/Sprint), Ghostly Strike, Setup (45% CP on dodge), and Stoneform (-10% physical DR) to intercept stray dungeon melee adds off healers without claiming a formal tank role, wielding dual 1H Maces (Hack and Slash Armor Penetration) paired with Leatherworking + First Aid curatives for Stamina Bracer Kits, camp Stamina, and bleed/poison cleanses.",
+      "source_span": [
+        0,
+        616
+      ],
+      "source_hash": "f80a66315a36a87f7aade6dedae5401c8da2158c24b7f816c76a3634e1ee4a2b",
+      "cluster": "cluster-11",
+      "representative": "ext-21/idea/1",
+      "similar_to": "ext-21/idea/1",
+      "similarity_to_representative": 0.5,
+      "evidence_token_overlap": 0.0,
+      "context_token_overlap": 0.0410958904109589,
+      "evidence_family_echo": false,
+      "context_family_echo": false,
+      "origin": {
+        "component": "agy-creative-specialists",
+        "provider": "google-antigravity",
+        "model": "gemini-4-hydrogen"
+      },
+      "supplied_id": "rogue_part3-22"
+    },
+    {
+      "id": "ext-23/idea/1",
+      "candidate_id": "ext-23",
+      "text": "IDEA: IDEA: Gnome Rogue | Pick-Pocket & Waylaid-Crate Syndicate Financier | Within 51 talent points at level 60 (21 Assassination / 0 Combat / 30 Subtlety), fuse Expansive Mind (+5% max Energy), Eureka! (-10% cost), Master of Deception, Dirty Tricks (cheap Sap/Blind), and Vigor/Blood Splatter stealth clears to harvest humanoid strongholds via Pick Pocket + Tailoring Cloth Scavenging + Lockpicking, channeling self-crafted greens into Enchanting Ring Enchants/Shard Transmutations and rapid Azeroth Commerce Authority Waylaid Crate turns for Merchant's Favor recipe monopolies.",
+      "source_span": [
+        0,
+        579
+      ],
+      "source_hash": "107a88faf81c7b029e894c8e0780acd9b31102308fd509b5c1d4192d3e687e57",
+      "cluster": "cluster-5",
+      "representative": "ext-6/idea/1",
+      "similar_to": "ext-6/idea/1",
+      "similarity_to_representative": 0.5,
+      "evidence_token_overlap": 0.0,
+      "context_token_overlap": 0.04285714285714286,
+      "evidence_family_echo": false,
+      "context_family_echo": true,
+      "origin": {
+        "component": "agy-creative-specialists",
+        "provider": "google-antigravity",
+        "model": "gemini-4-hydrogen"
+      },
+      "supplied_id": "rogue_part3-23"
+    },
+    {
+      "id": "ext-24/idea/1",
+      "candidate_id": "ext-24",
+      "text": "IDEA: IDEA: Human Rogue | Human Spirit & Collaborative Camp Marathon Soloer | Within 51 talent points at level 60 (16 Assassination / 35 Combat / 0 Subtlety), test stacking The Human Spirit (+10% Spirit) and Ruthless (+1% crit) with Will to Survive, Flash of Steel Shank battery, Hack and Slash Axes/Swords, Alchemy Mixology/Philosopher's Stone, Herbalism, Cooking Campfire upgrades, and First Aid curatives to eliminate eating/bandaging downtime across continuous solo-elite leveling and contested-zone farming loops.",
+      "source_span": [
+        0,
+        518
+      ],
+      "source_hash": "5312e9e61c48e3b4740a4f1f419b9814b3f1375dd6e892c06bec3057d9b05605",
+      "cluster": "cluster-8",
+      "representative": "ext-17/idea/1",
+      "similar_to": "ext-17/idea/1",
+      "similarity_to_representative": 0.5,
+      "evidence_token_overlap": 0.0,
+      "context_token_overlap": 0.04918032786885246,
+      "evidence_family_echo": false,
+      "context_family_echo": true,
+      "origin": {
+        "component": "agy-creative-specialists",
+        "provider": "google-antigravity",
+        "model": "gemini-4-hydrogen"
+      },
+      "supplied_id": "rogue_part3-24"
+    }
+  ],
+  "clusters": [
+    {
+      "id": "cluster-1",
+      "representative": "ext-1/idea/1",
+      "representative_text": "IDEA: IDEA: Dwarf Warrior \u2014 Stoneform Weaponmaster Counter-Juggernaut (Level 60, 51 pts: 26 Arms / 0 Fury / 25 Protection) borrowing Rogue Deflection-Riposte attrition and Shaman shield-anchor tempo via Bloodthrill Rend-to-Overpower, Improved Tactical Mastery, Defiance (7/13/20%) atop 80% Defensive Stance threat, Defensive Thunder Clap, Stoneform bleed/poison cleansing (-10% phys DR), Artisan's Precision (+1% hit), and Find Treasure chest-disenchants feeding Leatherworking (Bracer Armor Kits, Speed Saddles, Camp Tent) plus Enchanting (Crusader, Ring Enchants, Stat Shrines) with First Aid curatives and Waylaid Crates.",
+      "label": "0, 1, 10, 13, 20, 25, 26, 51",
+      "members": [
+        "ext-1/idea/1",
+        "ext-5/idea/1",
+        "ext-7/idea/1",
+        "ext-8/idea/1",
+        "ext-9/idea/1",
+        "ext-10/idea/1",
+        "ext-11/idea/1",
+        "ext-12/idea/1"
+      ]
+    },
+    {
+      "id": "cluster-2",
+      "representative": "ext-2/idea/1",
+      "representative_text": "IDEA: IDEA: Dwarf Priest \u2014 Iron-Scripture Multi-School Siege Inquisitor (Level 60, 51 pts: 21 Discipline / 16 Holy / 14 Shadow) borrowing Paladin Holy Shock burst and Rogue Saboteur anti-lockout school-swapping via baseline Fear Ward, Devouring Plague, Divine Spirit, and Shadow Word: Death alongside Power in Light, Twin Disciplines, Penance, Searing Light Holy Nova, Artisan's Precision (+1% all-spell hit), Stoneform poison/bleed immunity, Big Game Hunter pet-shredding, and Tailoring (Cloth Scavenging, Cloak Embroidery, Spirit Banner) plus Blacksmithing (Belt Socket Buckles, Dungeon Resistance Patterns, Portable Repair All) for cloth-wearer frontline sustain.",
+      "label": "1, 14, 16, 21, 51, 60, all, alongside",
+      "members": [
+        "ext-2/idea/1"
+      ]
+    },
+    {
+      "id": "cluster-3",
+      "representative": "ext-3/idea/1",
+      "representative_text": "IDEA: IDEA: Human Warrior \u2014 Lantern-Watch Spirit-Battery Tactician (Level 60, 51 pts: 21 Arms / 30 Fury / 0 Protection) borrowing Warlock Spirit-battery uptime and Mage anti-stealth spell-breaker pacing via The Human Spirit (+10% Spirit) paired with baseline Victory Rush, Gore Drinker, Lingering Rage, Ruthless (+1% crit triggering +100% Rage on crits), Flurry (without Death Wish), Bloodthrill, Perception stealth-Charge, Will to Survive stun breaks, and Alchemy (Mixology, Philosopher's Stone, AP Flasks, Reputation Elixirs) plus Enchanting (Ring Enchants, Lifestealing/Crusader, Resistance Shrines) for zero-downtime marathon soloing and Waylaid Crate progression.",
+      "label": "0, 1, 10, 100, 21, 30, 51, 60",
+      "members": [
+        "ext-3/idea/1"
+      ]
+    },
+    {
+      "id": "cluster-4",
+      "representative": "ext-4/idea/1",
+      "representative_text": "IDEA: IDEA: Night Elf Priest \u2014 Eclipse-Veil Shadowform Starcaller (Level 60, 51 pts: 16 Discipline / 0 Holy / 35 Shadow) borrowing Druid alternating-school Eclipse cadence and Hunter Outrider mobility via reworked Shadowform, Devouring Contagion, Early Demise, Improved Mind Flay, Twin Disciplines Shadow Word: Death, Arcane Starshards, Elune's Grace, Elune's Light (+10% crit 15s), combat-usable Shadowmeld target breaks, Quickness (+1% Dodge, +2% move speed stacking with mounts), and Skinning (Critical Strike Camp) plus Leatherworking (Speed Saddles, LW Bags, Camp Tent) with First Aid curatives.",
+      "label": "0, 1, 10, 15s, 16, 2, 35, 51",
+      "members": [
+        "ext-4/idea/1",
+        "ext-20/idea/1"
+      ]
+    },
+    {
+      "id": "cluster-5",
+      "representative": "ext-6/idea/1",
+      "representative_text": "IDEA: IDEA: Gnome Rogue \u2014 Necrotic Apothecary-Thief & Eureka Vial-Saboteur (Level 60, 51 pts: 21 Assassination / 14 Combat / 16 Subtlety) synthesizing Cycle 1A/1D Rogue Shank-Venom seeds with Warlock dual-DoT/curative attrition and Mage Eureka! cost compression via Expansive Mind (+5% max Energy), Escape Artist, Eureka! (-10% cost / +10% non-periodic dmg), Blood Splatter extended Garrote/Rupture, Shank triggering Venom on AP-scaling critting Poisons stacked with Sharpening Stones, Deflection/Riposte, Setup/Ghostly Strike, and Alchemy (Mixology, Philosopher's Stone, AP Flasks, Reputation Elixirs) plus Tailoring (Cloth Scavenging feeding First Aid curatives/Toxin Study, Cloak Embroidery, Spirit Banner, zero Engineering).",
+      "label": "10, 14, 16, 1a, 1d, 21, 5, 51",
+      "members": [
+        "ext-6/idea/1",
+        "ext-23/idea/1"
+      ]
+    },
+    {
+      "id": "cluster-6",
+      "representative": "ext-13/idea/1",
+      "representative_text": "IDEA: IDEA: Gnome Mage Polymorph-Failure Decoy & Liminal Courier pairs deliberate 8-second Comprehension Failure self-sheep triggers in contested US PvP zones alongside cosmetic polymorphs, Escape Artist, Scroll of Liminal Passage party teleports, and Leatherworking Speed Saddles + Camp Tents to bait overconfident ambushers or rescue stranded dungeon groups.",
+      "label": "8, alongside, ambushers, artist, bait, camp, comprehension, contested",
+      "members": [
+        "ext-13/idea/1",
+        "ext-14/idea/1",
+        "ext-15/idea/1"
+      ]
+    },
+    {
+      "id": "cluster-7",
+      "representative": "ext-16/idea/1",
+      "representative_text": "IDEA: IDEA: Human Mage Three-Corners Waylaid Quartermaster & Mixology Scholar combines Human Perception and Will to Survive with Alchemy Reputation-Gain Elixirs, Philosopher's Stone, First Aid curatives, Fishing Fish Bowls, and Cooking 10-slot Collaborative Campfires alongside Stormwind Library Study bundles to turn Azeroth Commerce Authority supply runs and open-world campfire buffing into an economy-driven support Mage.",
+      "label": "10, aid, alchemy, alongside, authority, azeroth, bowls, buffing",
+      "members": [
+        "ext-16/idea/1"
+      ]
+    },
+    {
+      "id": "cluster-8",
+      "representative": "ext-17/idea/1",
+      "representative_text": "IDEA: IDEA: Human Warlock \u2014 Collaborative Camp Logistics & Fishing-Fueled Drain Tank bridging Affliction Wrack and Demonology Demonic Energies with Alchemy (Mixology + Reputation Elixirs) and Tailoring (Cloth Scavenging + Cloak Embroidery), using Fishing Fish Bowls and Spirit-scaling Life Tap boosted by The Human Spirit (+10% Spirit) to sustain endless multi-camp Waylaid Crate farming.",
+      "label": "10, affliction, alchemy, boosted, bowls, bridging, camp, cloak",
+      "members": [
+        "ext-17/idea/1",
+        "ext-24/idea/1"
+      ]
+    },
+    {
+      "id": "cluster-9",
+      "representative": "ext-18/idea/1",
+      "representative_text": "IDEA: IDEA: Gnome Warlock \u2014 Fel-Iron Field Engineer & Soul-Link Decimation Bruiser combining Expansive Mind (+5% max mana), Eureka! (-10% non-periodic cost/+10% output), and Escape Artist with Demonology Soul Link/Demonic Pact and Destruction Bane of Havoc, pairing Blacksmithing (Belt Socket Buckles + Repair All) with Engineering (Gnome Engineering Specialization tinkers + deployable camp repair) as a cloth-armored siege support caster.",
+      "label": "10, 5, all, armored, artist, bane, belt, blacksmithing",
+      "members": [
+        "ext-18/idea/1"
+      ]
+    },
+    {
+      "id": "cluster-10",
+      "representative": "ext-19/idea/1",
+      "representative_text": "IDEA: IDEA: Dwarf Hunter \u2014 Stoneform Dual-Trap Quartermaster bridging Survival Lacerating Strikes and Beast Mastery Summon Hawk (16-pt milestone) with Blacksmithing (Sharpening Stones, Belt Buckles, Repair All) and Enchanting (Ring Enchants + Melee/Stat Oils), weaving Mongoose Bite bleeds with Big Game Hunter (+5% vs Beasts) and Artisan's Precision (+1% hit) around fortified Collaborative Camp choke points.",
+      "label": "1, 16, 5, all, around, artisan, beast, beasts",
+      "members": [
+        "ext-19/idea/1"
+      ]
+    },
+    {
+      "id": "cluster-11",
+      "representative": "ext-21/idea/1",
+      "representative_text": "IDEA: IDEA: Dwarf Rogue | Thrown-Weapon Kite & Shank-Venom Skirmisher | Within 51 talent points at level 60 (16 Assassination / 5 Combat / 30 Subtlety), pair Artisan's Precision (+1% hit) and Stoneform (cleanse + 10% DR) with Blood Splatter bleeds, Dirty Tricks, Endurance Sprint resets, and Crippling/Mind-Numbing Poison melee-tags followed by ranged Throw kiting around terrain pillars while Blacksmithing + Mining supply Poison-stacking Weightstones, Belt Socket Buckles, and thrown-slot sustain without Engineering.",
+      "label": "1, 10, 16, 30, 5, 51, 60, around",
+      "members": [
+        "ext-21/idea/1",
+        "ext-22/idea/1"
+      ]
+    }
+  ],
+  "ranking": [
+    {
+      "cluster": "cluster-9",
+      "representative": "ext-18/idea/1",
+      "score": 0.5217391304347826,
+      "criteria": {
+        "novelty": 1.0,
+        "objective_fit": 0.043478260869565216
+      },
+      "rationale": "Equal-weight concept-token overlap/distance; no execution authority"
+    },
+    {
+      "cluster": "cluster-5",
+      "representative": "ext-6/idea/1",
+      "score": 0.5185185185185185,
+      "criteria": {
+        "novelty": 1.0,
+        "objective_fit": 0.037037037037037035
+      },
+      "rationale": "Equal-weight concept-token overlap/distance; no execution authority"
+    },
+    {
+      "cluster": "cluster-6",
+      "representative": "ext-13/idea/1",
+      "score": 0.5158730158730158,
+      "criteria": {
+        "novelty": 1.0,
+        "objective_fit": 0.031746031746031744
+      },
+      "rationale": "Equal-weight concept-token overlap/distance; no execution authority"
+    },
+    {
+      "cluster": "cluster-2",
+      "representative": "ext-2/idea/1",
+      "score": 0.5147058823529411,
+      "criteria": {
+        "novelty": 1.0,
+        "objective_fit": 0.029411764705882353
+      },
+      "rationale": "Equal-weight concept-token overlap/distance; no execution authority"
+    },
+    {
+      "cluster": "cluster-11",
+      "representative": "ext-21/idea/1",
+      "score": 0.5113636363636364,
+      "criteria": {
+        "novelty": 1.0,
+        "objective_fit": 0.022727272727272728
+      },
+      "rationale": "Equal-weight concept-token overlap/distance; no execution authority"
+    },
+    {
+      "cluster": "cluster-4",
+      "representative": "ext-4/idea/1",
+      "score": 0.5104166666666666,
+      "criteria": {
+        "novelty": 1.0,
+        "objective_fit": 0.020833333333333332
+      },
+      "rationale": "Equal-weight concept-token overlap/distance; no execution authority"
+    },
+    {
+      "cluster": "cluster-3",
+      "representative": "ext-3/idea/1",
+      "score": 0.51,
+      "criteria": {
+        "novelty": 1.0,
+        "objective_fit": 0.02
+      },
+      "rationale": "Equal-weight concept-token overlap/distance; no execution authority"
+    },
+    {
+      "cluster": "cluster-1",
+      "representative": "ext-1/idea/1",
+      "score": 0.5098039215686274,
+      "criteria": {
+        "novelty": 1.0,
+        "objective_fit": 0.0196078431372549
+      },
+      "rationale": "Equal-weight concept-token overlap/distance; no execution authority"
+    },
+    {
+      "cluster": "cluster-7",
+      "representative": "ext-16/idea/1",
+      "score": 0.5068493150684932,
+      "criteria": {
+        "novelty": 1.0,
+        "objective_fit": 0.0136986301369863
+      },
+      "rationale": "Equal-weight concept-token overlap/distance; no execution authority"
+    },
+    {
+      "cluster": "cluster-10",
+      "representative": "ext-19/idea/1",
+      "score": 0.5067567567567568,
+      "criteria": {
+        "novelty": 1.0,
+        "objective_fit": 0.013513513513513514
+      },
+      "rationale": "Equal-weight concept-token overlap/distance; no execution authority"
+    },
+    {
+      "cluster": "cluster-8",
+      "representative": "ext-17/idea/1",
+      "score": 0.5,
+      "criteria": {
+        "novelty": 1.0,
+        "objective_fit": 0.0
+      },
+      "rationale": "Equal-weight concept-token overlap/distance; no execution authority"
+    }
+  ],
+  "warnings": [
+    "DISCOVERY_ANCHORING_HIGH"
+  ],
+  "explored_families": [
+    "0, 1, 10, 13, 20, 25, 26, 51",
+    "1, 14, 16, 21, 51, 60, all, alongside",
+    "0, 1, 10, 100, 21, 30, 51, 60",
+    "0, 1, 10, 15s, 16, 2, 35, 51",
+    "10, 14, 16, 1a, 1d, 21, 5, 51",
+    "8, alongside, ambushers, artist, bait, camp, comprehension, contested",
+    "10, aid, alchemy, alongside, authority, azeroth, bowls, buffing",
+    "10, affliction, alchemy, boosted, bowls, bridging, camp, cloak",
+    "10, 5, all, armored, artist, bane, belt, blacksmithing",
+    "1, 16, 5, all, around, artisan, beast, beasts",
+    "1, 10, 16, 30, 5, 51, 60, around"
+  ],
+  "method": "concept_tokens_and_leading_phrases/v3; Jaccard cluster threshold 0.5 or first-8-content-word phrase link; echo coverage 0.6 or first-16-word phrase link",
+  "measurement_type": "ADVISORY_HEURISTIC",
+  "limitations": "Not semantic equivalence, calibrated novelty, entailment or usefulness"
+}

@@ -1,0 +1,124 @@
+{
+  "schema_version": "howl.exploration_result/v1",
+  "exploration_id": "hd-20261202-211200-11ddf7fb71dc",
+  "parent_request_id": "wow-forever-direct-agy-repro",
+  "objective": "Smoke test direct agy command profile without wrapper.",
+  "originating_component": "howlplane",
+  "authority": {
+    "type": "ADVISORY",
+    "executable": false
+  },
+  "candidates": [],
+  "claims": [],
+  "evidence": [
+    {
+      "id": "objective_context",
+      "text": "Smoke test direct agy command profile without wrapper.",
+      "facts": {},
+      "provenance": {
+        "source_type": "UNCLASSIFIED",
+        "produced_by": "unknown",
+        "source_ref": "",
+        "independent_of_implementation": false,
+        "represents_observed_reality": false
+      },
+      "acquisition": null,
+      "methodology_quote": ""
+    }
+  ],
+  "unresolved_assumptions": [],
+  "contradictions": [],
+  "scores": [],
+  "verification_status": "REQUIRES_DOWNSTREAM_REVIEW",
+  "recommended_disposition": "REJECT",
+  "provenance": {
+    "run_id": "hd-20261202-211200-11ddf7fb71dc",
+    "producer_component": "howldream",
+    "producer_version": "0.4.5",
+    "model_or_provider": null,
+    "observation_kind": "EXTERNALLY_OBSERVED",
+    "created_at": "2026-12-02T21:12:00.603442+00:00",
+    "transformations": [
+      "explored"
+    ],
+    "request_id": "wow-forever-direct-agy-repro",
+    "request_provenance": {
+      "run_id": null,
+      "producer_component": null,
+      "producer_version": null,
+      "model_or_provider": null,
+      "observation_kind": null,
+      "created_at": "2026-12-02T21:12:00.391381+00:00",
+      "transformations": []
+    },
+    "source_candidates": [],
+    "discovery_analysis": {
+      "metrics": {
+        "context_echo_ratio": null,
+        "evidence_echo_ratio": null,
+        "novel_concept_ratio": null,
+        "repeated_family_ratio": null,
+        "idea_count": 0,
+        "cluster_count": 0,
+        "warnings": [],
+        "method": "concept_tokens_and_leading_phrases/v3; Jaccard cluster threshold 0.5 or first-8-content-word phrase link; echo coverage 0.6 or first-16-word phrase link",
+        "measurement_type": "ADVISORY_HEURISTIC",
+        "limitations": "Not semantic equivalence, calibrated novelty, entailment or usefulness"
+      },
+      "artifact": "discovery.json"
+    },
+    "purpose": "discovery",
+    "constraints": [],
+    "diversity_memory": false,
+    "risk_class": "EXPLORATORY",
+    "parent_run_id": null,
+    "originating_component": "howlplane"
+  },
+  "descent_dag": {
+    "nodes": {
+      "obj-wow-forever-direct-agy-repro": {
+        "node_id": "obj-wow-forever-direct-agy-repro",
+        "node_type": "OBJECTIVE",
+        "label": "Objective: Smoke test direct agy command profile without wrapper.",
+        "details": {
+          "objective": "Smoke test direct agy command profile without wrapper.",
+          "originating_component": "howlplane"
+        },
+        "created_at": "2026-12-02T21:12:00.603315+00:00"
+      },
+      "hd-20261202-211200-11ddf7fb71dc/baseline": {
+        "node_id": "hd-20261202-211200-11ddf7fb71dc/baseline",
+        "node_type": "BASELINE",
+        "label": "Baseline Generation",
+        "details": {
+          "count": 0
+        },
+        "created_at": "2026-12-02T21:12:00.603339+00:00"
+      },
+      "hd-20261202-211200-11ddf7fb71dc/dream": {
+        "node_id": "hd-20261202-211200-11ddf7fb71dc/dream",
+        "node_type": "DREAM_RUN",
+        "label": "DREAM Run hd-20261202-211200-11ddf7fb71dc",
+        "details": {
+          "mode": "dream",
+          "run_id": "hd-20261202-211200-11ddf7fb71dc"
+        },
+        "created_at": "2026-12-02T21:12:00.603383+00:00"
+      }
+    },
+    "edges": [
+      {
+        "source": "obj-wow-forever-direct-agy-repro",
+        "target": "hd-20261202-211200-11ddf7fb71dc/baseline",
+        "relation": "baseline_for"
+      },
+      {
+        "source": "obj-wow-forever-direct-agy-repro",
+        "target": "hd-20261202-211200-11ddf7fb71dc/dream",
+        "relation": "explored_by"
+      }
+    ],
+    "max_depth": 20,
+    "max_branching_factor": 50
+  }
+}

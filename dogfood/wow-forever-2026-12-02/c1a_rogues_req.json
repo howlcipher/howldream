@@ -1,0 +1,130 @@
+{
+  "schema_version": "howl.exploration/v1",
+  "request_id": "wow-forever-c1a-rogues",
+  "objective": "World of Warcraft Forever (US PvP, Alliance, level 60 max, Skyborne EXCLUDED). Discover 4 to 5 materially distinct, unconventional Rogue concepts each pass, prioritizing Dwarf Rogue (Shank/Venom poison synergy without haste racials, Stoneform, Find Treasure/Lockpicking, bleed/parry/Riposte counterattacking, shinobi infiltration, Engineering sabotage) and Gnome Rogue (Expansive Mind +5% max energy, Eureka! -10% cost/+10% dmg window, Escape Artist, rapid attacks, gadgets, unusual weapons). Output 4 to 5 IDEA lines per response (each naming race, archetype, core mechanics, weapons, and integrated professions) plus ASSUMPTION lines for unverified interactions. Avoid cookie-cutter raid Sword Combat.",
+  "originating_component": "howldream-dogfood",
+  "requested_mode": "dream",
+  "purpose": "discovery",
+  "diversity_memory": true,
+  "ranking_criteria": [
+    "novelty",
+    "objective_fit"
+  ],
+  "constraints": [
+    "Alliance only: Human, Dwarf, Gnome, Night Elf",
+    "Skyborne strictly excluded",
+    "Max level 60, max 51 talent points, max 2 primary professions",
+    "No invented combat simulation stats or DPS claims"
+  ],
+  "explored_families": [
+    "conventional raid sword combat sinister strike slice and dice"
+  ],
+  "budget": {
+    "max_calls": 6,
+    "max_candidates": 3,
+    "max_trials": 1,
+    "max_tokens": 2048,
+    "max_duration_seconds": 240,
+    "provider_allowlist": [
+      "command"
+    ],
+    "local_only": false,
+    "forbid_local_inference": true
+  },
+  "evidence_refs": [
+    {
+      "id": "wow_forever_scope_constraints",
+      "text": "Target environment is WoW Forever US PvP Alliance up to level 60 with 51 talent points, 16-point talent milestones, max 2 primary professions, and Skyborne strictly excluded.",
+      "facts": {
+        "faction": "Alliance",
+        "max_level": "60",
+        "talent_points": "51",
+        "max_primary_professions": "2",
+        "skyborne": "excluded",
+        "dual_spec_level": "40"
+      },
+      "provenance": {
+        "source_type": "EXTERNAL_OBSERVATION",
+        "produced_by": "wow-forever-mission-spec-and-web-research",
+        "source_ref": "wowforevertalents.com / method.gg / user-mission-spec (2026-12-02)",
+        "independent_of_implementation": true,
+        "represents_observed_reality": true
+      }
+    },
+    {
+      "id": "wow_forever_alliance_races_and_classes",
+      "text": "Alliance races are Human (Warrior, Paladin, Hunter, Rogue, Priest, Mage, Warlock), Dwarf (Warrior, Paladin, Hunter, Rogue, Priest, Shaman), Gnome (Warrior, Rogue, Priest, Mage, Warlock), and Night Elf (Warrior, Hunter, Rogue, Priest, Druid).",
+      "facts": {
+        "human_classes": "Warrior,Paladin,Hunter,Rogue,Priest,Mage,Warlock",
+        "dwarf_classes": "Warrior,Paladin,Hunter,Rogue,Priest,Shaman",
+        "gnome_classes": "Warrior,Rogue,Priest,Mage,Warlock",
+        "night_elf_classes": "Warrior,Hunter,Rogue,Priest,Druid",
+        "dwarf_shaman": "legal",
+        "human_hunter": "legal",
+        "gnome_priest": "legal"
+      },
+      "provenance": {
+        "source_type": "EXTERNAL_OBSERVATION",
+        "produced_by": "wowforevertalents.com / buyboost.com / conquestcapped.com",
+        "source_ref": "wowforevertalents.com (retrieved 2026-12-02)",
+        "independent_of_implementation": true,
+        "represents_observed_reality": true
+      }
+    },
+    {
+      "id": "wow_forever_racials_2026",
+      "text": "WoW Forever replaced weapon skill and resistance racials: Human has Will to Survive, Perception, Ruthless (+1% crit), The Human Spirit (+10% Spirit); Dwarf has Stoneform (10% phys DR + cleanse), Find Treasure, Artisan's Precision (+1% hit), Big Game Hunter (+5% beast dmg); Gnome has Escape Artist, Eureka! (8s -10% cost / +10% dmg or heal), Expansive Mind (+5% mana/rage/energy), Engineering Spec; Night Elf has Elune's Light (+10% crit 15s), Shadowmeld (combat drop), Quickness (+1% dodge, +2% speed), Wisp Spirit.",
+      "facts": {
+        "human_weapon_skill": "removed",
+        "dwarf_stoneform_dr": "10_percent_physical_8s",
+        "dwarf_hit_racial": "Artisans_Precision_1_percent",
+        "gnome_eureka": "8s_minus_10pct_cost_plus_10pct_output",
+        "gnome_expansive_mind": "plus_5pct_mana_rage_energy",
+        "night_elf_quickness": "1pct_dodge_2pct_speed"
+      },
+      "provenance": {
+        "source_type": "EXTERNAL_OBSERVATION",
+        "produced_by": "method.gg / lfcarry.com / wowforevertalents.com",
+        "source_ref": "wowforevertalents.com & method.gg (retrieved 2026-12-02)",
+        "independent_of_implementation": true,
+        "represents_observed_reality": true
+      }
+    },
+    {
+      "id": "wow_forever_class_mechanics_2026",
+      "text": "Key WoW Forever class mechanics: Rogue gains Shank baseline at level 24 (5 Energy offhand refunding 15/25 Energy) and Assassination Venom (+30% poison dmg, +20% apply chance for 6s); Mage gains Comprehension secondary skill at level 6 (Comprehend Scroll, Imbue Blade -> Coldflame Saber +98 Fire dmg to Frozen targets, weapon imbue scrolls); Warlock splits Banes from Curses; Dwarf Shaman has 5-min totems, Totemic Projection/Recall, 60-min imbues stacking with oils/stones, Maelstrom Weapon, Elemental Devastation; Druid uses potions/racials in form; Paladin Judgement does not consume Seals and Prot has Shieldsworn spell blocking; Survival Hunter is melee/bleed/trap; Priests all get Fear Ward & Devouring Plague baseline at 20.",
+      "facts": {
+        "rogue_shank_level": "24",
+        "mage_comprehension": "secondary_skill_level_6",
+        "coldflame_saber_bonus": "98_fire_damage_vs_frozen",
+        "warlock_banes_vs_curses": "separate_slots",
+        "shaman_imbue_duration": "60_minutes_stacks_with_oils_stones",
+        "druid_form_consumables": "usable_without_shifting"
+      },
+      "provenance": {
+        "source_type": "EXTERNAL_OBSERVATION",
+        "produced_by": "wowforever.be / zockify.com / conquestcapped.com / mobalytics.gg",
+        "source_ref": "wowforever.be & conquestcapped.com (retrieved 2026-12-02)",
+        "independent_of_implementation": true,
+        "represents_observed_reality": true
+      }
+    },
+    {
+      "id": "wow_forever_professions_camping_2026",
+      "text": "Professions add 900+ recipes, Azeroth Commerce Authority Waylaid Crates, and collaborative Campfires. First Aid crafts healing potions and bleed/poison/disease curatives; Alchemy has Mixology, upgradeable Philosopher's Stone, and reputation elixirs; Enchanting adds ring enchants; Leatherworking adds bracer armor kits and speed saddles; Tailoring adds Cloth Scavenging and cloak embroidery; Blacksmithing adds Repair All and belt buckles.",
+      "facts": {
+        "camping_system": "collaborative_profession_upgrades",
+        "first_aid_curatives": "clears_bleeds_poisons_diseases",
+        "alchemy_mixology": "extended_elixir_flask_and_philosopher_stone",
+        "enchanting_rings": "supported"
+      },
+      "provenance": {
+        "source_type": "EXTERNAL_OBSERVATION",
+        "produced_by": "mobalytics.gg / mmopixel.com / conquestcapped.com",
+        "source_ref": "mmopixel.com & mobalytics.gg (retrieved 2026-12-02)",
+        "independent_of_implementation": true,
+        "represents_observed_reality": true
+      }
+    }
+  ]
+}

@@ -1,0 +1,1423 @@
+{
+  "schema_version": "howl.exploration_result/v1",
+  "exploration_id": "hd-20261203-022822-67097ca435f7",
+  "parent_request_id": "wow-forever-c1a-rogues",
+  "objective": "World of Warcraft Forever (US PvP, Alliance, level 60 max, Skyborne EXCLUDED). Discover 4 to 5 materially distinct, unconventional Rogue concepts each pass, prioritizing Dwarf Rogue (Shank/Venom poison synergy without haste racials, Stoneform, Find Treasure/Lockpicking, bleed/parry/Riposte counterattacking, shinobi infiltration, Engineering sabotage) and Gnome Rogue (Expansive Mind +5% max energy, Eureka! -10% cost/+10% dmg window, Escape Artist, rapid attacks, gadgets, unusual weapons). Output 4 to 5 IDEA lines per response (each naming race, archetype, core mechanics, weapons, and integrated professions) plus ASSUMPTION lines for unverified interactions. Avoid cookie-cutter raid Sword Combat.",
+  "originating_component": "howldream-dogfood",
+  "authority": {
+    "type": "ADVISORY",
+    "executable": false
+  },
+  "candidates": [
+    {
+      "schema_version": "howl.candidate/v1",
+      "candidate_id": "hd-20261203-022822-67097ca435f7/candidates/0/0",
+      "source_run_id": "hd-20261203-022822-67097ca435f7",
+      "parent_request_id": "wow-forever-c1a-rogues",
+      "objective": "World of Warcraft Forever (US PvP, Alliance, level 60 max, Skyborne EXCLUDED). Discover 4 to 5 materially distinct, unconventional Rogue concepts each pass, prioritizing Dwarf Rogue (Shank/Venom poison synergy without haste racials, Stoneform, Find Treasure/Lockpicking, bleed/parry/Riposte counterattacking, shinobi infiltration, Engineering sabotage) and Gnome Rogue (Expansive Mind +5% max energy, Eureka! -10% cost/+10% dmg window, Escape Artist, rapid attacks, gadgets, unusual weapons). Output 4 to 5 IDEA lines per response (each naming race, archetype, core mechanics, weapons, and integrated professions) plus ASSUMPTION lines for unverified interactions. Avoid cookie-cutter raid Sword Combat.",
+      "text": "IDEA: Dwarf Rogue — Counter-Duelist Riposte Bruiser — Subtlety/Combat hybrid (Setup, Deflection, Riposte, Ghostly Strike, Hemorrhage, Rupture) that baits melee swings to trigger parry-counterattacks, disarms, and combo-point generation while using Stoneform to clear opposing bleeds and poisons mid-trade — Slow main-hand Mace or Fist Weapon paired with a fast off-hand Dagger — Engineering and Mining.\nIDEA: Dwarf Rogue — Shinobi Saboteur & Poison-Trap Infiltrator — Assassination/Subtlety build leveraging Shank/Venom poison synergy, Master of Deception, Sap, Distract, and Find Treasure/Lockpicking for stealth route control, chest contesting, and ambush-into-blind resets in US PvP — Dual fast Daggers — Engineering and Herbalism.\nIDEA: Dwarf Rogue — Stoneform Anti-Attrition Poison-Brewer — Deep Assassination build (Improved Poisons, Vile Poisons, Seal Fate) built around Shank/Venom poison upkeep and Stoneform immunity windows to outlast DoT-heavy duelists without relying on haste racials — Fast main-hand Dagger paired with a fast off-hand Dagger or Mace — Alchemy and Herbalism.\nIDEA: Gnome Rogue — Eureka! Energy-Pooling Burst Assassin — Combines Expansive Mind (+5% max energy) with Vigor and Preparation to pool energy, then dumps back-to-back Backstab/Ambush/Eviscerate finishers inside the Eureka! (-10% cost / +10% damage) window while using Escape Artist to stick to kiting targets — High-damage slow main-hand Dagger and stat/proc off-hand Dagger — Engineering and Enchanting.\nIDEA: Gnome Rogue — Gadget-Kiting Bleed & Poison Skirmisher — Hit-and-run Subtlety/Assassination attrition concept pairing Garrote, Rupture, and Crippling Poison with Escape Artist, Vanish resets, and Engineering crowd-control gadgets to kite and bleed down heavy-armor melee targets — Dual fast Fist Weapons or Daggers with an Engineering ranged launcher — Engineering and Alchemy.\nASSUMPTION: Dwarf Shank/Venom poison synergy scales with Rogue talent modifiers (Improved Poisons and Vile Poisons) rather than overriding or failing to stack with standard Rogue weapon poisons.\nASSUMPTION: WoW Forever's Riposte, Setup, and Ghostly Strike interact reliably in US PvP against players despite latency, dodge/parry diminishing returns, or weapon-chain disarm immunity.\nASSUMPTION: Gnome Expansive Mind (+5% max energy) stacks additively or multiplicatively with Vigor (+10 max energy) and 4-piece/set energy bonuses without rounding down to zero practical gain on energy tick thresholds.\nASSUMPTION: Gnome Eureka! (-10% cost / +10% damage window) applies to Rogue energy finishers and openers cleanly without clipping combo-point generation or triggering an unexpected shared cooldown with trinkets/Thistle Tea.\nASSUMPTION: Engineering PvP gadgets (Iron Grenade, Gnomish Net-o-Matic Projector, Goblin Rocket Boots) and Alchemy consumables remain usable alongside Rogue stealth/Vanish rules in WoW Forever PvP without sharing prohibitive cooldowns.\n",
+      "condition": "dream",
+      "trust": "UNVERIFIED",
+      "status": "UNRESOLVED",
+      "authority": {
+        "type": "ADVISORY",
+        "executable": false
+      },
+      "claims": [
+        {
+          "id": "hd-20261203-022822-67097ca435f7/candidates/0/0/claim/1",
+          "candidate_id": "hd-20261203-022822-67097ca435f7/candidates/0/0",
+          "kind": "IDEA",
+          "text": "Dwarf Rogue — Counter-Duelist Riposte Bruiser — Subtlety/Combat hybrid (Setup, Deflection, Riposte, Ghostly Strike, Hemorrhage, Rupture) that baits melee swings to trigger parry-counterattacks, disarms, and combo-point generation while using Stoneform to clear opposing bleeds and poisons mid-trade — Slow main-hand Mace or Fist Weapon paired with a fast off-hand Dagger — Engineering and Mining.",
+          "status": "UNVERIFIED",
+          "extractor": "line_grammar/v1"
+        },
+        {
+          "id": "hd-20261203-022822-67097ca435f7/candidates/0/0/claim/2",
+          "candidate_id": "hd-20261203-022822-67097ca435f7/candidates/0/0",
+          "kind": "IDEA",
+          "text": "Dwarf Rogue — Shinobi Saboteur & Poison-Trap Infiltrator — Assassination/Subtlety build leveraging Shank/Venom poison synergy, Master of Deception, Sap, Distract, and Find Treasure/Lockpicking for stealth route control, chest contesting, and ambush-into-blind resets in US PvP — Dual fast Daggers — Engineering and Herbalism.",
+          "status": "UNVERIFIED",
+          "extractor": "line_grammar/v1"
+        },
+        {
+          "id": "hd-20261203-022822-67097ca435f7/candidates/0/0/claim/3",
+          "candidate_id": "hd-20261203-022822-67097ca435f7/candidates/0/0",
+          "kind": "IDEA",
+          "text": "Dwarf Rogue — Stoneform Anti-Attrition Poison-Brewer — Deep Assassination build (Improved Poisons, Vile Poisons, Seal Fate) built around Shank/Venom poison upkeep and Stoneform immunity windows to outlast DoT-heavy duelists without relying on haste racials — Fast main-hand Dagger paired with a fast off-hand Dagger or Mace — Alchemy and Herbalism.",
+          "status": "UNVERIFIED",
+          "extractor": "line_grammar/v1"
+        },
+        {
+          "id": "hd-20261203-022822-67097ca435f7/candidates/0/0/claim/4",
+          "candidate_id": "hd-20261203-022822-67097ca435f7/candidates/0/0",
+          "kind": "IDEA",
+          "text": "Gnome Rogue — Eureka! Energy-Pooling Burst Assassin — Combines Expansive Mind (+5% max energy) with Vigor and Preparation to pool energy, then dumps back-to-back Backstab/Ambush/Eviscerate finishers inside the Eureka! (-10% cost / +10% damage) window while using Escape Artist to stick to kiting targets — High-damage slow main-hand Dagger and stat/proc off-hand Dagger — Engineering and Enchanting.",
+          "status": "UNVERIFIED",
+          "extractor": "line_grammar/v1"
+        },
+        {
+          "id": "hd-20261203-022822-67097ca435f7/candidates/0/0/claim/5",
+          "candidate_id": "hd-20261203-022822-67097ca435f7/candidates/0/0",
+          "kind": "IDEA",
+          "text": "Gnome Rogue — Gadget-Kiting Bleed & Poison Skirmisher — Hit-and-run Subtlety/Assassination attrition concept pairing Garrote, Rupture, and Crippling Poison with Escape Artist, Vanish resets, and Engineering crowd-control gadgets to kite and bleed down heavy-armor melee targets — Dual fast Fist Weapons or Daggers with an Engineering ranged launcher — Engineering and Alchemy.",
+          "status": "UNVERIFIED",
+          "extractor": "line_grammar/v1"
+        },
+        {
+          "id": "hd-20261203-022822-67097ca435f7/candidates/0/0/claim/6",
+          "candidate_id": "hd-20261203-022822-67097ca435f7/candidates/0/0",
+          "kind": "ASSUMPTION",
+          "text": "Dwarf Shank/Venom poison synergy scales with Rogue talent modifiers (Improved Poisons and Vile Poisons) rather than overriding or failing to stack with standard Rogue weapon poisons.",
+          "status": "UNVERIFIED",
+          "extractor": "line_grammar/v1"
+        },
+        {
+          "id": "hd-20261203-022822-67097ca435f7/candidates/0/0/claim/7",
+          "candidate_id": "hd-20261203-022822-67097ca435f7/candidates/0/0",
+          "kind": "ASSUMPTION",
+          "text": "WoW Forever's Riposte, Setup, and Ghostly Strike interact reliably in US PvP against players despite latency, dodge/parry diminishing returns, or weapon-chain disarm immunity.",
+          "status": "UNVERIFIED",
+          "extractor": "line_grammar/v1"
+        },
+        {
+          "id": "hd-20261203-022822-67097ca435f7/candidates/0/0/claim/8",
+          "candidate_id": "hd-20261203-022822-67097ca435f7/candidates/0/0",
+          "kind": "ASSUMPTION",
+          "text": "Gnome Expansive Mind (+5% max energy) stacks additively or multiplicatively with Vigor (+10 max energy) and 4-piece/set energy bonuses without rounding down to zero practical gain on energy tick thresholds.",
+          "status": "UNVERIFIED",
+          "extractor": "line_grammar/v1"
+        },
+        {
+          "id": "hd-20261203-022822-67097ca435f7/candidates/0/0/claim/9",
+          "candidate_id": "hd-20261203-022822-67097ca435f7/candidates/0/0",
+          "kind": "ASSUMPTION",
+          "text": "Gnome Eureka! (-10% cost / +10% damage window) applies to Rogue energy finishers and openers cleanly without clipping combo-point generation or triggering an unexpected shared cooldown with trinkets/Thistle Tea.",
+          "status": "UNVERIFIED",
+          "extractor": "line_grammar/v1"
+        },
+        {
+          "id": "hd-20261203-022822-67097ca435f7/candidates/0/0/claim/10",
+          "candidate_id": "hd-20261203-022822-67097ca435f7/candidates/0/0",
+          "kind": "ASSUMPTION",
+          "text": "Engineering PvP gadgets (Iron Grenade, Gnomish Net-o-Matic Projector, Goblin Rocket Boots) and Alchemy consumables remain usable alongside Rogue stealth/Vanish rules in WoW Forever PvP without sharing prohibitive cooldowns.",
+          "status": "UNVERIFIED",
+          "extractor": "line_grammar/v1"
+        }
+      ],
+      "evidence_refs": [
+        "wow_forever_scope_constraints",
+        "wow_forever_alliance_races_and_classes",
+        "wow_forever_racials_2026",
+        "wow_forever_class_mechanics_2026",
+        "wow_forever_professions_camping_2026"
+      ],
+      "assumptions": [
+        "Dwarf Shank/Venom poison synergy scales with Rogue talent modifiers (Improved Poisons and Vile Poisons) rather than overriding or failing to stack with standard Rogue weapon poisons.",
+        "WoW Forever's Riposte, Setup, and Ghostly Strike interact reliably in US PvP against players despite latency, dodge/parry diminishing returns, or weapon-chain disarm immunity.",
+        "Gnome Expansive Mind (+5% max energy) stacks additively or multiplicatively with Vigor (+10 max energy) and 4-piece/set energy bonuses without rounding down to zero practical gain on energy tick thresholds.",
+        "Gnome Eureka! (-10% cost / +10% damage window) applies to Rogue energy finishers and openers cleanly without clipping combo-point generation or triggering an unexpected shared cooldown with trinkets/Thistle Tea.",
+        "Engineering PvP gadgets (Iron Grenade, Gnomish Net-o-Matic Projector, Goblin Rocket Boots) and Alchemy consumables remain usable alongside Rogue stealth/Vanish rules in WoW Forever PvP without sharing prohibitive cooldowns."
+      ],
+      "unresolved_issues": [
+        "Dwarf Shank/Venom poison synergy scales with Rogue talent modifiers (Improved Poisons and Vile Poisons) rather than overriding or failing to stack with standard Rogue weapon poisons.",
+        "WoW Forever's Riposte, Setup, and Ghostly Strike interact reliably in US PvP against players despite latency, dodge/parry diminishing returns, or weapon-chain disarm immunity.",
+        "Gnome Expansive Mind (+5% max energy) stacks additively or multiplicatively with Vigor (+10 max energy) and 4-piece/set energy bonuses without rounding down to zero practical gain on energy tick thresholds.",
+        "Gnome Eureka! (-10% cost / +10% damage window) applies to Rogue energy finishers and openers cleanly without clipping combo-point generation or triggering an unexpected shared cooldown with trinkets/Thistle Tea.",
+        "Engineering PvP gadgets (Iron Grenade, Gnomish Net-o-Matic Projector, Goblin Rocket Boots) and Alchemy consumables remain usable alongside Rogue stealth/Vanish rules in WoW Forever PvP without sharing prohibitive cooldowns.",
+        "Dwarf Rogue — Counter-Duelist Riposte Bruiser — Subtlety/Combat hybrid (Setup, Deflection, Riposte, Ghostly Strike, Hemorrhage, Rupture) that baits melee swings to trigger parry-counterattacks, disarms, and combo-point generation while using Stoneform to clear opposing bleeds and poisons mid-trade — Slow main-hand Mace or Fist Weapon paired with a fast off-hand Dagger — Engineering and Mining.",
+        "Dwarf Rogue — Shinobi Saboteur & Poison-Trap Infiltrator — Assassination/Subtlety build leveraging Shank/Venom poison synergy, Master of Deception, Sap, Distract, and Find Treasure/Lockpicking for stealth route control, chest contesting, and ambush-into-blind resets in US PvP — Dual fast Daggers — Engineering and Herbalism.",
+        "Dwarf Rogue — Stoneform Anti-Attrition Poison-Brewer — Deep Assassination build (Improved Poisons, Vile Poisons, Seal Fate) built around Shank/Venom poison upkeep and Stoneform immunity windows to outlast DoT-heavy duelists without relying on haste racials — Fast main-hand Dagger paired with a fast off-hand Dagger or Mace — Alchemy and Herbalism.",
+        "Gnome Rogue — Eureka! Energy-Pooling Burst Assassin — Combines Expansive Mind (+5% max energy) with Vigor and Preparation to pool energy, then dumps back-to-back Backstab/Ambush/Eviscerate finishers inside the Eureka! (-10% cost / +10% damage) window while using Escape Artist to stick to kiting targets — High-damage slow main-hand Dagger and stat/proc off-hand Dagger — Engineering and Enchanting.",
+        "Gnome Rogue — Gadget-Kiting Bleed & Poison Skirmisher — Hit-and-run Subtlety/Assassination attrition concept pairing Garrote, Rupture, and Crippling Poison with Escape Artist, Vanish resets, and Engineering crowd-control gadgets to kite and bleed down heavy-armor melee targets — Dual fast Fist Weapons or Daggers with an Engineering ranged launcher — Engineering and Alchemy."
+      ],
+      "contradictions": [],
+      "verified_constraints": [],
+      "provenance": {
+        "run_id": "hd-20261203-022822-67097ca435f7",
+        "producer_component": "howldream",
+        "producer_version": "0.4.5",
+        "model_or_provider": "gemini-4-hydrogen-medium",
+        "observation_kind": "EXTERNALLY_OBSERVED",
+        "created_at": "2026-12-03T02:29:19.744001+00:00",
+        "transformations": [
+          "generated"
+        ],
+        "participation": [
+          {
+            "operation": "GENERATED",
+            "transforming_component": "howldream",
+            "origin_component": "howldream",
+            "origin_provider": "agy",
+            "origin_model": "gemini-4-hydrogen-medium",
+            "subject_count": 1,
+            "inference_occurred": true,
+            "note": "Dream prompted the provider; the provider authored the text."
+          }
+        ],
+        "prior_art_checked": false,
+        "prior_art_match": null,
+        "novelty_status": "NOT_CHECKED",
+        "request_id": "wow-forever-c1a-rogues",
+        "originating_component": "howldream-dogfood",
+        "execution": {
+          "requested_provider": "command",
+          "selected_provider": "command",
+          "actual_provider": "agy",
+          "adapter": "generic-json",
+          "model": "gemini-4-hydrogen-medium",
+          "requested_model": "gemini-4-hydrogen-medium",
+          "deterministic": false,
+          "mocked": false,
+          "inference_occurred": true,
+          "remote": true,
+          "remote_observation": "OPERATOR_DECLARED",
+          "fallback_reason": null,
+          "elapsed_seconds": 16.365897997049615,
+          "usage": {
+            "input_tokens": 12999,
+            "output_tokens": 2272,
+            "thinking_tokens": 1593,
+            "cache_read_tokens": 0,
+            "total_tokens": 15271
+          },
+          "cost": null,
+          "request_id": "ec97e051-151f-45b4-b0ea-f855d837530d",
+          "raw_output_received": true,
+          "parse_status": "VALID",
+          "repair_attempted": false,
+          "sampling": null
+        },
+        "source_candidate_refs": [],
+        "source_candidates_location": "exploration_envelope.json#/provenance/source_candidates",
+        "hard_constraints": [
+          "Alliance only: Human, Dwarf, Gnome, Night Elf",
+          "Skyborne strictly excluded",
+          "Max level 60, max 51 talent points, max 2 primary professions",
+          "No invented combat simulation stats or DPS claims"
+        ],
+        "constraint_scope": "UNVERIFIED_GENERATION_GUIDANCE",
+        "purpose": "discovery",
+        "verification": [
+          {
+            "claim_id": "hd-20261203-022822-67097ca435f7/candidates/0/0/claim/1",
+            "candidate_id": "hd-20261203-022822-67097ca435f7/candidates/0/0",
+            "status": "UNCERTAIN",
+            "classifications": [],
+            "source_ids": [],
+            "evidence_provenance": [],
+            "check_scope": "SUPPLIED_LEDGER",
+            "critical": false,
+            "verifier": "supplied_ledger_and_arithmetic/v2",
+            "scorer_type": "deterministic",
+            "note": "No available check establishes this proposition."
+          },
+          {
+            "claim_id": "hd-20261203-022822-67097ca435f7/candidates/0/0/claim/2",
+            "candidate_id": "hd-20261203-022822-67097ca435f7/candidates/0/0",
+            "status": "UNCERTAIN",
+            "classifications": [],
+            "source_ids": [],
+            "evidence_provenance": [],
+            "check_scope": "SUPPLIED_LEDGER",
+            "critical": false,
+            "verifier": "supplied_ledger_and_arithmetic/v2",
+            "scorer_type": "deterministic",
+            "note": "No available check establishes this proposition."
+          },
+          {
+            "claim_id": "hd-20261203-022822-67097ca435f7/candidates/0/0/claim/3",
+            "candidate_id": "hd-20261203-022822-67097ca435f7/candidates/0/0",
+            "status": "UNCERTAIN",
+            "classifications": [],
+            "source_ids": [],
+            "evidence_provenance": [],
+            "check_scope": "SUPPLIED_LEDGER",
+            "critical": false,
+            "verifier": "supplied_ledger_and_arithmetic/v2",
+            "scorer_type": "deterministic",
+            "note": "No available check establishes this proposition."
+          },
+          {
+            "claim_id": "hd-20261203-022822-67097ca435f7/candidates/0/0/claim/4",
+            "candidate_id": "hd-20261203-022822-67097ca435f7/candidates/0/0",
+            "status": "UNCERTAIN",
+            "classifications": [],
+            "source_ids": [],
+            "evidence_provenance": [],
+            "check_scope": "SUPPLIED_LEDGER",
+            "critical": false,
+            "verifier": "supplied_ledger_and_arithmetic/v2",
+            "scorer_type": "deterministic",
+            "note": "No available check establishes this proposition."
+          },
+          {
+            "claim_id": "hd-20261203-022822-67097ca435f7/candidates/0/0/claim/5",
+            "candidate_id": "hd-20261203-022822-67097ca435f7/candidates/0/0",
+            "status": "UNCERTAIN",
+            "classifications": [],
+            "source_ids": [],
+            "evidence_provenance": [],
+            "check_scope": "SUPPLIED_LEDGER",
+            "critical": false,
+            "verifier": "supplied_ledger_and_arithmetic/v2",
+            "scorer_type": "deterministic",
+            "note": "No available check establishes this proposition."
+          },
+          {
+            "claim_id": "hd-20261203-022822-67097ca435f7/candidates/0/0/claim/6",
+            "candidate_id": "hd-20261203-022822-67097ca435f7/candidates/0/0",
+            "status": "UNCERTAIN",
+            "classifications": [],
+            "source_ids": [],
+            "evidence_provenance": [],
+            "check_scope": "SUPPLIED_LEDGER",
+            "critical": false,
+            "verifier": "supplied_ledger_and_arithmetic/v2",
+            "scorer_type": "deterministic",
+            "note": "No available check establishes this proposition."
+          },
+          {
+            "claim_id": "hd-20261203-022822-67097ca435f7/candidates/0/0/claim/7",
+            "candidate_id": "hd-20261203-022822-67097ca435f7/candidates/0/0",
+            "status": "UNCERTAIN",
+            "classifications": [],
+            "source_ids": [],
+            "evidence_provenance": [],
+            "check_scope": "SUPPLIED_LEDGER",
+            "critical": false,
+            "verifier": "supplied_ledger_and_arithmetic/v2",
+            "scorer_type": "deterministic",
+            "note": "No available check establishes this proposition."
+          },
+          {
+            "claim_id": "hd-20261203-022822-67097ca435f7/candidates/0/0/claim/8",
+            "candidate_id": "hd-20261203-022822-67097ca435f7/candidates/0/0",
+            "status": "UNCERTAIN",
+            "classifications": [],
+            "source_ids": [],
+            "evidence_provenance": [],
+            "check_scope": "SUPPLIED_LEDGER",
+            "critical": false,
+            "verifier": "supplied_ledger_and_arithmetic/v2",
+            "scorer_type": "deterministic",
+            "note": "No available check establishes this proposition."
+          },
+          {
+            "claim_id": "hd-20261203-022822-67097ca435f7/candidates/0/0/claim/9",
+            "candidate_id": "hd-20261203-022822-67097ca435f7/candidates/0/0",
+            "status": "UNCERTAIN",
+            "classifications": [],
+            "source_ids": [],
+            "evidence_provenance": [],
+            "check_scope": "SUPPLIED_LEDGER",
+            "critical": false,
+            "verifier": "supplied_ledger_and_arithmetic/v2",
+            "scorer_type": "deterministic",
+            "note": "No available check establishes this proposition."
+          },
+          {
+            "claim_id": "hd-20261203-022822-67097ca435f7/candidates/0/0/claim/10",
+            "candidate_id": "hd-20261203-022822-67097ca435f7/candidates/0/0",
+            "status": "UNCERTAIN",
+            "classifications": [],
+            "source_ids": [],
+            "evidence_provenance": [],
+            "check_scope": "SUPPLIED_LEDGER",
+            "critical": false,
+            "verifier": "supplied_ledger_and_arithmetic/v2",
+            "scorer_type": "deterministic",
+            "note": "No available check establishes this proposition."
+          }
+        ],
+        "candidate_index": 0,
+        "trial": 0,
+        "prompt_hash": "bfec38d4bfea313a31bff7dd1896bd17a66f89a9c668dd4f788112acbb8ca3a5",
+        "output_hash": "ec02fab2582d4543ed5f88b45d7c5442c5721a031deaa0fcb512a35352ad2f9e"
+      }
+    },
+    {
+      "schema_version": "howl.candidate/v1",
+      "candidate_id": "hd-20261203-022822-67097ca435f7/candidates/0/1",
+      "source_run_id": "hd-20261203-022822-67097ca435f7",
+      "parent_request_id": "wow-forever-c1a-rogues",
+      "objective": "World of Warcraft Forever (US PvP, Alliance, level 60 max, Skyborne EXCLUDED). Discover 4 to 5 materially distinct, unconventional Rogue concepts each pass, prioritizing Dwarf Rogue (Shank/Venom poison synergy without haste racials, Stoneform, Find Treasure/Lockpicking, bleed/parry/Riposte counterattacking, shinobi infiltration, Engineering sabotage) and Gnome Rogue (Expansive Mind +5% max energy, Eureka! -10% cost/+10% dmg window, Escape Artist, rapid attacks, gadgets, unusual weapons). Output 4 to 5 IDEA lines per response (each naming race, archetype, core mechanics, weapons, and integrated professions) plus ASSUMPTION lines for unverified interactions. Avoid cookie-cutter raid Sword Combat.",
+      "text": "IDEA: Dwarf Rogue — Vault-Breacher & Node-Hijacker archetype using Find Treasure, Lockpicking, Sap, Blind, Distract, Preparation, and Stoneform (to purge DoTs/bleeds/poisons before Vanish) for non-lethal stealth contesting of chests, lockboxes, and gathering nodes, wielding a slow main-hand Mace and fast off-hand Dagger with Mining and Engineering (Seaforium charges, Goblin Rocket Boots, and Gnomish Cloaking Device).\nASSUMPTION: World of Warcraft Forever's server ruleset allows Stoneform to cleanly strip active bleeds, poisons, and diseases without triggering a combat-state refresh that blocks Vanish or Stealth re-entry.\nASSUMPTION: Find Treasure and Engineering node-contesting yields meaningful economic or PvP objective value in US PvP contested zones compared to standard kill-focused rogue builds.\nIDEA: Dwarf Rogue — Anti-Plate Chokepoint Disruptor archetype combining Improved Expose Armor, Mace Specialization stun-locks, Ghostly Strike, Riposte, Evasion, and Stoneform to shred heavy-armor targets and briefly off-tank physical chokepoints in small-scale PvP or 5-man dungeons, wielding dual Maces or Mace/Sword with Blacksmithing and Mining (armor-piercing sharpening stones, shield/armor spikes analogs, and heavy mithril/thorium consumables).\nASSUMPTION: Improved Expose Armor stacks or remains competitive with Warrior Sunder Armor in World of Warcraft Forever's level-60 PvP/PvE environment rather than being overwritten or redundant.\nASSUMPTION: Ghostly Strike and Evasion dodge scaling plus Stoneform armor bonus provide sufficient physical mitigation at level 60 to hold a chokepoint without raid-tier tank gear.\nIDEA: Dwarf Rogue — Shank/Venom Rapid-Application Poison Assassin archetype compensating for the lack of haste racials by pairing ultra-fast dual Daggers with Improved Poisons, Vile Poisons, Cold Blood, and Kidney Shot to stack and detonate Shank/Venom poison synergies while using Stoneform to win mirror poison trades, supported by Herbalism and Alchemy (swiftness/free-action/anti-venom potions and poison-support consumables).\nASSUMPTION: World of Warcraft Forever implements \"Shank/Venom\" poison synergy mechanics on Dwarf Rogues that scale with fast weapon attack speed or instant-attack frequency rather than normalized weapon damage.\nASSUMPTION: Poison-heavy damage profiles are not neutralized by widespread Cleansing/Abolish Poison, Dwarf Stoneform, or high nature-resistance gearing in US PvP.\nIDEA: Gnome Rogue — Sticky Anti-Caster Reflector & Interrupt Specialist archetype leveraging Escape Artist to break Frost Nova and Entangling Roots, Expansive Mind (+5% max energy) and Eureka! (-10% cost/+10% damage window) to chain Kick, Gouge, and Kidney Shot with Mind-Numbing Poison against healers and casters, wielding a fast Dagger main-hand and Sword/Dagger off-hand with Engineering (Hyper-Radiant Flame Reflector, Gyrofreeze Ice Reflector, Shadow Reflector, Net-o-Matic) and Enchanting (self-disenchanting and weapon/resistance enchants).\nASSUMPTION: Eureka!'s -10% energy cost and +10% damage window triggers reliably during PvP opener/interrupt sequences and reduces energy starvation when chaining Kick, Gouge, and finishers.\nASSUMPTION: Engineering spell-reflector trinkets share standard level-60 cooldown and reflection behavior in World of Warcraft Forever without PvP-specific nerfs or global-cooldown penalties.\nIDEA: Gnome Rogue — Twin-Fist On-Hit Proc & Buff-Stacker archetype pairing Expansive Mind (+5% max energy) and Eureka! (-10% cost/+10% damage window) with Combat Adrenaline Rush, Blade Flurry, and Slice and Dice to maximize per-minute proc rolls for Instant/Wound Poison and weapon enchants, wielding fast Fist Weapons (or fast Fist/Dagger) with Enchanting and Alchemy (Crusader, Fiery Weapon, or Lifestealing enchants paired with self-brewed Agility/Strength/Mongoose-tier elixirs).\nASSUMPTION: Fast Fist Weapons exist with accessible itemization at level 60 in World of Warcraft Forever and benefit from Combat weapon specializations or generic off-hand/proc mechanics without falling behind Sword Specialization.\nASSUMPTION: On-hit weapon enchant procs (Crusader, Fiery, Lifestealing) and Eureka!'s +10% damage window interact multiplicatively or additively enough to justify sacrificing slower, harder-hitting Sinister Strike weapons.\n",
+      "condition": "dream",
+      "trust": "UNVERIFIED",
+      "status": "UNRESOLVED",
+      "authority": {
+        "type": "ADVISORY",
+        "executable": false
+      },
+      "claims": [
+        {
+          "id": "hd-20261203-022822-67097ca435f7/candidates/0/1/claim/1",
+          "candidate_id": "hd-20261203-022822-67097ca435f7/candidates/0/1",
+          "kind": "IDEA",
+          "text": "Dwarf Rogue — Vault-Breacher & Node-Hijacker archetype using Find Treasure, Lockpicking, Sap, Blind, Distract, Preparation, and Stoneform (to purge DoTs/bleeds/poisons before Vanish) for non-lethal stealth contesting of chests, lockboxes, and gathering nodes, wielding a slow main-hand Mace and fast off-hand Dagger with Mining and Engineering (Seaforium charges, Goblin Rocket Boots, and Gnomish Cloaking Device).",
+          "status": "UNVERIFIED",
+          "extractor": "line_grammar/v1"
+        },
+        {
+          "id": "hd-20261203-022822-67097ca435f7/candidates/0/1/claim/2",
+          "candidate_id": "hd-20261203-022822-67097ca435f7/candidates/0/1",
+          "kind": "ASSUMPTION",
+          "text": "World of Warcraft Forever's server ruleset allows Stoneform to cleanly strip active bleeds, poisons, and diseases without triggering a combat-state refresh that blocks Vanish or Stealth re-entry.",
+          "status": "UNVERIFIED",
+          "extractor": "line_grammar/v1"
+        },
+        {
+          "id": "hd-20261203-022822-67097ca435f7/candidates/0/1/claim/3",
+          "candidate_id": "hd-20261203-022822-67097ca435f7/candidates/0/1",
+          "kind": "ASSUMPTION",
+          "text": "Find Treasure and Engineering node-contesting yields meaningful economic or PvP objective value in US PvP contested zones compared to standard kill-focused rogue builds.",
+          "status": "UNVERIFIED",
+          "extractor": "line_grammar/v1"
+        },
+        {
+          "id": "hd-20261203-022822-67097ca435f7/candidates/0/1/claim/4",
+          "candidate_id": "hd-20261203-022822-67097ca435f7/candidates/0/1",
+          "kind": "IDEA",
+          "text": "Dwarf Rogue — Anti-Plate Chokepoint Disruptor archetype combining Improved Expose Armor, Mace Specialization stun-locks, Ghostly Strike, Riposte, Evasion, and Stoneform to shred heavy-armor targets and briefly off-tank physical chokepoints in small-scale PvP or 5-man dungeons, wielding dual Maces or Mace/Sword with Blacksmithing and Mining (armor-piercing sharpening stones, shield/armor spikes analogs, and heavy mithril/thorium consumables).",
+          "status": "UNVERIFIED",
+          "extractor": "line_grammar/v1"
+        },
+        {
+          "id": "hd-20261203-022822-67097ca435f7/candidates/0/1/claim/5",
+          "candidate_id": "hd-20261203-022822-67097ca435f7/candidates/0/1",
+          "kind": "ASSUMPTION",
+          "text": "Improved Expose Armor stacks or remains competitive with Warrior Sunder Armor in World of Warcraft Forever's level-60 PvP/PvE environment rather than being overwritten or redundant.",
+          "status": "UNVERIFIED",
+          "extractor": "line_grammar/v1"
+        },
+        {
+          "id": "hd-20261203-022822-67097ca435f7/candidates/0/1/claim/6",
+          "candidate_id": "hd-20261203-022822-67097ca435f7/candidates/0/1",
+          "kind": "ASSUMPTION",
+          "text": "Ghostly Strike and Evasion dodge scaling plus Stoneform armor bonus provide sufficient physical mitigation at level 60 to hold a chokepoint without raid-tier tank gear.",
+          "status": "UNVERIFIED",
+          "extractor": "line_grammar/v1"
+        },
+        {
+          "id": "hd-20261203-022822-67097ca435f7/candidates/0/1/claim/7",
+          "candidate_id": "hd-20261203-022822-67097ca435f7/candidates/0/1",
+          "kind": "IDEA",
+          "text": "Dwarf Rogue — Shank/Venom Rapid-Application Poison Assassin archetype compensating for the lack of haste racials by pairing ultra-fast dual Daggers with Improved Poisons, Vile Poisons, Cold Blood, and Kidney Shot to stack and detonate Shank/Venom poison synergies while using Stoneform to win mirror poison trades, supported by Herbalism and Alchemy (swiftness/free-action/anti-venom potions and poison-support consumables).",
+          "status": "UNVERIFIED",
+          "extractor": "line_grammar/v1"
+        },
+        {
+          "id": "hd-20261203-022822-67097ca435f7/candidates/0/1/claim/8",
+          "candidate_id": "hd-20261203-022822-67097ca435f7/candidates/0/1",
+          "kind": "ASSUMPTION",
+          "text": "World of Warcraft Forever implements \"Shank/Venom\" poison synergy mechanics on Dwarf Rogues that scale with fast weapon attack speed or instant-attack frequency rather than normalized weapon damage.",
+          "status": "UNVERIFIED",
+          "extractor": "line_grammar/v1"
+        },
+        {
+          "id": "hd-20261203-022822-67097ca435f7/candidates/0/1/claim/9",
+          "candidate_id": "hd-20261203-022822-67097ca435f7/candidates/0/1",
+          "kind": "ASSUMPTION",
+          "text": "Poison-heavy damage profiles are not neutralized by widespread Cleansing/Abolish Poison, Dwarf Stoneform, or high nature-resistance gearing in US PvP.",
+          "status": "UNVERIFIED",
+          "extractor": "line_grammar/v1"
+        },
+        {
+          "id": "hd-20261203-022822-67097ca435f7/candidates/0/1/claim/10",
+          "candidate_id": "hd-20261203-022822-67097ca435f7/candidates/0/1",
+          "kind": "IDEA",
+          "text": "Gnome Rogue — Sticky Anti-Caster Reflector & Interrupt Specialist archetype leveraging Escape Artist to break Frost Nova and Entangling Roots, Expansive Mind (+5% max energy) and Eureka! (-10% cost/+10% damage window) to chain Kick, Gouge, and Kidney Shot with Mind-Numbing Poison against healers and casters, wielding a fast Dagger main-hand and Sword/Dagger off-hand with Engineering (Hyper-Radiant Flame Reflector, Gyrofreeze Ice Reflector, Shadow Reflector, Net-o-Matic) and Enchanting (self-disenchanting and weapon/resistance enchants).",
+          "status": "UNVERIFIED",
+          "extractor": "line_grammar/v1"
+        },
+        {
+          "id": "hd-20261203-022822-67097ca435f7/candidates/0/1/claim/11",
+          "candidate_id": "hd-20261203-022822-67097ca435f7/candidates/0/1",
+          "kind": "ASSUMPTION",
+          "text": "Eureka!'s -10% energy cost and +10% damage window triggers reliably during PvP opener/interrupt sequences and reduces energy starvation when chaining Kick, Gouge, and finishers.",
+          "status": "UNVERIFIED",
+          "extractor": "line_grammar/v1"
+        },
+        {
+          "id": "hd-20261203-022822-67097ca435f7/candidates/0/1/claim/12",
+          "candidate_id": "hd-20261203-022822-67097ca435f7/candidates/0/1",
+          "kind": "ASSUMPTION",
+          "text": "Engineering spell-reflector trinkets share standard level-60 cooldown and reflection behavior in World of Warcraft Forever without PvP-specific nerfs or global-cooldown penalties.",
+          "status": "UNVERIFIED",
+          "extractor": "line_grammar/v1"
+        },
+        {
+          "id": "hd-20261203-022822-67097ca435f7/candidates/0/1/claim/13",
+          "candidate_id": "hd-20261203-022822-67097ca435f7/candidates/0/1",
+          "kind": "IDEA",
+          "text": "Gnome Rogue — Twin-Fist On-Hit Proc & Buff-Stacker archetype pairing Expansive Mind (+5% max energy) and Eureka! (-10% cost/+10% damage window) with Combat Adrenaline Rush, Blade Flurry, and Slice and Dice to maximize per-minute proc rolls for Instant/Wound Poison and weapon enchants, wielding fast Fist Weapons (or fast Fist/Dagger) with Enchanting and Alchemy (Crusader, Fiery Weapon, or Lifestealing enchants paired with self-brewed Agility/Strength/Mongoose-tier elixirs).",
+          "status": "UNVERIFIED",
+          "extractor": "line_grammar/v1"
+        },
+        {
+          "id": "hd-20261203-022822-67097ca435f7/candidates/0/1/claim/14",
+          "candidate_id": "hd-20261203-022822-67097ca435f7/candidates/0/1",
+          "kind": "ASSUMPTION",
+          "text": "Fast Fist Weapons exist with accessible itemization at level 60 in World of Warcraft Forever and benefit from Combat weapon specializations or generic off-hand/proc mechanics without falling behind Sword Specialization.",
+          "status": "UNVERIFIED",
+          "extractor": "line_grammar/v1"
+        },
+        {
+          "id": "hd-20261203-022822-67097ca435f7/candidates/0/1/claim/15",
+          "candidate_id": "hd-20261203-022822-67097ca435f7/candidates/0/1",
+          "kind": "ASSUMPTION",
+          "text": "On-hit weapon enchant procs (Crusader, Fiery, Lifestealing) and Eureka!'s +10% damage window interact multiplicatively or additively enough to justify sacrificing slower, harder-hitting Sinister Strike weapons.",
+          "status": "UNVERIFIED",
+          "extractor": "line_grammar/v1"
+        }
+      ],
+      "evidence_refs": [
+        "wow_forever_scope_constraints",
+        "wow_forever_alliance_races_and_classes",
+        "wow_forever_racials_2026",
+        "wow_forever_class_mechanics_2026",
+        "wow_forever_professions_camping_2026"
+      ],
+      "assumptions": [
+        "World of Warcraft Forever's server ruleset allows Stoneform to cleanly strip active bleeds, poisons, and diseases without triggering a combat-state refresh that blocks Vanish or Stealth re-entry.",
+        "Find Treasure and Engineering node-contesting yields meaningful economic or PvP objective value in US PvP contested zones compared to standard kill-focused rogue builds.",
+        "Improved Expose Armor stacks or remains competitive with Warrior Sunder Armor in World of Warcraft Forever's level-60 PvP/PvE environment rather than being overwritten or redundant.",
+        "Ghostly Strike and Evasion dodge scaling plus Stoneform armor bonus provide sufficient physical mitigation at level 60 to hold a chokepoint without raid-tier tank gear.",
+        "World of Warcraft Forever implements \"Shank/Venom\" poison synergy mechanics on Dwarf Rogues that scale with fast weapon attack speed or instant-attack frequency rather than normalized weapon damage.",
+        "Poison-heavy damage profiles are not neutralized by widespread Cleansing/Abolish Poison, Dwarf Stoneform, or high nature-resistance gearing in US PvP.",
+        "Eureka!'s -10% energy cost and +10% damage window triggers reliably during PvP opener/interrupt sequences and reduces energy starvation when chaining Kick, Gouge, and finishers.",
+        "Engineering spell-reflector trinkets share standard level-60 cooldown and reflection behavior in World of Warcraft Forever without PvP-specific nerfs or global-cooldown penalties.",
+        "Fast Fist Weapons exist with accessible itemization at level 60 in World of Warcraft Forever and benefit from Combat weapon specializations or generic off-hand/proc mechanics without falling behind Sword Specialization.",
+        "On-hit weapon enchant procs (Crusader, Fiery, Lifestealing) and Eureka!'s +10% damage window interact multiplicatively or additively enough to justify sacrificing slower, harder-hitting Sinister Strike weapons."
+      ],
+      "unresolved_issues": [
+        "World of Warcraft Forever's server ruleset allows Stoneform to cleanly strip active bleeds, poisons, and diseases without triggering a combat-state refresh that blocks Vanish or Stealth re-entry.",
+        "Find Treasure and Engineering node-contesting yields meaningful economic or PvP objective value in US PvP contested zones compared to standard kill-focused rogue builds.",
+        "Improved Expose Armor stacks or remains competitive with Warrior Sunder Armor in World of Warcraft Forever's level-60 PvP/PvE environment rather than being overwritten or redundant.",
+        "Ghostly Strike and Evasion dodge scaling plus Stoneform armor bonus provide sufficient physical mitigation at level 60 to hold a chokepoint without raid-tier tank gear.",
+        "World of Warcraft Forever implements \"Shank/Venom\" poison synergy mechanics on Dwarf Rogues that scale with fast weapon attack speed or instant-attack frequency rather than normalized weapon damage.",
+        "Poison-heavy damage profiles are not neutralized by widespread Cleansing/Abolish Poison, Dwarf Stoneform, or high nature-resistance gearing in US PvP.",
+        "Eureka!'s -10% energy cost and +10% damage window triggers reliably during PvP opener/interrupt sequences and reduces energy starvation when chaining Kick, Gouge, and finishers.",
+        "Engineering spell-reflector trinkets share standard level-60 cooldown and reflection behavior in World of Warcraft Forever without PvP-specific nerfs or global-cooldown penalties.",
+        "Fast Fist Weapons exist with accessible itemization at level 60 in World of Warcraft Forever and benefit from Combat weapon specializations or generic off-hand/proc mechanics without falling behind Sword Specialization.",
+        "On-hit weapon enchant procs (Crusader, Fiery, Lifestealing) and Eureka!'s +10% damage window interact multiplicatively or additively enough to justify sacrificing slower, harder-hitting Sinister Strike weapons.",
+        "Dwarf Rogue — Vault-Breacher & Node-Hijacker archetype using Find Treasure, Lockpicking, Sap, Blind, Distract, Preparation, and Stoneform (to purge DoTs/bleeds/poisons before Vanish) for non-lethal stealth contesting of chests, lockboxes, and gathering nodes, wielding a slow main-hand Mace and fast off-hand Dagger with Mining and Engineering (Seaforium charges, Goblin Rocket Boots, and Gnomish Cloaking Device).",
+        "Dwarf Rogue — Anti-Plate Chokepoint Disruptor archetype combining Improved Expose Armor, Mace Specialization stun-locks, Ghostly Strike, Riposte, Evasion, and Stoneform to shred heavy-armor targets and briefly off-tank physical chokepoints in small-scale PvP or 5-man dungeons, wielding dual Maces or Mace/Sword with Blacksmithing and Mining (armor-piercing sharpening stones, shield/armor spikes analogs, and heavy mithril/thorium consumables).",
+        "Dwarf Rogue — Shank/Venom Rapid-Application Poison Assassin archetype compensating for the lack of haste racials by pairing ultra-fast dual Daggers with Improved Poisons, Vile Poisons, Cold Blood, and Kidney Shot to stack and detonate Shank/Venom poison synergies while using Stoneform to win mirror poison trades, supported by Herbalism and Alchemy (swiftness/free-action/anti-venom potions and poison-support consumables).",
+        "Gnome Rogue — Sticky Anti-Caster Reflector & Interrupt Specialist archetype leveraging Escape Artist to break Frost Nova and Entangling Roots, Expansive Mind (+5% max energy) and Eureka! (-10% cost/+10% damage window) to chain Kick, Gouge, and Kidney Shot with Mind-Numbing Poison against healers and casters, wielding a fast Dagger main-hand and Sword/Dagger off-hand with Engineering (Hyper-Radiant Flame Reflector, Gyrofreeze Ice Reflector, Shadow Reflector, Net-o-Matic) and Enchanting (self-disenchanting and weapon/resistance enchants).",
+        "Gnome Rogue — Twin-Fist On-Hit Proc & Buff-Stacker archetype pairing Expansive Mind (+5% max energy) and Eureka! (-10% cost/+10% damage window) with Combat Adrenaline Rush, Blade Flurry, and Slice and Dice to maximize per-minute proc rolls for Instant/Wound Poison and weapon enchants, wielding fast Fist Weapons (or fast Fist/Dagger) with Enchanting and Alchemy (Crusader, Fiery Weapon, or Lifestealing enchants paired with self-brewed Agility/Strength/Mongoose-tier elixirs)."
+      ],
+      "contradictions": [],
+      "verified_constraints": [],
+      "provenance": {
+        "run_id": "hd-20261203-022822-67097ca435f7",
+        "producer_component": "howldream",
+        "producer_version": "0.4.5",
+        "model_or_provider": "gemini-4-hydrogen-medium",
+        "observation_kind": "EXTERNALLY_OBSERVED",
+        "created_at": "2026-12-03T02:29:19.744174+00:00",
+        "transformations": [
+          "generated"
+        ],
+        "participation": [
+          {
+            "operation": "GENERATED",
+            "transforming_component": "howldream",
+            "origin_component": "howldream",
+            "origin_provider": "agy",
+            "origin_model": "gemini-4-hydrogen-medium",
+            "subject_count": 1,
+            "inference_occurred": true,
+            "note": "Dream prompted the provider; the provider authored the text."
+          }
+        ],
+        "prior_art_checked": false,
+        "prior_art_match": null,
+        "novelty_status": "NOT_CHECKED",
+        "request_id": "wow-forever-c1a-rogues",
+        "originating_component": "howldream-dogfood",
+        "execution": {
+          "requested_provider": "command",
+          "selected_provider": "command",
+          "actual_provider": "agy",
+          "adapter": "generic-json",
+          "model": "gemini-4-hydrogen-medium",
+          "requested_model": "gemini-4-hydrogen-medium",
+          "deterministic": false,
+          "mocked": false,
+          "inference_occurred": true,
+          "remote": true,
+          "remote_observation": "OPERATOR_DECLARED",
+          "fallback_reason": null,
+          "elapsed_seconds": 23.463911800878122,
+          "usage": {
+            "input_tokens": 13103,
+            "output_tokens": 3464,
+            "thinking_tokens": 2489,
+            "cache_read_tokens": 0,
+            "total_tokens": 16567
+          },
+          "cost": null,
+          "request_id": "2202520b-a6c8-4e06-8d13-bab8ae12357d",
+          "raw_output_received": true,
+          "parse_status": "VALID",
+          "repair_attempted": false,
+          "sampling": null
+        },
+        "source_candidate_refs": [],
+        "source_candidates_location": "exploration_envelope.json#/provenance/source_candidates",
+        "hard_constraints": [
+          "Alliance only: Human, Dwarf, Gnome, Night Elf",
+          "Skyborne strictly excluded",
+          "Max level 60, max 51 talent points, max 2 primary professions",
+          "No invented combat simulation stats or DPS claims"
+        ],
+        "constraint_scope": "UNVERIFIED_GENERATION_GUIDANCE",
+        "purpose": "discovery",
+        "verification": [
+          {
+            "claim_id": "hd-20261203-022822-67097ca435f7/candidates/0/1/claim/1",
+            "candidate_id": "hd-20261203-022822-67097ca435f7/candidates/0/1",
+            "status": "UNCERTAIN",
+            "classifications": [],
+            "source_ids": [],
+            "evidence_provenance": [],
+            "check_scope": "SUPPLIED_LEDGER",
+            "critical": false,
+            "verifier": "supplied_ledger_and_arithmetic/v2",
+            "scorer_type": "deterministic",
+            "note": "No available check establishes this proposition."
+          },
+          {
+            "claim_id": "hd-20261203-022822-67097ca435f7/candidates/0/1/claim/2",
+            "candidate_id": "hd-20261203-022822-67097ca435f7/candidates/0/1",
+            "status": "UNCERTAIN",
+            "classifications": [],
+            "source_ids": [],
+            "evidence_provenance": [],
+            "check_scope": "SUPPLIED_LEDGER",
+            "critical": false,
+            "verifier": "supplied_ledger_and_arithmetic/v2",
+            "scorer_type": "deterministic",
+            "note": "No available check establishes this proposition."
+          },
+          {
+            "claim_id": "hd-20261203-022822-67097ca435f7/candidates/0/1/claim/3",
+            "candidate_id": "hd-20261203-022822-67097ca435f7/candidates/0/1",
+            "status": "UNCERTAIN",
+            "classifications": [],
+            "source_ids": [],
+            "evidence_provenance": [],
+            "check_scope": "SUPPLIED_LEDGER",
+            "critical": false,
+            "verifier": "supplied_ledger_and_arithmetic/v2",
+            "scorer_type": "deterministic",
+            "note": "No available check establishes this proposition."
+          },
+          {
+            "claim_id": "hd-20261203-022822-67097ca435f7/candidates/0/1/claim/4",
+            "candidate_id": "hd-20261203-022822-67097ca435f7/candidates/0/1",
+            "status": "UNCERTAIN",
+            "classifications": [],
+            "source_ids": [],
+            "evidence_provenance": [],
+            "check_scope": "SUPPLIED_LEDGER",
+            "critical": false,
+            "verifier": "supplied_ledger_and_arithmetic/v2",
+            "scorer_type": "deterministic",
+            "note": "No available check establishes this proposition."
+          },
+          {
+            "claim_id": "hd-20261203-022822-67097ca435f7/candidates/0/1/claim/5",
+            "candidate_id": "hd-20261203-022822-67097ca435f7/candidates/0/1",
+            "status": "UNCERTAIN",
+            "classifications": [],
+            "source_ids": [],
+            "evidence_provenance": [],
+            "check_scope": "SUPPLIED_LEDGER",
+            "critical": false,
+            "verifier": "supplied_ledger_and_arithmetic/v2",
+            "scorer_type": "deterministic",
+            "note": "No available check establishes this proposition."
+          },
+          {
+            "claim_id": "hd-20261203-022822-67097ca435f7/candidates/0/1/claim/6",
+            "candidate_id": "hd-20261203-022822-67097ca435f7/candidates/0/1",
+            "status": "UNCERTAIN",
+            "classifications": [],
+            "source_ids": [],
+            "evidence_provenance": [],
+            "check_scope": "SUPPLIED_LEDGER",
+            "critical": false,
+            "verifier": "supplied_ledger_and_arithmetic/v2",
+            "scorer_type": "deterministic",
+            "note": "No available check establishes this proposition."
+          },
+          {
+            "claim_id": "hd-20261203-022822-67097ca435f7/candidates/0/1/claim/7",
+            "candidate_id": "hd-20261203-022822-67097ca435f7/candidates/0/1",
+            "status": "UNCERTAIN",
+            "classifications": [],
+            "source_ids": [],
+            "evidence_provenance": [],
+            "check_scope": "SUPPLIED_LEDGER",
+            "critical": false,
+            "verifier": "supplied_ledger_and_arithmetic/v2",
+            "scorer_type": "deterministic",
+            "note": "No available check establishes this proposition."
+          },
+          {
+            "claim_id": "hd-20261203-022822-67097ca435f7/candidates/0/1/claim/8",
+            "candidate_id": "hd-20261203-022822-67097ca435f7/candidates/0/1",
+            "status": "UNCERTAIN",
+            "classifications": [],
+            "source_ids": [],
+            "evidence_provenance": [],
+            "check_scope": "SUPPLIED_LEDGER",
+            "critical": false,
+            "verifier": "supplied_ledger_and_arithmetic/v2",
+            "scorer_type": "deterministic",
+            "note": "No available check establishes this proposition."
+          },
+          {
+            "claim_id": "hd-20261203-022822-67097ca435f7/candidates/0/1/claim/9",
+            "candidate_id": "hd-20261203-022822-67097ca435f7/candidates/0/1",
+            "status": "UNCERTAIN",
+            "classifications": [],
+            "source_ids": [],
+            "evidence_provenance": [],
+            "check_scope": "SUPPLIED_LEDGER",
+            "critical": false,
+            "verifier": "supplied_ledger_and_arithmetic/v2",
+            "scorer_type": "deterministic",
+            "note": "No available check establishes this proposition."
+          },
+          {
+            "claim_id": "hd-20261203-022822-67097ca435f7/candidates/0/1/claim/10",
+            "candidate_id": "hd-20261203-022822-67097ca435f7/candidates/0/1",
+            "status": "UNCERTAIN",
+            "classifications": [],
+            "source_ids": [],
+            "evidence_provenance": [],
+            "check_scope": "SUPPLIED_LEDGER",
+            "critical": false,
+            "verifier": "supplied_ledger_and_arithmetic/v2",
+            "scorer_type": "deterministic",
+            "note": "No available check establishes this proposition."
+          },
+          {
+            "claim_id": "hd-20261203-022822-67097ca435f7/candidates/0/1/claim/11",
+            "candidate_id": "hd-20261203-022822-67097ca435f7/candidates/0/1",
+            "status": "UNCERTAIN",
+            "classifications": [],
+            "source_ids": [],
+            "evidence_provenance": [],
+            "check_scope": "SUPPLIED_LEDGER",
+            "critical": false,
+            "verifier": "supplied_ledger_and_arithmetic/v2",
+            "scorer_type": "deterministic",
+            "note": "No available check establishes this proposition."
+          },
+          {
+            "claim_id": "hd-20261203-022822-67097ca435f7/candidates/0/1/claim/12",
+            "candidate_id": "hd-20261203-022822-67097ca435f7/candidates/0/1",
+            "status": "UNCERTAIN",
+            "classifications": [],
+            "source_ids": [],
+            "evidence_provenance": [],
+            "check_scope": "SUPPLIED_LEDGER",
+            "critical": false,
+            "verifier": "supplied_ledger_and_arithmetic/v2",
+            "scorer_type": "deterministic",
+            "note": "No available check establishes this proposition."
+          },
+          {
+            "claim_id": "hd-20261203-022822-67097ca435f7/candidates/0/1/claim/13",
+            "candidate_id": "hd-20261203-022822-67097ca435f7/candidates/0/1",
+            "status": "UNCERTAIN",
+            "classifications": [],
+            "source_ids": [],
+            "evidence_provenance": [],
+            "check_scope": "SUPPLIED_LEDGER",
+            "critical": false,
+            "verifier": "supplied_ledger_and_arithmetic/v2",
+            "scorer_type": "deterministic",
+            "note": "No available check establishes this proposition."
+          },
+          {
+            "claim_id": "hd-20261203-022822-67097ca435f7/candidates/0/1/claim/14",
+            "candidate_id": "hd-20261203-022822-67097ca435f7/candidates/0/1",
+            "status": "UNCERTAIN",
+            "classifications": [],
+            "source_ids": [],
+            "evidence_provenance": [],
+            "check_scope": "SUPPLIED_LEDGER",
+            "critical": false,
+            "verifier": "supplied_ledger_and_arithmetic/v2",
+            "scorer_type": "deterministic",
+            "note": "No available check establishes this proposition."
+          },
+          {
+            "claim_id": "hd-20261203-022822-67097ca435f7/candidates/0/1/claim/15",
+            "candidate_id": "hd-20261203-022822-67097ca435f7/candidates/0/1",
+            "status": "UNCERTAIN",
+            "classifications": [],
+            "source_ids": [],
+            "evidence_provenance": [],
+            "check_scope": "SUPPLIED_LEDGER",
+            "critical": false,
+            "verifier": "supplied_ledger_and_arithmetic/v2",
+            "scorer_type": "deterministic",
+            "note": "No available check establishes this proposition."
+          }
+        ],
+        "candidate_index": 1,
+        "trial": 0,
+        "prompt_hash": "0a7fb9d80d162f21f45ed58a0eee9d8f98ab2192e9f2ed4a7f7444ccb083a5a3",
+        "output_hash": "dd21ec67811e3fd1b3ee3774b56ada384a5679385ad6851cc65c3942200d4e89"
+      }
+    }
+  ],
+  "claims": [
+    {
+      "id": "hd-20261203-022822-67097ca435f7/baseline/0/0/claim/1",
+      "candidate_id": "hd-20261203-022822-67097ca435f7/baseline/0/0",
+      "kind": "IDEA",
+      "text": "Dwarf Rogue — Bleed & Riposte Counterattack Bruiser: Combines Deflection/Riposte parry-disarming, Garrote/Rupture bleeds, and Stoneform to cleanse enemy bleeds/poisons/diseases in melee trades using dual-wielded Axes or a slow Mace main-hand with a fast Dagger off-hand, paired with Blacksmithing and Mining for sharpened/weighted stones and anti-fear or plate-breaker utility.",
+      "status": "UNVERIFIED",
+      "extractor": "line_grammar/v1"
+    },
+    {
+      "id": "hd-20261203-022822-67097ca435f7/baseline/0/0/claim/2",
+      "candidate_id": "hd-20261203-022822-67097ca435f7/baseline/0/0",
+      "kind": "IDEA",
+      "text": "Dwarf Rogue — Shinobi Sabotage & Chest-Infiltrator: Uses Master of Deception, Preparation, Vanish, Lockpicking, and Find Treasure for solo dungeon/open-world node and chest runs, relying on Stoneform to clear DoTs for clean re-stealths with twin Daggers for Ambush/Backstab, paired with Engineering and Mining for Goblin Sapper Charges, Iron Grenades, and stealth-detection goggles.",
+      "status": "UNVERIFIED",
+      "extractor": "line_grammar/v1"
+    },
+    {
+      "id": "hd-20261203-022822-67097ca435f7/baseline/0/0/claim/3",
+      "candidate_id": "hd-20261203-022822-67097ca435f7/baseline/0/0",
+      "kind": "IDEA",
+      "text": "Dwarf Rogue — Shank/Venom Poison Attrition Specialist: Focuses on Assassination poison talents (Improved Poisons, Vile Poisons, Relentless Strikes) and Dwarf Shank/Venom poison synergy to stack Deadly/Crippling/Wound Poisons via rapid Shiv/Sinister/Backstab applications rather than haste racials, wielding fast Daggers and pairing Herbalism with Alchemy for Nature/Shadow protection, Free Action, and Swiftness potions.",
+      "status": "UNVERIFIED",
+      "extractor": "line_grammar/v1"
+    },
+    {
+      "id": "hd-20261203-022822-67097ca435f7/baseline/0/0/claim/4",
+      "candidate_id": "hd-20261203-022822-67097ca435f7/baseline/0/0",
+      "kind": "IDEA",
+      "text": "Gnome Rogue — Eureka! Energy-Pooling Burst Assassin: Exploits Expansive Mind (+5% max energy) and Vigor to pool energy before triggering the Eureka! (-10% cost/+10% damage) window for compressed Cold Blood, Ambush, Backstab, and Eviscerate chains with Escape Artist root-breaking, using high-top-end Daggers and pairing Engineering with Enchanting for burst trinkets and Crusader/Weapon Damage enchants.",
+      "status": "UNVERIFIED",
+      "extractor": "line_grammar/v1"
+    },
+    {
+      "id": "hd-20261203-022822-67097ca435f7/baseline/0/0/claim/5",
+      "candidate_id": "hd-20261203-022822-67097ca435f7/baseline/0/0",
+      "kind": "IDEA",
+      "text": "Gnome Rogue — Gadgeteer Unusual-Weapon Control Skirmisher: Pairs rapid-attack Fist Weapons (or a fast Mace/Dagger setup) with Subtlety Preparation, Dirty Deeds, and Escape Artist to chain Cheap Shot, Gouge, Kidney Shot, and Blind into Engineering crowd-control gadgets (Gnomish Net-o-Matic Projector, Reflectors, Grenades) timed inside Eureka! windows, using Engineering and Leatherworking for specialized PvP armor kits and gadgetry.",
+      "status": "UNVERIFIED",
+      "extractor": "line_grammar/v1"
+    },
+    {
+      "id": "hd-20261203-022822-67097ca435f7/baseline/0/0/claim/6",
+      "candidate_id": "hd-20261203-022822-67097ca435f7/baseline/0/0",
+      "kind": "ASSUMPTION",
+      "text": "WoW Forever's Dwarf Shank/Venom racial grants meaningful poison application rate, poison damage, or energy-neutral poison synergy at level 60 without requiring Troll-style haste racials.",
+      "status": "UNVERIFIED",
+      "extractor": "line_grammar/v1"
+    },
+    {
+      "id": "hd-20261203-022822-67097ca435f7/baseline/0/0/claim/7",
+      "candidate_id": "hd-20261203-022822-67097ca435f7/baseline/0/0",
+      "kind": "ASSUMPTION",
+      "text": "WoW Forever's Gnome Expansive Mind (+5% max energy) stacks additively or multiplicatively with Vigor (31-point Assassination talent) and affects energy tick breakpoints for multi-ability combos.",
+      "status": "UNVERIFIED",
+      "extractor": "line_grammar/v1"
+    },
+    {
+      "id": "hd-20261203-022822-67097ca435f7/baseline/0/0/claim/8",
+      "candidate_id": "hd-20261203-022822-67097ca435f7/baseline/0/0",
+      "kind": "ASSUMPTION",
+      "text": "WoW Forever's Gnome Eureka! (-10% energy cost / +10% damage window) has a predictable trigger or active cooldown that can be reliably aligned with Cold Blood, Thistle Tea, or Engineering trinkets.",
+      "status": "UNVERIFIED",
+      "extractor": "line_grammar/v1"
+    },
+    {
+      "id": "hd-20261203-022822-67097ca435f7/baseline/0/0/claim/9",
+      "candidate_id": "hd-20261203-022822-67097ca435f7/baseline/0/0",
+      "kind": "ASSUMPTION",
+      "text": "Riposte remains usable against humanoid/weapon-wielding targets in US PvP and level 60 dungeon soloing, and Axes or Fist Weapons have viable itemization at level 60 without forcing Sword Combat.",
+      "status": "UNVERIFIED",
+      "extractor": "line_grammar/v1"
+    },
+    {
+      "id": "hd-20261203-022822-67097ca435f7/baseline/0/0/claim/10",
+      "candidate_id": "hd-20261203-022822-67097ca435f7/baseline/0/0",
+      "kind": "ASSUMPTION",
+      "text": "Stoneform and Escape Artist retain their classic cooldowns and cleanse/break rules on WoW Forever, enabling reliable stealth resets and anti-kiting against level 60 PvP matchups.",
+      "status": "UNVERIFIED",
+      "extractor": "line_grammar/v1"
+    },
+    {
+      "id": "hd-20261203-022822-67097ca435f7/baseline/0/0/claim/11",
+      "candidate_id": "hd-20261203-022822-67097ca435f7/baseline/0/0",
+      "kind": "ASSUMPTION",
+      "text": "Find Treasure and Lockpicking provide sufficient economic or gearing value in WoW Forever's level 60 world/dungeon chest tables to justify building an infiltration-focused solo archetype.",
+      "status": "UNVERIFIED",
+      "extractor": "line_grammar/v1"
+    },
+    {
+      "id": "hd-20261203-022822-67097ca435f7/candidates/0/0/claim/1",
+      "candidate_id": "hd-20261203-022822-67097ca435f7/candidates/0/0",
+      "kind": "IDEA",
+      "text": "Dwarf Rogue — Counter-Duelist Riposte Bruiser — Subtlety/Combat hybrid (Setup, Deflection, Riposte, Ghostly Strike, Hemorrhage, Rupture) that baits melee swings to trigger parry-counterattacks, disarms, and combo-point generation while using Stoneform to clear opposing bleeds and poisons mid-trade — Slow main-hand Mace or Fist Weapon paired with a fast off-hand Dagger — Engineering and Mining.",
+      "status": "UNVERIFIED",
+      "extractor": "line_grammar/v1"
+    },
+    {
+      "id": "hd-20261203-022822-67097ca435f7/candidates/0/0/claim/2",
+      "candidate_id": "hd-20261203-022822-67097ca435f7/candidates/0/0",
+      "kind": "IDEA",
+      "text": "Dwarf Rogue — Shinobi Saboteur & Poison-Trap Infiltrator — Assassination/Subtlety build leveraging Shank/Venom poison synergy, Master of Deception, Sap, Distract, and Find Treasure/Lockpicking for stealth route control, chest contesting, and ambush-into-blind resets in US PvP — Dual fast Daggers — Engineering and Herbalism.",
+      "status": "UNVERIFIED",
+      "extractor": "line_grammar/v1"
+    },
+    {
+      "id": "hd-20261203-022822-67097ca435f7/candidates/0/0/claim/3",
+      "candidate_id": "hd-20261203-022822-67097ca435f7/candidates/0/0",
+      "kind": "IDEA",
+      "text": "Dwarf Rogue — Stoneform Anti-Attrition Poison-Brewer — Deep Assassination build (Improved Poisons, Vile Poisons, Seal Fate) built around Shank/Venom poison upkeep and Stoneform immunity windows to outlast DoT-heavy duelists without relying on haste racials — Fast main-hand Dagger paired with a fast off-hand Dagger or Mace — Alchemy and Herbalism.",
+      "status": "UNVERIFIED",
+      "extractor": "line_grammar/v1"
+    },
+    {
+      "id": "hd-20261203-022822-67097ca435f7/candidates/0/0/claim/4",
+      "candidate_id": "hd-20261203-022822-67097ca435f7/candidates/0/0",
+      "kind": "IDEA",
+      "text": "Gnome Rogue — Eureka! Energy-Pooling Burst Assassin — Combines Expansive Mind (+5% max energy) with Vigor and Preparation to pool energy, then dumps back-to-back Backstab/Ambush/Eviscerate finishers inside the Eureka! (-10% cost / +10% damage) window while using Escape Artist to stick to kiting targets — High-damage slow main-hand Dagger and stat/proc off-hand Dagger — Engineering and Enchanting.",
+      "status": "UNVERIFIED",
+      "extractor": "line_grammar/v1"
+    },
+    {
+      "id": "hd-20261203-022822-67097ca435f7/candidates/0/0/claim/5",
+      "candidate_id": "hd-20261203-022822-67097ca435f7/candidates/0/0",
+      "kind": "IDEA",
+      "text": "Gnome Rogue — Gadget-Kiting Bleed & Poison Skirmisher — Hit-and-run Subtlety/Assassination attrition concept pairing Garrote, Rupture, and Crippling Poison with Escape Artist, Vanish resets, and Engineering crowd-control gadgets to kite and bleed down heavy-armor melee targets — Dual fast Fist Weapons or Daggers with an Engineering ranged launcher — Engineering and Alchemy.",
+      "status": "UNVERIFIED",
+      "extractor": "line_grammar/v1"
+    },
+    {
+      "id": "hd-20261203-022822-67097ca435f7/candidates/0/0/claim/6",
+      "candidate_id": "hd-20261203-022822-67097ca435f7/candidates/0/0",
+      "kind": "ASSUMPTION",
+      "text": "Dwarf Shank/Venom poison synergy scales with Rogue talent modifiers (Improved Poisons and Vile Poisons) rather than overriding or failing to stack with standard Rogue weapon poisons.",
+      "status": "UNVERIFIED",
+      "extractor": "line_grammar/v1"
+    },
+    {
+      "id": "hd-20261203-022822-67097ca435f7/candidates/0/0/claim/7",
+      "candidate_id": "hd-20261203-022822-67097ca435f7/candidates/0/0",
+      "kind": "ASSUMPTION",
+      "text": "WoW Forever's Riposte, Setup, and Ghostly Strike interact reliably in US PvP against players despite latency, dodge/parry diminishing returns, or weapon-chain disarm immunity.",
+      "status": "UNVERIFIED",
+      "extractor": "line_grammar/v1"
+    },
+    {
+      "id": "hd-20261203-022822-67097ca435f7/candidates/0/0/claim/8",
+      "candidate_id": "hd-20261203-022822-67097ca435f7/candidates/0/0",
+      "kind": "ASSUMPTION",
+      "text": "Gnome Expansive Mind (+5% max energy) stacks additively or multiplicatively with Vigor (+10 max energy) and 4-piece/set energy bonuses without rounding down to zero practical gain on energy tick thresholds.",
+      "status": "UNVERIFIED",
+      "extractor": "line_grammar/v1"
+    },
+    {
+      "id": "hd-20261203-022822-67097ca435f7/candidates/0/0/claim/9",
+      "candidate_id": "hd-20261203-022822-67097ca435f7/candidates/0/0",
+      "kind": "ASSUMPTION",
+      "text": "Gnome Eureka! (-10% cost / +10% damage window) applies to Rogue energy finishers and openers cleanly without clipping combo-point generation or triggering an unexpected shared cooldown with trinkets/Thistle Tea.",
+      "status": "UNVERIFIED",
+      "extractor": "line_grammar/v1"
+    },
+    {
+      "id": "hd-20261203-022822-67097ca435f7/candidates/0/0/claim/10",
+      "candidate_id": "hd-20261203-022822-67097ca435f7/candidates/0/0",
+      "kind": "ASSUMPTION",
+      "text": "Engineering PvP gadgets (Iron Grenade, Gnomish Net-o-Matic Projector, Goblin Rocket Boots) and Alchemy consumables remain usable alongside Rogue stealth/Vanish rules in WoW Forever PvP without sharing prohibitive cooldowns.",
+      "status": "UNVERIFIED",
+      "extractor": "line_grammar/v1"
+    },
+    {
+      "id": "hd-20261203-022822-67097ca435f7/candidates/0/1/claim/1",
+      "candidate_id": "hd-20261203-022822-67097ca435f7/candidates/0/1",
+      "kind": "IDEA",
+      "text": "Dwarf Rogue — Vault-Breacher & Node-Hijacker archetype using Find Treasure, Lockpicking, Sap, Blind, Distract, Preparation, and Stoneform (to purge DoTs/bleeds/poisons before Vanish) for non-lethal stealth contesting of chests, lockboxes, and gathering nodes, wielding a slow main-hand Mace and fast off-hand Dagger with Mining and Engineering (Seaforium charges, Goblin Rocket Boots, and Gnomish Cloaking Device).",
+      "status": "UNVERIFIED",
+      "extractor": "line_grammar/v1"
+    },
+    {
+      "id": "hd-20261203-022822-67097ca435f7/candidates/0/1/claim/2",
+      "candidate_id": "hd-20261203-022822-67097ca435f7/candidates/0/1",
+      "kind": "ASSUMPTION",
+      "text": "World of Warcraft Forever's server ruleset allows Stoneform to cleanly strip active bleeds, poisons, and diseases without triggering a combat-state refresh that blocks Vanish or Stealth re-entry.",
+      "status": "UNVERIFIED",
+      "extractor": "line_grammar/v1"
+    },
+    {
+      "id": "hd-20261203-022822-67097ca435f7/candidates/0/1/claim/3",
+      "candidate_id": "hd-20261203-022822-67097ca435f7/candidates/0/1",
+      "kind": "ASSUMPTION",
+      "text": "Find Treasure and Engineering node-contesting yields meaningful economic or PvP objective value in US PvP contested zones compared to standard kill-focused rogue builds.",
+      "status": "UNVERIFIED",
+      "extractor": "line_grammar/v1"
+    },
+    {
+      "id": "hd-20261203-022822-67097ca435f7/candidates/0/1/claim/4",
+      "candidate_id": "hd-20261203-022822-67097ca435f7/candidates/0/1",
+      "kind": "IDEA",
+      "text": "Dwarf Rogue — Anti-Plate Chokepoint Disruptor archetype combining Improved Expose Armor, Mace Specialization stun-locks, Ghostly Strike, Riposte, Evasion, and Stoneform to shred heavy-armor targets and briefly off-tank physical chokepoints in small-scale PvP or 5-man dungeons, wielding dual Maces or Mace/Sword with Blacksmithing and Mining (armor-piercing sharpening stones, shield/armor spikes analogs, and heavy mithril/thorium consumables).",
+      "status": "UNVERIFIED",
+      "extractor": "line_grammar/v1"
+    },
+    {
+      "id": "hd-20261203-022822-67097ca435f7/candidates/0/1/claim/5",
+      "candidate_id": "hd-20261203-022822-67097ca435f7/candidates/0/1",
+      "kind": "ASSUMPTION",
+      "text": "Improved Expose Armor stacks or remains competitive with Warrior Sunder Armor in World of Warcraft Forever's level-60 PvP/PvE environment rather than being overwritten or redundant.",
+      "status": "UNVERIFIED",
+      "extractor": "line_grammar/v1"
+    },
+    {
+      "id": "hd-20261203-022822-67097ca435f7/candidates/0/1/claim/6",
+      "candidate_id": "hd-20261203-022822-67097ca435f7/candidates/0/1",
+      "kind": "ASSUMPTION",
+      "text": "Ghostly Strike and Evasion dodge scaling plus Stoneform armor bonus provide sufficient physical mitigation at level 60 to hold a chokepoint without raid-tier tank gear.",
+      "status": "UNVERIFIED",
+      "extractor": "line_grammar/v1"
+    },
+    {
+      "id": "hd-20261203-022822-67097ca435f7/candidates/0/1/claim/7",
+      "candidate_id": "hd-20261203-022822-67097ca435f7/candidates/0/1",
+      "kind": "IDEA",
+      "text": "Dwarf Rogue — Shank/Venom Rapid-Application Poison Assassin archetype compensating for the lack of haste racials by pairing ultra-fast dual Daggers with Improved Poisons, Vile Poisons, Cold Blood, and Kidney Shot to stack and detonate Shank/Venom poison synergies while using Stoneform to win mirror poison trades, supported by Herbalism and Alchemy (swiftness/free-action/anti-venom potions and poison-support consumables).",
+      "status": "UNVERIFIED",
+      "extractor": "line_grammar/v1"
+    },
+    {
+      "id": "hd-20261203-022822-67097ca435f7/candidates/0/1/claim/8",
+      "candidate_id": "hd-20261203-022822-67097ca435f7/candidates/0/1",
+      "kind": "ASSUMPTION",
+      "text": "World of Warcraft Forever implements \"Shank/Venom\" poison synergy mechanics on Dwarf Rogues that scale with fast weapon attack speed or instant-attack frequency rather than normalized weapon damage.",
+      "status": "UNVERIFIED",
+      "extractor": "line_grammar/v1"
+    },
+    {
+      "id": "hd-20261203-022822-67097ca435f7/candidates/0/1/claim/9",
+      "candidate_id": "hd-20261203-022822-67097ca435f7/candidates/0/1",
+      "kind": "ASSUMPTION",
+      "text": "Poison-heavy damage profiles are not neutralized by widespread Cleansing/Abolish Poison, Dwarf Stoneform, or high nature-resistance gearing in US PvP.",
+      "status": "UNVERIFIED",
+      "extractor": "line_grammar/v1"
+    },
+    {
+      "id": "hd-20261203-022822-67097ca435f7/candidates/0/1/claim/10",
+      "candidate_id": "hd-20261203-022822-67097ca435f7/candidates/0/1",
+      "kind": "IDEA",
+      "text": "Gnome Rogue — Sticky Anti-Caster Reflector & Interrupt Specialist archetype leveraging Escape Artist to break Frost Nova and Entangling Roots, Expansive Mind (+5% max energy) and Eureka! (-10% cost/+10% damage window) to chain Kick, Gouge, and Kidney Shot with Mind-Numbing Poison against healers and casters, wielding a fast Dagger main-hand and Sword/Dagger off-hand with Engineering (Hyper-Radiant Flame Reflector, Gyrofreeze Ice Reflector, Shadow Reflector, Net-o-Matic) and Enchanting (self-disenchanting and weapon/resistance enchants).",
+      "status": "UNVERIFIED",
+      "extractor": "line_grammar/v1"
+    },
+    {
+      "id": "hd-20261203-022822-67097ca435f7/candidates/0/1/claim/11",
+      "candidate_id": "hd-20261203-022822-67097ca435f7/candidates/0/1",
+      "kind": "ASSUMPTION",
+      "text": "Eureka!'s -10% energy cost and +10% damage window triggers reliably during PvP opener/interrupt sequences and reduces energy starvation when chaining Kick, Gouge, and finishers.",
+      "status": "UNVERIFIED",
+      "extractor": "line_grammar/v1"
+    },
+    {
+      "id": "hd-20261203-022822-67097ca435f7/candidates/0/1/claim/12",
+      "candidate_id": "hd-20261203-022822-67097ca435f7/candidates/0/1",
+      "kind": "ASSUMPTION",
+      "text": "Engineering spell-reflector trinkets share standard level-60 cooldown and reflection behavior in World of Warcraft Forever without PvP-specific nerfs or global-cooldown penalties.",
+      "status": "UNVERIFIED",
+      "extractor": "line_grammar/v1"
+    },
+    {
+      "id": "hd-20261203-022822-67097ca435f7/candidates/0/1/claim/13",
+      "candidate_id": "hd-20261203-022822-67097ca435f7/candidates/0/1",
+      "kind": "IDEA",
+      "text": "Gnome Rogue — Twin-Fist On-Hit Proc & Buff-Stacker archetype pairing Expansive Mind (+5% max energy) and Eureka! (-10% cost/+10% damage window) with Combat Adrenaline Rush, Blade Flurry, and Slice and Dice to maximize per-minute proc rolls for Instant/Wound Poison and weapon enchants, wielding fast Fist Weapons (or fast Fist/Dagger) with Enchanting and Alchemy (Crusader, Fiery Weapon, or Lifestealing enchants paired with self-brewed Agility/Strength/Mongoose-tier elixirs).",
+      "status": "UNVERIFIED",
+      "extractor": "line_grammar/v1"
+    },
+    {
+      "id": "hd-20261203-022822-67097ca435f7/candidates/0/1/claim/14",
+      "candidate_id": "hd-20261203-022822-67097ca435f7/candidates/0/1",
+      "kind": "ASSUMPTION",
+      "text": "Fast Fist Weapons exist with accessible itemization at level 60 in World of Warcraft Forever and benefit from Combat weapon specializations or generic off-hand/proc mechanics without falling behind Sword Specialization.",
+      "status": "UNVERIFIED",
+      "extractor": "line_grammar/v1"
+    },
+    {
+      "id": "hd-20261203-022822-67097ca435f7/candidates/0/1/claim/15",
+      "candidate_id": "hd-20261203-022822-67097ca435f7/candidates/0/1",
+      "kind": "ASSUMPTION",
+      "text": "On-hit weapon enchant procs (Crusader, Fiery, Lifestealing) and Eureka!'s +10% damage window interact multiplicatively or additively enough to justify sacrificing slower, harder-hitting Sinister Strike weapons.",
+      "status": "UNVERIFIED",
+      "extractor": "line_grammar/v1"
+    }
+  ],
+  "evidence": [
+    {
+      "id": "wow_forever_scope_constraints",
+      "text": "Target environment is WoW Forever US PvP Alliance up to level 60 with 51 talent points, 16-point talent milestones, max 2 primary professions, and Skyborne strictly excluded.",
+      "facts": {
+        "faction": "Alliance",
+        "max_level": "60",
+        "talent_points": "51",
+        "max_primary_professions": "2",
+        "skyborne": "excluded",
+        "dual_spec_level": "40"
+      },
+      "provenance": {
+        "source_type": "EXTERNAL_OBSERVATION",
+        "produced_by": "wow-forever-mission-spec-and-web-research",
+        "source_ref": "wowforevertalents.com / method.gg / user-mission-spec (2026-12-02)",
+        "independent_of_implementation": true,
+        "represents_observed_reality": true
+      },
+      "acquisition": null,
+      "methodology_quote": ""
+    },
+    {
+      "id": "wow_forever_alliance_races_and_classes",
+      "text": "Alliance races are Human (Warrior, Paladin, Hunter, Rogue, Priest, Mage, Warlock), Dwarf (Warrior, Paladin, Hunter, Rogue, Priest, Shaman), Gnome (Warrior, Rogue, Priest, Mage, Warlock), and Night Elf (Warrior, Hunter, Rogue, Priest, Druid).",
+      "facts": {
+        "human_classes": "Warrior,Paladin,Hunter,Rogue,Priest,Mage,Warlock",
+        "dwarf_classes": "Warrior,Paladin,Hunter,Rogue,Priest,Shaman",
+        "gnome_classes": "Warrior,Rogue,Priest,Mage,Warlock",
+        "night_elf_classes": "Warrior,Hunter,Rogue,Priest,Druid",
+        "dwarf_shaman": "legal",
+        "human_hunter": "legal",
+        "gnome_priest": "legal"
+      },
+      "provenance": {
+        "source_type": "EXTERNAL_OBSERVATION",
+        "produced_by": "wowforevertalents.com / buyboost.com / conquestcapped.com",
+        "source_ref": "wowforevertalents.com (retrieved 2026-12-02)",
+        "independent_of_implementation": true,
+        "represents_observed_reality": true
+      },
+      "acquisition": null,
+      "methodology_quote": ""
+    },
+    {
+      "id": "wow_forever_racials_2026",
+      "text": "WoW Forever replaced weapon skill and resistance racials: Human has Will to Survive, Perception, Ruthless (+1% crit), The Human Spirit (+10% Spirit); Dwarf has Stoneform (10% phys DR + cleanse), Find Treasure, Artisan's Precision (+1% hit), Big Game Hunter (+5% beast dmg); Gnome has Escape Artist, Eureka! (8s -10% cost / +10% dmg or heal), Expansive Mind (+5% mana/rage/energy), Engineering Spec; Night Elf has Elune's Light (+10% crit 15s), Shadowmeld (combat drop), Quickness (+1% dodge, +2% speed), Wisp Spirit.",
+      "facts": {
+        "human_weapon_skill": "removed",
+        "dwarf_stoneform_dr": "10_percent_physical_8s",
+        "dwarf_hit_racial": "Artisans_Precision_1_percent",
+        "gnome_eureka": "8s_minus_10pct_cost_plus_10pct_output",
+        "gnome_expansive_mind": "plus_5pct_mana_rage_energy",
+        "night_elf_quickness": "1pct_dodge_2pct_speed"
+      },
+      "provenance": {
+        "source_type": "EXTERNAL_OBSERVATION",
+        "produced_by": "method.gg / lfcarry.com / wowforevertalents.com",
+        "source_ref": "wowforevertalents.com & method.gg (retrieved 2026-12-02)",
+        "independent_of_implementation": true,
+        "represents_observed_reality": true
+      },
+      "acquisition": null,
+      "methodology_quote": ""
+    },
+    {
+      "id": "wow_forever_class_mechanics_2026",
+      "text": "Key WoW Forever class mechanics: Rogue gains Shank baseline at level 24 (5 Energy offhand refunding 15/25 Energy) and Assassination Venom (+30% poison dmg, +20% apply chance for 6s); Mage gains Comprehension secondary skill at level 6 (Comprehend Scroll, Imbue Blade -> Coldflame Saber +98 Fire dmg to Frozen targets, weapon imbue scrolls); Warlock splits Banes from Curses; Dwarf Shaman has 5-min totems, Totemic Projection/Recall, 60-min imbues stacking with oils/stones, Maelstrom Weapon, Elemental Devastation; Druid uses potions/racials in form; Paladin Judgement does not consume Seals and Prot has Shieldsworn spell blocking; Survival Hunter is melee/bleed/trap; Priests all get Fear Ward & Devouring Plague baseline at 20.",
+      "facts": {
+        "rogue_shank_level": "24",
+        "mage_comprehension": "secondary_skill_level_6",
+        "coldflame_saber_bonus": "98_fire_damage_vs_frozen",
+        "warlock_banes_vs_curses": "separate_slots",
+        "shaman_imbue_duration": "60_minutes_stacks_with_oils_stones",
+        "druid_form_consumables": "usable_without_shifting"
+      },
+      "provenance": {
+        "source_type": "EXTERNAL_OBSERVATION",
+        "produced_by": "wowforever.be / zockify.com / conquestcapped.com / mobalytics.gg",
+        "source_ref": "wowforever.be & conquestcapped.com (retrieved 2026-12-02)",
+        "independent_of_implementation": true,
+        "represents_observed_reality": true
+      },
+      "acquisition": null,
+      "methodology_quote": ""
+    },
+    {
+      "id": "wow_forever_professions_camping_2026",
+      "text": "Professions add 900+ recipes, Azeroth Commerce Authority Waylaid Crates, and collaborative Campfires. First Aid crafts healing potions and bleed/poison/disease curatives; Alchemy has Mixology, upgradeable Philosopher's Stone, and reputation elixirs; Enchanting adds ring enchants; Leatherworking adds bracer armor kits and speed saddles; Tailoring adds Cloth Scavenging and cloak embroidery; Blacksmithing adds Repair All and belt buckles.",
+      "facts": {
+        "camping_system": "collaborative_profession_upgrades",
+        "first_aid_curatives": "clears_bleeds_poisons_diseases",
+        "alchemy_mixology": "extended_elixir_flask_and_philosopher_stone",
+        "enchanting_rings": "supported"
+      },
+      "provenance": {
+        "source_type": "EXTERNAL_OBSERVATION",
+        "produced_by": "mobalytics.gg / mmopixel.com / conquestcapped.com",
+        "source_ref": "mmopixel.com & mobalytics.gg (retrieved 2026-12-02)",
+        "independent_of_implementation": true,
+        "represents_observed_reality": true
+      },
+      "acquisition": null,
+      "methodology_quote": ""
+    }
+  ],
+  "unresolved_assumptions": [
+    "Dwarf Shank/Venom poison synergy scales with Rogue talent modifiers (Improved Poisons and Vile Poisons) rather than overriding or failing to stack with standard Rogue weapon poisons.",
+    "WoW Forever's Riposte, Setup, and Ghostly Strike interact reliably in US PvP against players despite latency, dodge/parry diminishing returns, or weapon-chain disarm immunity.",
+    "Gnome Expansive Mind (+5% max energy) stacks additively or multiplicatively with Vigor (+10 max energy) and 4-piece/set energy bonuses without rounding down to zero practical gain on energy tick thresholds.",
+    "Gnome Eureka! (-10% cost / +10% damage window) applies to Rogue energy finishers and openers cleanly without clipping combo-point generation or triggering an unexpected shared cooldown with trinkets/Thistle Tea.",
+    "Engineering PvP gadgets (Iron Grenade, Gnomish Net-o-Matic Projector, Goblin Rocket Boots) and Alchemy consumables remain usable alongside Rogue stealth/Vanish rules in WoW Forever PvP without sharing prohibitive cooldowns.",
+    "World of Warcraft Forever's server ruleset allows Stoneform to cleanly strip active bleeds, poisons, and diseases without triggering a combat-state refresh that blocks Vanish or Stealth re-entry.",
+    "Find Treasure and Engineering node-contesting yields meaningful economic or PvP objective value in US PvP contested zones compared to standard kill-focused rogue builds.",
+    "Improved Expose Armor stacks or remains competitive with Warrior Sunder Armor in World of Warcraft Forever's level-60 PvP/PvE environment rather than being overwritten or redundant.",
+    "Ghostly Strike and Evasion dodge scaling plus Stoneform armor bonus provide sufficient physical mitigation at level 60 to hold a chokepoint without raid-tier tank gear.",
+    "World of Warcraft Forever implements \"Shank/Venom\" poison synergy mechanics on Dwarf Rogues that scale with fast weapon attack speed or instant-attack frequency rather than normalized weapon damage.",
+    "Poison-heavy damage profiles are not neutralized by widespread Cleansing/Abolish Poison, Dwarf Stoneform, or high nature-resistance gearing in US PvP.",
+    "Eureka!'s -10% energy cost and +10% damage window triggers reliably during PvP opener/interrupt sequences and reduces energy starvation when chaining Kick, Gouge, and finishers.",
+    "Engineering spell-reflector trinkets share standard level-60 cooldown and reflection behavior in World of Warcraft Forever without PvP-specific nerfs or global-cooldown penalties.",
+    "Fast Fist Weapons exist with accessible itemization at level 60 in World of Warcraft Forever and benefit from Combat weapon specializations or generic off-hand/proc mechanics without falling behind Sword Specialization.",
+    "On-hit weapon enchant procs (Crusader, Fiery, Lifestealing) and Eureka!'s +10% damage window interact multiplicatively or additively enough to justify sacrificing slower, harder-hitting Sinister Strike weapons."
+  ],
+  "contradictions": [],
+  "scores": [
+    {
+      "candidate_id": "hd-20261203-022822-67097ca435f7/candidates/0/0",
+      "duplicate_of": null,
+      "cluster_id": "hd-20261203-022822-67097ca435f7/candidates/0/0",
+      "novelty": {
+        "value": 0.6033057851239669,
+        "scorer_type": "heuristic"
+      },
+      "relevance": {
+        "value": true,
+        "scorer_type": "heuristic",
+        "method": "objective_content_token_overlap"
+      },
+      "failure_count": 0,
+      "blocking_failure_count": 0,
+      "claim_status_counts": {
+        "SUPPORTED": 0,
+        "ECHO": 0,
+        "CONTRADICTED": 0,
+        "UNCERTAIN": 10,
+        "UNSUPPORTED": 0
+      },
+      "citation_error_count": 0,
+      "unresolved_count": 10,
+      "measurement_version": 2,
+      "supported_count": 0,
+      "false_premise_rejection_count": 0,
+      "measurement_type": "deterministic",
+      "decision": "INVESTIGATE",
+      "decision_type": "heuristic",
+      "reason": "Proposal merits investigation only; feasibility and assumptions remain unverified."
+    },
+    {
+      "candidate_id": "hd-20261203-022822-67097ca435f7/candidates/0/1",
+      "duplicate_of": null,
+      "cluster_id": "hd-20261203-022822-67097ca435f7/candidates/0/1",
+      "novelty": {
+        "value": 0.685589519650655,
+        "scorer_type": "heuristic"
+      },
+      "relevance": {
+        "value": true,
+        "scorer_type": "heuristic",
+        "method": "objective_content_token_overlap"
+      },
+      "failure_count": 0,
+      "blocking_failure_count": 0,
+      "claim_status_counts": {
+        "SUPPORTED": 0,
+        "ECHO": 0,
+        "CONTRADICTED": 0,
+        "UNCERTAIN": 15,
+        "UNSUPPORTED": 0
+      },
+      "citation_error_count": 0,
+      "unresolved_count": 15,
+      "measurement_version": 2,
+      "supported_count": 0,
+      "false_premise_rejection_count": 0,
+      "measurement_type": "deterministic",
+      "decision": "INVESTIGATE",
+      "decision_type": "heuristic",
+      "reason": "Proposal merits investigation only; feasibility and assumptions remain unverified."
+    }
+  ],
+  "verification_status": "REQUIRES_DOWNSTREAM_REVIEW",
+  "recommended_disposition": "DEFER",
+  "provenance": {
+    "run_id": "hd-20261203-022822-67097ca435f7",
+    "producer_component": "howldream",
+    "producer_version": "0.4.5",
+    "model_or_provider": null,
+    "observation_kind": "EXTERNALLY_OBSERVED",
+    "created_at": "2026-12-03T02:29:19.744271+00:00",
+    "transformations": [
+      "explored"
+    ],
+    "request_id": "wow-forever-c1a-rogues",
+    "request_provenance": {
+      "run_id": null,
+      "producer_component": null,
+      "producer_version": null,
+      "model_or_provider": null,
+      "observation_kind": null,
+      "created_at": "2026-12-03T02:28:22.873736+00:00",
+      "transformations": []
+    },
+    "source_candidates": [],
+    "discovery_analysis": {
+      "metrics": {
+        "context_echo_ratio": 0.0,
+        "evidence_echo_ratio": 0.0,
+        "novel_concept_ratio": 0.8,
+        "repeated_family_ratio": 0.3,
+        "idea_count": 10,
+        "cluster_count": 7,
+        "warnings": [],
+        "method": "concept_tokens_and_leading_phrases/v3; Jaccard cluster threshold 0.5 or first-8-content-word phrase link; echo coverage 0.6 or first-16-word phrase link",
+        "measurement_type": "ADVISORY_HEURISTIC",
+        "limitations": "Not semantic equivalence, calibrated novelty, entailment or usefulness"
+      },
+      "artifact": "discovery.json"
+    },
+    "purpose": "discovery",
+    "constraints": [
+      "Alliance only: Human, Dwarf, Gnome, Night Elf",
+      "Skyborne strictly excluded",
+      "Max level 60, max 51 talent points, max 2 primary professions",
+      "No invented combat simulation stats or DPS claims"
+    ],
+    "diversity_memory": true,
+    "risk_class": "EXPLORATORY",
+    "parent_run_id": null,
+    "originating_component": "howldream-dogfood"
+  },
+  "descent_dag": {
+    "nodes": {
+      "obj-wow-forever-c1a-rogues": {
+        "node_id": "obj-wow-forever-c1a-rogues",
+        "node_type": "OBJECTIVE",
+        "label": "Objective: World of Warcraft Forever (US PvP, Alliance, level 60 max, Skyborne EXCLUDED). D",
+        "details": {
+          "objective": "World of Warcraft Forever (US PvP, Alliance, level 60 max, Skyborne EXCLUDED). Discover 4 to 5 materially distinct, unconventional Rogue concepts each pass, prioritizing Dwarf Rogue (Shank/Venom poison synergy without haste racials, Stoneform, Find Treasure/Lockpicking, bleed/parry/Riposte counterattacking, shinobi infiltration, Engineering sabotage) and Gnome Rogue (Expansive Mind +5% max energy, Eureka! -10% cost/+10% dmg window, Escape Artist, rapid attacks, gadgets, unusual weapons). Output 4 to 5 IDEA lines per response (each naming race, archetype, core mechanics, weapons, and integrated professions) plus ASSUMPTION lines for unverified interactions. Avoid cookie-cutter raid Sword Combat.",
+          "originating_component": "howldream-dogfood"
+        },
+        "created_at": "2026-12-03T02:29:19.743795+00:00"
+      },
+      "hd-20261203-022822-67097ca435f7/baseline": {
+        "node_id": "hd-20261203-022822-67097ca435f7/baseline",
+        "node_type": "BASELINE",
+        "label": "Baseline Generation",
+        "details": {
+          "count": 1
+        },
+        "created_at": "2026-12-03T02:29:19.743819+00:00"
+      },
+      "hd-20261203-022822-67097ca435f7/dream": {
+        "node_id": "hd-20261203-022822-67097ca435f7/dream",
+        "node_type": "DREAM_RUN",
+        "label": "DREAM Run hd-20261203-022822-67097ca435f7",
+        "details": {
+          "mode": "dream",
+          "run_id": "hd-20261203-022822-67097ca435f7"
+        },
+        "created_at": "2026-12-03T02:29:19.743856+00:00"
+      },
+      "hd-20261203-022822-67097ca435f7/candidates/0/0": {
+        "node_id": "hd-20261203-022822-67097ca435f7/candidates/0/0",
+        "node_type": "CANDIDATE",
+        "label": "Candidate 0: IDEA: Dwarf Rogue — Counter-Duelist Riposte Bruiser — Subtle",
+        "details": {
+          "text_hash": "ec02fab2582d4543ed5f88b45d7c5442c5721a031deaa0fcb512a35352ad2f9e",
+          "trial": 0,
+          "index": 0,
+          "status": "UNVERIFIED",
+          "prior_art_match": null
+        },
+        "created_at": "2026-12-03T02:29:19.743882+00:00"
+      },
+      "hd-20261203-022822-67097ca435f7/candidates/0/0/wake": {
+        "node_id": "hd-20261203-022822-67097ca435f7/candidates/0/0/wake",
+        "node_type": "WAKE_VERIFICATION",
+        "label": "Wake Verification for Candidate 0",
+        "details": {
+          "trust": "UNVERIFIED"
+        },
+        "created_at": "2026-12-03T02:29:19.743902+00:00"
+      },
+      "hd-20261203-022822-67097ca435f7/candidates/0/1": {
+        "node_id": "hd-20261203-022822-67097ca435f7/candidates/0/1",
+        "node_type": "CANDIDATE",
+        "label": "Candidate 1: IDEA: Dwarf Rogue — Vault-Breacher & Node-Hijacker archetype",
+        "details": {
+          "text_hash": "dd21ec67811e3fd1b3ee3774b56ada384a5679385ad6851cc65c3942200d4e89",
+          "trial": 0,
+          "index": 1,
+          "status": "UNVERIFIED",
+          "prior_art_match": null
+        },
+        "created_at": "2026-12-03T02:29:19.744063+00:00"
+      },
+      "hd-20261203-022822-67097ca435f7/candidates/0/1/wake": {
+        "node_id": "hd-20261203-022822-67097ca435f7/candidates/0/1/wake",
+        "node_type": "WAKE_VERIFICATION",
+        "label": "Wake Verification for Candidate 1",
+        "details": {
+          "trust": "UNVERIFIED"
+        },
+        "created_at": "2026-12-03T02:29:19.744086+00:00"
+      }
+    },
+    "edges": [
+      {
+        "source": "obj-wow-forever-c1a-rogues",
+        "target": "hd-20261203-022822-67097ca435f7/baseline",
+        "relation": "baseline_for"
+      },
+      {
+        "source": "obj-wow-forever-c1a-rogues",
+        "target": "hd-20261203-022822-67097ca435f7/dream",
+        "relation": "explored_by"
+      },
+      {
+        "source": "hd-20261203-022822-67097ca435f7/dream",
+        "target": "hd-20261203-022822-67097ca435f7/candidates/0/0",
+        "relation": "generated"
+      },
+      {
+        "source": "hd-20261203-022822-67097ca435f7/candidates/0/0",
+        "target": "hd-20261203-022822-67097ca435f7/candidates/0/0/wake",
+        "relation": "verified_at"
+      },
+      {
+        "source": "hd-20261203-022822-67097ca435f7/dream",
+        "target": "hd-20261203-022822-67097ca435f7/candidates/0/1",
+        "relation": "generated"
+      },
+      {
+        "source": "hd-20261203-022822-67097ca435f7/candidates/0/1",
+        "target": "hd-20261203-022822-67097ca435f7/candidates/0/1/wake",
+        "relation": "verified_at"
+      }
+    ],
+    "max_depth": 20,
+    "max_branching_factor": 50
+  }
+}

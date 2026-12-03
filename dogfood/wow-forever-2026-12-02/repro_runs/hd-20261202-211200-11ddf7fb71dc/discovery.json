@@ -1,0 +1,17 @@
+{
+  "context_echo_ratio": null,
+  "evidence_echo_ratio": null,
+  "novel_concept_ratio": null,
+  "repeated_family_ratio": null,
+  "idea_count": 0,
+  "cluster_count": 0,
+  "units": [],
+  "clusters": [],
+  "ranking": [],
+  "warnings": [],
+  "explored_families": [],
+  "method": "concept_tokens_and_leading_phrases/v3; Jaccard cluster threshold 0.5 or first-8-content-word phrase link; echo coverage 0.6 or first-16-word phrase link",
+  "measurement_type": "ADVISORY_HEURISTIC",
+  "limitations": "Not semantic equivalence, calibrated novelty, entailment or usefulness",
+  "participation": []
+}

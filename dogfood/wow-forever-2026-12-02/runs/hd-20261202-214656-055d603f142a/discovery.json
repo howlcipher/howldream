@@ -1,0 +1,412 @@
+{
+  "context_echo_ratio": 0.7777777777777778,
+  "evidence_echo_ratio": 0.5,
+  "novel_concept_ratio": 0.6666666666666666,
+  "repeated_family_ratio": 0.8333333333333334,
+  "idea_count": 18,
+  "cluster_count": 3,
+  "units": [
+    {
+      "id": "hd-20261202-214656-055d603f142a/candidates/0/0/idea/1",
+      "candidate_id": "hd-20261202-214656-055d603f142a/candidates/0/0",
+      "text": "IDEA: Variant 1 (Arcane/Frost Solo Survival + Tailoring/Leatherworking) — Leveling Milestones: unlock Comprehension at 6, hit 16-pt Frost survival milestone by 25, reach Dual Spec at 40 for PvP/solo split, hit 32-pt Arcane/Frost hybrid at 41, and cap 48-pt 3rd milestone + 3 utility pts at 60.",
+      "source_span": [
+        1631,
+        1924
+      ],
+      "source_hash": "ca45d328147a0176ecb0fc3b816f5db89ec7b9b86e86c0f140e11be87afd8187",
+      "cluster": "cluster-1",
+      "representative": "hd-20261202-214656-055d603f142a/candidates/0/0/idea/1",
+      "similar_to": null,
+      "similarity_to_representative": 1.0,
+      "evidence_token_overlap": 0.42857142857142855,
+      "context_token_overlap": 0.6285714285714286,
+      "evidence_family_echo": false,
+      "context_family_echo": false
+    },
+    {
+      "id": "hd-20261202-214656-055d603f142a/candidates/0/0/idea/2",
+      "candidate_id": "hd-20261202-214656-055d603f142a/candidates/0/0",
+      "text": "IDEA: Variant 1 (Arcane/Frost Solo Survival + Tailoring/Leatherworking) — Combat Loop: bait ambushers via deliberate Comprehension Failure or low-profile mount dismount, break slows with Escape Artist, Frost Nova into Coldflame Saber (+98 Fire dmg vs Frozen) or Frostbolt kite, then pop Eureka! (-10% cost / +10% output for 8s) to burst or reset with Scroll of Liminal Passage.",
+      "source_span": [
+        1925,
+        2302
+      ],
+      "source_hash": "ca45d328147a0176ecb0fc3b816f5db89ec7b9b86e86c0f140e11be87afd8187",
+      "cluster": "cluster-1",
+      "representative": "hd-20261202-214656-055d603f142a/candidates/0/0/idea/1",
+      "similar_to": "hd-20261202-214656-055d603f142a/candidates/0/0/idea/1",
+      "similarity_to_representative": 0.5,
+      "evidence_token_overlap": 0.44680851063829785,
+      "context_token_overlap": 0.5957446808510638,
+      "evidence_family_echo": false,
+      "context_family_echo": false
+    },
+    {
+      "id": "hd-20261202-214656-055d603f142a/candidates/0/0/idea/3",
+      "candidate_id": "hd-20261202-214656-055d603f142a/candidates/0/0",
+      "text": "IDEA: Variant 1 (Arcane/Frost Solo Survival + Tailoring/Leatherworking) — Professions, Waylaid Crates, and Camping: pair Tailoring (Cloth Scavenging, cloak embroidery) with Leatherworking (bracer armor kits, speed saddles for courier escapes), supplement with First Aid curatives, turn in Waylaid Crates for rep/recipes, and pitch collaborative Campfires for pre-roam buffs.",
+      "source_span": [
+        2303,
+        2677
+      ],
+      "source_hash": "ca45d328147a0176ecb0fc3b816f5db89ec7b9b86e86c0f140e11be87afd8187",
+      "cluster": "cluster-1",
+      "representative": "hd-20261202-214656-055d603f142a/candidates/0/0/idea/1",
+      "similar_to": "hd-20261202-214656-055d603f142a/candidates/0/0/idea/1",
+      "similarity_to_representative": 0.5,
+      "evidence_token_overlap": 0.5945945945945946,
+      "context_token_overlap": 0.7297297297297297,
+      "evidence_family_echo": true,
+      "context_family_echo": true
+    },
+    {
+      "id": "hd-20261202-214656-055d603f142a/candidates/0/0/idea/4",
+      "candidate_id": "hd-20261202-214656-055d603f142a/candidates/0/0",
+      "text": "IDEA: Variant 2 (Engineering Gadget Decoy + Comprehension Wand Battle-Scout) — Leveling Milestones: pick up Comprehension at 6 alongside Gnome Engineering Spec, reach 16-pt mobility/control milestone at 25, unlock Dual Spec at 40 for scout vs group-utility specs, hit 32-pt milestone at 41, and finish 48-pt + 3 pts at 60.",
+      "source_span": [
+        2928,
+        3250
+      ],
+      "source_hash": "ca45d328147a0176ecb0fc3b816f5db89ec7b9b86e86c0f140e11be87afd8187",
+      "cluster": "cluster-2",
+      "representative": "hd-20261202-214656-055d603f142a/candidates/0/0/idea/4",
+      "similar_to": null,
+      "similarity_to_representative": 1.0,
+      "evidence_token_overlap": 0.375,
+      "context_token_overlap": 0.625,
+      "evidence_family_echo": false,
+      "context_family_echo": false
+    },
+    {
+      "id": "hd-20261202-214656-055d603f142a/candidates/0/0/idea/5",
+      "candidate_id": "hd-20261202-214656-055d603f142a/candidates/0/0",
+      "text": "IDEA: Variant 2 (Engineering Gadget Decoy + Comprehension Wand Battle-Scout) — Combat Loop: deploy Engineering target/gadget decoys alongside any Comprehension failure proc to split enemy targeting, scout contested choke points, weave Comprehension-imbued wand or Coldflame Saber hits onto Frozen targets under Eureka!, and use Escape Artist + Liminal Passage to extract with intel.",
+      "source_span": [
+        3251,
+        3633
+      ],
+      "source_hash": "ca45d328147a0176ecb0fc3b816f5db89ec7b9b86e86c0f140e11be87afd8187",
+      "cluster": "cluster-2",
+      "representative": "hd-20261202-214656-055d603f142a/candidates/0/0/idea/4",
+      "similar_to": "hd-20261202-214656-055d603f142a/candidates/0/0/idea/4",
+      "similarity_to_representative": 0.5,
+      "evidence_token_overlap": 0.325,
+      "context_token_overlap": 0.55,
+      "evidence_family_echo": false,
+      "context_family_echo": false
+    },
+    {
+      "id": "hd-20261202-214656-055d603f142a/candidates/0/0/idea/6",
+      "candidate_id": "hd-20261202-214656-055d603f142a/candidates/0/0",
+      "text": "IDEA: Variant 2 (Engineering Gadget Decoy + Comprehension Wand Battle-Scout) — Professions, Waylaid Crates, and Camping: pair Engineering with Mining (or Tailoring if sourcing cloth/mats via Waylaid Crates and AH), use First Aid curatives to clear bleeds/poisons before stealth-breaks, fulfill Engineering Waylaid Crates, and anchor Campfire staging points near contested borders.",
+      "source_span": [
+        3634,
+        4014
+      ],
+      "source_hash": "ca45d328147a0176ecb0fc3b816f5db89ec7b9b86e86c0f140e11be87afd8187",
+      "cluster": "cluster-2",
+      "representative": "hd-20261202-214656-055d603f142a/candidates/0/0/idea/4",
+      "similar_to": "hd-20261202-214656-055d603f142a/candidates/0/0/idea/4",
+      "similarity_to_representative": 0.5,
+      "evidence_token_overlap": 0.358974358974359,
+      "context_token_overlap": 0.5128205128205128,
+      "evidence_family_echo": true,
+      "context_family_echo": true
+    },
+    {
+      "id": "hd-20261202-214656-055d603f142a/candidates/0/0/idea/7",
+      "candidate_id": "hd-20261202-214656-055d603f142a/candidates/0/0",
+      "text": "IDEA: Variant 3 (Enchanting Ring/Oil Liminal Courier Group Rescuer) — Leveling Milestones: acquire Comprehension at 6, invest 16 pts into Arcane mana/instant-utility by 25, unlock Dual Spec at 40 for solo courier vs dungeon-rescue spec, hit 32-pt Frost control milestone at 41, and finish 48-pt + 3 pts at 60.",
+      "source_span": [
+        4394,
+        4703
+      ],
+      "source_hash": "ca45d328147a0176ecb0fc3b816f5db89ec7b9b86e86c0f140e11be87afd8187",
+      "cluster": "cluster-3",
+      "representative": "hd-20261202-214656-055d603f142a/candidates/0/0/idea/7",
+      "similar_to": null,
+      "similarity_to_representative": 1.0,
+      "evidence_token_overlap": 0.3333333333333333,
+      "context_token_overlap": 0.6190476190476191,
+      "evidence_family_echo": false,
+      "context_family_echo": true
+    },
+    {
+      "id": "hd-20261202-214656-055d603f142a/candidates/0/0/idea/8",
+      "candidate_id": "hd-20261202-214656-055d603f142a/candidates/0/0",
+      "text": "IDEA: Variant 3 (Enchanting Ring/Oil Liminal Courier Group Rescuer) — Combat Loop: enter contested dungeon approaches with ring enchants and weapon/mana oils active, trigger Scroll of Liminal Passage to extract stranded party members, cover the channel with Frost Nova + Eureka! instant shields/cc, and use Escape Artist + Expansive Mind (+5% mana) to survive focus fire.",
+      "source_span": [
+        4704,
+        5075
+      ],
+      "source_hash": "ca45d328147a0176ecb0fc3b816f5db89ec7b9b86e86c0f140e11be87afd8187",
+      "cluster": "cluster-3",
+      "representative": "hd-20261202-214656-055d603f142a/candidates/0/0/idea/7",
+      "similar_to": "hd-20261202-214656-055d603f142a/candidates/0/0/idea/7",
+      "similarity_to_representative": 0.5,
+      "evidence_token_overlap": 0.37209302325581395,
+      "context_token_overlap": 0.5813953488372093,
+      "evidence_family_echo": false,
+      "context_family_echo": true
+    },
+    {
+      "id": "hd-20261202-214656-055d603f142a/candidates/0/0/idea/9",
+      "candidate_id": "hd-20261202-214656-055d603f142a/candidates/0/0",
+      "text": "IDEA: Variant 3 (Enchanting Ring/Oil Liminal Courier Group Rescuer) — Professions, Waylaid Crates, and Camping: pair Enchanting (ring enchants, wizard/mana oils) with Tailoring (Cloth Scavenging + disenchant fodder + cloak embroidery) or Alchemy (Mixology + Philosopher's Stone), carry First Aid curatives for rescued allies, farm Waylaid Crates for enchanting formulas, and host collaborative Campfires outside instances.",
+      "source_span": [
+        5076,
+        5498
+      ],
+      "source_hash": "ca45d328147a0176ecb0fc3b816f5db89ec7b9b86e86c0f140e11be87afd8187",
+      "cluster": "cluster-3",
+      "representative": "hd-20261202-214656-055d603f142a/candidates/0/0/idea/7",
+      "similar_to": "hd-20261202-214656-055d603f142a/candidates/0/0/idea/7",
+      "similarity_to_representative": 0.5,
+      "evidence_token_overlap": 0.5348837209302325,
+      "context_token_overlap": 0.6976744186046512,
+      "evidence_family_echo": true,
+      "context_family_echo": true
+    },
+    {
+      "id": "hd-20261202-214656-055d603f142a/candidates/0/1/idea/1",
+      "candidate_id": "hd-20261202-214656-055d603f142a/candidates/0/1",
+      "text": "IDEA: Variant 1 (Arcane/Frost Solo Survival + Tailoring/Leatherworking) Leveling Milestones: Unlock Comprehension at level 6, hit first 16-pt Frost survival milestone around level 25, unlock Dual Spec at level 40 for solo PvP vs dungeon courier specs, and finish at level 60 with a 32/19 or 16/35 Frost-Arcane split.",
+      "source_span": [
+        1568,
+        1884
+      ],
+      "source_hash": "964fe23e51271281a332ca88bd5ca821ff323c24300de5f941769fc764a54883",
+      "cluster": "cluster-1",
+      "representative": "hd-20261202-214656-055d603f142a/candidates/0/0/idea/1",
+      "similar_to": "hd-20261202-214656-055d603f142a/candidates/0/0/idea/1",
+      "similarity_to_representative": 0.5777777777777777,
+      "evidence_token_overlap": 0.5,
+      "context_token_overlap": 0.6666666666666666,
+      "evidence_family_echo": true,
+      "context_family_echo": true
+    },
+    {
+      "id": "hd-20261202-214656-055d603f142a/candidates/0/1/idea/2",
+      "candidate_id": "hd-20261202-214656-055d603f142a/candidates/0/1",
+      "text": "IDEA: Variant 1 (Arcane/Frost Solo Survival + Tailoring/Leatherworking) Combat Loop: Bait melee ambushers while wearing non-threatening Polymorph/self-sheep states, break roots with Escape Artist, freeze attackers to trigger Coldflame Saber +98 Fire damage melee-weave or Frost shatter burst, and pop Eureka! for 8s of -10% mana cost and +10% output.",
+      "source_span": [
+        1885,
+        2235
+      ],
+      "source_hash": "964fe23e51271281a332ca88bd5ca821ff323c24300de5f941769fc764a54883",
+      "cluster": "cluster-1",
+      "representative": "hd-20261202-214656-055d603f142a/candidates/0/0/idea/1",
+      "similar_to": "hd-20261202-214656-055d603f142a/candidates/0/0/idea/1",
+      "similarity_to_representative": 0.5,
+      "evidence_token_overlap": 0.4418604651162791,
+      "context_token_overlap": 0.5581395348837209,
+      "evidence_family_echo": false,
+      "context_family_echo": false
+    },
+    {
+      "id": "hd-20261202-214656-055d603f142a/candidates/0/1/idea/3",
+      "candidate_id": "hd-20261202-214656-055d603f142a/candidates/0/1",
+      "text": "IDEA: Variant 1 (Arcane/Frost Solo Survival + Tailoring/Leatherworking) Professions, Waylaid Crates, and Camping: Pair Tailoring (Cloth Scavenging and cloak embroidery) with Leatherworking (bracer armor kits and Speed Saddles) plus First Aid curatives to clear bleeds/poisons, funding Waylaid Crates via scavenged cloth and staging collaborative Campfires before courier runs.",
+      "source_span": [
+        2236,
+        2612
+      ],
+      "source_hash": "964fe23e51271281a332ca88bd5ca821ff323c24300de5f941769fc764a54883",
+      "cluster": "cluster-1",
+      "representative": "hd-20261202-214656-055d603f142a/candidates/0/0/idea/1",
+      "similar_to": "hd-20261202-214656-055d603f142a/candidates/0/0/idea/1",
+      "similarity_to_representative": 0.5,
+      "evidence_token_overlap": 0.631578947368421,
+      "context_token_overlap": 0.7631578947368421,
+      "evidence_family_echo": true,
+      "context_family_echo": true
+    },
+    {
+      "id": "hd-20261202-214656-055d603f142a/candidates/0/1/idea/4",
+      "candidate_id": "hd-20261202-214656-055d603f142a/candidates/0/1",
+      "text": "IDEA: Variant 2 (Engineering Gadget Decoy + Comprehension Wand Battle-Scout) Leveling Milestones: Leverage Gnome Engineering Spec early alongside level 6 Comprehension, reach the first 16-pt Arcane utility milestone for mana/mobility, unlock Dual Spec at level 40 to swap between scout and AoE control, and cap 51 points at level 60 with 32 Arcane / 19 Frost.",
+      "source_span": [
+        2826,
+        3185
+      ],
+      "source_hash": "964fe23e51271281a332ca88bd5ca821ff323c24300de5f941769fc764a54883",
+      "cluster": "cluster-2",
+      "representative": "hd-20261202-214656-055d603f142a/candidates/0/0/idea/4",
+      "similar_to": "hd-20261202-214656-055d603f142a/candidates/0/0/idea/4",
+      "similarity_to_representative": 0.5185185185185185,
+      "evidence_token_overlap": 0.38095238095238093,
+      "context_token_overlap": 0.5952380952380952,
+      "evidence_family_echo": true,
+      "context_family_echo": true
+    },
+    {
+      "id": "hd-20261202-214656-055d603f142a/candidates/0/1/idea/5",
+      "candidate_id": "hd-20261202-214656-055d603f142a/candidates/0/1",
+      "text": "IDEA: Variant 2 (Engineering Gadget Decoy + Comprehension Wand Battle-Scout) Combat Loop: Open with an Engineering target dummy or gadget decoy to split enemy targeting, bait kicks onto Comprehension scroll casts, wand-weave under Eureka! while kiting with Escape Artist, and pivot into Coldflame Saber melee finishers if forced into deadzone.",
+      "source_span": [
+        3186,
+        3529
+      ],
+      "source_hash": "964fe23e51271281a332ca88bd5ca821ff323c24300de5f941769fc764a54883",
+      "cluster": "cluster-2",
+      "representative": "hd-20261202-214656-055d603f142a/candidates/0/0/idea/4",
+      "similar_to": "hd-20261202-214656-055d603f142a/candidates/0/0/idea/4",
+      "similarity_to_representative": 0.5,
+      "evidence_token_overlap": 0.3157894736842105,
+      "context_token_overlap": 0.47368421052631576,
+      "evidence_family_echo": false,
+      "context_family_echo": false
+    },
+    {
+      "id": "hd-20261202-214656-055d603f142a/candidates/0/1/idea/6",
+      "candidate_id": "hd-20261202-214656-055d603f142a/candidates/0/1",
+      "text": "IDEA: Variant 2 (Engineering Gadget Decoy + Comprehension Wand Battle-Scout) Professions, Waylaid Crates, and Camping: Pair Engineering with Mining (or Tailoring if sourcing Engineering cloth/bars via Waylaid Crates) and First Aid curatives, using collaborative Campfires to repair/restock gadget charges between US PvP scouting passes.",
+      "source_span": [
+        3530,
+        3866
+      ],
+      "source_hash": "964fe23e51271281a332ca88bd5ca821ff323c24300de5f941769fc764a54883",
+      "cluster": "cluster-2",
+      "representative": "hd-20261202-214656-055d603f142a/candidates/0/0/idea/4",
+      "similar_to": "hd-20261202-214656-055d603f142a/candidates/0/0/idea/4",
+      "similarity_to_representative": 0.5,
+      "evidence_token_overlap": 0.47058823529411764,
+      "context_token_overlap": 0.6470588235294118,
+      "evidence_family_echo": true,
+      "context_family_echo": true
+    },
+    {
+      "id": "hd-20261202-214656-055d603f142a/candidates/0/1/idea/7",
+      "candidate_id": "hd-20261202-214656-055d603f142a/candidates/0/1",
+      "text": "IDEA: Variant 3 (Enchanting Ring/Oil Liminal Courier Group Rescuer) Leveling Milestones: Train Comprehension at level 6 and Enchanting early, hit a 16-pt Arcane milestone for courier mana efficiency, unlock Dual Spec at level 40 to maintain a dedicated group-extraction build, and allocate 51 points at level 60 toward Arcane utility and Frost peel.",
+      "source_span": [
+        4140,
+        4489
+      ],
+      "source_hash": "964fe23e51271281a332ca88bd5ca821ff323c24300de5f941769fc764a54883",
+      "cluster": "cluster-3",
+      "representative": "hd-20261202-214656-055d603f142a/candidates/0/0/idea/7",
+      "similar_to": "hd-20261202-214656-055d603f142a/candidates/0/0/idea/7",
+      "similarity_to_representative": 0.5,
+      "evidence_token_overlap": 0.38461538461538464,
+      "context_token_overlap": 0.6410256410256411,
+      "evidence_family_echo": true,
+      "context_family_echo": true
+    },
+    {
+      "id": "hd-20261202-214656-055d603f142a/candidates/0/1/idea/8",
+      "candidate_id": "hd-20261202-214656-055d603f142a/candidates/0/1",
+      "text": "IDEA: Variant 3 (Enchanting Ring/Oil Liminal Courier Group Rescuer) Combat Loop: Pre-buff with Enchanting ring enchants and weapon oils alongside Comprehension imbues, Slip past chokepoints using Expansive Mind mana reserves and Escape Artist, drop Frost nova/peels on pursuing packs, and channel Scroll of Liminal Passage under Eureka! to extract stranded party members.",
+      "source_span": [
+        4490,
+        4861
+      ],
+      "source_hash": "964fe23e51271281a332ca88bd5ca821ff323c24300de5f941769fc764a54883",
+      "cluster": "cluster-3",
+      "representative": "hd-20261202-214656-055d603f142a/candidates/0/0/idea/7",
+      "similar_to": "hd-20261202-214656-055d603f142a/candidates/0/0/idea/7",
+      "similarity_to_representative": 0.5,
+      "evidence_token_overlap": 0.37209302325581395,
+      "context_token_overlap": 0.5813953488372093,
+      "evidence_family_echo": false,
+      "context_family_echo": true
+    },
+    {
+      "id": "hd-20261202-214656-055d603f142a/candidates/0/1/idea/9",
+      "candidate_id": "hd-20261202-214656-055d603f142a/candidates/0/1",
+      "text": "IDEA: Variant 3 (Enchanting Ring/Oil Liminal Courier Group Rescuer) Professions, Waylaid Crates, and Camping: Pair Enchanting with Tailoring (disenchanting crafted greens and using Cloth Scavenging for steady dust/essence supply) to fulfill Azeroth Commerce Authority Waylaid Crates, while using collaborative Campfires and First Aid curatives to stabilize rescued allies post-teleport.",
+      "source_span": [
+        4862,
+        5248
+      ],
+      "source_hash": "964fe23e51271281a332ca88bd5ca821ff323c24300de5f941769fc764a54883",
+      "cluster": "cluster-3",
+      "representative": "hd-20261202-214656-055d603f142a/candidates/0/0/idea/7",
+      "similar_to": "hd-20261202-214656-055d603f142a/candidates/0/0/idea/7",
+      "similarity_to_representative": 0.5,
+      "evidence_token_overlap": 0.41025641025641024,
+      "context_token_overlap": 0.5897435897435898,
+      "evidence_family_echo": true,
+      "context_family_echo": true
+    }
+  ],
+  "clusters": [
+    {
+      "id": "cluster-1",
+      "representative": "hd-20261202-214656-055d603f142a/candidates/0/0/idea/1",
+      "representative_text": "IDEA: Variant 1 (Arcane/Frost Solo Survival + Tailoring/Leatherworking) — Leveling Milestones: unlock Comprehension at 6, hit 16-pt Frost survival milestone by 25, reach Dual Spec at 40 for PvP/solo split, hit 32-pt Arcane/Frost hybrid at 41, and cap 48-pt 3rd milestone + 3 utility pts at 60.",
+      "label": "1, 16, 25, 3, 32, 3rd, 40, 41",
+      "members": [
+        "hd-20261202-214656-055d603f142a/candidates/0/0/idea/1",
+        "hd-20261202-214656-055d603f142a/candidates/0/0/idea/2",
+        "hd-20261202-214656-055d603f142a/candidates/0/0/idea/3",
+        "hd-20261202-214656-055d603f142a/candidates/0/1/idea/1",
+        "hd-20261202-214656-055d603f142a/candidates/0/1/idea/2",
+        "hd-20261202-214656-055d603f142a/candidates/0/1/idea/3"
+      ]
+    },
+    {
+      "id": "cluster-2",
+      "representative": "hd-20261202-214656-055d603f142a/candidates/0/0/idea/4",
+      "representative_text": "IDEA: Variant 2 (Engineering Gadget Decoy + Comprehension Wand Battle-Scout) — Leveling Milestones: pick up Comprehension at 6 alongside Gnome Engineering Spec, reach 16-pt mobility/control milestone at 25, unlock Dual Spec at 40 for scout vs group-utility specs, hit 32-pt milestone at 41, and finish 48-pt + 3 pts at 60.",
+      "label": "16, 2, 25, 3, 32, 40, 41, 48",
+      "members": [
+        "hd-20261202-214656-055d603f142a/candidates/0/0/idea/4",
+        "hd-20261202-214656-055d603f142a/candidates/0/0/idea/5",
+        "hd-20261202-214656-055d603f142a/candidates/0/0/idea/6",
+        "hd-20261202-214656-055d603f142a/candidates/0/1/idea/4",
+        "hd-20261202-214656-055d603f142a/candidates/0/1/idea/5",
+        "hd-20261202-214656-055d603f142a/candidates/0/1/idea/6"
+      ]
+    },
+    {
+      "id": "cluster-3",
+      "representative": "hd-20261202-214656-055d603f142a/candidates/0/0/idea/7",
+      "representative_text": "IDEA: Variant 3 (Enchanting Ring/Oil Liminal Courier Group Rescuer) — Leveling Milestones: acquire Comprehension at 6, invest 16 pts into Arcane mana/instant-utility by 25, unlock Dual Spec at 40 for solo courier vs dungeon-rescue spec, hit 32-pt Frost control milestone at 41, and finish 48-pt + 3 pts at 60.",
+      "label": "16, 25, 3, 32, 40, 41, 48, 6",
+      "members": [
+        "hd-20261202-214656-055d603f142a/candidates/0/0/idea/7",
+        "hd-20261202-214656-055d603f142a/candidates/0/0/idea/8",
+        "hd-20261202-214656-055d603f142a/candidates/0/0/idea/9",
+        "hd-20261202-214656-055d603f142a/candidates/0/1/idea/7",
+        "hd-20261202-214656-055d603f142a/candidates/0/1/idea/8",
+        "hd-20261202-214656-055d603f142a/candidates/0/1/idea/9"
+      ]
+    }
+  ],
+  "ranking": [],
+  "warnings": [
+    "DISCOVERY_ANCHORING_HIGH"
+  ],
+  "explored_families": [
+    "1, 16, 25, 3, 32, 3rd, 40, 41",
+    "16, 2, 25, 3, 32, 40, 41, 48",
+    "16, 25, 3, 32, 40, 41, 48, 6"
+  ],
+  "method": "concept_tokens_and_leading_phrases/v3; Jaccard cluster threshold 0.5 or first-8-content-word phrase link; echo coverage 0.6 or first-16-word phrase link",
+  "measurement_type": "ADVISORY_HEURISTIC",
+  "limitations": "Not semantic equivalence, calibrated novelty, entailment or usefulness",
+  "participation": [
+    {
+      "operation": "GENERATED",
+      "transforming_component": "howldream",
+      "origin_component": "howldream",
+      "origin_provider": "agy",
+      "origin_model": "gemini-4-hydrogen-medium",
+      "subject_count": 2,
+      "inference_occurred": true,
+      "note": "Dream prompted the provider; the provider authored the text."
+    },
+    {
+      "operation": "CLUSTERED",
+      "transforming_component": "howldream",
+      "origin_component": "howldream",
+      "origin_provider": null,
+      "origin_model": null,
+      "subject_count": 18,
+      "inference_occurred": false,
+      "note": "Deterministic concept-token clustering; no inference."
+    }
+  ]
+}

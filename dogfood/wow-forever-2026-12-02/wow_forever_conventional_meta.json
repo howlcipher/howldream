@@ -1,0 +1,58 @@
+[
+  {
+    "title": "Conventional Vanilla/Forever Raid Sword Combat Rogue",
+    "keywords": ["sinister strike", "slice and dice", "eviscerate", "cookie-cutter combat", "raid sword dps"],
+    "source_ref": "catalog://wow-forever-conventional-meta/combat-swords-rogue",
+    "summary": "Standard PvE Combat Rogue maintaining Slice and Dice with Sinister Strike and Eviscerate.",
+    "confidence": "HIGH"
+  },
+  {
+    "title": "Conventional Frost AoE Blizzard Farming Mage",
+    "keywords": ["blizzard kiting", "aoe mage farm", "standard frost mage", "frostbolt spam"],
+    "source_ref": "catalog://wow-forever-conventional-meta/frost-aoe-mage",
+    "summary": "Standard ranged Frostbolt / Blizzard kiting Mage ignoring melee imbues and wand hybrids.",
+    "confidence": "HIGH"
+  },
+  {
+    "title": "Conventional Fire Raid Heating Up Pyroblast Mage",
+    "keywords": ["fireball spam", "pyroblast raid mage", "standard fire mage", "scorched earth fireball"],
+    "source_ref": "catalog://wow-forever-conventional-meta/fire-raid-mage",
+    "summary": "Standard ranged Fireball/Heating Up/Pyroblast raid DPS Mage.",
+    "confidence": "HIGH"
+  },
+  {
+    "title": "Conventional Deep Restoration Chain Heal Raid Shaman",
+    "keywords": ["chain heal bot", "pure resto shaman", "standard restoration healer", "healbot shaman"],
+    "source_ref": "catalog://wow-forever-conventional-meta/resto-chain-heal-shaman",
+    "summary": "Standard backline Restoration Shaman spamming Chain Heal and Mana Tide.",
+    "confidence": "HIGH"
+  },
+  {
+    "title": "Conventional 2H Windfury Enhancement Raid Shaman",
+    "keywords": ["two-handed windfury slam", "standard 2h enhancement", "windfury stormstrike dps"],
+    "source_ref": "catalog://wow-forever-conventional-meta/2h-enhancement-shaman",
+    "summary": "Conventional Two-Handed Windfury Enhancement DPS build.",
+    "confidence": "HIGH"
+  },
+  {
+    "title": "Conventional Drain-Tank Affliction Warlock",
+    "keywords": ["standard drain tank", "corruption agony drain life", "cookie-cutter affliction"],
+    "source_ref": "catalog://wow-forever-conventional-meta/drain-tank-warlock",
+    "summary": "Conventional Corruption + Bane of Agony + Drain Life leveling Warlock.",
+    "confidence": "HIGH"
+  },
+  {
+    "title": "Conventional Holy Raid Tank-Healer Paladin",
+    "keywords": ["flash of light spam", "standard holy paladin", "illumination raid healer"],
+    "source_ref": "catalog://wow-forever-conventional-meta/holy-raid-paladin",
+    "summary": "Conventional plate-turret Flash of Light Illumination Paladin.",
+    "confidence": "HIGH"
+  },
+  {
+    "title": "Conventional Fury Dual-Wield Raid Warrior",
+    "keywords": ["standard fury warrior", "bloodthirst whirlwind cleave", "raid dps fury"],
+    "source_ref": "catalog://wow-forever-conventional-meta/fury-raid-warrior",
+    "summary": "Conventional dual-wield Fury Warrior focused strictly on raid boss meters.",
+    "confidence": "HIGH"
+  }
+]

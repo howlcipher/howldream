@@ -1,0 +1,641 @@
+{
+  "context_echo_ratio": 0.05555555555555555,
+  "evidence_echo_ratio": 0.0,
+  "novel_concept_ratio": 0.8888888888888888,
+  "repeated_family_ratio": 0.2777777777777778,
+  "idea_count": 18,
+  "cluster_count": 13,
+  "units": [
+    {
+      "id": "hd-20261203-022929-79c2e1a9953b/candidates/0/0/idea/1",
+      "candidate_id": "hd-20261203-022929-79c2e1a9953b/candidates/0/0",
+      "text": "IDEA: Concept 1 (Dwarf Paladin, Blacksmithing + Enchanting) anchors small-group US PvP skirmishes by combining Blacksmithing buckles and field repair utility with Enchanting ring enchants and weapon oils to sustain prolonged engagements without returning to town.",
+      "source_span": [
+        0,
+        263
+      ],
+      "source_hash": "f6363941aad6166bb609f41413d0d630d998b6c4c1b5a5323316b3df3d00827d",
+      "cluster": "cluster-1",
+      "representative": "hd-20261203-022929-79c2e1a9953b/candidates/0/0/idea/1",
+      "similar_to": null,
+      "similarity_to_representative": 1.0,
+      "evidence_token_overlap": 0.0,
+      "context_token_overlap": 0.2916666666666667,
+      "evidence_family_echo": false,
+      "context_family_echo": true
+    },
+    {
+      "id": "hd-20261203-022929-79c2e1a9953b/candidates/0/0/idea/2",
+      "candidate_id": "hd-20261203-022929-79c2e1a9953b/candidates/0/0",
+      "text": "IDEA: Concept 1 pairs Collaborative Camping buffs with First Aid curatives between world PvP engagements so the Paladin conserves mana for Blessing/Cleanse utility rather than spending mana on out-of-combat recovery.",
+      "source_span": [
+        264,
+        480
+      ],
+      "source_hash": "f6363941aad6166bb609f41413d0d630d998b6c4c1b5a5323316b3df3d00827d",
+      "cluster": "cluster-2",
+      "representative": "hd-20261203-022929-79c2e1a9953b/candidates/0/0/idea/2",
+      "similar_to": null,
+      "similarity_to_representative": 1.0,
+      "evidence_token_overlap": 0.0,
+      "context_token_overlap": 0.375,
+      "evidence_family_echo": false,
+      "context_family_echo": false
+    },
+    {
+      "id": "hd-20261203-022929-79c2e1a9953b/candidates/0/0/idea/3",
+      "candidate_id": "hd-20261203-022929-79c2e1a9953b/candidates/0/0",
+      "text": "IDEA: Concept 1 builds an economic identity around crafting mid-tier Blacksmithing buckles and Enchanting oils for Azeroth Commerce Authority Waylaid Crates while disenchanting dungeon/world drops to self-fund Enchanting materials.",
+      "source_span": [
+        481,
+        712
+      ],
+      "source_hash": "f6363941aad6166bb609f41413d0d630d998b6c4c1b5a5323316b3df3d00827d",
+      "cluster": "cluster-3",
+      "representative": "hd-20261203-022929-79c2e1a9953b/candidates/0/0/idea/3",
+      "similar_to": null,
+      "similarity_to_representative": 1.0,
+      "evidence_token_overlap": 0.0,
+      "context_token_overlap": 0.5,
+      "evidence_family_echo": false,
+      "context_family_echo": false
+    },
+    {
+      "id": "hd-20261203-022929-79c2e1a9953b/candidates/0/0/idea/4",
+      "candidate_id": "hd-20261203-022929-79c2e1a9953b/candidates/0/0",
+      "text": "IDEA: Concept 2 (Night Elf Druid, Alchemy + Leatherworking) operates as a mobile open-world PvP outrider using Leatherworking saddles and armor kits for travel speed and burst survivability alongside Alchemy Mixology and a Philosopher's Stone for amplified potion recovery.",
+      "source_span": [
+        1231,
+        1504
+      ],
+      "source_hash": "f6363941aad6166bb609f41413d0d630d998b6c4c1b5a5323316b3df3d00827d",
+      "cluster": "cluster-4",
+      "representative": "hd-20261203-022929-79c2e1a9953b/candidates/0/0/idea/4",
+      "similar_to": null,
+      "similarity_to_representative": 1.0,
+      "evidence_token_overlap": 0.0,
+      "context_token_overlap": 0.38461538461538464,
+      "evidence_family_echo": false,
+      "context_family_echo": false
+    },
+    {
+      "id": "hd-20261203-022929-79c2e1a9953b/candidates/0/0/idea/5",
+      "candidate_id": "hd-20261203-022929-79c2e1a9953b/candidates/0/0",
+      "text": "IDEA: Concept 2 uses Shadowmeld and wilderness positioning to trigger First Aid curatives and Collaborative Camping buffs prior to or immediately after disengaging from skirmishes, creating a hit-and-run sustain loop.",
+      "source_span": [
+        1505,
+        1722
+      ],
+      "source_hash": "f6363941aad6166bb609f41413d0d630d998b6c4c1b5a5323316b3df3d00827d",
+      "cluster": "cluster-2",
+      "representative": "hd-20261203-022929-79c2e1a9953b/candidates/0/0/idea/2",
+      "similar_to": "hd-20261203-022929-79c2e1a9953b/candidates/0/0/idea/2",
+      "similarity_to_representative": 0.5,
+      "evidence_token_overlap": 0.0,
+      "context_token_overlap": 0.2857142857142857,
+      "evidence_family_echo": false,
+      "context_family_echo": false
+    },
+    {
+      "id": "hd-20261203-022929-79c2e1a9953b/candidates/0/0/idea/6",
+      "candidate_id": "hd-20261203-022929-79c2e1a9953b/candidates/0/0",
+      "text": "IDEA: Concept 2 targets Azeroth Commerce Authority Waylaid Crates that request Leatherworking armor kits and mid-level Alchemy elixirs, converting solo/duo beast-farming drops and bought herbs into steady reputation and gold.",
+      "source_span": [
+        1723,
+        1948
+      ],
+      "source_hash": "f6363941aad6166bb609f41413d0d630d998b6c4c1b5a5323316b3df3d00827d",
+      "cluster": "cluster-5",
+      "representative": "hd-20261203-022929-79c2e1a9953b/candidates/0/0/idea/6",
+      "similar_to": null,
+      "similarity_to_representative": 1.0,
+      "evidence_token_overlap": 0.0,
+      "context_token_overlap": 0.32,
+      "evidence_family_echo": false,
+      "context_family_echo": false
+    },
+    {
+      "id": "hd-20261203-022929-79c2e1a9953b/candidates/0/0/idea/7",
+      "candidate_id": "hd-20261203-022929-79c2e1a9953b/candidates/0/0",
+      "text": "IDEA: Concept 3 (Human Priest, Tailoring + Alchemy) functions as a cloth-scavenging attritional caster whose Tailoring Scavenging passive feeds cloth into First Aid curatives, Tailoring Embroidery procs, and Waylaid Crate turn-ins while Alchemy Mixology extends defensive and mana elixirs.",
+      "source_span": [
+        2437,
+        2726
+      ],
+      "source_hash": "f6363941aad6166bb609f41413d0d630d998b6c4c1b5a5323316b3df3d00827d",
+      "cluster": "cluster-6",
+      "representative": "hd-20261203-022929-79c2e1a9953b/candidates/0/0/idea/7",
+      "similar_to": null,
+      "similarity_to_representative": 1.0,
+      "evidence_token_overlap": 0.0,
+      "context_token_overlap": 0.32142857142857145,
+      "evidence_family_echo": false,
+      "context_family_echo": false
+    },
+    {
+      "id": "hd-20261203-022929-79c2e1a9953b/candidates/0/0/idea/8",
+      "candidate_id": "hd-20261203-022929-79c2e1a9953b/candidates/0/0",
+      "text": "IDEA: Concept 3 leverages Human Spirit/diplomacy synergies with Collaborative Camping buffs and First Aid curatives to minimize downtime during contested farming and world-boss/objective staging.",
+      "source_span": [
+        2727,
+        2922
+      ],
+      "source_hash": "f6363941aad6166bb609f41413d0d630d998b6c4c1b5a5323316b3df3d00827d",
+      "cluster": "cluster-2",
+      "representative": "hd-20261203-022929-79c2e1a9953b/candidates/0/0/idea/2",
+      "similar_to": "hd-20261203-022929-79c2e1a9953b/candidates/0/0/idea/2",
+      "similarity_to_representative": 0.5,
+      "evidence_token_overlap": 0.0,
+      "context_token_overlap": 0.35,
+      "evidence_family_echo": false,
+      "context_family_echo": false
+    },
+    {
+      "id": "hd-20261203-022929-79c2e1a9953b/candidates/0/0/idea/9",
+      "candidate_id": "hd-20261203-022929-79c2e1a9953b/candidates/0/0",
+      "text": "IDEA: Concept 3 sustains its economy by farming humanoid camps for raw cloth (via Tailoring Scavenging) and converting surplus bolts and low-cost Alchemy consumables into Azeroth Commerce Authority Waylaid Crates for deterministic income.",
+      "source_span": [
+        2923,
+        3161
+      ],
+      "source_hash": "f6363941aad6166bb609f41413d0d630d998b6c4c1b5a5323316b3df3d00827d",
+      "cluster": "cluster-7",
+      "representative": "hd-20261203-022929-79c2e1a9953b/candidates/0/0/idea/9",
+      "similar_to": null,
+      "similarity_to_representative": 1.0,
+      "evidence_token_overlap": 0.0,
+      "context_token_overlap": 0.3333333333333333,
+      "evidence_family_echo": false,
+      "context_family_echo": false
+    },
+    {
+      "id": "hd-20261203-022929-79c2e1a9953b/candidates/0/1/idea/1",
+      "candidate_id": "hd-20261203-022929-79c2e1a9953b/candidates/0/1",
+      "text": "IDEA: Concept 1 proposes a Gnome Mage pairing Enchanting (rings/oils) and Tailoring (Scavenging/Embroidery) to operate as a burst-window PvP skirmisher and solo dungeon-cleave supplier.",
+      "source_span": [
+        0,
+        185
+      ],
+      "source_hash": "1a00d1aa1d13a635e04f6b7a0c483af2d117e9e53663808ec0f72d2d289167b5",
+      "cluster": "cluster-8",
+      "representative": "hd-20261203-022929-79c2e1a9953b/candidates/0/1/idea/1",
+      "similar_to": null,
+      "similarity_to_representative": 1.0,
+      "evidence_token_overlap": 0.0,
+      "context_token_overlap": 0.3684210526315789,
+      "evidence_family_echo": false,
+      "context_family_echo": false
+    },
+    {
+      "id": "hd-20261203-022929-79c2e1a9953b/candidates/0/1/idea/2",
+      "candidate_id": "hd-20261203-022929-79c2e1a9953b/candidates/0/1",
+      "text": "IDEA: The Gnome Mage stacks Expansive Mind with ring enchants and Wizard Oils to push spell power and mana pool thresholds, while using Frost Nova, Blink, and Polymorph resets to apply First Aid curatives mid-fight without leaving combat zones.",
+      "source_span": [
+        186,
+        430
+      ],
+      "source_hash": "1a00d1aa1d13a635e04f6b7a0c483af2d117e9e53663808ec0f72d2d289167b5",
+      "cluster": "cluster-9",
+      "representative": "hd-20261203-022929-79c2e1a9953b/candidates/0/1/idea/2",
+      "similar_to": null,
+      "similarity_to_representative": 1.0,
+      "evidence_token_overlap": 0.0,
+      "context_token_overlap": 0.16666666666666666,
+      "evidence_family_echo": false,
+      "context_family_echo": false
+    },
+    {
+      "id": "hd-20261203-022929-79c2e1a9953b/candidates/0/1/idea/3",
+      "candidate_id": "hd-20261203-022929-79c2e1a9953b/candidates/0/1",
+      "text": "IDEA: Between contested pulls, the Gnome Mage anchors Collaborative Camping sessions to stack intellect and mana-recovery buffs, converting Scavenging cloth drops and disenchanted dungeon greens into Embroidery upgrades and Enchanting or Tailoring Azeroth Commerce Authority Waylaid Crates.",
+      "source_span": [
+        431,
+        721
+      ],
+      "source_hash": "1a00d1aa1d13a635e04f6b7a0c483af2d117e9e53663808ec0f72d2d289167b5",
+      "cluster": "cluster-10",
+      "representative": "hd-20261203-022929-79c2e1a9953b/candidates/0/1/idea/3",
+      "similar_to": null,
+      "similarity_to_representative": 1.0,
+      "evidence_token_overlap": 0.0,
+      "context_token_overlap": 0.3870967741935484,
+      "evidence_family_echo": false,
+      "context_family_echo": false
+    },
+    {
+      "id": "hd-20261203-022929-79c2e1a9953b/candidates/0/1/idea/4",
+      "candidate_id": "hd-20261203-022929-79c2e1a9953b/candidates/0/1",
+      "text": "IDEA: Concept 2 proposes a Human Warrior pairing Blacksmithing (Repair/buckles) and Alchemy (Mixology/Philosopher's Stone) to function as a self-sustaining frontline bruiser in prolonged open-world PvP.",
+      "source_span": [
+        1092,
+        1294
+      ],
+      "source_hash": "1a00d1aa1d13a635e04f6b7a0c483af2d117e9e53663808ec0f72d2d289167b5",
+      "cluster": "cluster-11",
+      "representative": "hd-20261203-022929-79c2e1a9953b/candidates/0/1/idea/4",
+      "similar_to": null,
+      "similarity_to_representative": 1.0,
+      "evidence_token_overlap": 0.0,
+      "context_token_overlap": 0.47619047619047616,
+      "evidence_family_echo": false,
+      "context_family_echo": false
+    },
+    {
+      "id": "hd-20261203-022929-79c2e1a9953b/candidates/0/1/idea/5",
+      "candidate_id": "hd-20261203-022929-79c2e1a9953b/candidates/0/1",
+      "text": "IDEA: The Human Warrior leverages Mixology-extended elixirs and Philosopher's Stone alchemy bonuses alongside Blacksmithing belt buckles and field Repair to eliminate durability downtime and outlast attrition-based opponents in contested zones.",
+      "source_span": [
+        1295,
+        1539
+      ],
+      "source_hash": "1a00d1aa1d13a635e04f6b7a0c483af2d117e9e53663808ec0f72d2d289167b5",
+      "cluster": "cluster-11",
+      "representative": "hd-20261203-022929-79c2e1a9953b/candidates/0/1/idea/4",
+      "similar_to": "hd-20261203-022929-79c2e1a9953b/candidates/0/1/idea/4",
+      "similarity_to_representative": 0.5,
+      "evidence_token_overlap": 0.0,
+      "context_token_overlap": 0.3076923076923077,
+      "evidence_family_echo": false,
+      "context_family_echo": false
+    },
+    {
+      "id": "hd-20261203-022929-79c2e1a9953b/candidates/0/1/idea/6",
+      "candidate_id": "hd-20261203-022929-79c2e1a9953b/candidates/0/1",
+      "text": "IDEA: During Intimidating Shout or Hamstring kiting gaps, the Human Warrior triggers First Aid curatives, while relying on Collaborative Camping stamina and defensive buffs before engaging and fulfilling Blacksmithing and Alchemy Waylaid Crates from contested mining and herb routes.",
+      "source_span": [
+        1540,
+        1823
+      ],
+      "source_hash": "1a00d1aa1d13a635e04f6b7a0c483af2d117e9e53663808ec0f72d2d289167b5",
+      "cluster": "cluster-12",
+      "representative": "hd-20261203-022929-79c2e1a9953b/candidates/0/1/idea/6",
+      "similar_to": null,
+      "similarity_to_representative": 1.0,
+      "evidence_token_overlap": 0.0,
+      "context_token_overlap": 0.3333333333333333,
+      "evidence_family_echo": false,
+      "context_family_echo": false
+    },
+    {
+      "id": "hd-20261203-022929-79c2e1a9953b/candidates/0/1/idea/7",
+      "candidate_id": "hd-20261203-022929-79c2e1a9953b/candidates/0/1",
+      "text": "IDEA: Concept 3 proposes a Dwarf Hunter pairing Leatherworking (kits/saddles) and Engineering (tinkers) to control open-world PvP terrain through mount speed, ranged burst, and pet-assisted kiting.",
+      "source_span": [
+        2186,
+        2383
+      ],
+      "source_hash": "1a00d1aa1d13a635e04f6b7a0c483af2d117e9e53663808ec0f72d2d289167b5",
+      "cluster": "cluster-13",
+      "representative": "hd-20261203-022929-79c2e1a9953b/candidates/0/1/idea/7",
+      "similar_to": null,
+      "similarity_to_representative": 1.0,
+      "evidence_token_overlap": 0.0,
+      "context_token_overlap": 0.3181818181818182,
+      "evidence_family_echo": false,
+      "context_family_echo": false
+    },
+    {
+      "id": "hd-20261203-022929-79c2e1a9953b/candidates/0/1/idea/8",
+      "candidate_id": "hd-20261203-022929-79c2e1a9953b/candidates/0/1",
+      "text": "IDEA: The Dwarf Hunter combines Leatherworking mount saddles and armor kits with non-bomb Engineering tinkers and ranged scopes to win open-field pursuit, using Feign Death, Freezing Trap, and Stoneform to clear bleeds and channel First Aid curatives safely.",
+      "source_span": [
+        2384,
+        2642
+      ],
+      "source_hash": "1a00d1aa1d13a635e04f6b7a0c483af2d117e9e53663808ec0f72d2d289167b5",
+      "cluster": "cluster-13",
+      "representative": "hd-20261203-022929-79c2e1a9953b/candidates/0/1/idea/7",
+      "similar_to": "hd-20261203-022929-79c2e1a9953b/candidates/0/1/idea/7",
+      "similarity_to_representative": 0.5,
+      "evidence_token_overlap": 0.0,
+      "context_token_overlap": 0.26666666666666666,
+      "evidence_family_echo": false,
+      "context_family_echo": false
+    },
+    {
+      "id": "hd-20261203-022929-79c2e1a9953b/candidates/0/1/idea/9",
+      "candidate_id": "hd-20261203-022929-79c2e1a9953b/candidates/0/1",
+      "text": "IDEA: The Dwarf Hunter anchors group roaming around Collaborative Camping buffs for agility and spirit sustain, funding repairs and consumables by turning beast-skinning yields and mined ore into Leatherworking and Engineering Azeroth Commerce Authority Waylaid Crates.",
+      "source_span": [
+        2643,
+        2912
+      ],
+      "source_hash": "1a00d1aa1d13a635e04f6b7a0c483af2d117e9e53663808ec0f72d2d289167b5",
+      "cluster": "cluster-10",
+      "representative": "hd-20261203-022929-79c2e1a9953b/candidates/0/1/idea/3",
+      "similar_to": "hd-20261203-022929-79c2e1a9953b/candidates/0/1/idea/3",
+      "similarity_to_representative": 0.5,
+      "evidence_token_overlap": 0.0,
+      "context_token_overlap": 0.3448275862068966,
+      "evidence_family_echo": false,
+      "context_family_echo": false
+    }
+  ],
+  "clusters": [
+    {
+      "id": "cluster-1",
+      "representative": "hd-20261203-022929-79c2e1a9953b/candidates/0/0/idea/1",
+      "representative_text": "IDEA: Concept 1 (Dwarf Paladin, Blacksmithing + Enchanting) anchors small-group US PvP skirmishes by combining Blacksmithing buckles and field repair utility with Enchanting ring enchants and weapon oils to sustain prolonged engagements without returning to town.",
+      "label": "dwarf, paladin, blacksmithing, enchanting, anchors, small, group, us",
+      "members": [
+        "hd-20261203-022929-79c2e1a9953b/candidates/0/0/idea/1"
+      ]
+    },
+    {
+      "id": "cluster-2",
+      "representative": "hd-20261203-022929-79c2e1a9953b/candidates/0/0/idea/2",
+      "representative_text": "IDEA: Concept 1 pairs Collaborative Camping buffs with First Aid curatives between world PvP engagements so the Paladin conserves mana for Blessing/Cleanse utility rather than spending mana on out-of-combat recovery.",
+      "label": "pairs, collaborative, camping, buffs, first, aid, curatives, between",
+      "members": [
+        "hd-20261203-022929-79c2e1a9953b/candidates/0/0/idea/2",
+        "hd-20261203-022929-79c2e1a9953b/candidates/0/0/idea/5",
+        "hd-20261203-022929-79c2e1a9953b/candidates/0/0/idea/8"
+      ]
+    },
+    {
+      "id": "cluster-3",
+      "representative": "hd-20261203-022929-79c2e1a9953b/candidates/0/0/idea/3",
+      "representative_text": "IDEA: Concept 1 builds an economic identity around crafting mid-tier Blacksmithing buckles and Enchanting oils for Azeroth Commerce Authority Waylaid Crates while disenchanting dungeon/world drops to self-fund Enchanting materials.",
+      "label": "builds, economic, identity, around, crafting, mid, tier, blacksmithing",
+      "members": [
+        "hd-20261203-022929-79c2e1a9953b/candidates/0/0/idea/3"
+      ]
+    },
+    {
+      "id": "cluster-4",
+      "representative": "hd-20261203-022929-79c2e1a9953b/candidates/0/0/idea/4",
+      "representative_text": "IDEA: Concept 2 (Night Elf Druid, Alchemy + Leatherworking) operates as a mobile open-world PvP outrider using Leatherworking saddles and armor kits for travel speed and burst survivability alongside Alchemy Mixology and a Philosopher's Stone for amplified potion recovery.",
+      "label": "night, elf, druid, alchemy, leatherworking, operates, mobile, open",
+      "members": [
+        "hd-20261203-022929-79c2e1a9953b/candidates/0/0/idea/4"
+      ]
+    },
+    {
+      "id": "cluster-5",
+      "representative": "hd-20261203-022929-79c2e1a9953b/candidates/0/0/idea/6",
+      "representative_text": "IDEA: Concept 2 targets Azeroth Commerce Authority Waylaid Crates that request Leatherworking armor kits and mid-level Alchemy elixirs, converting solo/duo beast-farming drops and bought herbs into steady reputation and gold.",
+      "label": "targets, azeroth, commerce, authority, waylaid, crates, request, leatherworking",
+      "members": [
+        "hd-20261203-022929-79c2e1a9953b/candidates/0/0/idea/6"
+      ]
+    },
+    {
+      "id": "cluster-6",
+      "representative": "hd-20261203-022929-79c2e1a9953b/candidates/0/0/idea/7",
+      "representative_text": "IDEA: Concept 3 (Human Priest, Tailoring + Alchemy) functions as a cloth-scavenging attritional caster whose Tailoring Scavenging passive feeds cloth into First Aid curatives, Tailoring Embroidery procs, and Waylaid Crate turn-ins while Alchemy Mixology extends defensive and mana elixirs.",
+      "label": "human, priest, tailoring, alchemy, functions, cloth, scavenging, attritional",
+      "members": [
+        "hd-20261203-022929-79c2e1a9953b/candidates/0/0/idea/7"
+      ]
+    },
+    {
+      "id": "cluster-7",
+      "representative": "hd-20261203-022929-79c2e1a9953b/candidates/0/0/idea/9",
+      "representative_text": "IDEA: Concept 3 sustains its economy by farming humanoid camps for raw cloth (via Tailoring Scavenging) and converting surplus bolts and low-cost Alchemy consumables into Azeroth Commerce Authority Waylaid Crates for deterministic income.",
+      "label": "sustains, economy, farming, humanoid, camps, raw, cloth, tailoring",
+      "members": [
+        "hd-20261203-022929-79c2e1a9953b/candidates/0/0/idea/9"
+      ]
+    },
+    {
+      "id": "cluster-8",
+      "representative": "hd-20261203-022929-79c2e1a9953b/candidates/0/1/idea/1",
+      "representative_text": "IDEA: Concept 1 proposes a Gnome Mage pairing Enchanting (rings/oils) and Tailoring (Scavenging/Embroidery) to operate as a burst-window PvP skirmisher and solo dungeon-cleave supplier.",
+      "label": "proposes, gnome, mage, pairing, enchanting, rings, oils, tailoring",
+      "members": [
+        "hd-20261203-022929-79c2e1a9953b/candidates/0/1/idea/1"
+      ]
+    },
+    {
+      "id": "cluster-9",
+      "representative": "hd-20261203-022929-79c2e1a9953b/candidates/0/1/idea/2",
+      "representative_text": "IDEA: The Gnome Mage stacks Expansive Mind with ring enchants and Wizard Oils to push spell power and mana pool thresholds, while using Frost Nova, Blink, and Polymorph resets to apply First Aid curatives mid-fight without leaving combat zones.",
+      "label": "gnome, mage, stacks, expansive, mind, ring, enchants, wizard",
+      "members": [
+        "hd-20261203-022929-79c2e1a9953b/candidates/0/1/idea/2"
+      ]
+    },
+    {
+      "id": "cluster-10",
+      "representative": "hd-20261203-022929-79c2e1a9953b/candidates/0/1/idea/3",
+      "representative_text": "IDEA: Between contested pulls, the Gnome Mage anchors Collaborative Camping sessions to stack intellect and mana-recovery buffs, converting Scavenging cloth drops and disenchanted dungeon greens into Embroidery upgrades and Enchanting or Tailoring Azeroth Commerce Authority Waylaid Crates.",
+      "label": "between, contested, pulls, gnome, mage, anchors, collaborative, camping",
+      "members": [
+        "hd-20261203-022929-79c2e1a9953b/candidates/0/1/idea/3",
+        "hd-20261203-022929-79c2e1a9953b/candidates/0/1/idea/9"
+      ]
+    },
+    {
+      "id": "cluster-11",
+      "representative": "hd-20261203-022929-79c2e1a9953b/candidates/0/1/idea/4",
+      "representative_text": "IDEA: Concept 2 proposes a Human Warrior pairing Blacksmithing (Repair/buckles) and Alchemy (Mixology/Philosopher's Stone) to function as a self-sustaining frontline bruiser in prolonged open-world PvP.",
+      "label": "proposes, human, warrior, pairing, blacksmithing, repair, buckles, alchemy",
+      "members": [
+        "hd-20261203-022929-79c2e1a9953b/candidates/0/1/idea/4",
+        "hd-20261203-022929-79c2e1a9953b/candidates/0/1/idea/5"
+      ]
+    },
+    {
+      "id": "cluster-12",
+      "representative": "hd-20261203-022929-79c2e1a9953b/candidates/0/1/idea/6",
+      "representative_text": "IDEA: During Intimidating Shout or Hamstring kiting gaps, the Human Warrior triggers First Aid curatives, while relying on Collaborative Camping stamina and defensive buffs before engaging and fulfilling Blacksmithing and Alchemy Waylaid Crates from contested mining and herb routes.",
+      "label": "during, intimidating, shout, hamstring, kiting, gaps, human, warrior",
+      "members": [
+        "hd-20261203-022929-79c2e1a9953b/candidates/0/1/idea/6"
+      ]
+    },
+    {
+      "id": "cluster-13",
+      "representative": "hd-20261203-022929-79c2e1a9953b/candidates/0/1/idea/7",
+      "representative_text": "IDEA: Concept 3 proposes a Dwarf Hunter pairing Leatherworking (kits/saddles) and Engineering (tinkers) to control open-world PvP terrain through mount speed, ranged burst, and pet-assisted kiting.",
+      "label": "proposes, dwarf, hunter, pairing, leatherworking, kits, saddles, developer",
+      "members": [
+        "hd-20261203-022929-79c2e1a9953b/candidates/0/1/idea/7",
+        "hd-20261203-022929-79c2e1a9953b/candidates/0/1/idea/8"
+      ]
+    }
+  ],
+  "ranking": [
+    {
+      "cluster": "cluster-3",
+      "representative": "hd-20261203-022929-79c2e1a9953b/candidates/0/0/idea/3",
+      "score": 0.5443404634581105,
+      "criteria": {
+        "novelty": 0.9068627450980392,
+        "objective_fit": 0.18181818181818182
+      },
+      "rationale": "Equal-weight concept-token overlap/distance; no execution authority"
+    },
+    {
+      "cluster": "cluster-11",
+      "representative": "hd-20261203-022929-79c2e1a9953b/candidates/0/1/idea/4",
+      "score": 0.542942494398805,
+      "criteria": {
+        "novelty": 0.9320388349514563,
+        "objective_fit": 0.15384615384615385
+      },
+      "rationale": "Equal-weight concept-token overlap/distance; no execution authority"
+    },
+    {
+      "cluster": "cluster-10",
+      "representative": "hd-20261203-022929-79c2e1a9953b/candidates/0/1/idea/3",
+      "score": 0.5293071654373025,
+      "criteria": {
+        "novelty": 0.8942307692307693,
+        "objective_fit": 0.1643835616438356
+      },
+      "rationale": "Equal-weight concept-token overlap/distance; no execution authority"
+    },
+    {
+      "cluster": "cluster-2",
+      "representative": "hd-20261203-022929-79c2e1a9953b/candidates/0/0/idea/2",
+      "score": 0.5291596989966555,
+      "criteria": {
+        "novelty": 0.9278846153846154,
+        "objective_fit": 0.13043478260869565
+      },
+      "rationale": "Equal-weight concept-token overlap/distance; no execution authority"
+    },
+    {
+      "cluster": "cluster-8",
+      "representative": "hd-20261203-022929-79c2e1a9953b/candidates/0/1/idea/1",
+      "score": 0.5289918414918414,
+      "criteria": {
+        "novelty": 0.9519230769230769,
+        "objective_fit": 0.10606060606060606
+      },
+      "rationale": "Equal-weight concept-token overlap/distance; no execution authority"
+    },
+    {
+      "cluster": "cluster-12",
+      "representative": "hd-20261203-022929-79c2e1a9953b/candidates/0/1/idea/6",
+      "score": 0.527473227944926,
+      "criteria": {
+        "novelty": 0.9198113207547169,
+        "objective_fit": 0.13513513513513514
+      },
+      "rationale": "Equal-weight concept-token overlap/distance; no execution authority"
+    },
+    {
+      "cluster": "cluster-13",
+      "representative": "hd-20261203-022929-79c2e1a9953b/candidates/0/1/idea/7",
+      "score": 0.5220165037098676,
+      "criteria": {
+        "novelty": 0.9425837320574163,
+        "objective_fit": 0.10144927536231885
+      },
+      "rationale": "Equal-weight concept-token overlap/distance; no execution authority"
+    },
+    {
+      "cluster": "cluster-6",
+      "representative": "hd-20261203-022929-79c2e1a9953b/candidates/0/0/idea/7",
+      "score": 0.5185816346595006,
+      "criteria": {
+        "novelty": 0.9138755980861244,
+        "objective_fit": 0.1232876712328767
+      },
+      "rationale": "Equal-weight concept-token overlap/distance; no execution authority"
+    },
+    {
+      "cluster": "cluster-7",
+      "representative": "hd-20261203-022929-79c2e1a9953b/candidates/0/0/idea/9",
+      "score": 0.518495514147688,
+      "criteria": {
+        "novelty": 0.9227053140096618,
+        "objective_fit": 0.11428571428571428
+      },
+      "rationale": "Equal-weight concept-token overlap/distance; no execution authority"
+    },
+    {
+      "cluster": "cluster-5",
+      "representative": "hd-20261203-022929-79c2e1a9953b/candidates/0/0/idea/6",
+      "score": 0.5152752262366469,
+      "criteria": {
+        "novelty": 0.9178743961352657,
+        "objective_fit": 0.11267605633802817
+      },
+      "rationale": "Equal-weight concept-token overlap/distance; no execution authority"
+    },
+    {
+      "cluster": "cluster-9",
+      "representative": "hd-20261203-022929-79c2e1a9953b/candidates/0/1/idea/2",
+      "score": 0.4940868841742438,
+      "criteria": {
+        "novelty": 0.9248826291079812,
+        "objective_fit": 0.06329113924050633
+      },
+      "rationale": "Equal-weight concept-token overlap/distance; no execution authority"
+    },
+    {
+      "cluster": "cluster-4",
+      "representative": "hd-20261203-022929-79c2e1a9953b/candidates/0/0/idea/4",
+      "score": 0.3214285714285714,
+      "criteria": {
+        "novelty": 0.5,
+        "objective_fit": 0.14285714285714285
+      },
+      "rationale": "Equal-weight concept-token overlap/distance; no execution authority"
+    },
+    {
+      "cluster": "cluster-1",
+      "representative": "hd-20261203-022929-79c2e1a9953b/candidates/0/0/idea/1",
+      "score": 0.2992957746478873,
+      "criteria": {
+        "novelty": 0.5,
+        "objective_fit": 0.09859154929577464
+      },
+      "rationale": "Equal-weight concept-token overlap/distance; no execution authority"
+    }
+  ],
+  "warnings": [],
+  "explored_families": [
+    "dwarf, paladin, blacksmithing, enchanting, anchors, small, group, us",
+    "pairs, collaborative, camping, buffs, first, aid, curatives, between",
+    "builds, economic, identity, around, crafting, mid, tier, blacksmithing",
+    "night, elf, druid, alchemy, leatherworking, operates, mobile, open",
+    "targets, azeroth, commerce, authority, waylaid, crates, request, leatherworking",
+    "human, priest, tailoring, alchemy, functions, cloth, scavenging, attritional",
+    "sustains, economy, farming, humanoid, camps, raw, cloth, tailoring",
+    "proposes, gnome, mage, pairing, enchanting, rings, oils, tailoring",
+    "gnome, mage, stacks, expansive, mind, ring, enchants, wizard",
+    "between, contested, pulls, gnome, mage, anchors, collaborative, camping",
+    "proposes, human, warrior, pairing, blacksmithing, repair, buckles, alchemy",
+    "during, intimidating, shout, hamstring, kiting, gaps, human, warrior",
+    "proposes, dwarf, hunter, pairing, leatherworking, kits, saddles, developer"
+  ],
+  "method": "concept_tokens_and_leading_phrases/v3; Jaccard cluster threshold 0.5 or first-8-content-word phrase link; echo coverage 0.6 or first-16-word phrase link",
+  "measurement_type": "ADVISORY_HEURISTIC",
+  "limitations": "Not semantic equivalence, calibrated novelty, entailment or usefulness",
+  "participation": [
+    {
+      "operation": "GENERATED",
+      "transforming_component": "howldream",
+      "origin_component": "howldream",
+      "origin_provider": "agy",
+      "origin_model": "gemini-4-hydrogen-medium",
+      "subject_count": 2,
+      "inference_occurred": true,
+      "note": "Dream prompted the provider; the provider authored the text."
+    },
+    {
+      "operation": "CLUSTERED",
+      "transforming_component": "howldream",
+      "origin_component": "howldream",
+      "origin_provider": null,
+      "origin_model": null,
+      "subject_count": 18,
+      "inference_occurred": false,
+      "note": "Deterministic concept-token clustering; no inference."
+    },
+    {
+      "operation": "RANKED",
+      "transforming_component": "howldream",
+      "origin_component": "howldream",
+      "origin_provider": null,
+      "origin_model": null,
+      "subject_count": 13,
+      "inference_occurred": false,
+      "note": "Advisory heuristic ranking; no execution authority."
+    }
+  ]
+}

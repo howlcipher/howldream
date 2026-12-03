@@ -1,0 +1,415 @@
+{
+  "context_echo_ratio": 1.0,
+  "evidence_echo_ratio": 1.0,
+  "novel_concept_ratio": 0.4,
+  "repeated_family_ratio": 0.7333333333333333,
+  "idea_count": 15,
+  "cluster_count": 4,
+  "units": [
+    {
+      "id": "hd-20261202-211220-17b3b5f9ccf2/candidates/0/0/idea/1",
+      "candidate_id": "hd-20261202-211220-17b3b5f9ccf2/candidates/0/0",
+      "text": "IDEA: Dwarf Rogue | Parry-Riposte Bleed Attrition Duelist | Within the 51-talent-point cap at level 60, combine parry/avoidance Riposte disarms, Garrote and Rupture bleeds, Shank/Venom poison pressure without haste racials, and Stoneform to cleanse enemy poisons/bleeds during melee trades | Dual slow 1H Maces (or slow main-hand 1H Mace and fast off-hand 1H Mace) plus a Gun for mid-range tags | Blacksmithing and Mining for blunt-weapon weightstones, anti-disarm utility, crafted 1H Maces, and resistance crafts.",
+      "source_span": [
+        0,
+        514
+      ],
+      "source_hash": "bfa325fee65ec354c19ec350ffe8fd5ea85be8713ab2fd17c67daa6f6b5218a1",
+      "cluster": "cluster-1",
+      "representative": "hd-20261202-211220-17b3b5f9ccf2/candidates/0/0/idea/1",
+      "similar_to": null,
+      "similarity_to_representative": 1.0,
+      "evidence_token_overlap": 0.4,
+      "context_token_overlap": 0.45,
+      "evidence_family_echo": true,
+      "context_family_echo": true
+    },
+    {
+      "id": "hd-20261202-211220-17b3b5f9ccf2/candidates/0/0/idea/2",
+      "candidate_id": "hd-20261202-211220-17b3b5f9ccf2/candidates/0/0",
+      "text": "IDEA: Dwarf Rogue | Shinobi Poison-Saboteur Infiltrator | Within the 51-talent-point cap at level 60, pair deep stealth control (Sap, Distract, Vanish/Preparation resets) with Shank/Venom poison layering (Wound, Mind-Numbing, Crippling) to disrupt backline healers and casters without haste racials, using Stoneform to shed Blind/DoTs on disengage | Dual fast Daggers for rapid Shank/Venom application and Ambush/Backstab openers plus a Bow or Gun for pulls | Engineering and Mining for sabotage explosives, sapper charges, grenades, and stealth-utility goggles.",
+      "source_span": [
+        515,
+        1077
+      ],
+      "source_hash": "bfa325fee65ec354c19ec350ffe8fd5ea85be8713ab2fd17c67daa6f6b5218a1",
+      "cluster": "cluster-1",
+      "representative": "hd-20261202-211220-17b3b5f9ccf2/candidates/0/0/idea/1",
+      "similar_to": "hd-20261202-211220-17b3b5f9ccf2/candidates/0/0/idea/1",
+      "similarity_to_representative": 0.5,
+      "evidence_token_overlap": 0.2698412698412698,
+      "context_token_overlap": 0.3333333333333333,
+      "evidence_family_echo": true,
+      "context_family_echo": true
+    },
+    {
+      "id": "hd-20261202-211220-17b3b5f9ccf2/candidates/0/0/idea/3",
+      "candidate_id": "hd-20261202-211220-17b3b5f9ccf2/candidates/0/0",
+      "text": "IDEA: Dwarf Rogue | Subterranean Scavenger and Objective-Denial Raider | Within the 51-talent-point cap at level 60, leverage Find Treasure, Lockpicking, stealth movement speed, and Sap/Blind/Stoneform escape loops to contest open-world chests, lockboxes, and resource routes in US PvP instead of committing to straight duels | Main-hand Fist Weapon for positional control paired with a fast off-hand Dagger for Crippling Poison tags plus a Gun for mob-leashing | Herbalism and Mining to pair with Find Treasure for stealth-monopolizing PvP herbs, Blinding/Vanish reagents, and ore veins.",
+      "source_span": [
+        1078,
+        1666
+      ],
+      "source_hash": "bfa325fee65ec354c19ec350ffe8fd5ea85be8713ab2fd17c67daa6f6b5218a1",
+      "cluster": "cluster-1",
+      "representative": "hd-20261202-211220-17b3b5f9ccf2/candidates/0/0/idea/1",
+      "similar_to": "hd-20261202-211220-17b3b5f9ccf2/candidates/0/0/idea/1",
+      "similarity_to_representative": 0.5,
+      "evidence_token_overlap": 0.26865671641791045,
+      "context_token_overlap": 0.29850746268656714,
+      "evidence_family_echo": true,
+      "context_family_echo": true
+    },
+    {
+      "id": "hd-20261202-211220-17b3b5f9ccf2/candidates/0/0/idea/4",
+      "candidate_id": "hd-20261202-211220-17b3b5f9ccf2/candidates/0/0",
+      "text": "IDEA: Gnome Rogue | Eureka! Energy-Compression Rapid-Strike Assassin | Within the 51-talent-point cap at level 60, combine Expansive Mind (+5% max energy) with energy-refund talents and Eureka! (-10% cost/+10% dmg window) to pack extra rapid-attack openers, finishers, and poison triggers into a compressed burst window while using Escape Artist to deny roots | Dual ultra-fast Fist Weapons (unusual Rogue pairing for rapid attack cadence and on-hit/poison triggers) plus a Thrown weapon | Engineering and Enchanting for burst-window gadgets synced with Eureka! plus dual weapon-proc enchants and defensive trinket utility.",
+      "source_span": [
+        1667,
+        2290
+      ],
+      "source_hash": "bfa325fee65ec354c19ec350ffe8fd5ea85be8713ab2fd17c67daa6f6b5218a1",
+      "cluster": "cluster-2",
+      "representative": "hd-20261202-211220-17b3b5f9ccf2/candidates/0/0/idea/4",
+      "similar_to": null,
+      "similarity_to_representative": 1.0,
+      "evidence_token_overlap": 0.4126984126984127,
+      "context_token_overlap": 0.5079365079365079,
+      "evidence_family_echo": true,
+      "context_family_echo": true
+    },
+    {
+      "id": "hd-20261202-211220-17b3b5f9ccf2/candidates/0/0/idea/5",
+      "candidate_id": "hd-20261202-211220-17b3b5f9ccf2/candidates/0/0",
+      "text": "IDEA: Gnome Rogue | Escape-Artist Gadget Skirmisher and Control Kiter | Within the 51-talent-point cap at level 60, chain Escape Artist, Improved Sprint, Gouge, Kidney Shot, and Blind resets to kite melee and pressure casters while weaving Eureka! windows into item bursts and stun/proc fishing | On-hit elemental or spell-proc main-hand 1H Mace paired with a fast off-hand Dagger and an Engineering-crafted Gun/Thrown kiter | Engineering and Alchemy for shrink/reflector/net gadgets layered with Free Action, Swiftness, and anti-stealth potions.",
+      "source_span": [
+        2291,
+        2837
+      ],
+      "source_hash": "bfa325fee65ec354c19ec350ffe8fd5ea85be8713ab2fd17c67daa6f6b5218a1",
+      "cluster": "cluster-2",
+      "representative": "hd-20261202-211220-17b3b5f9ccf2/candidates/0/0/idea/4",
+      "similar_to": "hd-20261202-211220-17b3b5f9ccf2/candidates/0/0/idea/4",
+      "similarity_to_representative": 0.5,
+      "evidence_token_overlap": 0.27692307692307694,
+      "context_token_overlap": 0.2923076923076923,
+      "evidence_family_echo": true,
+      "context_family_echo": true
+    },
+    {
+      "id": "hd-20261202-211220-17b3b5f9ccf2/candidates/0/1/idea/1",
+      "candidate_id": "hd-20261202-211220-17b3b5f9ccf2/candidates/0/1",
+      "text": "IDEA: Dwarf Rogue (Shinobi Poison-Saboteur, Level 60, 51 talent points: 22 Assassination / 0 Combat / 29 Subtlety): targets World PvP and Battleground choke-point sabotage by pairing WoW Forever Dwarf Shank and Venom poison synergies (Wound, Mind-Numbing, Crippling, and Deadly Poisons boosted by Vile Poisons and Improved Poisons without haste racials) with Garrote and Rupture bleeds (Serrated Blades), Hemorrhage, Preparation resets, Stoneform bleed/poison/disease cleansing, and Find Treasure plus Lockpicking for gated infiltration routes; wields dual fast Daggers to maximize Shank/Venom proc cadence alongside a Gun for Dwarf-boosted ranged pulls; integrates Engineering and Mining to self-craft Goblin Sapper Charges, Iron Grenades, Arcane Bombs, and Elemental Reflectors.",
+      "source_span": [
+        0,
+        780
+      ],
+      "source_hash": "e5715c0a8ab70af1db18f771dd47a3b1bf0fb51271b6bc008fcf36fdf2c8fb0e",
+      "cluster": "cluster-1",
+      "representative": "hd-20261202-211220-17b3b5f9ccf2/candidates/0/0/idea/1",
+      "similar_to": "hd-20261202-211220-17b3b5f9ccf2/candidates/0/0/idea/1",
+      "similarity_to_representative": 0.5,
+      "evidence_token_overlap": 0.35294117647058826,
+      "context_token_overlap": 0.4235294117647059,
+      "evidence_family_echo": true,
+      "context_family_echo": true
+    },
+    {
+      "id": "hd-20261202-211220-17b3b5f9ccf2/candidates/0/1/idea/2",
+      "candidate_id": "hd-20261202-211220-17b3b5f9ccf2/candidates/0/1",
+      "text": "IDEA: Dwarf Rogue (Ironclad Riposte Bodyguard, Level 60, 51 talent points: 11 Assassination / 25 Combat / 15 Subtlety): targets allied flag-carrier and healer peeling against melee trains by chaining Deflection, Riposte disarms, Mace Specialization stuns, Improved Gouge, Improved Kick interrupts, Improved Sprint, Ghostly Strike, and Stoneform dot-cleansing to neutralize enemy Rogues and Warriors; wields a slow 1H Mace main-hand, a fast 1H Mace off-hand, and a Crossbow for ranged tags; integrates Leatherworking and Skinning to supply Devilsaur pieces, Stormshroud armor-proc pieces, Heavy Armor Kits, and elemental-resistance leather from self-skinned hides.",
+      "source_span": [
+        781,
+        1444
+      ],
+      "source_hash": "e5715c0a8ab70af1db18f771dd47a3b1bf0fb51271b6bc008fcf36fdf2c8fb0e",
+      "cluster": "cluster-1",
+      "representative": "hd-20261202-211220-17b3b5f9ccf2/candidates/0/0/idea/1",
+      "similar_to": "hd-20261202-211220-17b3b5f9ccf2/candidates/0/0/idea/1",
+      "similarity_to_representative": 0.5,
+      "evidence_token_overlap": 0.2638888888888889,
+      "context_token_overlap": 0.2916666666666667,
+      "evidence_family_echo": true,
+      "context_family_echo": true
+    },
+    {
+      "id": "hd-20261202-211220-17b3b5f9ccf2/candidates/0/1/idea/3",
+      "candidate_id": "hd-20261202-211220-17b3b5f9ccf2/candidates/0/1",
+      "text": "IDEA: Gnome Rogue (Eureka! Fist-Weapon Gadget-Brawler, Level 60, 51 talent points: 21 Assassination / 26 Combat / 4 Subtlety): targets multi-target team-fight cleave and anti-kite caster pushback by pooling energy to the Expansive Mind (+5% max energy) cap before triggering Eureka! (-10% ability cost / +10% damage window) alongside Blade Flurry cleave, Cold Blood finishers, rapid off-hand/main-hand strikes, and Escape Artist snare/root breaks; wields dual Fist Weapons (with Fist Weapon Specialization) plus a Thrown weapon; integrates Engineering and Enchanting for Gnomish gadgets (Gnomish Death Ray, Mind Control Cap, Rocket Boots, Shrink Ray) paired with flat-proc weapon enchants (Fiery, Icy Chill, Crusader), Minor Speed boots, and the Smoking Heart of the Mountain trinket.",
+      "source_span": [
+        1445,
+        2229
+      ],
+      "source_hash": "e5715c0a8ab70af1db18f771dd47a3b1bf0fb51271b6bc008fcf36fdf2c8fb0e",
+      "cluster": "cluster-2",
+      "representative": "hd-20261202-211220-17b3b5f9ccf2/candidates/0/0/idea/4",
+      "similar_to": "hd-20261202-211220-17b3b5f9ccf2/candidates/0/0/idea/4",
+      "similarity_to_representative": 0.5,
+      "evidence_token_overlap": 0.32954545454545453,
+      "context_token_overlap": 0.38636363636363635,
+      "evidence_family_echo": true,
+      "context_family_echo": true
+    },
+    {
+      "id": "hd-20261202-211220-17b3b5f9ccf2/candidates/0/1/idea/4",
+      "candidate_id": "hd-20261202-211220-17b3b5f9ccf2/candidates/0/1",
+      "text": "IDEA: Gnome Rogue (Debuff-Architect & CC-Chain Enabler, Level 60, 51 talent points: 24 Assassination / 5 Combat / 22 Subtlety): targets small-group force-multiplication and healer lockdown by pairing Expansive Mind (+5% max energy) and Eureka! (-10% cost / +10% damage) energy efficiency with Relentless Strikes and Ruthlessness to weave Improved Expose Armor, Improved Kidney Shot, Hemorrhage damage amplification, Improved Gouge, and Preparation resets while escaping peels via Escape Artist; wields an unusual ultra-fast 1H Mace main-hand paired with a fast Dagger off-hand and a Bow to favor swing frequency for poison/enchant procs over slow main-hand weapon damage; integrates Herbalism and Enchanting to self-harvest Swiftthistle (Thistle Tea) and Fadeleaf (Vanish) while powering rapid on-hit Lifestealing/Icy Chill procs and Subtlety cloak enchants.",
+      "source_span": [
+        2230,
+        3088
+      ],
+      "source_hash": "e5715c0a8ab70af1db18f771dd47a3b1bf0fb51271b6bc008fcf36fdf2c8fb0e",
+      "cluster": "cluster-2",
+      "representative": "hd-20261202-211220-17b3b5f9ccf2/candidates/0/0/idea/4",
+      "similar_to": "hd-20261202-211220-17b3b5f9ccf2/candidates/0/0/idea/4",
+      "similarity_to_representative": 0.5,
+      "evidence_token_overlap": 0.30851063829787234,
+      "context_token_overlap": 0.32978723404255317,
+      "evidence_family_echo": true,
+      "context_family_echo": true
+    },
+    {
+      "id": "hd-20261202-211220-17b3b5f9ccf2/candidates/0/1/idea/5",
+      "candidate_id": "hd-20261202-211220-17b3b5f9ccf2/candidates/0/1",
+      "text": "IDEA: Night Elf Rogue (Shadowmeld-Sentry & Node Interceptor, Level 60, 51 talent points: 21 Assassination / 5 Combat / 25 Subtlety): targets static objective guarding and winning stealth-versus-stealth reconnaissance duels by stacking Night Elf passive Shadowmeld stealth bonus, Master of Deception, Heightened Senses stealth detection, Improved Sap, Garrote/Rupture bleeds, Hemorrhage, Preparation, Quickness dodge, Nature Resistance, and Wisp Spirit rapid ghost-recovery tempo without Ambush or Backstab burst openers; wields a 1H Mace main-hand, a fast Dagger off-hand, and a Bow for ranged objective interrupts; integrates Engineering and Herbalism for Catseye Ultra Goggles stealth detection, Gnomish Alarm-o-Bot perimeter alerts, Parachute Cloak escapes, Iron Grenades, and self-gathered stealth consumables.",
+      "source_span": [
+        3089,
+        3903
+      ],
+      "source_hash": "e5715c0a8ab70af1db18f771dd47a3b1bf0fb51271b6bc008fcf36fdf2c8fb0e",
+      "cluster": "cluster-3",
+      "representative": "hd-20261202-211220-17b3b5f9ccf2/candidates/0/1/idea/5",
+      "similar_to": null,
+      "similarity_to_representative": 1.0,
+      "evidence_token_overlap": 0.2727272727272727,
+      "context_token_overlap": 0.2840909090909091,
+      "evidence_family_echo": true,
+      "context_family_echo": true
+    },
+    {
+      "id": "hd-20261202-211220-17b3b5f9ccf2/candidates/0/2/idea/1",
+      "candidate_id": "hd-20261202-211220-17b3b5f9ccf2/candidates/0/2",
+      "text": "IDEA: Dwarf Shinobi Poison-Saboteur and Chokepoint Infiltrator using a level 60, 51-point Assassination-Subtlety framework built around Shank and Venom poison synergy (without haste racials), Master of Deception, Distract, Lockpicking, Find Treasure, and Stoneform bleed/poison cleansing to bypass locked dungeon/world-PvP routes and ambush contested passages, wielding dual ultra-fast Daggers for rapid poison application rather than slow Backstab burst, integrated with Goblin Engineering and Mining so ore-node and chest tracking fund Goblin Sapper Charge, Goblin Land Mine, and Dense Dynamite chokepoint sabotage.",
+      "source_span": [
+        0,
+        617
+      ],
+      "source_hash": "c79bfc7dd9b3ec92f4063396b75be15b42521a4ba693881e491add175d03b068",
+      "cluster": "cluster-4",
+      "representative": "hd-20261202-211220-17b3b5f9ccf2/candidates/0/2/idea/1",
+      "similar_to": null,
+      "similarity_to_representative": 1.0,
+      "evidence_token_overlap": 0.25,
+      "context_token_overlap": 0.36764705882352944,
+      "evidence_family_echo": true,
+      "context_family_echo": true
+    },
+    {
+      "id": "hd-20261202-211220-17b3b5f9ccf2/candidates/0/2/idea/2",
+      "candidate_id": "hd-20261202-211220-17b3b5f9ccf2/candidates/0/2",
+      "text": "IDEA: Dwarf Ironbreaker Bleed-and-Riposte Counter-Duelist using a level 60, 51-point Combat-Subtlety melee-attrition framework built around Deflection, Riposte disarms, Mace Specialization, Ghostly Strike, Hemorrhage, Serrated Blades, Rupture/Garrote bleeds, and Stoneform armor-and-cleanse spikes to grind down physical attackers without Slice and Dice sword haste, wielding a slow 1H Mace main-hand with a fast Fist Weapon off-hand (and fast Dagger poison swap), integrated with Leatherworking and Skinning to craft Devilsaur crit pieces, elemental resistance swaps, and Rugged Armor Kits financed by Cured Rugged Hide cooldowns.",
+      "source_span": [
+        618,
+        1249
+      ],
+      "source_hash": "c79bfc7dd9b3ec92f4063396b75be15b42521a4ba693881e491add175d03b068",
+      "cluster": "cluster-4",
+      "representative": "hd-20261202-211220-17b3b5f9ccf2/candidates/0/2/idea/1",
+      "similar_to": "hd-20261202-211220-17b3b5f9ccf2/candidates/0/2/idea/1",
+      "similarity_to_representative": 0.5,
+      "evidence_token_overlap": 0.3,
+      "context_token_overlap": 0.4,
+      "evidence_family_echo": true,
+      "context_family_echo": true
+    },
+    {
+      "id": "hd-20261202-211220-17b3b5f9ccf2/candidates/0/2/idea/3",
+      "candidate_id": "hd-20261202-211220-17b3b5f9ccf2/candidates/0/2",
+      "text": "IDEA: Gnome Clockwork Eureka! Thrown-and-Fist Skirmisher using a level 60, 51-point Subtlety-Assassination hit-and-run framework combining Expansive Mind (+5% max energy), Escape Artist root breaks, Preparation, and ranged harassment to pool past standard energy caps before popping Sprint and Eureka! (-10% energy cost / +10% damage window) for compressed Hemorrhage, Kidney Shot, and Eviscerate chains, wielding dual rapid Fist Weapons paired with fast Throwing Knives/Darts and a backup Gun, integrated with Gnomish Engineering and Herbalism so Gnomish Net-o-Matic Projector, Discombobulator Ray, Gnomish Shrink Ray, and spell reflectors dictate spacing while stealth-gathered Swiftthistle and Fadeleaf sustain Thistle Tea and Vanish resets.",
+      "source_span": [
+        1250,
+        1994
+      ],
+      "source_hash": "c79bfc7dd9b3ec92f4063396b75be15b42521a4ba693881e491add175d03b068",
+      "cluster": "cluster-4",
+      "representative": "hd-20261202-211220-17b3b5f9ccf2/candidates/0/2/idea/1",
+      "similar_to": "hd-20261202-211220-17b3b5f9ccf2/candidates/0/2/idea/1",
+      "similarity_to_representative": 0.5,
+      "evidence_token_overlap": 0.24390243902439024,
+      "context_token_overlap": 0.2926829268292683,
+      "evidence_family_echo": true,
+      "context_family_echo": true
+    },
+    {
+      "id": "hd-20261202-211220-17b3b5f9ccf2/candidates/0/2/idea/4",
+      "candidate_id": "hd-20261202-211220-17b3b5f9ccf2/candidates/0/2",
+      "text": "IDEA: Gnome Expansive-Vigor Proc-Storm Trickster using a level 60, 51-point Assassination-heavy chain-finisher framework stacking Expansive Mind (+5% max energy) with Vigor, Relentless Strikes, Ruthlessness, Seal Fate, and Cold Blood so extra energy headroom fuels back-to-back 5-combo finishers (Expose Armor into Rupture or Cold Blood Eviscerate) during Eureka! (-10% cost / +10% damage) windows alongside rapid weapon-proc triggers, wielding an unusual non-sword pair of a fast proc Fist Weapon main-hand and a bleed-proc or spell-proc 1H Mace or Dagger off-hand, integrated with Enchanting and Tailoring to supply Fiery Weapon, Lifestealing, Icy Chill, and Smoking Heart of the Mountain via self-crafted disenchant fodder and Mooncloth income.",
+      "source_span": [
+        1995,
+        2742
+      ],
+      "source_hash": "c79bfc7dd9b3ec92f4063396b75be15b42521a4ba693881e491add175d03b068",
+      "cluster": "cluster-4",
+      "representative": "hd-20261202-211220-17b3b5f9ccf2/candidates/0/2/idea/1",
+      "similar_to": "hd-20261202-211220-17b3b5f9ccf2/candidates/0/2/idea/1",
+      "similarity_to_representative": 0.5,
+      "evidence_token_overlap": 0.2682926829268293,
+      "context_token_overlap": 0.3170731707317073,
+      "evidence_family_echo": true,
+      "context_family_echo": true
+    },
+    {
+      "id": "hd-20261202-211220-17b3b5f9ccf2/candidates/0/2/idea/5",
+      "candidate_id": "hd-20261202-211220-17b3b5f9ccf2/candidates/0/2",
+      "text": "IDEA: Night Elf Shadowmeld Stealth-Hunter and Crossbow Peeler using a level 60, 51-point Subtlety-Assassination utility framework combining Shadowmeld stealth synergy and Quickness with Master of Deception, Heightened Senses, Improved Sap, Distract, and Improved Expose Armor (excluding cookie-cutter Sword Combat and Skyborne entirely) to out-spot enemy stealthers, pre-Sap healers, shred armor for physical squads, and peel divers, wielding a heavy Crossbow for ranged opener/fleeing pressure paired with dual fast Fist Weapons for Crippling and Mind-Numbing Poison utility, integrated with Alchemy and Herbalism to self-fund Catseye Elixir detection stacking, Free Action Potion, Swiftness Potion, Thistle Tea, and Vanish powders.",
+      "source_span": [
+        2743,
+        3476
+      ],
+      "source_hash": "c79bfc7dd9b3ec92f4063396b75be15b42521a4ba693881e491add175d03b068",
+      "cluster": "cluster-3",
+      "representative": "hd-20261202-211220-17b3b5f9ccf2/candidates/0/1/idea/5",
+      "similar_to": "hd-20261202-211220-17b3b5f9ccf2/candidates/0/1/idea/5",
+      "similarity_to_representative": 0.5,
+      "evidence_token_overlap": 0.24675324675324675,
+      "context_token_overlap": 0.3246753246753247,
+      "evidence_family_echo": true,
+      "context_family_echo": true
+    }
+  ],
+  "clusters": [
+    {
+      "id": "cluster-1",
+      "representative": "hd-20261202-211220-17b3b5f9ccf2/candidates/0/0/idea/1",
+      "representative_text": "IDEA: Dwarf Rogue | Parry-Riposte Bleed Attrition Duelist | Within the 51-talent-point cap at level 60, combine parry/avoidance Riposte disarms, Garrote and Rupture bleeds, Shank/Venom poison pressure without haste racials, and Stoneform to cleanse enemy poisons/bleeds during melee trades | Dual slow 1H Maces (or slow main-hand 1H Mace and fast off-hand 1H Mace) plus a Gun for mid-range tags | Blacksmithing and Mining for blunt-weapon weightstones, anti-disarm utility, crafted 1H Maces, and resistance crafts.",
+      "label": "1h, 51, 60, anti, at, attrition, avoidance, blacksmithing",
+      "members": [
+        "hd-20261202-211220-17b3b5f9ccf2/candidates/0/0/idea/1",
+        "hd-20261202-211220-17b3b5f9ccf2/candidates/0/0/idea/2",
+        "hd-20261202-211220-17b3b5f9ccf2/candidates/0/0/idea/3",
+        "hd-20261202-211220-17b3b5f9ccf2/candidates/0/1/idea/1",
+        "hd-20261202-211220-17b3b5f9ccf2/candidates/0/1/idea/2"
+      ]
+    },
+    {
+      "id": "cluster-2",
+      "representative": "hd-20261202-211220-17b3b5f9ccf2/candidates/0/0/idea/4",
+      "representative_text": "IDEA: Gnome Rogue | Eureka! Energy-Compression Rapid-Strike Assassin | Within the 51-talent-point cap at level 60, combine Expansive Mind (+5% max energy) with energy-refund talents and Eureka! (-10% cost/+10% dmg window) to pack extra rapid-attack openers, finishers, and poison triggers into a compressed burst window while using Escape Artist to deny roots | Dual ultra-fast Fist Weapons (unusual Rogue pairing for rapid attack cadence and on-hit/poison triggers) plus a Thrown weapon | Engineering and Enchanting for burst-window gadgets synced with Eureka! plus dual weapon-proc enchants and defensive trinket utility.",
+      "label": "10, 5, 51, 60, artist, assassin, at, attack",
+      "members": [
+        "hd-20261202-211220-17b3b5f9ccf2/candidates/0/0/idea/4",
+        "hd-20261202-211220-17b3b5f9ccf2/candidates/0/0/idea/5",
+        "hd-20261202-211220-17b3b5f9ccf2/candidates/0/1/idea/3",
+        "hd-20261202-211220-17b3b5f9ccf2/candidates/0/1/idea/4"
+      ]
+    },
+    {
+      "id": "cluster-3",
+      "representative": "hd-20261202-211220-17b3b5f9ccf2/candidates/0/1/idea/5",
+      "representative_text": "IDEA: Night Elf Rogue (Shadowmeld-Sentry & Node Interceptor, Level 60, 51 talent points: 21 Assassination / 5 Combat / 25 Subtlety): targets static objective guarding and winning stealth-versus-stealth reconnaissance duels by stacking Night Elf passive Shadowmeld stealth bonus, Master of Deception, Heightened Senses stealth detection, Improved Sap, Garrote/Rupture bleeds, Hemorrhage, Preparation, Quickness dodge, Nature Resistance, and Wisp Spirit rapid ghost-recovery tempo without Ambush or Backstab burst openers; wields a 1H Mace main-hand, a fast Dagger off-hand, and a Bow for ranged objective interrupts; integrates Engineering and Herbalism for Catseye Ultra Goggles stealth detection, Gnomish Alarm-o-Bot perimeter alerts, Parachute Cloak escapes, Iron Grenades, and self-gathered stealth consumables.",
+      "label": "1h, 21, 25, 5, 51, 60, alarm, alerts",
+      "members": [
+        "hd-20261202-211220-17b3b5f9ccf2/candidates/0/1/idea/5",
+        "hd-20261202-211220-17b3b5f9ccf2/candidates/0/2/idea/5"
+      ]
+    },
+    {
+      "id": "cluster-4",
+      "representative": "hd-20261202-211220-17b3b5f9ccf2/candidates/0/2/idea/1",
+      "representative_text": "IDEA: Dwarf Shinobi Poison-Saboteur and Chokepoint Infiltrator using a level 60, 51-point Assassination-Subtlety framework built around Shank and Venom poison synergy (without haste racials), Master of Deception, Distract, Lockpicking, Find Treasure, and Stoneform bleed/poison cleansing to bypass locked dungeon/world-PvP routes and ambush contested passages, wielding dual ultra-fast Daggers for rapid poison application rather than slow Backstab burst, integrated with Goblin Engineering and Mining so ore-node and chest tracking fund Goblin Sapper Charge, Goblin Land Mine, and Dense Dynamite chokepoint sabotage.",
+      "label": "51, 60, ambush, application, around, assassination, backstab, bleed",
+      "members": [
+        "hd-20261202-211220-17b3b5f9ccf2/candidates/0/2/idea/1",
+        "hd-20261202-211220-17b3b5f9ccf2/candidates/0/2/idea/2",
+        "hd-20261202-211220-17b3b5f9ccf2/candidates/0/2/idea/3",
+        "hd-20261202-211220-17b3b5f9ccf2/candidates/0/2/idea/4"
+      ]
+    }
+  ],
+  "ranking": [
+    {
+      "cluster": "cluster-4",
+      "representative": "hd-20261202-211220-17b3b5f9ccf2/candidates/0/2/idea/1",
+      "score": 0.6925837320574162,
+      "criteria": {
+        "novelty": 0.8851674641148325,
+        "objective_fit": 0.5
+      },
+      "rationale": "Equal-weight concept-token overlap/distance; no execution authority"
+    },
+    {
+      "cluster": "cluster-2",
+      "representative": "hd-20261202-211220-17b3b5f9ccf2/candidates/0/0/idea/4",
+      "score": 0.5360954763393788,
+      "criteria": {
+        "novelty": 0.875609756097561,
+        "objective_fit": 0.19658119658119658
+      },
+      "rationale": "Equal-weight concept-token overlap/distance; no execution authority"
+    },
+    {
+      "cluster": "cluster-3",
+      "representative": "hd-20261202-211220-17b3b5f9ccf2/candidates/0/1/idea/5",
+      "score": 0.4642767832188406,
+      "criteria": {
+        "novelty": 0.8775981524249423,
+        "objective_fit": 0.050955414012738856
+      },
+      "rationale": "Equal-weight concept-token overlap/distance; no execution authority"
+    },
+    {
+      "cluster": "cluster-1",
+      "representative": "hd-20261202-211220-17b3b5f9ccf2/candidates/0/0/idea/1",
+      "score": 0.3114754098360656,
+      "criteria": {
+        "novelty": 0.5,
+        "objective_fit": 0.12295081967213115
+      },
+      "rationale": "Equal-weight concept-token overlap/distance; no execution authority"
+    }
+  ],
+  "warnings": [
+    "DISCOVERY_ANCHORING_HIGH"
+  ],
+  "explored_families": [
+    "1h, 51, 60, anti, at, attrition, avoidance, blacksmithing",
+    "10, 5, 51, 60, artist, assassin, at, attack",
+    "1h, 21, 25, 5, 51, 60, alarm, alerts",
+    "51, 60, ambush, application, around, assassination, backstab, bleed"
+  ],
+  "method": "concept_tokens_and_leading_phrases/v3; Jaccard cluster threshold 0.5 or first-8-content-word phrase link; echo coverage 0.6 or first-16-word phrase link",
+  "measurement_type": "ADVISORY_HEURISTIC",
+  "limitations": "Not semantic equivalence, calibrated novelty, entailment or usefulness",
+  "participation": [
+    {
+      "operation": "GENERATED",
+      "transforming_component": "howldream",
+      "origin_component": "howldream",
+      "origin_provider": "agy",
+      "origin_model": "gemini-4-hydrogen-xhigh",
+      "subject_count": 3,
+      "inference_occurred": true,
+      "note": "Dream prompted the provider; the provider authored the text."
+    },
+    {
+      "operation": "CLUSTERED",
+      "transforming_component": "howldream",
+      "origin_component": "howldream",
+      "origin_provider": null,
+      "origin_model": null,
+      "subject_count": 15,
+      "inference_occurred": false,
+      "note": "Deterministic concept-token clustering; no inference."
+    },
+    {
+      "operation": "RANKED",
+      "transforming_component": "howldream",
+      "origin_component": "howldream",
+      "origin_provider": null,
+      "origin_model": null,
+      "subject_count": 4,
+      "inference_occurred": false,
+      "note": "Advisory heuristic ranking; no execution authority."
+    }
+  ]
+}

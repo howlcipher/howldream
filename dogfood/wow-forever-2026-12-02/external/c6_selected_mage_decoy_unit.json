@@ -1,0 +1,84 @@
+{
+  "schema_version": "howl.candidate/v1",
+  "candidate_id": "hdx-85446a380698/ext-13/idea/1",
+  "source_run_id": "hdx-85446a380698",
+  "parent_request_id": "hdx-85446a380698",
+  "objective": "World of Warcraft Forever (US PvP, Alliance only, Level 60 max, Skyborne EXCLUDED): cluster unconventional specialist and cross-pollination Alliance character build ideas across all 9 non-Skyborne classes and 4 races.",
+  "text": "IDEA: IDEA: Gnome Mage Polymorph-Failure Decoy & Liminal Courier pairs deliberate 8-second Comprehension Failure self-sheep triggers in contested US PvP zones alongside cosmetic polymorphs, Escape Artist, Scroll of Liminal Passage party teleports, and Leatherworking Speed Saddles + Camp Tents to bait overconfident ambushers or rescue stranded dungeon groups.",
+  "condition": "dream",
+  "trust": "UNVERIFIED",
+  "status": "IMPORTED",
+  "authority": {
+    "type": "ADVISORY",
+    "executable": false
+  },
+  "claims": [],
+  "evidence_refs": [],
+  "assumptions": [],
+  "unresolved_issues": [],
+  "contradictions": [],
+  "verified_constraints": [],
+  "provenance": {
+    "run_id": null,
+    "producer_component": "howldream",
+    "producer_version": null,
+    "model_or_provider": null,
+    "observation_kind": "EXTERNALLY_OBSERVED",
+    "created_at": "2026-12-02T21:45:29.284505+00:00",
+    "transformations": [
+      "external_cluster",
+      "idea_unit_selection"
+    ],
+    "source_unit": {
+      "id": "ext-13/idea/1",
+      "source_span": [
+        0,
+        360
+      ],
+      "source_hash": "df14de244267f2edd8d1d86ffbc5d6481a733809bd8c4a727882ab2ce9bfafd3",
+      "cluster": "cluster-6"
+    },
+    "origin": {
+      "component": "agy-creative-specialists",
+      "provider": "google-antigravity",
+      "model": "gemini-4-hydrogen"
+    },
+    "participation": [
+      {
+        "operation": "CLUSTERED",
+        "transforming_component": "howldream",
+        "origin_component": "agy-creative-specialists",
+        "origin_provider": "google-antigravity",
+        "origin_model": "gemini-4-hydrogen",
+        "subject_count": 24,
+        "inference_occurred": false,
+        "note": "Externally supplied ideas; Dream clustered them and generated none."
+      },
+      {
+        "operation": "RANKED",
+        "transforming_component": "howldream",
+        "origin_component": "agy-creative-specialists",
+        "origin_provider": "google-antigravity",
+        "origin_model": "gemini-4-hydrogen",
+        "subject_count": 11,
+        "inference_occurred": false,
+        "note": ""
+      },
+      {
+        "operation": "SELECTED",
+        "transforming_component": "howldream",
+        "origin_component": "agy-creative-specialists",
+        "origin_provider": "google-antigravity",
+        "origin_model": "gemini-4-hydrogen",
+        "subject_count": 1,
+        "inference_occurred": false,
+        "note": "Operator selected this unit through `howldream export`."
+      }
+    ],
+    "selection": {
+      "selected_by": "operator",
+      "operation": "SELECTED",
+      "via": "howldream export"
+    }
+  }
+}

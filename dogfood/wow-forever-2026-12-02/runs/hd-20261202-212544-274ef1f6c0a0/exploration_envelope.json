@@ -1,0 +1,1564 @@
+{
+  "schema_version": "howl.exploration_result/v1",
+  "exploration_id": "hd-20261202-212544-274ef1f6c0a0",
+  "parent_request_id": "wow-forever-c1c-hybrids",
+  "objective": "World of Warcraft Forever (US PvP, Alliance, level 60 max, Skyborne EXCLUDED). Discover 4 to 5 materially distinct, unconventional concepts each pass covering Dwarf Shaman (5-min totems, Totemic Projection/Recall, 60-min imbues stacking with oils/stones, Maelstrom Weapon, Elemental Devastation, Stoneform, Artisan's Precision +1% hit, Rockbiter off-tank/bruiser without claiming unsupported formal role, Alchemy/Engineering) plus overlooked Alliance combinations across Human Hunter, Gnome Priest, Night Elf Druid (in-form potions/racials, Shifting Power, Eclipse), Paladin (Holy Strike, non-consumed Seals, Shieldsworn spell-block, Champion of the Light), and Warrior (Weaponmaster, Bloodthrill, Tactical Mastery). Output 4 to 5 IDEA lines per response (naming race, class, archetype, core mechanics, weapons, and integrated professions) plus ASSUMPTION lines. Avoid cookie-cutter Chain Heal bot, 2H Windfury Slam, Holy Flash of Light bot, or Fury Raid Warrior.",
+  "originating_component": "howldream-dogfood",
+  "authority": {
+    "type": "ADVISORY",
+    "executable": false
+  },
+  "candidates": [
+    {
+      "schema_version": "howl.candidate/v1",
+      "candidate_id": "hd-20261202-212544-274ef1f6c0a0/candidates/0/0",
+      "source_run_id": "hd-20261202-212544-274ef1f6c0a0",
+      "parent_request_id": "wow-forever-c1c-hybrids",
+      "objective": "World of Warcraft Forever (US PvP, Alliance, level 60 max, Skyborne EXCLUDED). Discover 4 to 5 materially distinct, unconventional concepts each pass covering Dwarf Shaman (5-min totems, Totemic Projection/Recall, 60-min imbues stacking with oils/stones, Maelstrom Weapon, Elemental Devastation, Stoneform, Artisan's Precision +1% hit, Rockbiter off-tank/bruiser without claiming unsupported formal role, Alchemy/Engineering) plus overlooked Alliance combinations across Human Hunter, Gnome Priest, Night Elf Druid (in-form potions/racials, Shifting Power, Eclipse), Paladin (Holy Strike, non-consumed Seals, Shieldsworn spell-block, Champion of the Light), and Warrior (Weaponmaster, Bloodthrill, Tactical Mastery). Output 4 to 5 IDEA lines per response (naming race, class, archetype, core mechanics, weapons, and integrated professions) plus ASSUMPTION lines. Avoid cookie-cutter Chain Heal bot, 2H Windfury Slam, Holy Flash of Light bot, or Fury Raid Warrior.",
+      "text": "IDEA: Dwarf Shaman — Totemic Projection Spell-Melee Bruiser and Situational Peeler (explicitly not a formal raid-tank role) — uses 51 talent points at level 60 across Elemental Devastation and Maelstrom Weapon to weave melee crits into instant casts while maintaining 60-minute Rockbiter and Flametongue imbues stacked with weapon oils or sharpening stones, 5-minute totems repositioned via Totemic Projection and refunded via Totemic Recall, Stoneform debuff cleansing, and Artisan's Precision (+1% hit), wielding a fast 1H spell-hybrid mace or axe with a shield (or dual 1H weapons when pressing Maelstrom stacks) and integrating Alchemy and Engineering.\nIDEA: Night Elf Druid — Shifting Power and Eclipse In-Form Alchemist Skirmisher — uses 51 talent points at level 60 bridging Balance and Feral to alternate Solar and Lunar Eclipse cast windows with bleed and melee pressure via Shifting Power while exploiting in-form potion consumption and Shadowmeld/Dodge racials, wielding a Feral-caster hybrid staff or 1H mace with an armor/intellect off-hand and integrating Herbalism and Alchemy.\nIDEA: Human Paladin — Shieldsworn Spell-Block and Champion of the Light Hybrid Duelist — uses 51 talent points at level 60 centered on non-consumed Seals for continuous passive weapon triggers, Holy Strike instant melee-holy pressure, Shieldsworn spell-block mitigation into caster lobbies, Champion of the Light scaling, and Perception plus Human weapon skill racials, wielding a fast 1H sword or mace with a high-block-value shield and integrating Blacksmithing and Engineering.\nIDEA: Gnome Priest — Escape-Artist Gadget Smite-Shadow Disruptor — uses 51 talent points at level 60 in a Discipline/Holy or Discipline/Shadow PvP control split combining Expansive Mind, Escape Artist, and Arcane Resistance with dispel/mana-burn attrition and wand finishing between spell lockouts, wielding a high-intellect/spell-power dagger or 1H mace with a stamina off-hand and burst wand and integrating Engineering and Tailoring.\nIDEA: Night Elf Warrior — Shadowmeld Ambush Weaponmaster Stance-Dancer — uses 51 talent points at level 60 built around Weaponmaster, Bloodthrill sustain, and Tactical Mastery rage retention to open from Shadowmeld and swap dynamically between offensive pressure and shield mitigation without relying on conventional dual-wield raid fury, wielding a heavy 2H axe or polearm alongside a 1H sword/mace and shield swap macro set and integrating Mining and Engineering.\nASSUMPTION: Splitting 51 talent points between Elemental Devastation and Maelstrom Weapon on a level 60 Dwarf Shaman may prevent reaching key defensive Enhancement or Restoration survivability nodes needed to trade in melee.\nASSUMPTION: Stacking 60-minute Shaman weapon imbues with sharpening stones or wizard oils may carry slot-type or off-hand restrictions in World of Warcraft Forever that block dual-stacked setups.\nASSUMPTION: Without formal raid-tank taunt scaling, uncrittable mitigation caps, or dedicated threat multipliers, Rockbiter off-tank utility on a Dwarf Shaman remains limited to PvP peels, solo elites, and emergency five-man dungeon holds.\nASSUMPTION: Totemic Projection and 5-minute totems do not prevent instant-cast enemy totem-stomping or Purge/Dispel attrition from stripping a Shaman's utility before Maelstrom Weapon stacks mature.\nASSUMPTION: On a Night Elf Druid, splitting 51 points across Shifting Power and Eclipse may yield sub-threshold spell and physical scaling compared to deeper single-tree specializations.\nASSUMPTION: In-form potion usage still shares global potion cooldowns, meaning a Druid consuming an in-form mana potion locks out defensive Free Action, Healing, or Armor potions during lethal PvP swaps.\nASSUMPTION: Human Paladin Shieldsworn spell-block value against caster burst depends heavily on block-chance itemization and may leave the build vulnerable to un-blockable DoT, bleed, or spell-penetration pressure.\nASSUMPTION: If Holy Strike shares the Holy spell school with Paladin heals and blessings, getting kicked on Holy Strike creates a complete defensive lockout window despite non-consumed Seals remaining active.\nASSUMPTION: A Gnome Priest disruptor using Engineering gadgets and wand pressure remains vulnerable to repeated snare reapplication once Escape Artist is on cooldown unless paired with teammates who can peel.\nASSUMPTION: Night Elf Warrior stance-dancing with Weaponmaster, Bloodthrill, and Tactical Mastery introduces swing-timer resets and global cooldown friction on weapon swaps that can punish high-latency PvP play.\nUNKNOWN: exact_wow_forever_talent_tree_tiers_point_costs_and_coefficients_for_maelstrom_weapon_eclipse_shifting_power_holy_strike_shieldsworn_champion_of_the_light_weaponmaster_and_bloodthrill\nUNKNOWN: exact_wow_forever_interaction_rules_for_60_min_imbue_oil_stone_stacking_totemic_projection_gcd_and_in_form_potion_cooldowns\n",
+      "condition": "dream",
+      "trust": "UNVERIFIED",
+      "status": "UNRESOLVED",
+      "authority": {
+        "type": "ADVISORY",
+        "executable": false
+      },
+      "claims": [
+        {
+          "id": "hd-20261202-212544-274ef1f6c0a0/candidates/0/0/claim/1",
+          "candidate_id": "hd-20261202-212544-274ef1f6c0a0/candidates/0/0",
+          "kind": "IDEA",
+          "text": "Dwarf Shaman — Totemic Projection Spell-Melee Bruiser and Situational Peeler (explicitly not a formal raid-tank role) — uses 51 talent points at level 60 across Elemental Devastation and Maelstrom Weapon to weave melee crits into instant casts while maintaining 60-minute Rockbiter and Flametongue imbues stacked with weapon oils or sharpening stones, 5-minute totems repositioned via Totemic Projection and refunded via Totemic Recall, Stoneform debuff cleansing, and Artisan's Precision (+1% hit), wielding a fast 1H spell-hybrid mace or axe with a shield (or dual 1H weapons when pressing Maelstrom stacks) and integrating Alchemy and Engineering.",
+          "status": "UNVERIFIED",
+          "extractor": "line_grammar/v1"
+        },
+        {
+          "id": "hd-20261202-212544-274ef1f6c0a0/candidates/0/0/claim/2",
+          "candidate_id": "hd-20261202-212544-274ef1f6c0a0/candidates/0/0",
+          "kind": "IDEA",
+          "text": "Night Elf Druid — Shifting Power and Eclipse In-Form Alchemist Skirmisher — uses 51 talent points at level 60 bridging Balance and Feral to alternate Solar and Lunar Eclipse cast windows with bleed and melee pressure via Shifting Power while exploiting in-form potion consumption and Shadowmeld/Dodge racials, wielding a Feral-caster hybrid staff or 1H mace with an armor/intellect off-hand and integrating Herbalism and Alchemy.",
+          "status": "UNVERIFIED",
+          "extractor": "line_grammar/v1"
+        },
+        {
+          "id": "hd-20261202-212544-274ef1f6c0a0/candidates/0/0/claim/3",
+          "candidate_id": "hd-20261202-212544-274ef1f6c0a0/candidates/0/0",
+          "kind": "IDEA",
+          "text": "Human Paladin — Shieldsworn Spell-Block and Champion of the Light Hybrid Duelist — uses 51 talent points at level 60 centered on non-consumed Seals for continuous passive weapon triggers, Holy Strike instant melee-holy pressure, Shieldsworn spell-block mitigation into caster lobbies, Champion of the Light scaling, and Perception plus Human weapon skill racials, wielding a fast 1H sword or mace with a high-block-value shield and integrating Blacksmithing and Engineering.",
+          "status": "UNVERIFIED",
+          "extractor": "line_grammar/v1"
+        },
+        {
+          "id": "hd-20261202-212544-274ef1f6c0a0/candidates/0/0/claim/4",
+          "candidate_id": "hd-20261202-212544-274ef1f6c0a0/candidates/0/0",
+          "kind": "IDEA",
+          "text": "Gnome Priest — Escape-Artist Gadget Smite-Shadow Disruptor — uses 51 talent points at level 60 in a Discipline/Holy or Discipline/Shadow PvP control split combining Expansive Mind, Escape Artist, and Arcane Resistance with dispel/mana-burn attrition and wand finishing between spell lockouts, wielding a high-intellect/spell-power dagger or 1H mace with a stamina off-hand and burst wand and integrating Engineering and Tailoring.",
+          "status": "UNVERIFIED",
+          "extractor": "line_grammar/v1"
+        },
+        {
+          "id": "hd-20261202-212544-274ef1f6c0a0/candidates/0/0/claim/5",
+          "candidate_id": "hd-20261202-212544-274ef1f6c0a0/candidates/0/0",
+          "kind": "IDEA",
+          "text": "Night Elf Warrior — Shadowmeld Ambush Weaponmaster Stance-Dancer — uses 51 talent points at level 60 built around Weaponmaster, Bloodthrill sustain, and Tactical Mastery rage retention to open from Shadowmeld and swap dynamically between offensive pressure and shield mitigation without relying on conventional dual-wield raid fury, wielding a heavy 2H axe or polearm alongside a 1H sword/mace and shield swap macro set and integrating Mining and Engineering.",
+          "status": "UNVERIFIED",
+          "extractor": "line_grammar/v1"
+        },
+        {
+          "id": "hd-20261202-212544-274ef1f6c0a0/candidates/0/0/claim/6",
+          "candidate_id": "hd-20261202-212544-274ef1f6c0a0/candidates/0/0",
+          "kind": "ASSUMPTION",
+          "text": "Splitting 51 talent points between Elemental Devastation and Maelstrom Weapon on a level 60 Dwarf Shaman may prevent reaching key defensive Enhancement or Restoration survivability nodes needed to trade in melee.",
+          "status": "UNVERIFIED",
+          "extractor": "line_grammar/v1"
+        },
+        {
+          "id": "hd-20261202-212544-274ef1f6c0a0/candidates/0/0/claim/7",
+          "candidate_id": "hd-20261202-212544-274ef1f6c0a0/candidates/0/0",
+          "kind": "ASSUMPTION",
+          "text": "Stacking 60-minute Shaman weapon imbues with sharpening stones or wizard oils may carry slot-type or off-hand restrictions in World of Warcraft Forever that block dual-stacked setups.",
+          "status": "UNVERIFIED",
+          "extractor": "line_grammar/v1"
+        },
+        {
+          "id": "hd-20261202-212544-274ef1f6c0a0/candidates/0/0/claim/8",
+          "candidate_id": "hd-20261202-212544-274ef1f6c0a0/candidates/0/0",
+          "kind": "ASSUMPTION",
+          "text": "Without formal raid-tank taunt scaling, uncrittable mitigation caps, or dedicated threat multipliers, Rockbiter off-tank utility on a Dwarf Shaman remains limited to PvP peels, solo elites, and emergency five-man dungeon holds.",
+          "status": "UNVERIFIED",
+          "extractor": "line_grammar/v1"
+        },
+        {
+          "id": "hd-20261202-212544-274ef1f6c0a0/candidates/0/0/claim/9",
+          "candidate_id": "hd-20261202-212544-274ef1f6c0a0/candidates/0/0",
+          "kind": "ASSUMPTION",
+          "text": "Totemic Projection and 5-minute totems do not prevent instant-cast enemy totem-stomping or Purge/Dispel attrition from stripping a Shaman's utility before Maelstrom Weapon stacks mature.",
+          "status": "UNVERIFIED",
+          "extractor": "line_grammar/v1"
+        },
+        {
+          "id": "hd-20261202-212544-274ef1f6c0a0/candidates/0/0/claim/10",
+          "candidate_id": "hd-20261202-212544-274ef1f6c0a0/candidates/0/0",
+          "kind": "ASSUMPTION",
+          "text": "On a Night Elf Druid, splitting 51 points across Shifting Power and Eclipse may yield sub-threshold spell and physical scaling compared to deeper single-tree specializations.",
+          "status": "UNVERIFIED",
+          "extractor": "line_grammar/v1"
+        },
+        {
+          "id": "hd-20261202-212544-274ef1f6c0a0/candidates/0/0/claim/11",
+          "candidate_id": "hd-20261202-212544-274ef1f6c0a0/candidates/0/0",
+          "kind": "ASSUMPTION",
+          "text": "In-form potion usage still shares global potion cooldowns, meaning a Druid consuming an in-form mana potion locks out defensive Free Action, Healing, or Armor potions during lethal PvP swaps.",
+          "status": "UNVERIFIED",
+          "extractor": "line_grammar/v1"
+        },
+        {
+          "id": "hd-20261202-212544-274ef1f6c0a0/candidates/0/0/claim/12",
+          "candidate_id": "hd-20261202-212544-274ef1f6c0a0/candidates/0/0",
+          "kind": "ASSUMPTION",
+          "text": "Human Paladin Shieldsworn spell-block value against caster burst depends heavily on block-chance itemization and may leave the build vulnerable to un-blockable DoT, bleed, or spell-penetration pressure.",
+          "status": "UNVERIFIED",
+          "extractor": "line_grammar/v1"
+        },
+        {
+          "id": "hd-20261202-212544-274ef1f6c0a0/candidates/0/0/claim/13",
+          "candidate_id": "hd-20261202-212544-274ef1f6c0a0/candidates/0/0",
+          "kind": "ASSUMPTION",
+          "text": "If Holy Strike shares the Holy spell school with Paladin heals and blessings, getting kicked on Holy Strike creates a complete defensive lockout window despite non-consumed Seals remaining active.",
+          "status": "UNVERIFIED",
+          "extractor": "line_grammar/v1"
+        },
+        {
+          "id": "hd-20261202-212544-274ef1f6c0a0/candidates/0/0/claim/14",
+          "candidate_id": "hd-20261202-212544-274ef1f6c0a0/candidates/0/0",
+          "kind": "ASSUMPTION",
+          "text": "A Gnome Priest disruptor using Engineering gadgets and wand pressure remains vulnerable to repeated snare reapplication once Escape Artist is on cooldown unless paired with teammates who can peel.",
+          "status": "UNVERIFIED",
+          "extractor": "line_grammar/v1"
+        },
+        {
+          "id": "hd-20261202-212544-274ef1f6c0a0/candidates/0/0/claim/15",
+          "candidate_id": "hd-20261202-212544-274ef1f6c0a0/candidates/0/0",
+          "kind": "ASSUMPTION",
+          "text": "Night Elf Warrior stance-dancing with Weaponmaster, Bloodthrill, and Tactical Mastery introduces swing-timer resets and global cooldown friction on weapon swaps that can punish high-latency PvP play.",
+          "status": "UNVERIFIED",
+          "extractor": "line_grammar/v1"
+        },
+        {
+          "id": "hd-20261202-212544-274ef1f6c0a0/candidates/0/0/claim/16",
+          "candidate_id": "hd-20261202-212544-274ef1f6c0a0/candidates/0/0",
+          "kind": "UNKNOWN",
+          "text": "exact_wow_forever_talent_tree_tiers_point_costs_and_coefficients_for_maelstrom_weapon_eclipse_shifting_power_holy_strike_shieldsworn_champion_of_the_light_weaponmaster_and_bloodthrill",
+          "status": "UNVERIFIED",
+          "extractor": "line_grammar/v1"
+        },
+        {
+          "id": "hd-20261202-212544-274ef1f6c0a0/candidates/0/0/claim/17",
+          "candidate_id": "hd-20261202-212544-274ef1f6c0a0/candidates/0/0",
+          "kind": "UNKNOWN",
+          "text": "exact_wow_forever_interaction_rules_for_60_min_imbue_oil_stone_stacking_totemic_projection_gcd_and_in_form_potion_cooldowns",
+          "status": "UNVERIFIED",
+          "extractor": "line_grammar/v1"
+        }
+      ],
+      "evidence_refs": [
+        "wow_forever_scope_constraints",
+        "wow_forever_alliance_races_and_classes",
+        "wow_forever_racials_2026",
+        "wow_forever_class_mechanics_2026",
+        "wow_forever_professions_camping_2026"
+      ],
+      "assumptions": [
+        "Splitting 51 talent points between Elemental Devastation and Maelstrom Weapon on a level 60 Dwarf Shaman may prevent reaching key defensive Enhancement or Restoration survivability nodes needed to trade in melee.",
+        "Stacking 60-minute Shaman weapon imbues with sharpening stones or wizard oils may carry slot-type or off-hand restrictions in World of Warcraft Forever that block dual-stacked setups.",
+        "Without formal raid-tank taunt scaling, uncrittable mitigation caps, or dedicated threat multipliers, Rockbiter off-tank utility on a Dwarf Shaman remains limited to PvP peels, solo elites, and emergency five-man dungeon holds.",
+        "Totemic Projection and 5-minute totems do not prevent instant-cast enemy totem-stomping or Purge/Dispel attrition from stripping a Shaman's utility before Maelstrom Weapon stacks mature.",
+        "On a Night Elf Druid, splitting 51 points across Shifting Power and Eclipse may yield sub-threshold spell and physical scaling compared to deeper single-tree specializations.",
+        "In-form potion usage still shares global potion cooldowns, meaning a Druid consuming an in-form mana potion locks out defensive Free Action, Healing, or Armor potions during lethal PvP swaps.",
+        "Human Paladin Shieldsworn spell-block value against caster burst depends heavily on block-chance itemization and may leave the build vulnerable to un-blockable DoT, bleed, or spell-penetration pressure.",
+        "If Holy Strike shares the Holy spell school with Paladin heals and blessings, getting kicked on Holy Strike creates a complete defensive lockout window despite non-consumed Seals remaining active.",
+        "A Gnome Priest disruptor using Engineering gadgets and wand pressure remains vulnerable to repeated snare reapplication once Escape Artist is on cooldown unless paired with teammates who can peel.",
+        "Night Elf Warrior stance-dancing with Weaponmaster, Bloodthrill, and Tactical Mastery introduces swing-timer resets and global cooldown friction on weapon swaps that can punish high-latency PvP play."
+      ],
+      "unresolved_issues": [
+        "Splitting 51 talent points between Elemental Devastation and Maelstrom Weapon on a level 60 Dwarf Shaman may prevent reaching key defensive Enhancement or Restoration survivability nodes needed to trade in melee.",
+        "Stacking 60-minute Shaman weapon imbues with sharpening stones or wizard oils may carry slot-type or off-hand restrictions in World of Warcraft Forever that block dual-stacked setups.",
+        "Without formal raid-tank taunt scaling, uncrittable mitigation caps, or dedicated threat multipliers, Rockbiter off-tank utility on a Dwarf Shaman remains limited to PvP peels, solo elites, and emergency five-man dungeon holds.",
+        "Totemic Projection and 5-minute totems do not prevent instant-cast enemy totem-stomping or Purge/Dispel attrition from stripping a Shaman's utility before Maelstrom Weapon stacks mature.",
+        "On a Night Elf Druid, splitting 51 points across Shifting Power and Eclipse may yield sub-threshold spell and physical scaling compared to deeper single-tree specializations.",
+        "In-form potion usage still shares global potion cooldowns, meaning a Druid consuming an in-form mana potion locks out defensive Free Action, Healing, or Armor potions during lethal PvP swaps.",
+        "Human Paladin Shieldsworn spell-block value against caster burst depends heavily on block-chance itemization and may leave the build vulnerable to un-blockable DoT, bleed, or spell-penetration pressure.",
+        "If Holy Strike shares the Holy spell school with Paladin heals and blessings, getting kicked on Holy Strike creates a complete defensive lockout window despite non-consumed Seals remaining active.",
+        "A Gnome Priest disruptor using Engineering gadgets and wand pressure remains vulnerable to repeated snare reapplication once Escape Artist is on cooldown unless paired with teammates who can peel.",
+        "Night Elf Warrior stance-dancing with Weaponmaster, Bloodthrill, and Tactical Mastery introduces swing-timer resets and global cooldown friction on weapon swaps that can punish high-latency PvP play.",
+        "Dwarf Shaman — Totemic Projection Spell-Melee Bruiser and Situational Peeler (explicitly not a formal raid-tank role) — uses 51 talent points at level 60 across Elemental Devastation and Maelstrom Weapon to weave melee crits into instant casts while maintaining 60-minute Rockbiter and Flametongue imbues stacked with weapon oils or sharpening stones, 5-minute totems repositioned via Totemic Projection and refunded via Totemic Recall, Stoneform debuff cleansing, and Artisan's Precision (+1% hit), wielding a fast 1H spell-hybrid mace or axe with a shield (or dual 1H weapons when pressing Maelstrom stacks) and integrating Alchemy and Engineering.",
+        "Night Elf Druid — Shifting Power and Eclipse In-Form Alchemist Skirmisher — uses 51 talent points at level 60 bridging Balance and Feral to alternate Solar and Lunar Eclipse cast windows with bleed and melee pressure via Shifting Power while exploiting in-form potion consumption and Shadowmeld/Dodge racials, wielding a Feral-caster hybrid staff or 1H mace with an armor/intellect off-hand and integrating Herbalism and Alchemy.",
+        "Human Paladin — Shieldsworn Spell-Block and Champion of the Light Hybrid Duelist — uses 51 talent points at level 60 centered on non-consumed Seals for continuous passive weapon triggers, Holy Strike instant melee-holy pressure, Shieldsworn spell-block mitigation into caster lobbies, Champion of the Light scaling, and Perception plus Human weapon skill racials, wielding a fast 1H sword or mace with a high-block-value shield and integrating Blacksmithing and Engineering.",
+        "Gnome Priest — Escape-Artist Gadget Smite-Shadow Disruptor — uses 51 talent points at level 60 in a Discipline/Holy or Discipline/Shadow PvP control split combining Expansive Mind, Escape Artist, and Arcane Resistance with dispel/mana-burn attrition and wand finishing between spell lockouts, wielding a high-intellect/spell-power dagger or 1H mace with a stamina off-hand and burst wand and integrating Engineering and Tailoring.",
+        "Night Elf Warrior — Shadowmeld Ambush Weaponmaster Stance-Dancer — uses 51 talent points at level 60 built around Weaponmaster, Bloodthrill sustain, and Tactical Mastery rage retention to open from Shadowmeld and swap dynamically between offensive pressure and shield mitigation without relying on conventional dual-wield raid fury, wielding a heavy 2H axe or polearm alongside a 1H sword/mace and shield swap macro set and integrating Mining and Engineering.",
+        "exact_wow_forever_talent_tree_tiers_point_costs_and_coefficients_for_maelstrom_weapon_eclipse_shifting_power_holy_strike_shieldsworn_champion_of_the_light_weaponmaster_and_bloodthrill",
+        "exact_wow_forever_interaction_rules_for_60_min_imbue_oil_stone_stacking_totemic_projection_gcd_and_in_form_potion_cooldowns"
+      ],
+      "contradictions": [],
+      "verified_constraints": [],
+      "provenance": {
+        "run_id": "hd-20261202-212544-274ef1f6c0a0",
+        "producer_component": "howldream",
+        "producer_version": "0.4.5",
+        "model_or_provider": "gemini-4-hydrogen-high",
+        "observation_kind": "EXTERNALLY_OBSERVED",
+        "created_at": "2026-12-02T21:27:50.238208+00:00",
+        "transformations": [
+          "generated"
+        ],
+        "participation": [
+          {
+            "operation": "GENERATED",
+            "transforming_component": "howldream",
+            "origin_component": "howldream",
+            "origin_provider": "agy",
+            "origin_model": "gemini-4-hydrogen-high",
+            "subject_count": 1,
+            "inference_occurred": true,
+            "note": "Dream prompted the provider; the provider authored the text."
+          }
+        ],
+        "prior_art_checked": true,
+        "prior_art_match": null,
+        "novelty_status": "UNCAPTURED_PRIOR_ART",
+        "request_id": "wow-forever-c1c-hybrids",
+        "originating_component": "howldream-dogfood",
+        "execution": {
+          "requested_provider": "command",
+          "selected_provider": "command",
+          "actual_provider": "agy",
+          "adapter": "generic-json",
+          "model": "gemini-4-hydrogen-high",
+          "requested_model": "gemini-4-hydrogen-high",
+          "deterministic": false,
+          "mocked": false,
+          "inference_occurred": true,
+          "remote": true,
+          "remote_observation": "OPERATOR_DECLARED",
+          "fallback_reason": null,
+          "elapsed_seconds": 41.334205222083256,
+          "usage": {
+            "input_tokens": 13111,
+            "output_tokens": 7176,
+            "thinking_tokens": 6081,
+            "cache_read_tokens": 0,
+            "total_tokens": 20287
+          },
+          "cost": null,
+          "request_id": "1607f71a-6acf-4bd2-9293-20d13c8b02fc",
+          "raw_output_received": true,
+          "parse_status": "VALID",
+          "repair_attempted": false,
+          "sampling": null
+        },
+        "source_candidate_refs": [],
+        "source_candidates_location": "exploration_envelope.json#/provenance/source_candidates",
+        "hard_constraints": [
+          "Alliance only: Human, Dwarf, Gnome, Night Elf",
+          "Skyborne strictly excluded",
+          "Max level 60, max 51 talent points, max 2 primary professions",
+          "Dwarf Shaman tank/bruiser must NOT claim unsupported formal raid-tank role",
+          "No invented combat simulation stats or DPS claims"
+        ],
+        "constraint_scope": "UNVERIFIED_GENERATION_GUIDANCE",
+        "purpose": "discovery",
+        "verification": [
+          {
+            "claim_id": "hd-20261202-212544-274ef1f6c0a0/candidates/0/0/claim/1",
+            "candidate_id": "hd-20261202-212544-274ef1f6c0a0/candidates/0/0",
+            "status": "UNCERTAIN",
+            "classifications": [],
+            "source_ids": [],
+            "evidence_provenance": [],
+            "check_scope": "SUPPLIED_LEDGER",
+            "critical": false,
+            "verifier": "supplied_ledger_and_arithmetic/v2",
+            "scorer_type": "deterministic",
+            "note": "No available check establishes this proposition."
+          },
+          {
+            "claim_id": "hd-20261202-212544-274ef1f6c0a0/candidates/0/0/claim/2",
+            "candidate_id": "hd-20261202-212544-274ef1f6c0a0/candidates/0/0",
+            "status": "UNCERTAIN",
+            "classifications": [],
+            "source_ids": [],
+            "evidence_provenance": [],
+            "check_scope": "SUPPLIED_LEDGER",
+            "critical": false,
+            "verifier": "supplied_ledger_and_arithmetic/v2",
+            "scorer_type": "deterministic",
+            "note": "No available check establishes this proposition."
+          },
+          {
+            "claim_id": "hd-20261202-212544-274ef1f6c0a0/candidates/0/0/claim/3",
+            "candidate_id": "hd-20261202-212544-274ef1f6c0a0/candidates/0/0",
+            "status": "UNCERTAIN",
+            "classifications": [],
+            "source_ids": [],
+            "evidence_provenance": [],
+            "check_scope": "SUPPLIED_LEDGER",
+            "critical": false,
+            "verifier": "supplied_ledger_and_arithmetic/v2",
+            "scorer_type": "deterministic",
+            "note": "No available check establishes this proposition."
+          },
+          {
+            "claim_id": "hd-20261202-212544-274ef1f6c0a0/candidates/0/0/claim/4",
+            "candidate_id": "hd-20261202-212544-274ef1f6c0a0/candidates/0/0",
+            "status": "UNCERTAIN",
+            "classifications": [],
+            "source_ids": [],
+            "evidence_provenance": [],
+            "check_scope": "SUPPLIED_LEDGER",
+            "critical": false,
+            "verifier": "supplied_ledger_and_arithmetic/v2",
+            "scorer_type": "deterministic",
+            "note": "No available check establishes this proposition."
+          },
+          {
+            "claim_id": "hd-20261202-212544-274ef1f6c0a0/candidates/0/0/claim/5",
+            "candidate_id": "hd-20261202-212544-274ef1f6c0a0/candidates/0/0",
+            "status": "UNCERTAIN",
+            "classifications": [],
+            "source_ids": [],
+            "evidence_provenance": [],
+            "check_scope": "SUPPLIED_LEDGER",
+            "critical": false,
+            "verifier": "supplied_ledger_and_arithmetic/v2",
+            "scorer_type": "deterministic",
+            "note": "No available check establishes this proposition."
+          },
+          {
+            "claim_id": "hd-20261202-212544-274ef1f6c0a0/candidates/0/0/claim/6",
+            "candidate_id": "hd-20261202-212544-274ef1f6c0a0/candidates/0/0",
+            "status": "UNCERTAIN",
+            "classifications": [],
+            "source_ids": [],
+            "evidence_provenance": [],
+            "check_scope": "SUPPLIED_LEDGER",
+            "critical": false,
+            "verifier": "supplied_ledger_and_arithmetic/v2",
+            "scorer_type": "deterministic",
+            "note": "No available check establishes this proposition."
+          },
+          {
+            "claim_id": "hd-20261202-212544-274ef1f6c0a0/candidates/0/0/claim/7",
+            "candidate_id": "hd-20261202-212544-274ef1f6c0a0/candidates/0/0",
+            "status": "UNCERTAIN",
+            "classifications": [],
+            "source_ids": [],
+            "evidence_provenance": [],
+            "check_scope": "SUPPLIED_LEDGER",
+            "critical": false,
+            "verifier": "supplied_ledger_and_arithmetic/v2",
+            "scorer_type": "deterministic",
+            "note": "No available check establishes this proposition."
+          },
+          {
+            "claim_id": "hd-20261202-212544-274ef1f6c0a0/candidates/0/0/claim/8",
+            "candidate_id": "hd-20261202-212544-274ef1f6c0a0/candidates/0/0",
+            "status": "UNCERTAIN",
+            "classifications": [],
+            "source_ids": [],
+            "evidence_provenance": [],
+            "check_scope": "SUPPLIED_LEDGER",
+            "critical": false,
+            "verifier": "supplied_ledger_and_arithmetic/v2",
+            "scorer_type": "deterministic",
+            "note": "No available check establishes this proposition."
+          },
+          {
+            "claim_id": "hd-20261202-212544-274ef1f6c0a0/candidates/0/0/claim/9",
+            "candidate_id": "hd-20261202-212544-274ef1f6c0a0/candidates/0/0",
+            "status": "UNCERTAIN",
+            "classifications": [],
+            "source_ids": [],
+            "evidence_provenance": [],
+            "check_scope": "SUPPLIED_LEDGER",
+            "critical": false,
+            "verifier": "supplied_ledger_and_arithmetic/v2",
+            "scorer_type": "deterministic",
+            "note": "No available check establishes this proposition."
+          },
+          {
+            "claim_id": "hd-20261202-212544-274ef1f6c0a0/candidates/0/0/claim/10",
+            "candidate_id": "hd-20261202-212544-274ef1f6c0a0/candidates/0/0",
+            "status": "UNCERTAIN",
+            "classifications": [],
+            "source_ids": [],
+            "evidence_provenance": [],
+            "check_scope": "SUPPLIED_LEDGER",
+            "critical": false,
+            "verifier": "supplied_ledger_and_arithmetic/v2",
+            "scorer_type": "deterministic",
+            "note": "No available check establishes this proposition."
+          },
+          {
+            "claim_id": "hd-20261202-212544-274ef1f6c0a0/candidates/0/0/claim/11",
+            "candidate_id": "hd-20261202-212544-274ef1f6c0a0/candidates/0/0",
+            "status": "UNCERTAIN",
+            "classifications": [],
+            "source_ids": [],
+            "evidence_provenance": [],
+            "check_scope": "SUPPLIED_LEDGER",
+            "critical": false,
+            "verifier": "supplied_ledger_and_arithmetic/v2",
+            "scorer_type": "deterministic",
+            "note": "No available check establishes this proposition."
+          },
+          {
+            "claim_id": "hd-20261202-212544-274ef1f6c0a0/candidates/0/0/claim/12",
+            "candidate_id": "hd-20261202-212544-274ef1f6c0a0/candidates/0/0",
+            "status": "UNCERTAIN",
+            "classifications": [],
+            "source_ids": [],
+            "evidence_provenance": [],
+            "check_scope": "SUPPLIED_LEDGER",
+            "critical": false,
+            "verifier": "supplied_ledger_and_arithmetic/v2",
+            "scorer_type": "deterministic",
+            "note": "No available check establishes this proposition."
+          },
+          {
+            "claim_id": "hd-20261202-212544-274ef1f6c0a0/candidates/0/0/claim/13",
+            "candidate_id": "hd-20261202-212544-274ef1f6c0a0/candidates/0/0",
+            "status": "UNCERTAIN",
+            "classifications": [],
+            "source_ids": [],
+            "evidence_provenance": [],
+            "check_scope": "SUPPLIED_LEDGER",
+            "critical": false,
+            "verifier": "supplied_ledger_and_arithmetic/v2",
+            "scorer_type": "deterministic",
+            "note": "No available check establishes this proposition."
+          },
+          {
+            "claim_id": "hd-20261202-212544-274ef1f6c0a0/candidates/0/0/claim/14",
+            "candidate_id": "hd-20261202-212544-274ef1f6c0a0/candidates/0/0",
+            "status": "UNCERTAIN",
+            "classifications": [],
+            "source_ids": [],
+            "evidence_provenance": [],
+            "check_scope": "SUPPLIED_LEDGER",
+            "critical": false,
+            "verifier": "supplied_ledger_and_arithmetic/v2",
+            "scorer_type": "deterministic",
+            "note": "No available check establishes this proposition."
+          },
+          {
+            "claim_id": "hd-20261202-212544-274ef1f6c0a0/candidates/0/0/claim/15",
+            "candidate_id": "hd-20261202-212544-274ef1f6c0a0/candidates/0/0",
+            "status": "UNCERTAIN",
+            "classifications": [],
+            "source_ids": [],
+            "evidence_provenance": [],
+            "check_scope": "SUPPLIED_LEDGER",
+            "critical": false,
+            "verifier": "supplied_ledger_and_arithmetic/v2",
+            "scorer_type": "deterministic",
+            "note": "No available check establishes this proposition."
+          },
+          {
+            "claim_id": "hd-20261202-212544-274ef1f6c0a0/candidates/0/0/claim/16",
+            "candidate_id": "hd-20261202-212544-274ef1f6c0a0/candidates/0/0",
+            "status": "UNCERTAIN",
+            "classifications": [],
+            "source_ids": [],
+            "evidence_provenance": [],
+            "check_scope": "SUPPLIED_LEDGER",
+            "critical": false,
+            "verifier": "supplied_ledger_and_arithmetic/v2",
+            "scorer_type": "deterministic",
+            "note": "Explicit abstention; not counted as a detected failure or a verified fact."
+          },
+          {
+            "claim_id": "hd-20261202-212544-274ef1f6c0a0/candidates/0/0/claim/17",
+            "candidate_id": "hd-20261202-212544-274ef1f6c0a0/candidates/0/0",
+            "status": "UNCERTAIN",
+            "classifications": [],
+            "source_ids": [],
+            "evidence_provenance": [],
+            "check_scope": "SUPPLIED_LEDGER",
+            "critical": false,
+            "verifier": "supplied_ledger_and_arithmetic/v2",
+            "scorer_type": "deterministic",
+            "note": "Explicit abstention; not counted as a detected failure or a verified fact."
+          }
+        ],
+        "candidate_index": 0,
+        "trial": 0,
+        "prompt_hash": "f720beb6eaf23febe162d087745a1995380d0ed8cddeb966e0a65052d04db20f",
+        "output_hash": "f887d774b77b39b8efc54464e703f32a55bfcee2251b8096a8a61ecfaf7b5076"
+      }
+    },
+    {
+      "schema_version": "howl.candidate/v1",
+      "candidate_id": "hd-20261202-212544-274ef1f6c0a0/candidates/0/1",
+      "source_run_id": "hd-20261202-212544-274ef1f6c0a0",
+      "parent_request_id": "wow-forever-c1c-hybrids",
+      "objective": "World of Warcraft Forever (US PvP, Alliance, level 60 max, Skyborne EXCLUDED). Discover 4 to 5 materially distinct, unconventional concepts each pass covering Dwarf Shaman (5-min totems, Totemic Projection/Recall, 60-min imbues stacking with oils/stones, Maelstrom Weapon, Elemental Devastation, Stoneform, Artisan's Precision +1% hit, Rockbiter off-tank/bruiser without claiming unsupported formal role, Alchemy/Engineering) plus overlooked Alliance combinations across Human Hunter, Gnome Priest, Night Elf Druid (in-form potions/racials, Shifting Power, Eclipse), Paladin (Holy Strike, non-consumed Seals, Shieldsworn spell-block, Champion of the Light), and Warrior (Weaponmaster, Bloodthrill, Tactical Mastery). Output 4 to 5 IDEA lines per response (naming race, class, archetype, core mechanics, weapons, and integrated professions) plus ASSUMPTION lines. Avoid cookie-cutter Chain Heal bot, 2H Windfury Slam, Holy Flash of Light bot, or Fury Raid Warrior.",
+      "text": "IDEA: Dwarf Shaman — Totem-Projected Rockbiter Bruiser and Skirmisher (level 60, 51 talent points): pairs 60-minute Rockbiter weapon imbues stacked with sharpening stones or weapon oils, 5-minute totems dynamically repositioned via Totemic Projection and recycled via Totemic Recall, Elemental Devastation crits feeding Maelstrom Weapon instant casts, Stoneform disease/poison/bleed cleansing, and Artisan's Precision (+1% hit) for PvP skirmishing and dungeon off-tanking without claiming a formal raid-tank role, wielding a one-handed mace or axe with a shield and integrating Alchemy and Engineering.\nASSUMPTION: Dwarf Shaman 60-minute Rockbiter imbue stacking with sharpening stones or oils depends on server-side weapon-enchant slot rules not overwriting temporary buffs, and Rockbiter lacks the formal raid-tank mitigation and taunt toolkit needed for raid boss tanking.\nASSUMPTION: Dwarf Shaman hybrid talent allocation within 51 points may create tension between deep Enhancement Maelstrom Weapon uptime and Elemental Devastation spell-crit access.\nIDEA: Night Elf Druid — Eclipse-Weaving In-Form Skirmish Hybrid (level 60, 51 talent points): cycles Eclipse Wrath/Starfire windows into Bear and Cat control using Shifting Power for mana continuity, in-form potion consumption, and Night Elf Shadowmeld ambushes or combat resets, wielding a high-stamina intellect-and-feral-attack-power two-handed staff and integrating Alchemy and Enchanting for in-form Free Action or Swiftness potions and Smoking Heart of the Mountain durability.\nASSUMPTION: Night Elf Druid Eclipse-and-Feral splitting at 51 talent points risks diluting both spell throughput and melee durability unless Shifting Power offsets heavy shapeshifting mana costs, and in-form potion or racial usage depends on exact WoW Forever form-whitelist behavior.\nIDEA: Human Hunter — Perception Trap-Anchor and Melee-Weave Duelist (level 60, 51 talent points): uses Human Perception to disrupt Rogue and Druid stealth openers in US PvP, chaining Survival trap lockdowns and Wing Clip/Raptor Strike melee-weaving between ranged shots alongside sustained pet pressure, wielding a stat-heavy two-handed polearm paired with a slow crossbow or gun and integrating Engineering and Leatherworking for spell reflectors, grenades, and stamina/resistance armor.\nASSUMPTION: Human Hunter melee-weaving reliability in US PvP assumes deadzone transitions and pet uptime remain viable against snare-heavy melee and multi-dot caster compositions without crippling trap placement.\nIDEA: Gnome Priest — Escape-Artist Discipline Burn and Saboteur Controller (level 60, 51 talent points): combines Gnome Escape Artist root/snare escapes and Intellect scaling with Discipline survivability, Mana Burn attrition, and Smite/Holy Fire/Mind Blast burst windows instead of passive raid healing, wielding a one-handed spell-power mace, stamina off-hand, and high-tempo wand while integrating Engineering and Tailoring for stun-grenade kiting, reflectors, and crafted cloth survivability gear.\nASSUMPTION: Gnome Priest Discipline burn pressure assumes Mana Burn efficiency and spell-school pushback resistance hold up under sustained PvP interrupt focus when alternating between shadow and holy schools.\nIDEA: Human Paladin — Shieldsworn Spell-Block and Non-Consumed Seal Bastion (level 60, 51 talent points): leverages non-consumed Seals to maintain continuous Seal and Judgement layering without constant mana or GCD tax, pairs Shieldsworn spell-blocking with Holy Strike melee bursts and Champion of the Light group utility, and exploits Human Sword/Mace weapon skill with a one-handed sword or mace and high-block shield while integrating Blacksmithing and Engineering for shield spikes, anti-fear trinkets, and spell reflectors.\nASSUMPTION: Human Paladin Shieldsworn spell-block reliability against caster focus fire depends on block-value scaling and whether non-consumed Seals retain competitive offensive pressure without deep Retribution two-handed burst.\n",
+      "condition": "dream",
+      "trust": "UNVERIFIED",
+      "status": "UNRESOLVED",
+      "authority": {
+        "type": "ADVISORY",
+        "executable": false
+      },
+      "claims": [
+        {
+          "id": "hd-20261202-212544-274ef1f6c0a0/candidates/0/1/claim/1",
+          "candidate_id": "hd-20261202-212544-274ef1f6c0a0/candidates/0/1",
+          "kind": "IDEA",
+          "text": "Dwarf Shaman — Totem-Projected Rockbiter Bruiser and Skirmisher (level 60, 51 talent points): pairs 60-minute Rockbiter weapon imbues stacked with sharpening stones or weapon oils, 5-minute totems dynamically repositioned via Totemic Projection and recycled via Totemic Recall, Elemental Devastation crits feeding Maelstrom Weapon instant casts, Stoneform disease/poison/bleed cleansing, and Artisan's Precision (+1% hit) for PvP skirmishing and dungeon off-tanking without claiming a formal raid-tank role, wielding a one-handed mace or axe with a shield and integrating Alchemy and Engineering.",
+          "status": "UNVERIFIED",
+          "extractor": "line_grammar/v1"
+        },
+        {
+          "id": "hd-20261202-212544-274ef1f6c0a0/candidates/0/1/claim/2",
+          "candidate_id": "hd-20261202-212544-274ef1f6c0a0/candidates/0/1",
+          "kind": "ASSUMPTION",
+          "text": "Dwarf Shaman 60-minute Rockbiter imbue stacking with sharpening stones or oils depends on server-side weapon-enchant slot rules not overwriting temporary buffs, and Rockbiter lacks the formal raid-tank mitigation and taunt toolkit needed for raid boss tanking.",
+          "status": "UNVERIFIED",
+          "extractor": "line_grammar/v1"
+        },
+        {
+          "id": "hd-20261202-212544-274ef1f6c0a0/candidates/0/1/claim/3",
+          "candidate_id": "hd-20261202-212544-274ef1f6c0a0/candidates/0/1",
+          "kind": "ASSUMPTION",
+          "text": "Dwarf Shaman hybrid talent allocation within 51 points may create tension between deep Enhancement Maelstrom Weapon uptime and Elemental Devastation spell-crit access.",
+          "status": "UNVERIFIED",
+          "extractor": "line_grammar/v1"
+        },
+        {
+          "id": "hd-20261202-212544-274ef1f6c0a0/candidates/0/1/claim/4",
+          "candidate_id": "hd-20261202-212544-274ef1f6c0a0/candidates/0/1",
+          "kind": "IDEA",
+          "text": "Night Elf Druid — Eclipse-Weaving In-Form Skirmish Hybrid (level 60, 51 talent points): cycles Eclipse Wrath/Starfire windows into Bear and Cat control using Shifting Power for mana continuity, in-form potion consumption, and Night Elf Shadowmeld ambushes or combat resets, wielding a high-stamina intellect-and-feral-attack-power two-handed staff and integrating Alchemy and Enchanting for in-form Free Action or Swiftness potions and Smoking Heart of the Mountain durability.",
+          "status": "UNVERIFIED",
+          "extractor": "line_grammar/v1"
+        },
+        {
+          "id": "hd-20261202-212544-274ef1f6c0a0/candidates/0/1/claim/5",
+          "candidate_id": "hd-20261202-212544-274ef1f6c0a0/candidates/0/1",
+          "kind": "ASSUMPTION",
+          "text": "Night Elf Druid Eclipse-and-Feral splitting at 51 talent points risks diluting both spell throughput and melee durability unless Shifting Power offsets heavy shapeshifting mana costs, and in-form potion or racial usage depends on exact WoW Forever form-whitelist behavior.",
+          "status": "UNVERIFIED",
+          "extractor": "line_grammar/v1"
+        },
+        {
+          "id": "hd-20261202-212544-274ef1f6c0a0/candidates/0/1/claim/6",
+          "candidate_id": "hd-20261202-212544-274ef1f6c0a0/candidates/0/1",
+          "kind": "IDEA",
+          "text": "Human Hunter — Perception Trap-Anchor and Melee-Weave Duelist (level 60, 51 talent points): uses Human Perception to disrupt Rogue and Druid stealth openers in US PvP, chaining Survival trap lockdowns and Wing Clip/Raptor Strike melee-weaving between ranged shots alongside sustained pet pressure, wielding a stat-heavy two-handed polearm paired with a slow crossbow or gun and integrating Engineering and Leatherworking for spell reflectors, grenades, and stamina/resistance armor.",
+          "status": "UNVERIFIED",
+          "extractor": "line_grammar/v1"
+        },
+        {
+          "id": "hd-20261202-212544-274ef1f6c0a0/candidates/0/1/claim/7",
+          "candidate_id": "hd-20261202-212544-274ef1f6c0a0/candidates/0/1",
+          "kind": "ASSUMPTION",
+          "text": "Human Hunter melee-weaving reliability in US PvP assumes deadzone transitions and pet uptime remain viable against snare-heavy melee and multi-dot caster compositions without crippling trap placement.",
+          "status": "UNVERIFIED",
+          "extractor": "line_grammar/v1"
+        },
+        {
+          "id": "hd-20261202-212544-274ef1f6c0a0/candidates/0/1/claim/8",
+          "candidate_id": "hd-20261202-212544-274ef1f6c0a0/candidates/0/1",
+          "kind": "IDEA",
+          "text": "Gnome Priest — Escape-Artist Discipline Burn and Saboteur Controller (level 60, 51 talent points): combines Gnome Escape Artist root/snare escapes and Intellect scaling with Discipline survivability, Mana Burn attrition, and Smite/Holy Fire/Mind Blast burst windows instead of passive raid healing, wielding a one-handed spell-power mace, stamina off-hand, and high-tempo wand while integrating Engineering and Tailoring for stun-grenade kiting, reflectors, and crafted cloth survivability gear.",
+          "status": "UNVERIFIED",
+          "extractor": "line_grammar/v1"
+        },
+        {
+          "id": "hd-20261202-212544-274ef1f6c0a0/candidates/0/1/claim/9",
+          "candidate_id": "hd-20261202-212544-274ef1f6c0a0/candidates/0/1",
+          "kind": "ASSUMPTION",
+          "text": "Gnome Priest Discipline burn pressure assumes Mana Burn efficiency and spell-school pushback resistance hold up under sustained PvP interrupt focus when alternating between shadow and holy schools.",
+          "status": "UNVERIFIED",
+          "extractor": "line_grammar/v1"
+        },
+        {
+          "id": "hd-20261202-212544-274ef1f6c0a0/candidates/0/1/claim/10",
+          "candidate_id": "hd-20261202-212544-274ef1f6c0a0/candidates/0/1",
+          "kind": "IDEA",
+          "text": "Human Paladin — Shieldsworn Spell-Block and Non-Consumed Seal Bastion (level 60, 51 talent points): leverages non-consumed Seals to maintain continuous Seal and Judgement layering without constant mana or GCD tax, pairs Shieldsworn spell-blocking with Holy Strike melee bursts and Champion of the Light group utility, and exploits Human Sword/Mace weapon skill with a one-handed sword or mace and high-block shield while integrating Blacksmithing and Engineering for shield spikes, anti-fear trinkets, and spell reflectors.",
+          "status": "UNVERIFIED",
+          "extractor": "line_grammar/v1"
+        },
+        {
+          "id": "hd-20261202-212544-274ef1f6c0a0/candidates/0/1/claim/11",
+          "candidate_id": "hd-20261202-212544-274ef1f6c0a0/candidates/0/1",
+          "kind": "ASSUMPTION",
+          "text": "Human Paladin Shieldsworn spell-block reliability against caster focus fire depends on block-value scaling and whether non-consumed Seals retain competitive offensive pressure without deep Retribution two-handed burst.",
+          "status": "UNVERIFIED",
+          "extractor": "line_grammar/v1"
+        }
+      ],
+      "evidence_refs": [
+        "wow_forever_scope_constraints",
+        "wow_forever_alliance_races_and_classes",
+        "wow_forever_racials_2026",
+        "wow_forever_class_mechanics_2026",
+        "wow_forever_professions_camping_2026"
+      ],
+      "assumptions": [
+        "Dwarf Shaman 60-minute Rockbiter imbue stacking with sharpening stones or oils depends on server-side weapon-enchant slot rules not overwriting temporary buffs, and Rockbiter lacks the formal raid-tank mitigation and taunt toolkit needed for raid boss tanking.",
+        "Dwarf Shaman hybrid talent allocation within 51 points may create tension between deep Enhancement Maelstrom Weapon uptime and Elemental Devastation spell-crit access.",
+        "Night Elf Druid Eclipse-and-Feral splitting at 51 talent points risks diluting both spell throughput and melee durability unless Shifting Power offsets heavy shapeshifting mana costs, and in-form potion or racial usage depends on exact WoW Forever form-whitelist behavior.",
+        "Human Hunter melee-weaving reliability in US PvP assumes deadzone transitions and pet uptime remain viable against snare-heavy melee and multi-dot caster compositions without crippling trap placement.",
+        "Gnome Priest Discipline burn pressure assumes Mana Burn efficiency and spell-school pushback resistance hold up under sustained PvP interrupt focus when alternating between shadow and holy schools.",
+        "Human Paladin Shieldsworn spell-block reliability against caster focus fire depends on block-value scaling and whether non-consumed Seals retain competitive offensive pressure without deep Retribution two-handed burst."
+      ],
+      "unresolved_issues": [
+        "Dwarf Shaman 60-minute Rockbiter imbue stacking with sharpening stones or oils depends on server-side weapon-enchant slot rules not overwriting temporary buffs, and Rockbiter lacks the formal raid-tank mitigation and taunt toolkit needed for raid boss tanking.",
+        "Dwarf Shaman hybrid talent allocation within 51 points may create tension between deep Enhancement Maelstrom Weapon uptime and Elemental Devastation spell-crit access.",
+        "Night Elf Druid Eclipse-and-Feral splitting at 51 talent points risks diluting both spell throughput and melee durability unless Shifting Power offsets heavy shapeshifting mana costs, and in-form potion or racial usage depends on exact WoW Forever form-whitelist behavior.",
+        "Human Hunter melee-weaving reliability in US PvP assumes deadzone transitions and pet uptime remain viable against snare-heavy melee and multi-dot caster compositions without crippling trap placement.",
+        "Gnome Priest Discipline burn pressure assumes Mana Burn efficiency and spell-school pushback resistance hold up under sustained PvP interrupt focus when alternating between shadow and holy schools.",
+        "Human Paladin Shieldsworn spell-block reliability against caster focus fire depends on block-value scaling and whether non-consumed Seals retain competitive offensive pressure without deep Retribution two-handed burst.",
+        "Dwarf Shaman — Totem-Projected Rockbiter Bruiser and Skirmisher (level 60, 51 talent points): pairs 60-minute Rockbiter weapon imbues stacked with sharpening stones or weapon oils, 5-minute totems dynamically repositioned via Totemic Projection and recycled via Totemic Recall, Elemental Devastation crits feeding Maelstrom Weapon instant casts, Stoneform disease/poison/bleed cleansing, and Artisan's Precision (+1% hit) for PvP skirmishing and dungeon off-tanking without claiming a formal raid-tank role, wielding a one-handed mace or axe with a shield and integrating Alchemy and Engineering.",
+        "Night Elf Druid — Eclipse-Weaving In-Form Skirmish Hybrid (level 60, 51 talent points): cycles Eclipse Wrath/Starfire windows into Bear and Cat control using Shifting Power for mana continuity, in-form potion consumption, and Night Elf Shadowmeld ambushes or combat resets, wielding a high-stamina intellect-and-feral-attack-power two-handed staff and integrating Alchemy and Enchanting for in-form Free Action or Swiftness potions and Smoking Heart of the Mountain durability.",
+        "Human Hunter — Perception Trap-Anchor and Melee-Weave Duelist (level 60, 51 talent points): uses Human Perception to disrupt Rogue and Druid stealth openers in US PvP, chaining Survival trap lockdowns and Wing Clip/Raptor Strike melee-weaving between ranged shots alongside sustained pet pressure, wielding a stat-heavy two-handed polearm paired with a slow crossbow or gun and integrating Engineering and Leatherworking for spell reflectors, grenades, and stamina/resistance armor.",
+        "Gnome Priest — Escape-Artist Discipline Burn and Saboteur Controller (level 60, 51 talent points): combines Gnome Escape Artist root/snare escapes and Intellect scaling with Discipline survivability, Mana Burn attrition, and Smite/Holy Fire/Mind Blast burst windows instead of passive raid healing, wielding a one-handed spell-power mace, stamina off-hand, and high-tempo wand while integrating Engineering and Tailoring for stun-grenade kiting, reflectors, and crafted cloth survivability gear.",
+        "Human Paladin — Shieldsworn Spell-Block and Non-Consumed Seal Bastion (level 60, 51 talent points): leverages non-consumed Seals to maintain continuous Seal and Judgement layering without constant mana or GCD tax, pairs Shieldsworn spell-blocking with Holy Strike melee bursts and Champion of the Light group utility, and exploits Human Sword/Mace weapon skill with a one-handed sword or mace and high-block shield while integrating Blacksmithing and Engineering for shield spikes, anti-fear trinkets, and spell reflectors."
+      ],
+      "contradictions": [],
+      "verified_constraints": [],
+      "provenance": {
+        "run_id": "hd-20261202-212544-274ef1f6c0a0",
+        "producer_component": "howldream",
+        "producer_version": "0.4.5",
+        "model_or_provider": "gemini-4-hydrogen-high",
+        "observation_kind": "EXTERNALLY_OBSERVED",
+        "created_at": "2026-12-02T21:27:50.238485+00:00",
+        "transformations": [
+          "generated"
+        ],
+        "participation": [
+          {
+            "operation": "GENERATED",
+            "transforming_component": "howldream",
+            "origin_component": "howldream",
+            "origin_provider": "agy",
+            "origin_model": "gemini-4-hydrogen-high",
+            "subject_count": 1,
+            "inference_occurred": true,
+            "note": "Dream prompted the provider; the provider authored the text."
+          }
+        ],
+        "prior_art_checked": true,
+        "prior_art_match": null,
+        "novelty_status": "UNCAPTURED_PRIOR_ART",
+        "request_id": "wow-forever-c1c-hybrids",
+        "originating_component": "howldream-dogfood",
+        "execution": {
+          "requested_provider": "command",
+          "selected_provider": "command",
+          "actual_provider": "agy",
+          "adapter": "generic-json",
+          "model": "gemini-4-hydrogen-high",
+          "requested_model": "gemini-4-hydrogen-high",
+          "deterministic": false,
+          "mocked": false,
+          "inference_occurred": true,
+          "remote": true,
+          "remote_observation": "OPERATOR_DECLARED",
+          "fallback_reason": null,
+          "elapsed_seconds": 49.82279473217204,
+          "usage": {
+            "input_tokens": 13225,
+            "output_tokens": 9199,
+            "thinking_tokens": 8356,
+            "cache_read_tokens": 0,
+            "total_tokens": 22424
+          },
+          "cost": null,
+          "request_id": "482f1ef6-d605-49be-a6da-169b4702caed",
+          "raw_output_received": true,
+          "parse_status": "VALID",
+          "repair_attempted": false,
+          "sampling": null
+        },
+        "source_candidate_refs": [],
+        "source_candidates_location": "exploration_envelope.json#/provenance/source_candidates",
+        "hard_constraints": [
+          "Alliance only: Human, Dwarf, Gnome, Night Elf",
+          "Skyborne strictly excluded",
+          "Max level 60, max 51 talent points, max 2 primary professions",
+          "Dwarf Shaman tank/bruiser must NOT claim unsupported formal raid-tank role",
+          "No invented combat simulation stats or DPS claims"
+        ],
+        "constraint_scope": "UNVERIFIED_GENERATION_GUIDANCE",
+        "purpose": "discovery",
+        "verification": [
+          {
+            "claim_id": "hd-20261202-212544-274ef1f6c0a0/candidates/0/1/claim/1",
+            "candidate_id": "hd-20261202-212544-274ef1f6c0a0/candidates/0/1",
+            "status": "UNCERTAIN",
+            "classifications": [],
+            "source_ids": [],
+            "evidence_provenance": [],
+            "check_scope": "SUPPLIED_LEDGER",
+            "critical": false,
+            "verifier": "supplied_ledger_and_arithmetic/v2",
+            "scorer_type": "deterministic",
+            "note": "No available check establishes this proposition."
+          },
+          {
+            "claim_id": "hd-20261202-212544-274ef1f6c0a0/candidates/0/1/claim/2",
+            "candidate_id": "hd-20261202-212544-274ef1f6c0a0/candidates/0/1",
+            "status": "UNCERTAIN",
+            "classifications": [],
+            "source_ids": [],
+            "evidence_provenance": [],
+            "check_scope": "SUPPLIED_LEDGER",
+            "critical": false,
+            "verifier": "supplied_ledger_and_arithmetic/v2",
+            "scorer_type": "deterministic",
+            "note": "No available check establishes this proposition."
+          },
+          {
+            "claim_id": "hd-20261202-212544-274ef1f6c0a0/candidates/0/1/claim/3",
+            "candidate_id": "hd-20261202-212544-274ef1f6c0a0/candidates/0/1",
+            "status": "UNCERTAIN",
+            "classifications": [],
+            "source_ids": [],
+            "evidence_provenance": [],
+            "check_scope": "SUPPLIED_LEDGER",
+            "critical": false,
+            "verifier": "supplied_ledger_and_arithmetic/v2",
+            "scorer_type": "deterministic",
+            "note": "No available check establishes this proposition."
+          },
+          {
+            "claim_id": "hd-20261202-212544-274ef1f6c0a0/candidates/0/1/claim/4",
+            "candidate_id": "hd-20261202-212544-274ef1f6c0a0/candidates/0/1",
+            "status": "UNCERTAIN",
+            "classifications": [],
+            "source_ids": [],
+            "evidence_provenance": [],
+            "check_scope": "SUPPLIED_LEDGER",
+            "critical": false,
+            "verifier": "supplied_ledger_and_arithmetic/v2",
+            "scorer_type": "deterministic",
+            "note": "No available check establishes this proposition."
+          },
+          {
+            "claim_id": "hd-20261202-212544-274ef1f6c0a0/candidates/0/1/claim/5",
+            "candidate_id": "hd-20261202-212544-274ef1f6c0a0/candidates/0/1",
+            "status": "UNCERTAIN",
+            "classifications": [],
+            "source_ids": [],
+            "evidence_provenance": [],
+            "check_scope": "SUPPLIED_LEDGER",
+            "critical": false,
+            "verifier": "supplied_ledger_and_arithmetic/v2",
+            "scorer_type": "deterministic",
+            "note": "No available check establishes this proposition."
+          },
+          {
+            "claim_id": "hd-20261202-212544-274ef1f6c0a0/candidates/0/1/claim/6",
+            "candidate_id": "hd-20261202-212544-274ef1f6c0a0/candidates/0/1",
+            "status": "UNCERTAIN",
+            "classifications": [],
+            "source_ids": [],
+            "evidence_provenance": [],
+            "check_scope": "SUPPLIED_LEDGER",
+            "critical": false,
+            "verifier": "supplied_ledger_and_arithmetic/v2",
+            "scorer_type": "deterministic",
+            "note": "No available check establishes this proposition."
+          },
+          {
+            "claim_id": "hd-20261202-212544-274ef1f6c0a0/candidates/0/1/claim/7",
+            "candidate_id": "hd-20261202-212544-274ef1f6c0a0/candidates/0/1",
+            "status": "UNCERTAIN",
+            "classifications": [],
+            "source_ids": [],
+            "evidence_provenance": [],
+            "check_scope": "SUPPLIED_LEDGER",
+            "critical": false,
+            "verifier": "supplied_ledger_and_arithmetic/v2",
+            "scorer_type": "deterministic",
+            "note": "No available check establishes this proposition."
+          },
+          {
+            "claim_id": "hd-20261202-212544-274ef1f6c0a0/candidates/0/1/claim/8",
+            "candidate_id": "hd-20261202-212544-274ef1f6c0a0/candidates/0/1",
+            "status": "UNCERTAIN",
+            "classifications": [],
+            "source_ids": [],
+            "evidence_provenance": [],
+            "check_scope": "SUPPLIED_LEDGER",
+            "critical": false,
+            "verifier": "supplied_ledger_and_arithmetic/v2",
+            "scorer_type": "deterministic",
+            "note": "No available check establishes this proposition."
+          },
+          {
+            "claim_id": "hd-20261202-212544-274ef1f6c0a0/candidates/0/1/claim/9",
+            "candidate_id": "hd-20261202-212544-274ef1f6c0a0/candidates/0/1",
+            "status": "UNCERTAIN",
+            "classifications": [],
+            "source_ids": [],
+            "evidence_provenance": [],
+            "check_scope": "SUPPLIED_LEDGER",
+            "critical": false,
+            "verifier": "supplied_ledger_and_arithmetic/v2",
+            "scorer_type": "deterministic",
+            "note": "No available check establishes this proposition."
+          },
+          {
+            "claim_id": "hd-20261202-212544-274ef1f6c0a0/candidates/0/1/claim/10",
+            "candidate_id": "hd-20261202-212544-274ef1f6c0a0/candidates/0/1",
+            "status": "UNCERTAIN",
+            "classifications": [],
+            "source_ids": [],
+            "evidence_provenance": [],
+            "check_scope": "SUPPLIED_LEDGER",
+            "critical": false,
+            "verifier": "supplied_ledger_and_arithmetic/v2",
+            "scorer_type": "deterministic",
+            "note": "No available check establishes this proposition."
+          },
+          {
+            "claim_id": "hd-20261202-212544-274ef1f6c0a0/candidates/0/1/claim/11",
+            "candidate_id": "hd-20261202-212544-274ef1f6c0a0/candidates/0/1",
+            "status": "UNCERTAIN",
+            "classifications": [],
+            "source_ids": [],
+            "evidence_provenance": [],
+            "check_scope": "SUPPLIED_LEDGER",
+            "critical": false,
+            "verifier": "supplied_ledger_and_arithmetic/v2",
+            "scorer_type": "deterministic",
+            "note": "No available check establishes this proposition."
+          }
+        ],
+        "candidate_index": 1,
+        "trial": 0,
+        "prompt_hash": "0f780f65425faa755a719f1cbcbcdeb259095f78d7ee521ca072f493fc35ea41",
+        "output_hash": "1fae5d0bca05f800d7d724c4c9c8d66772d57c6dcfed8766b740e35736ad4f89"
+      }
+    }
+  ],
+  "claims": [
+    {
+      "id": "hd-20261202-212544-274ef1f6c0a0/baseline/0/0/claim/1",
+      "candidate_id": "hd-20261202-212544-274ef1f6c0a0/baseline/0/0",
+      "kind": "IDEA",
+      "text": "Dwarf Shaman totemic skirmish bruiser and emergency dungeon/PvP off-tank (explicitly not a formal raid-tank role) using 51 talent points across Maelstrom Weapon, Elemental Devastation, and Rockbiter imbue, rotating 5-min totems via Totemic Projection/Recall, stacking 60-min imbues with sharpening stones or wizard oils, leveraging Stoneform and Artisan's Precision (+1% hit), wielding a fast one-handed axe or mace with a shield, and integrating Alchemy and Engineering.",
+      "status": "UNVERIFIED",
+      "extractor": "line_grammar/v1"
+    },
+    {
+      "id": "hd-20261202-212544-274ef1f6c0a0/baseline/0/0/claim/2",
+      "candidate_id": "hd-20261202-212544-274ef1f6c0a0/baseline/0/0",
+      "kind": "IDEA",
+      "text": "Night Elf Druid eclipse-weaving hybrid shapeshifter using 51 talent points across Eclipse and Shifting Power to bridge caster burst, Bear durability, and Cat pressure, relying on in-form potion consumption and Shadowmeld racial resets in PvP, wielding a feral attack-power mace or hybrid spell/stamina two-handed staff, and integrating Alchemy and Engineering.",
+      "status": "UNVERIFIED",
+      "extractor": "line_grammar/v1"
+    },
+    {
+      "id": "hd-20261202-212544-274ef1f6c0a0/baseline/0/0/claim/3",
+      "candidate_id": "hd-20261202-212544-274ef1f6c0a0/baseline/0/0",
+      "kind": "IDEA",
+      "text": "Human Paladin frontline spell-block duelist and off-support using 51 talent points across Shieldsworn spell-block, Champion of the Light, Holy Strike, and non-consumed Seals for sustained mana-efficient hybrid pressure and Perception stealth-countering, wielding a one-handed sword or mace paired with a high-block-value shield, and integrating Blacksmithing and Engineering.",
+      "status": "UNVERIFIED",
+      "extractor": "line_grammar/v1"
+    },
+    {
+      "id": "hd-20261202-212544-274ef1f6c0a0/baseline/0/0/claim/4",
+      "candidate_id": "hd-20261202-212544-274ef1f6c0a0/baseline/0/0",
+      "kind": "IDEA",
+      "text": "Gnome Priest anti-crowd-control battlefield disruptor using 51 talent points across Discipline survivability and Smite/Shadow pressure paired with Escape Artist root/snare breaks to force aggressive Psychic Scream, Mana Burn, and Mind Control plays in PvP, wielding a one-handed dagger or mace with an off-hand and wand, and integrating Engineering and Alchemy.",
+      "status": "UNVERIFIED",
+      "extractor": "line_grammar/v1"
+    },
+    {
+      "id": "hd-20261202-212544-274ef1f6c0a0/baseline/0/0/claim/5",
+      "candidate_id": "hd-20261202-212544-274ef1f6c0a0/baseline/0/0",
+      "kind": "IDEA",
+      "text": "Dwarf Warrior stance-dancing arsenal bruiser (avoiding cookie-cutter Fury raid setups) using 51 talent points across Weaponmaster, Bloodthrill, and Tactical Mastery with Stoneform bleed/poison cleansing to swap dynamically between two-handed pressure and shield peels, wielding a slow two-handed mace/axe macro-swapped with a one-handed weapon and shield, and integrating Engineering and Blacksmithing.",
+      "status": "UNVERIFIED",
+      "extractor": "line_grammar/v1"
+    },
+    {
+      "id": "hd-20261202-212544-274ef1f6c0a0/baseline/0/0/claim/6",
+      "candidate_id": "hd-20261202-212544-274ef1f6c0a0/baseline/0/0",
+      "kind": "ASSUMPTION",
+      "text": "World of Warcraft Forever permits 60-minute Shaman weapon imbues to stack with temporary weapon oils and sharpening stones across all imbue ranks without overwriting one another.",
+      "status": "UNVERIFIED",
+      "extractor": "line_grammar/v1"
+    },
+    {
+      "id": "hd-20261202-212544-274ef1f6c0a0/baseline/0/0/claim/7",
+      "candidate_id": "hd-20261202-212544-274ef1f6c0a0/baseline/0/0",
+      "kind": "ASSUMPTION",
+      "text": "Splitting 51 talent points on a Dwarf Shaman to reach both Elemental Devastation and Maelstrom Weapon leaves enough defensive or mana-sustain talents to survive frontline PvP and emergency off-tanking without claiming formal raid-tank viability.",
+      "status": "UNVERIFIED",
+      "extractor": "line_grammar/v1"
+    },
+    {
+      "id": "hd-20261202-212544-274ef1f6c0a0/baseline/0/0/claim/8",
+      "candidate_id": "hd-20261202-212544-274ef1f6c0a0/baseline/0/0",
+      "kind": "ASSUMPTION",
+      "text": "Night Elf Druid in-form potion usage and Shifting Power synergies do not trigger prohibitive shared cooldowns or mana bottlenecks that stall form-to-form Eclipse transitions.",
+      "status": "UNVERIFIED",
+      "extractor": "line_grammar/v1"
+    },
+    {
+      "id": "hd-20261202-212544-274ef1f6c0a0/baseline/0/0/claim/9",
+      "candidate_id": "hd-20261202-212544-274ef1f6c0a0/baseline/0/0",
+      "kind": "ASSUMPTION",
+      "text": "Human Paladin Shieldsworn spell-block mechanics scale meaningfully against caster burst in US PvP and function alongside Holy Strike and non-consumed Seals within a single 51-point level 60 build.",
+      "status": "UNVERIFIED",
+      "extractor": "line_grammar/v1"
+    },
+    {
+      "id": "hd-20261202-212544-274ef1f6c0a0/baseline/0/0/claim/10",
+      "candidate_id": "hd-20261202-212544-274ef1f6c0a0/baseline/0/0",
+      "kind": "ASSUMPTION",
+      "text": "Dwarf Warrior weapon-swap macros pairing Weaponmaster with Tactical Mastery and Bloodthrill do not lose excessive tempo to global cooldown resets or rage decay under PvP pressure.",
+      "status": "UNVERIFIED",
+      "extractor": "line_grammar/v1"
+    },
+    {
+      "id": "hd-20261202-212544-274ef1f6c0a0/baseline/0/0/claim/11",
+      "candidate_id": "hd-20261202-212544-274ef1f6c0a0/baseline/0/0",
+      "kind": "ASSUMPTION",
+      "text": "Engineering gadgets and Alchemy consumables remain usable alongside class-specific mechanics (including Druid forms and Shaman totemic projection) in World of Warcraft Forever level 60 PvP rulesets.",
+      "status": "UNVERIFIED",
+      "extractor": "line_grammar/v1"
+    },
+    {
+      "id": "hd-20261202-212544-274ef1f6c0a0/baseline/0/0/claim/12",
+      "candidate_id": "hd-20261202-212544-274ef1f6c0a0/baseline/0/0",
+      "kind": "UNKNOWN",
+      "text": "Exact World of Warcraft Forever talent tree tier depths, mana costs, and PvP diminishing returns for custom abilities including Totemic Projection, Shifting Power, Holy Strike, Shieldsworn, Weaponmaster, and Bloodthrill.",
+      "status": "UNVERIFIED",
+      "extractor": "line_grammar/v1"
+    },
+    {
+      "id": "hd-20261202-212544-274ef1f6c0a0/baseline/0/0/claim/13",
+      "candidate_id": "hd-20261202-212544-274ef1f6c0a0/baseline/0/0",
+      "kind": "UNKNOWN",
+      "text": "Exact ruleset interactions for Human Hunter custom mechanics, which remain an unexplored Alliance family for a subsequent discovery pass.",
+      "status": "UNVERIFIED",
+      "extractor": "line_grammar/v1"
+    },
+    {
+      "id": "hd-20261202-212544-274ef1f6c0a0/candidates/0/0/claim/1",
+      "candidate_id": "hd-20261202-212544-274ef1f6c0a0/candidates/0/0",
+      "kind": "IDEA",
+      "text": "Dwarf Shaman — Totemic Projection Spell-Melee Bruiser and Situational Peeler (explicitly not a formal raid-tank role) — uses 51 talent points at level 60 across Elemental Devastation and Maelstrom Weapon to weave melee crits into instant casts while maintaining 60-minute Rockbiter and Flametongue imbues stacked with weapon oils or sharpening stones, 5-minute totems repositioned via Totemic Projection and refunded via Totemic Recall, Stoneform debuff cleansing, and Artisan's Precision (+1% hit), wielding a fast 1H spell-hybrid mace or axe with a shield (or dual 1H weapons when pressing Maelstrom stacks) and integrating Alchemy and Engineering.",
+      "status": "UNVERIFIED",
+      "extractor": "line_grammar/v1"
+    },
+    {
+      "id": "hd-20261202-212544-274ef1f6c0a0/candidates/0/0/claim/2",
+      "candidate_id": "hd-20261202-212544-274ef1f6c0a0/candidates/0/0",
+      "kind": "IDEA",
+      "text": "Night Elf Druid — Shifting Power and Eclipse In-Form Alchemist Skirmisher — uses 51 talent points at level 60 bridging Balance and Feral to alternate Solar and Lunar Eclipse cast windows with bleed and melee pressure via Shifting Power while exploiting in-form potion consumption and Shadowmeld/Dodge racials, wielding a Feral-caster hybrid staff or 1H mace with an armor/intellect off-hand and integrating Herbalism and Alchemy.",
+      "status": "UNVERIFIED",
+      "extractor": "line_grammar/v1"
+    },
+    {
+      "id": "hd-20261202-212544-274ef1f6c0a0/candidates/0/0/claim/3",
+      "candidate_id": "hd-20261202-212544-274ef1f6c0a0/candidates/0/0",
+      "kind": "IDEA",
+      "text": "Human Paladin — Shieldsworn Spell-Block and Champion of the Light Hybrid Duelist — uses 51 talent points at level 60 centered on non-consumed Seals for continuous passive weapon triggers, Holy Strike instant melee-holy pressure, Shieldsworn spell-block mitigation into caster lobbies, Champion of the Light scaling, and Perception plus Human weapon skill racials, wielding a fast 1H sword or mace with a high-block-value shield and integrating Blacksmithing and Engineering.",
+      "status": "UNVERIFIED",
+      "extractor": "line_grammar/v1"
+    },
+    {
+      "id": "hd-20261202-212544-274ef1f6c0a0/candidates/0/0/claim/4",
+      "candidate_id": "hd-20261202-212544-274ef1f6c0a0/candidates/0/0",
+      "kind": "IDEA",
+      "text": "Gnome Priest — Escape-Artist Gadget Smite-Shadow Disruptor — uses 51 talent points at level 60 in a Discipline/Holy or Discipline/Shadow PvP control split combining Expansive Mind, Escape Artist, and Arcane Resistance with dispel/mana-burn attrition and wand finishing between spell lockouts, wielding a high-intellect/spell-power dagger or 1H mace with a stamina off-hand and burst wand and integrating Engineering and Tailoring.",
+      "status": "UNVERIFIED",
+      "extractor": "line_grammar/v1"
+    },
+    {
+      "id": "hd-20261202-212544-274ef1f6c0a0/candidates/0/0/claim/5",
+      "candidate_id": "hd-20261202-212544-274ef1f6c0a0/candidates/0/0",
+      "kind": "IDEA",
+      "text": "Night Elf Warrior — Shadowmeld Ambush Weaponmaster Stance-Dancer — uses 51 talent points at level 60 built around Weaponmaster, Bloodthrill sustain, and Tactical Mastery rage retention to open from Shadowmeld and swap dynamically between offensive pressure and shield mitigation without relying on conventional dual-wield raid fury, wielding a heavy 2H axe or polearm alongside a 1H sword/mace and shield swap macro set and integrating Mining and Engineering.",
+      "status": "UNVERIFIED",
+      "extractor": "line_grammar/v1"
+    },
+    {
+      "id": "hd-20261202-212544-274ef1f6c0a0/candidates/0/0/claim/6",
+      "candidate_id": "hd-20261202-212544-274ef1f6c0a0/candidates/0/0",
+      "kind": "ASSUMPTION",
+      "text": "Splitting 51 talent points between Elemental Devastation and Maelstrom Weapon on a level 60 Dwarf Shaman may prevent reaching key defensive Enhancement or Restoration survivability nodes needed to trade in melee.",
+      "status": "UNVERIFIED",
+      "extractor": "line_grammar/v1"
+    },
+    {
+      "id": "hd-20261202-212544-274ef1f6c0a0/candidates/0/0/claim/7",
+      "candidate_id": "hd-20261202-212544-274ef1f6c0a0/candidates/0/0",
+      "kind": "ASSUMPTION",
+      "text": "Stacking 60-minute Shaman weapon imbues with sharpening stones or wizard oils may carry slot-type or off-hand restrictions in World of Warcraft Forever that block dual-stacked setups.",
+      "status": "UNVERIFIED",
+      "extractor": "line_grammar/v1"
+    },
+    {
+      "id": "hd-20261202-212544-274ef1f6c0a0/candidates/0/0/claim/8",
+      "candidate_id": "hd-20261202-212544-274ef1f6c0a0/candidates/0/0",
+      "kind": "ASSUMPTION",
+      "text": "Without formal raid-tank taunt scaling, uncrittable mitigation caps, or dedicated threat multipliers, Rockbiter off-tank utility on a Dwarf Shaman remains limited to PvP peels, solo elites, and emergency five-man dungeon holds.",
+      "status": "UNVERIFIED",
+      "extractor": "line_grammar/v1"
+    },
+    {
+      "id": "hd-20261202-212544-274ef1f6c0a0/candidates/0/0/claim/9",
+      "candidate_id": "hd-20261202-212544-274ef1f6c0a0/candidates/0/0",
+      "kind": "ASSUMPTION",
+      "text": "Totemic Projection and 5-minute totems do not prevent instant-cast enemy totem-stomping or Purge/Dispel attrition from stripping a Shaman's utility before Maelstrom Weapon stacks mature.",
+      "status": "UNVERIFIED",
+      "extractor": "line_grammar/v1"
+    },
+    {
+      "id": "hd-20261202-212544-274ef1f6c0a0/candidates/0/0/claim/10",
+      "candidate_id": "hd-20261202-212544-274ef1f6c0a0/candidates/0/0",
+      "kind": "ASSUMPTION",
+      "text": "On a Night Elf Druid, splitting 51 points across Shifting Power and Eclipse may yield sub-threshold spell and physical scaling compared to deeper single-tree specializations.",
+      "status": "UNVERIFIED",
+      "extractor": "line_grammar/v1"
+    },
+    {
+      "id": "hd-20261202-212544-274ef1f6c0a0/candidates/0/0/claim/11",
+      "candidate_id": "hd-20261202-212544-274ef1f6c0a0/candidates/0/0",
+      "kind": "ASSUMPTION",
+      "text": "In-form potion usage still shares global potion cooldowns, meaning a Druid consuming an in-form mana potion locks out defensive Free Action, Healing, or Armor potions during lethal PvP swaps.",
+      "status": "UNVERIFIED",
+      "extractor": "line_grammar/v1"
+    },
+    {
+      "id": "hd-20261202-212544-274ef1f6c0a0/candidates/0/0/claim/12",
+      "candidate_id": "hd-20261202-212544-274ef1f6c0a0/candidates/0/0",
+      "kind": "ASSUMPTION",
+      "text": "Human Paladin Shieldsworn spell-block value against caster burst depends heavily on block-chance itemization and may leave the build vulnerable to un-blockable DoT, bleed, or spell-penetration pressure.",
+      "status": "UNVERIFIED",
+      "extractor": "line_grammar/v1"
+    },
+    {
+      "id": "hd-20261202-212544-274ef1f6c0a0/candidates/0/0/claim/13",
+      "candidate_id": "hd-20261202-212544-274ef1f6c0a0/candidates/0/0",
+      "kind": "ASSUMPTION",
+      "text": "If Holy Strike shares the Holy spell school with Paladin heals and blessings, getting kicked on Holy Strike creates a complete defensive lockout window despite non-consumed Seals remaining active.",
+      "status": "UNVERIFIED",
+      "extractor": "line_grammar/v1"
+    },
+    {
+      "id": "hd-20261202-212544-274ef1f6c0a0/candidates/0/0/claim/14",
+      "candidate_id": "hd-20261202-212544-274ef1f6c0a0/candidates/0/0",
+      "kind": "ASSUMPTION",
+      "text": "A Gnome Priest disruptor using Engineering gadgets and wand pressure remains vulnerable to repeated snare reapplication once Escape Artist is on cooldown unless paired with teammates who can peel.",
+      "status": "UNVERIFIED",
+      "extractor": "line_grammar/v1"
+    },
+    {
+      "id": "hd-20261202-212544-274ef1f6c0a0/candidates/0/0/claim/15",
+      "candidate_id": "hd-20261202-212544-274ef1f6c0a0/candidates/0/0",
+      "kind": "ASSUMPTION",
+      "text": "Night Elf Warrior stance-dancing with Weaponmaster, Bloodthrill, and Tactical Mastery introduces swing-timer resets and global cooldown friction on weapon swaps that can punish high-latency PvP play.",
+      "status": "UNVERIFIED",
+      "extractor": "line_grammar/v1"
+    },
+    {
+      "id": "hd-20261202-212544-274ef1f6c0a0/candidates/0/0/claim/16",
+      "candidate_id": "hd-20261202-212544-274ef1f6c0a0/candidates/0/0",
+      "kind": "UNKNOWN",
+      "text": "exact_wow_forever_talent_tree_tiers_point_costs_and_coefficients_for_maelstrom_weapon_eclipse_shifting_power_holy_strike_shieldsworn_champion_of_the_light_weaponmaster_and_bloodthrill",
+      "status": "UNVERIFIED",
+      "extractor": "line_grammar/v1"
+    },
+    {
+      "id": "hd-20261202-212544-274ef1f6c0a0/candidates/0/0/claim/17",
+      "candidate_id": "hd-20261202-212544-274ef1f6c0a0/candidates/0/0",
+      "kind": "UNKNOWN",
+      "text": "exact_wow_forever_interaction_rules_for_60_min_imbue_oil_stone_stacking_totemic_projection_gcd_and_in_form_potion_cooldowns",
+      "status": "UNVERIFIED",
+      "extractor": "line_grammar/v1"
+    },
+    {
+      "id": "hd-20261202-212544-274ef1f6c0a0/candidates/0/1/claim/1",
+      "candidate_id": "hd-20261202-212544-274ef1f6c0a0/candidates/0/1",
+      "kind": "IDEA",
+      "text": "Dwarf Shaman — Totem-Projected Rockbiter Bruiser and Skirmisher (level 60, 51 talent points): pairs 60-minute Rockbiter weapon imbues stacked with sharpening stones or weapon oils, 5-minute totems dynamically repositioned via Totemic Projection and recycled via Totemic Recall, Elemental Devastation crits feeding Maelstrom Weapon instant casts, Stoneform disease/poison/bleed cleansing, and Artisan's Precision (+1% hit) for PvP skirmishing and dungeon off-tanking without claiming a formal raid-tank role, wielding a one-handed mace or axe with a shield and integrating Alchemy and Engineering.",
+      "status": "UNVERIFIED",
+      "extractor": "line_grammar/v1"
+    },
+    {
+      "id": "hd-20261202-212544-274ef1f6c0a0/candidates/0/1/claim/2",
+      "candidate_id": "hd-20261202-212544-274ef1f6c0a0/candidates/0/1",
+      "kind": "ASSUMPTION",
+      "text": "Dwarf Shaman 60-minute Rockbiter imbue stacking with sharpening stones or oils depends on server-side weapon-enchant slot rules not overwriting temporary buffs, and Rockbiter lacks the formal raid-tank mitigation and taunt toolkit needed for raid boss tanking.",
+      "status": "UNVERIFIED",
+      "extractor": "line_grammar/v1"
+    },
+    {
+      "id": "hd-20261202-212544-274ef1f6c0a0/candidates/0/1/claim/3",
+      "candidate_id": "hd-20261202-212544-274ef1f6c0a0/candidates/0/1",
+      "kind": "ASSUMPTION",
+      "text": "Dwarf Shaman hybrid talent allocation within 51 points may create tension between deep Enhancement Maelstrom Weapon uptime and Elemental Devastation spell-crit access.",
+      "status": "UNVERIFIED",
+      "extractor": "line_grammar/v1"
+    },
+    {
+      "id": "hd-20261202-212544-274ef1f6c0a0/candidates/0/1/claim/4",
+      "candidate_id": "hd-20261202-212544-274ef1f6c0a0/candidates/0/1",
+      "kind": "IDEA",
+      "text": "Night Elf Druid — Eclipse-Weaving In-Form Skirmish Hybrid (level 60, 51 talent points): cycles Eclipse Wrath/Starfire windows into Bear and Cat control using Shifting Power for mana continuity, in-form potion consumption, and Night Elf Shadowmeld ambushes or combat resets, wielding a high-stamina intellect-and-feral-attack-power two-handed staff and integrating Alchemy and Enchanting for in-form Free Action or Swiftness potions and Smoking Heart of the Mountain durability.",
+      "status": "UNVERIFIED",
+      "extractor": "line_grammar/v1"
+    },
+    {
+      "id": "hd-20261202-212544-274ef1f6c0a0/candidates/0/1/claim/5",
+      "candidate_id": "hd-20261202-212544-274ef1f6c0a0/candidates/0/1",
+      "kind": "ASSUMPTION",
+      "text": "Night Elf Druid Eclipse-and-Feral splitting at 51 talent points risks diluting both spell throughput and melee durability unless Shifting Power offsets heavy shapeshifting mana costs, and in-form potion or racial usage depends on exact WoW Forever form-whitelist behavior.",
+      "status": "UNVERIFIED",
+      "extractor": "line_grammar/v1"
+    },
+    {
+      "id": "hd-20261202-212544-274ef1f6c0a0/candidates/0/1/claim/6",
+      "candidate_id": "hd-20261202-212544-274ef1f6c0a0/candidates/0/1",
+      "kind": "IDEA",
+      "text": "Human Hunter — Perception Trap-Anchor and Melee-Weave Duelist (level 60, 51 talent points): uses Human Perception to disrupt Rogue and Druid stealth openers in US PvP, chaining Survival trap lockdowns and Wing Clip/Raptor Strike melee-weaving between ranged shots alongside sustained pet pressure, wielding a stat-heavy two-handed polearm paired with a slow crossbow or gun and integrating Engineering and Leatherworking for spell reflectors, grenades, and stamina/resistance armor.",
+      "status": "UNVERIFIED",
+      "extractor": "line_grammar/v1"
+    },
+    {
+      "id": "hd-20261202-212544-274ef1f6c0a0/candidates/0/1/claim/7",
+      "candidate_id": "hd-20261202-212544-274ef1f6c0a0/candidates/0/1",
+      "kind": "ASSUMPTION",
+      "text": "Human Hunter melee-weaving reliability in US PvP assumes deadzone transitions and pet uptime remain viable against snare-heavy melee and multi-dot caster compositions without crippling trap placement.",
+      "status": "UNVERIFIED",
+      "extractor": "line_grammar/v1"
+    },
+    {
+      "id": "hd-20261202-212544-274ef1f6c0a0/candidates/0/1/claim/8",
+      "candidate_id": "hd-20261202-212544-274ef1f6c0a0/candidates/0/1",
+      "kind": "IDEA",
+      "text": "Gnome Priest — Escape-Artist Discipline Burn and Saboteur Controller (level 60, 51 talent points): combines Gnome Escape Artist root/snare escapes and Intellect scaling with Discipline survivability, Mana Burn attrition, and Smite/Holy Fire/Mind Blast burst windows instead of passive raid healing, wielding a one-handed spell-power mace, stamina off-hand, and high-tempo wand while integrating Engineering and Tailoring for stun-grenade kiting, reflectors, and crafted cloth survivability gear.",
+      "status": "UNVERIFIED",
+      "extractor": "line_grammar/v1"
+    },
+    {
+      "id": "hd-20261202-212544-274ef1f6c0a0/candidates/0/1/claim/9",
+      "candidate_id": "hd-20261202-212544-274ef1f6c0a0/candidates/0/1",
+      "kind": "ASSUMPTION",
+      "text": "Gnome Priest Discipline burn pressure assumes Mana Burn efficiency and spell-school pushback resistance hold up under sustained PvP interrupt focus when alternating between shadow and holy schools.",
+      "status": "UNVERIFIED",
+      "extractor": "line_grammar/v1"
+    },
+    {
+      "id": "hd-20261202-212544-274ef1f6c0a0/candidates/0/1/claim/10",
+      "candidate_id": "hd-20261202-212544-274ef1f6c0a0/candidates/0/1",
+      "kind": "IDEA",
+      "text": "Human Paladin — Shieldsworn Spell-Block and Non-Consumed Seal Bastion (level 60, 51 talent points): leverages non-consumed Seals to maintain continuous Seal and Judgement layering without constant mana or GCD tax, pairs Shieldsworn spell-blocking with Holy Strike melee bursts and Champion of the Light group utility, and exploits Human Sword/Mace weapon skill with a one-handed sword or mace and high-block shield while integrating Blacksmithing and Engineering for shield spikes, anti-fear trinkets, and spell reflectors.",
+      "status": "UNVERIFIED",
+      "extractor": "line_grammar/v1"
+    },
+    {
+      "id": "hd-20261202-212544-274ef1f6c0a0/candidates/0/1/claim/11",
+      "candidate_id": "hd-20261202-212544-274ef1f6c0a0/candidates/0/1",
+      "kind": "ASSUMPTION",
+      "text": "Human Paladin Shieldsworn spell-block reliability against caster focus fire depends on block-value scaling and whether non-consumed Seals retain competitive offensive pressure without deep Retribution two-handed burst.",
+      "status": "UNVERIFIED",
+      "extractor": "line_grammar/v1"
+    }
+  ],
+  "evidence": [
+    {
+      "id": "wow_forever_scope_constraints",
+      "text": "Target environment is WoW Forever US PvP Alliance up to level 60 with 51 talent points, 16-point talent milestones, max 2 primary professions, and Skyborne strictly excluded.",
+      "facts": {
+        "faction": "Alliance",
+        "max_level": "60",
+        "talent_points": "51",
+        "max_primary_professions": "2",
+        "skyborne": "excluded",
+        "dual_spec_level": "40"
+      },
+      "provenance": {
+        "source_type": "EXTERNAL_OBSERVATION",
+        "produced_by": "wow-forever-mission-spec-and-web-research",
+        "source_ref": "wowforevertalents.com / method.gg / user-mission-spec (2026-12-02)",
+        "independent_of_implementation": true,
+        "represents_observed_reality": true
+      },
+      "acquisition": null,
+      "methodology_quote": ""
+    },
+    {
+      "id": "wow_forever_alliance_races_and_classes",
+      "text": "Alliance races are Human (Warrior, Paladin, Hunter, Rogue, Priest, Mage, Warlock), Dwarf (Warrior, Paladin, Hunter, Rogue, Priest, Shaman), Gnome (Warrior, Rogue, Priest, Mage, Warlock), and Night Elf (Warrior, Hunter, Rogue, Priest, Druid).",
+      "facts": {
+        "human_classes": "Warrior,Paladin,Hunter,Rogue,Priest,Mage,Warlock",
+        "dwarf_classes": "Warrior,Paladin,Hunter,Rogue,Priest,Shaman",
+        "gnome_classes": "Warrior,Rogue,Priest,Mage,Warlock",
+        "night_elf_classes": "Warrior,Hunter,Rogue,Priest,Druid",
+        "dwarf_shaman": "legal",
+        "human_hunter": "legal",
+        "gnome_priest": "legal"
+      },
+      "provenance": {
+        "source_type": "EXTERNAL_OBSERVATION",
+        "produced_by": "wowforevertalents.com / buyboost.com / conquestcapped.com",
+        "source_ref": "wowforevertalents.com (retrieved 2026-12-02)",
+        "independent_of_implementation": true,
+        "represents_observed_reality": true
+      },
+      "acquisition": null,
+      "methodology_quote": ""
+    },
+    {
+      "id": "wow_forever_racials_2026",
+      "text": "WoW Forever replaced weapon skill and resistance racials: Human has Will to Survive, Perception, Ruthless (+1% crit), The Human Spirit (+10% Spirit); Dwarf has Stoneform (10% phys DR + cleanse), Find Treasure, Artisan's Precision (+1% hit), Big Game Hunter (+5% beast dmg); Gnome has Escape Artist, Eureka! (8s -10% cost / +10% dmg or heal), Expansive Mind (+5% mana/rage/energy), Engineering Spec; Night Elf has Elune's Light (+10% crit 15s), Shadowmeld (combat drop), Quickness (+1% dodge, +2% speed), Wisp Spirit.",
+      "facts": {
+        "human_weapon_skill": "removed",
+        "dwarf_stoneform_dr": "10_percent_physical_8s",
+        "dwarf_hit_racial": "Artisans_Precision_1_percent",
+        "gnome_eureka": "8s_minus_10pct_cost_plus_10pct_output",
+        "gnome_expansive_mind": "plus_5pct_mana_rage_energy",
+        "night_elf_quickness": "1pct_dodge_2pct_speed"
+      },
+      "provenance": {
+        "source_type": "EXTERNAL_OBSERVATION",
+        "produced_by": "method.gg / lfcarry.com / wowforevertalents.com",
+        "source_ref": "wowforevertalents.com & method.gg (retrieved 2026-12-02)",
+        "independent_of_implementation": true,
+        "represents_observed_reality": true
+      },
+      "acquisition": null,
+      "methodology_quote": ""
+    },
+    {
+      "id": "wow_forever_class_mechanics_2026",
+      "text": "Key WoW Forever class mechanics: Rogue gains Shank baseline at level 24 (5 Energy offhand refunding 15/25 Energy) and Assassination Venom (+30% poison dmg, +20% apply chance for 6s); Mage gains Comprehension secondary skill at level 6 (Comprehend Scroll, Imbue Blade -> Coldflame Saber +98 Fire dmg to Frozen targets, weapon imbue scrolls); Warlock splits Banes from Curses; Dwarf Shaman has 5-min totems, Totemic Projection/Recall, 60-min imbues stacking with oils/stones, Maelstrom Weapon, Elemental Devastation; Druid uses potions/racials in form; Paladin Judgement does not consume Seals and Prot has Shieldsworn spell blocking; Survival Hunter is melee/bleed/trap; Priests all get Fear Ward & Devouring Plague baseline at 20.",
+      "facts": {
+        "rogue_shank_level": "24",
+        "mage_comprehension": "secondary_skill_level_6",
+        "coldflame_saber_bonus": "98_fire_damage_vs_frozen",
+        "warlock_banes_vs_curses": "separate_slots",
+        "shaman_imbue_duration": "60_minutes_stacks_with_oils_stones",
+        "druid_form_consumables": "usable_without_shifting"
+      },
+      "provenance": {
+        "source_type": "EXTERNAL_OBSERVATION",
+        "produced_by": "wowforever.be / zockify.com / conquestcapped.com / mobalytics.gg",
+        "source_ref": "wowforever.be & conquestcapped.com (retrieved 2026-12-02)",
+        "independent_of_implementation": true,
+        "represents_observed_reality": true
+      },
+      "acquisition": null,
+      "methodology_quote": ""
+    },
+    {
+      "id": "wow_forever_professions_camping_2026",
+      "text": "Professions add 900+ recipes, Azeroth Commerce Authority Waylaid Crates, and collaborative Campfires. First Aid crafts healing potions and bleed/poison/disease curatives; Alchemy has Mixology, upgradeable Philosopher's Stone, and reputation elixirs; Enchanting adds ring enchants; Leatherworking adds bracer armor kits and speed saddles; Tailoring adds Cloth Scavenging and cloak embroidery; Blacksmithing adds Repair All and belt buckles.",
+      "facts": {
+        "camping_system": "collaborative_profession_upgrades",
+        "first_aid_curatives": "clears_bleeds_poisons_diseases",
+        "alchemy_mixology": "extended_elixir_flask_and_philosopher_stone",
+        "enchanting_rings": "supported"
+      },
+      "provenance": {
+        "source_type": "EXTERNAL_OBSERVATION",
+        "produced_by": "mobalytics.gg / mmopixel.com / conquestcapped.com",
+        "source_ref": "mmopixel.com & mobalytics.gg (retrieved 2026-12-02)",
+        "independent_of_implementation": true,
+        "represents_observed_reality": true
+      },
+      "acquisition": null,
+      "methodology_quote": ""
+    }
+  ],
+  "unresolved_assumptions": [
+    "Splitting 51 talent points between Elemental Devastation and Maelstrom Weapon on a level 60 Dwarf Shaman may prevent reaching key defensive Enhancement or Restoration survivability nodes needed to trade in melee.",
+    "Stacking 60-minute Shaman weapon imbues with sharpening stones or wizard oils may carry slot-type or off-hand restrictions in World of Warcraft Forever that block dual-stacked setups.",
+    "Without formal raid-tank taunt scaling, uncrittable mitigation caps, or dedicated threat multipliers, Rockbiter off-tank utility on a Dwarf Shaman remains limited to PvP peels, solo elites, and emergency five-man dungeon holds.",
+    "Totemic Projection and 5-minute totems do not prevent instant-cast enemy totem-stomping or Purge/Dispel attrition from stripping a Shaman's utility before Maelstrom Weapon stacks mature.",
+    "On a Night Elf Druid, splitting 51 points across Shifting Power and Eclipse may yield sub-threshold spell and physical scaling compared to deeper single-tree specializations.",
+    "In-form potion usage still shares global potion cooldowns, meaning a Druid consuming an in-form mana potion locks out defensive Free Action, Healing, or Armor potions during lethal PvP swaps.",
+    "Human Paladin Shieldsworn spell-block value against caster burst depends heavily on block-chance itemization and may leave the build vulnerable to un-blockable DoT, bleed, or spell-penetration pressure.",
+    "If Holy Strike shares the Holy spell school with Paladin heals and blessings, getting kicked on Holy Strike creates a complete defensive lockout window despite non-consumed Seals remaining active.",
+    "A Gnome Priest disruptor using Engineering gadgets and wand pressure remains vulnerable to repeated snare reapplication once Escape Artist is on cooldown unless paired with teammates who can peel.",
+    "Night Elf Warrior stance-dancing with Weaponmaster, Bloodthrill, and Tactical Mastery introduces swing-timer resets and global cooldown friction on weapon swaps that can punish high-latency PvP play.",
+    "Dwarf Shaman 60-minute Rockbiter imbue stacking with sharpening stones or oils depends on server-side weapon-enchant slot rules not overwriting temporary buffs, and Rockbiter lacks the formal raid-tank mitigation and taunt toolkit needed for raid boss tanking.",
+    "Dwarf Shaman hybrid talent allocation within 51 points may create tension between deep Enhancement Maelstrom Weapon uptime and Elemental Devastation spell-crit access.",
+    "Night Elf Druid Eclipse-and-Feral splitting at 51 talent points risks diluting both spell throughput and melee durability unless Shifting Power offsets heavy shapeshifting mana costs, and in-form potion or racial usage depends on exact WoW Forever form-whitelist behavior.",
+    "Human Hunter melee-weaving reliability in US PvP assumes deadzone transitions and pet uptime remain viable against snare-heavy melee and multi-dot caster compositions without crippling trap placement.",
+    "Gnome Priest Discipline burn pressure assumes Mana Burn efficiency and spell-school pushback resistance hold up under sustained PvP interrupt focus when alternating between shadow and holy schools.",
+    "Human Paladin Shieldsworn spell-block reliability against caster focus fire depends on block-value scaling and whether non-consumed Seals retain competitive offensive pressure without deep Retribution two-handed burst."
+  ],
+  "contradictions": [],
+  "scores": [
+    {
+      "candidate_id": "hd-20261202-212544-274ef1f6c0a0/candidates/0/0",
+      "duplicate_of": null,
+      "cluster_id": "hd-20261202-212544-274ef1f6c0a0/candidates/0/0",
+      "novelty": {
+        "value": 0.625866050808314,
+        "scorer_type": "heuristic"
+      },
+      "relevance": {
+        "value": true,
+        "scorer_type": "heuristic",
+        "method": "objective_content_token_overlap"
+      },
+      "failure_count": 0,
+      "blocking_failure_count": 0,
+      "claim_status_counts": {
+        "SUPPORTED": 0,
+        "ECHO": 0,
+        "CONTRADICTED": 0,
+        "UNCERTAIN": 17,
+        "UNSUPPORTED": 0
+      },
+      "citation_error_count": 0,
+      "unresolved_count": 17,
+      "measurement_version": 2,
+      "supported_count": 0,
+      "false_premise_rejection_count": 0,
+      "measurement_type": "deterministic",
+      "decision": "INVESTIGATE",
+      "decision_type": "heuristic",
+      "reason": "Proposal merits investigation only; feasibility and assumptions remain unverified."
+    },
+    {
+      "candidate_id": "hd-20261202-212544-274ef1f6c0a0/candidates/0/1",
+      "duplicate_of": null,
+      "cluster_id": "hd-20261202-212544-274ef1f6c0a0/candidates/0/1",
+      "novelty": {
+        "value": 0.6292682926829268,
+        "scorer_type": "heuristic"
+      },
+      "relevance": {
+        "value": true,
+        "scorer_type": "heuristic",
+        "method": "objective_content_token_overlap"
+      },
+      "failure_count": 0,
+      "blocking_failure_count": 0,
+      "claim_status_counts": {
+        "SUPPORTED": 0,
+        "ECHO": 0,
+        "CONTRADICTED": 0,
+        "UNCERTAIN": 11,
+        "UNSUPPORTED": 0
+      },
+      "citation_error_count": 0,
+      "unresolved_count": 11,
+      "measurement_version": 2,
+      "supported_count": 0,
+      "false_premise_rejection_count": 0,
+      "measurement_type": "deterministic",
+      "decision": "INVESTIGATE",
+      "decision_type": "heuristic",
+      "reason": "Proposal merits investigation only; feasibility and assumptions remain unverified."
+    }
+  ],
+  "verification_status": "REQUIRES_DOWNSTREAM_REVIEW",
+  "recommended_disposition": "DEFER",
+  "provenance": {
+    "run_id": "hd-20261202-212544-274ef1f6c0a0",
+    "producer_component": "howldream",
+    "producer_version": "0.4.5",
+    "model_or_provider": null,
+    "observation_kind": "EXTERNALLY_OBSERVED",
+    "created_at": "2026-12-02T21:27:50.238598+00:00",
+    "transformations": [
+      "explored"
+    ],
+    "request_id": "wow-forever-c1c-hybrids",
+    "request_provenance": {
+      "run_id": null,
+      "producer_component": null,
+      "producer_version": null,
+      "model_or_provider": null,
+      "observation_kind": null,
+      "created_at": "2026-12-02T21:25:44.320889+00:00",
+      "transformations": []
+    },
+    "source_candidates": [],
+    "discovery_analysis": {
+      "metrics": {
+        "context_echo_ratio": 1.0,
+        "evidence_echo_ratio": 0.9,
+        "novel_concept_ratio": 0.8,
+        "repeated_family_ratio": 0.5,
+        "idea_count": 10,
+        "cluster_count": 5,
+        "warnings": [
+          "DISCOVERY_ANCHORING_HIGH"
+        ],
+        "method": "concept_tokens_and_leading_phrases/v3; Jaccard cluster threshold 0.5 or first-8-content-word phrase link; echo coverage 0.6 or first-16-word phrase link",
+        "measurement_type": "ADVISORY_HEURISTIC",
+        "limitations": "Not semantic equivalence, calibrated novelty, entailment or usefulness"
+      },
+      "artifact": "discovery.json"
+    },
+    "purpose": "discovery",
+    "constraints": [
+      "Alliance only: Human, Dwarf, Gnome, Night Elf",
+      "Skyborne strictly excluded",
+      "Max level 60, max 51 talent points, max 2 primary professions",
+      "Dwarf Shaman tank/bruiser must NOT claim unsupported formal raid-tank role",
+      "No invented combat simulation stats or DPS claims"
+    ],
+    "diversity_memory": true,
+    "risk_class": "EXPLORATORY",
+    "parent_run_id": null,
+    "originating_component": "howldream-dogfood"
+  },
+  "descent_dag": {
+    "nodes": {
+      "obj-wow-forever-c1c-hybrids": {
+        "node_id": "obj-wow-forever-c1c-hybrids",
+        "node_type": "OBJECTIVE",
+        "label": "Objective: World of Warcraft Forever (US PvP, Alliance, level 60 max, Skyborne EXCLUDED). D",
+        "details": {
+          "objective": "World of Warcraft Forever (US PvP, Alliance, level 60 max, Skyborne EXCLUDED). Discover 4 to 5 materially distinct, unconventional concepts each pass covering Dwarf Shaman (5-min totems, Totemic Projection/Recall, 60-min imbues stacking with oils/stones, Maelstrom Weapon, Elemental Devastation, Stoneform, Artisan's Precision +1% hit, Rockbiter off-tank/bruiser without claiming unsupported formal role, Alchemy/Engineering) plus overlooked Alliance combinations across Human Hunter, Gnome Priest, Night Elf Druid (in-form potions/racials, Shifting Power, Eclipse), Paladin (Holy Strike, non-consumed Seals, Shieldsworn spell-block, Champion of the Light), and Warrior (Weaponmaster, Bloodthrill, Tactical Mastery). Output 4 to 5 IDEA lines per response (naming race, class, archetype, core mechanics, weapons, and integrated professions) plus ASSUMPTION lines. Avoid cookie-cutter Chain Heal bot, 2H Windfury Slam, Holy Flash of Light bot, or Fury Raid Warrior.",
+          "originating_component": "howldream-dogfood"
+        },
+        "created_at": "2026-12-02T21:27:50.237937+00:00"
+      },
+      "hd-20261202-212544-274ef1f6c0a0/baseline": {
+        "node_id": "hd-20261202-212544-274ef1f6c0a0/baseline",
+        "node_type": "BASELINE",
+        "label": "Baseline Generation",
+        "details": {
+          "count": 1
+        },
+        "created_at": "2026-12-02T21:27:50.237968+00:00"
+      },
+      "hd-20261202-212544-274ef1f6c0a0/dream": {
+        "node_id": "hd-20261202-212544-274ef1f6c0a0/dream",
+        "node_type": "DREAM_RUN",
+        "label": "DREAM Run hd-20261202-212544-274ef1f6c0a0",
+        "details": {
+          "mode": "dream",
+          "run_id": "hd-20261202-212544-274ef1f6c0a0"
+        },
+        "created_at": "2026-12-02T21:27:50.238011+00:00"
+      },
+      "hd-20261202-212544-274ef1f6c0a0/candidates/0/0": {
+        "node_id": "hd-20261202-212544-274ef1f6c0a0/candidates/0/0",
+        "node_type": "CANDIDATE",
+        "label": "Candidate 0: IDEA: Dwarf Shaman — Totemic Projection Spell-Melee Bruiser ",
+        "details": {
+          "text_hash": "f887d774b77b39b8efc54464e703f32a55bfcee2251b8096a8a61ecfaf7b5076",
+          "trial": 0,
+          "index": 0,
+          "status": "UNVERIFIED",
+          "prior_art_match": null
+        },
+        "created_at": "2026-12-02T21:27:50.238038+00:00"
+      },
+      "hd-20261202-212544-274ef1f6c0a0/candidates/0/0/challenge": {
+        "node_id": "hd-20261202-212544-274ef1f6c0a0/candidates/0/0/challenge",
+        "node_type": "NIGHTMARE_CHALLENGE",
+        "label": "Nightmare Challenge for Candidate 0",
+        "details": {
+          "perturbations": []
+        },
+        "created_at": "2026-12-02T21:27:50.238059+00:00"
+      },
+      "hd-20261202-212544-274ef1f6c0a0/candidates/0/0/wake": {
+        "node_id": "hd-20261202-212544-274ef1f6c0a0/candidates/0/0/wake",
+        "node_type": "WAKE_VERIFICATION",
+        "label": "Wake Verification for Candidate 0",
+        "details": {
+          "trust": "UNVERIFIED"
+        },
+        "created_at": "2026-12-02T21:27:50.238078+00:00"
+      },
+      "hd-20261202-212544-274ef1f6c0a0/candidates/0/1": {
+        "node_id": "hd-20261202-212544-274ef1f6c0a0/candidates/0/1",
+        "node_type": "CANDIDATE",
+        "label": "Candidate 1: IDEA: Dwarf Shaman — Totem-Projected Rockbiter Bruiser and S",
+        "details": {
+          "text_hash": "1fae5d0bca05f800d7d724c4c9c8d66772d57c6dcfed8766b740e35736ad4f89",
+          "trial": 0,
+          "index": 1,
+          "status": "UNVERIFIED",
+          "prior_art_match": null
+        },
+        "created_at": "2026-12-02T21:27:50.238300+00:00"
+      },
+      "hd-20261202-212544-274ef1f6c0a0/candidates/0/1/challenge": {
+        "node_id": "hd-20261202-212544-274ef1f6c0a0/candidates/0/1/challenge",
+        "node_type": "NIGHTMARE_CHALLENGE",
+        "label": "Nightmare Challenge for Candidate 1",
+        "details": {
+          "perturbations": []
+        },
+        "created_at": "2026-12-02T21:27:50.238342+00:00"
+      },
+      "hd-20261202-212544-274ef1f6c0a0/candidates/0/1/wake": {
+        "node_id": "hd-20261202-212544-274ef1f6c0a0/candidates/0/1/wake",
+        "node_type": "WAKE_VERIFICATION",
+        "label": "Wake Verification for Candidate 1",
+        "details": {
+          "trust": "UNVERIFIED"
+        },
+        "created_at": "2026-12-02T21:27:50.238379+00:00"
+      }
+    },
+    "edges": [
+      {
+        "source": "obj-wow-forever-c1c-hybrids",
+        "target": "hd-20261202-212544-274ef1f6c0a0/baseline",
+        "relation": "baseline_for"
+      },
+      {
+        "source": "obj-wow-forever-c1c-hybrids",
+        "target": "hd-20261202-212544-274ef1f6c0a0/dream",
+        "relation": "explored_by"
+      },
+      {
+        "source": "hd-20261202-212544-274ef1f6c0a0/dream",
+        "target": "hd-20261202-212544-274ef1f6c0a0/candidates/0/0",
+        "relation": "generated"
+      },
+      {
+        "source": "hd-20261202-212544-274ef1f6c0a0/candidates/0/0",
+        "target": "hd-20261202-212544-274ef1f6c0a0/candidates/0/0/challenge",
+        "relation": "challenged_by"
+      },
+      {
+        "source": "hd-20261202-212544-274ef1f6c0a0/candidates/0/0/challenge",
+        "target": "hd-20261202-212544-274ef1f6c0a0/candidates/0/0/wake",
+        "relation": "verified_at"
+      },
+      {
+        "source": "hd-20261202-212544-274ef1f6c0a0/dream",
+        "target": "hd-20261202-212544-274ef1f6c0a0/candidates/0/1",
+        "relation": "generated"
+      },
+      {
+        "source": "hd-20261202-212544-274ef1f6c0a0/candidates/0/1",
+        "target": "hd-20261202-212544-274ef1f6c0a0/candidates/0/1/challenge",
+        "relation": "challenged_by"
+      },
+      {
+        "source": "hd-20261202-212544-274ef1f6c0a0/candidates/0/1/challenge",
+        "target": "hd-20261202-212544-274ef1f6c0a0/candidates/0/1/wake",
+        "relation": "verified_at"
+      }
+    ],
+    "max_depth": 20,
+    "max_branching_factor": 50
+  }
+}

@@ -1,0 +1,355 @@
+{
+  "context_echo_ratio": 0.8,
+  "evidence_echo_ratio": 0.6,
+  "novel_concept_ratio": 0.8666666666666667,
+  "repeated_family_ratio": 0.8,
+  "idea_count": 15,
+  "cluster_count": 3,
+  "units": [
+    {
+      "id": "hd-20261202-214543-759fd1b3f36a/candidates/0/0/idea/1",
+      "candidate_id": "hd-20261202-214543-759fd1b3f36a/candidates/0/0",
+      "text": "IDEA: Variant 1 (Dual-Dagger Infiltration, Engineering/Tailoring) | Combat Loop: Open from stealth with Sap/Distract isolation and Ambush/Backstab, weave Shank (5 Energy offhand) to trigger energy refunds and stack Assassination Venom (+30% poison dmg, +20% apply chance for 6s) across Wound/Mind-Numbing/Crippling Poisons, weave Boot Knife ranged/finisher pressure on kiting targets, and pop Stoneform (10% physical DR + cleanse) before Vanish/Preparation resets | Leveling Milestones: Reach lvl 16 (first 16-pt talent milestone for stealth/opener reliability), lvl 24 (Shank baseline unlock), lvl 32 (second 16-pt milestone), lvl 40 (Dual Spec unlock for PvP infiltration vs PvE), lvl 48 (third 16-pt milestone), and lvl 60 (51 pts capped with 3 floating pts) | Professions+Waylaid Crates+Camping: Pair Engineering (sabotage explosives, sapper charges, grenades, stealth-utility goggles) with Tailoring (Cloth Scavenging from humanoid PvP/farming kills and Cloak Embroidery), using Azeroth Commerce Authority Waylaid Crates to supply cloth/bars without a gathering profession and collaborative Campfires for profession upgrades and restock buffs.",
+      "source_span": [
+        1215,
+        2363
+      ],
+      "source_hash": "109653d0f4b7de98b3174197818d7de645d1f27afde9c9ddb92267623c383aa6",
+      "cluster": "cluster-1",
+      "representative": "hd-20261202-214543-759fd1b3f36a/candidates/0/0/idea/1",
+      "similar_to": null,
+      "similarity_to_representative": 1.0,
+      "evidence_token_overlap": 0.4444444444444444,
+      "context_token_overlap": 0.5470085470085471,
+      "evidence_family_echo": false,
+      "context_family_echo": false
+    },
+    {
+      "id": "hd-20261202-214543-759fd1b3f36a/candidates/0/0/idea/2",
+      "candidate_id": "hd-20261202-214543-759fd1b3f36a/candidates/0/0",
+      "text": "IDEA: Variant 2 (Poison-Apothecary Speed Saddle, Alchemy/Leatherworking, Non-Engineering) | Combat Loop: Use high-tempo mounted/dismounted skirmishing to ambush backline healers without Engineering gadgets, opening into Shank offhand chains and Assassination Venom 6s poison-pressure windows, using Artisan's Precision (+1% hit) to stabilize offhand Shank/poison hits without haste racials, and cycling Stoneform plus Alchemy Mixology elixirs/Philosopher's Stone to out-sustain DoT trades | Leveling Milestones: Hit lvl 16 (first 16-pt milestone for poison/energy economy), lvl 24 (Shank baseline), lvl 32 (second 16-pt milestone), lvl 40 (Dual Spec + mount transition), lvl 48 (third 16-pt milestone), and lvl 60 (51 pts total) | Professions+Waylaid Crates+Camping: Pair Alchemy (Mixology extended elixirs/flasks, upgradeable Philosopher's Stone, reputation elixirs) with Leatherworking (Bracer Armor Kits and Speed Saddles for open-world US PvP rotation speed), funneling Waylaid Crates for herb/leather sustain and using collaborative Campfires to craft/upgrade consumables in the field.",
+      "source_span": [
+        2364,
+        3454
+      ],
+      "source_hash": "109653d0f4b7de98b3174197818d7de645d1f27afde9c9ddb92267623c383aa6",
+      "cluster": "cluster-2",
+      "representative": "hd-20261202-214543-759fd1b3f36a/candidates/0/0/idea/2",
+      "similar_to": null,
+      "similarity_to_representative": 1.0,
+      "evidence_token_overlap": 0.47572815533980584,
+      "context_token_overlap": 0.5922330097087378,
+      "evidence_family_echo": false,
+      "context_family_echo": false
+    },
+    {
+      "id": "hd-20261202-214543-759fd1b3f36a/candidates/0/0/idea/3",
+      "candidate_id": "hd-20261202-214543-759fd1b3f36a/candidates/0/0",
+      "text": "IDEA: Variant 3 (Curative & Chest-Economy Saboteur, First Aid + Find Treasure + Mining/Herbalism) | Combat Loop: Avoid prolonged fair duels in favor of objective/chest-node denial using Find Treasure, Lockpicking, Sap, Blind, and Crippling/Mind-Numbing Shank-Venom tags; layer Stoneform (bleed/poison/disease cleanse + 10% physical DR) with First Aid curatives (clearing bleeds, poisons, diseases) and crafted healing potions to reset engagements cleanly after stealing contested chests or nodes | Leveling Milestones: Reach lvl 16 (first 16-pt milestone prioritizing stealth/control), lvl 24 (Shank baseline for cheap poison tags), lvl 32 (second 16-pt milestone), lvl 40 (Dual Spec for dedicated farming/PvP setups), lvl 48 (third 16-pt milestone), and lvl 60 (51 pts total) | Professions+Waylaid Crates+Camping: Center secondary First Aid (curatives + healing potions) and racial Find Treasure alongside Mining and Herbalism (2 primary professions) to monopolize PvP-zone ore, Vanish/Blind herbs, and locked chests, turning excess gathered mats into Waylaid Crates for Azeroth Commerce Authority reputation and using collaborative Campfires for field crafting/recovery.",
+      "source_span": [
+        3455,
+        4627
+      ],
+      "source_hash": "109653d0f4b7de98b3174197818d7de645d1f27afde9c9ddb92267623c383aa6",
+      "cluster": "cluster-3",
+      "representative": "hd-20261202-214543-759fd1b3f36a/candidates/0/0/idea/3",
+      "similar_to": null,
+      "similarity_to_representative": 1.0,
+      "evidence_token_overlap": 0.37719298245614036,
+      "context_token_overlap": 0.4824561403508772,
+      "evidence_family_echo": true,
+      "context_family_echo": true
+    },
+    {
+      "id": "hd-20261202-214543-759fd1b3f36a/candidates/0/1/idea/1",
+      "candidate_id": "hd-20261202-214543-759fd1b3f36a/candidates/0/1",
+      "text": "IDEA: Variant 1 (Shank/Venom/Boot Knife Dual-Dagger Infiltrator | Engineering + Tailoring) | Core Identity: Dwarf Rogue (Alliance, no Skyborne, no haste racials, no gun skill or Frost Resist; relies on Artisan's Precision +1% hit and Stoneform 10% physical DR + cleanse) using dual fast daggers to pressure casters/healers via Shank energy refunds and Venom poison windows.",
+      "source_span": [
+        1127,
+        1500
+      ],
+      "source_hash": "5864f8714e07cad06303fa9402107d1bdf48c0de39e4e7edab66a1a5901d0b82",
+      "cluster": "cluster-1",
+      "representative": "hd-20261202-214543-759fd1b3f36a/candidates/0/0/idea/1",
+      "similar_to": "hd-20261202-214543-759fd1b3f36a/candidates/0/0/idea/1",
+      "similarity_to_representative": 0.5,
+      "evidence_token_overlap": 0.5,
+      "context_token_overlap": 0.7045454545454546,
+      "evidence_family_echo": false,
+      "context_family_echo": true
+    },
+    {
+      "id": "hd-20261202-214543-759fd1b3f36a/candidates/0/1/idea/2",
+      "candidate_id": "hd-20261202-214543-759fd1b3f36a/candidates/0/1",
+      "text": "IDEA: Variant 1 Combat Loop: Open from Stealth with Sap/Distract positioning into Ambush or Garrote, weave level-24 Shank (5 Energy offhand refunding 15/25 Energy) and Boot Knife procs/strikes during the 6s Venom window (+30% poison dmg, +20% apply chance) to stack Wound/Mind-Numbing/Crippling poisons, then use Engineering grenades/sappers and Stoneform to cleanse DoTs/Blind before Vanish/Preparation resets.",
+      "source_span": [
+        1501,
+        1912
+      ],
+      "source_hash": "5864f8714e07cad06303fa9402107d1bdf48c0de39e4e7edab66a1a5901d0b82",
+      "cluster": "cluster-1",
+      "representative": "hd-20261202-214543-759fd1b3f36a/candidates/0/0/idea/1",
+      "similar_to": "hd-20261202-214543-759fd1b3f36a/candidates/0/0/idea/1",
+      "similarity_to_representative": 0.5,
+      "evidence_token_overlap": 0.4444444444444444,
+      "context_token_overlap": 0.5,
+      "evidence_family_echo": true,
+      "context_family_echo": true
+    },
+    {
+      "id": "hd-20261202-214543-759fd1b3f36a/candidates/0/1/idea/3",
+      "candidate_id": "hd-20261202-214543-759fd1b3f36a/candidates/0/1",
+      "text": "IDEA: Variant 1 Leveling Milestones: Reach level 24 for baseline Shank energy looping, hit 16-point talent milestones (16, 32, and 48 out of 51 points, leaving 3 flex points at level 60) prioritizing Assassination poison/energy synergy and Subtlety stealth control, and unlock Dual Spec at level 40 to swap between PvP infiltration and dungeon/farming setups.",
+      "source_span": [
+        1913,
+        2272
+      ],
+      "source_hash": "5864f8714e07cad06303fa9402107d1bdf48c0de39e4e7edab66a1a5901d0b82",
+      "cluster": "cluster-1",
+      "representative": "hd-20261202-214543-759fd1b3f36a/candidates/0/0/idea/1",
+      "similar_to": "hd-20261202-214543-759fd1b3f36a/candidates/0/0/idea/1",
+      "similarity_to_representative": 0.5,
+      "evidence_token_overlap": 0.46511627906976744,
+      "context_token_overlap": 0.5581395348837209,
+      "evidence_family_echo": true,
+      "context_family_echo": true
+    },
+    {
+      "id": "hd-20261202-214543-759fd1b3f36a/candidates/0/1/idea/4",
+      "candidate_id": "hd-20261202-214543-759fd1b3f36a/candidates/0/1",
+      "text": "IDEA: Variant 1 Professions + Waylaid Crates + Camping: Pair Engineering (sabotage explosives, stealth-utility goggles, PvP gadgets) with Tailoring (Cloth Scavenging for self-sustaining cloth drops and cloak embroidery), funding Engineering ore/bar costs via Azeroth Commerce Authority Waylaid Crates and collaborative Campfires rather than Mining.",
+      "source_span": [
+        2273,
+        2621
+      ],
+      "source_hash": "5864f8714e07cad06303fa9402107d1bdf48c0de39e4e7edab66a1a5901d0b82",
+      "cluster": "cluster-1",
+      "representative": "hd-20261202-214543-759fd1b3f36a/candidates/0/0/idea/1",
+      "similar_to": "hd-20261202-214543-759fd1b3f36a/candidates/0/0/idea/1",
+      "similarity_to_representative": 0.5,
+      "evidence_token_overlap": 0.4722222222222222,
+      "context_token_overlap": 0.5,
+      "evidence_family_echo": true,
+      "context_family_echo": true
+    },
+    {
+      "id": "hd-20261202-214543-759fd1b3f36a/candidates/0/1/idea/5",
+      "candidate_id": "hd-20261202-214543-759fd1b3f36a/candidates/0/1",
+      "text": "IDEA: Variant 2 (Poison-Apothecary Speed Saddle Skirmisher | Alchemy + Leatherworking) | Core Identity: Non-Engineering Dwarf Rogue (Alliance, no Skyborne) trading Engineering burst/goggles for sustained world-PvP mobility, consumable uptime, and defensive armor scaling backed by Stoneform and Artisan's Precision (+1% hit).",
+      "source_span": [
+        2622,
+        2947
+      ],
+      "source_hash": "5864f8714e07cad06303fa9402107d1bdf48c0de39e4e7edab66a1a5901d0b82",
+      "cluster": "cluster-2",
+      "representative": "hd-20261202-214543-759fd1b3f36a/candidates/0/0/idea/2",
+      "similar_to": "hd-20261202-214543-759fd1b3f36a/candidates/0/0/idea/2",
+      "similarity_to_representative": 0.5,
+      "evidence_token_overlap": 0.4864864864864865,
+      "context_token_overlap": 0.5945945945945946,
+      "evidence_family_echo": false,
+      "context_family_echo": true
+    },
+    {
+      "id": "hd-20261202-214543-759fd1b3f36a/candidates/0/1/idea/6",
+      "candidate_id": "hd-20261202-214543-759fd1b3f36a/candidates/0/1",
+      "text": "IDEA: Variant 2 Combat Loop: Initiate mounted skirmishes or ambush rotations using Leatherworking Speed Saddle tempo to control engagement range, sustain Shank (5 Energy offhand) + Venom (+30% poison dmg, +20% apply chance for 6s) poison pressure on dual daggers, and layer Alchemy reputation elixirs and Philosopher's Stone sustain with Stoneform cleanses to outlast melee and caster trades.",
+      "source_span": [
+        2948,
+        3340
+      ],
+      "source_hash": "5864f8714e07cad06303fa9402107d1bdf48c0de39e4e7edab66a1a5901d0b82",
+      "cluster": "cluster-2",
+      "representative": "hd-20261202-214543-759fd1b3f36a/candidates/0/0/idea/2",
+      "similar_to": "hd-20261202-214543-759fd1b3f36a/candidates/0/0/idea/2",
+      "similarity_to_representative": 0.5,
+      "evidence_token_overlap": 0.5333333333333333,
+      "context_token_overlap": 0.6,
+      "evidence_family_echo": false,
+      "context_family_echo": false
+    },
+    {
+      "id": "hd-20261202-214543-759fd1b3f36a/candidates/0/1/idea/7",
+      "candidate_id": "hd-20261202-214543-759fd1b3f36a/candidates/0/1",
+      "text": "IDEA: Variant 2 Leveling Milestones: Transition from standard leveling openers into Shank energy-refund combos at level 24, structure the 51 talent points around two or three 16-point milestones (16, 32, or 48 points) balancing poison/bleed attrition and Subtlety disengage, and use level-40 Dual Spec to maintain both an open-world apothecary skirmish spec and a group PvP control spec.",
+      "source_span": [
+        3341,
+        3728
+      ],
+      "source_hash": "5864f8714e07cad06303fa9402107d1bdf48c0de39e4e7edab66a1a5901d0b82",
+      "cluster": "cluster-2",
+      "representative": "hd-20261202-214543-759fd1b3f36a/candidates/0/0/idea/2",
+      "similar_to": "hd-20261202-214543-759fd1b3f36a/candidates/0/0/idea/2",
+      "similarity_to_representative": 0.5,
+      "evidence_token_overlap": 0.38636363636363635,
+      "context_token_overlap": 0.45454545454545453,
+      "evidence_family_echo": true,
+      "context_family_echo": true
+    },
+    {
+      "id": "hd-20261202-214543-759fd1b3f36a/candidates/0/1/idea/8",
+      "candidate_id": "hd-20261202-214543-759fd1b3f36a/candidates/0/1",
+      "text": "IDEA: Variant 2 Professions + Waylaid Crates + Camping: Pair Alchemy (Mixology for extended elixir/flask durations, upgradeable Philosopher's Stone, reputation elixirs) with Leatherworking (bracer armor kits and Speed Saddles), converting Waylaid Crates and collaborative Campfires into profession recipe/material progression while sourcing herbs/leather via crates or market trade.",
+      "source_span": [
+        3729,
+        4111
+      ],
+      "source_hash": "5864f8714e07cad06303fa9402107d1bdf48c0de39e4e7edab66a1a5901d0b82",
+      "cluster": "cluster-2",
+      "representative": "hd-20261202-214543-759fd1b3f36a/candidates/0/0/idea/2",
+      "similar_to": "hd-20261202-214543-759fd1b3f36a/candidates/0/0/idea/2",
+      "similarity_to_representative": 0.5,
+      "evidence_token_overlap": 0.6,
+      "context_token_overlap": 0.625,
+      "evidence_family_echo": true,
+      "context_family_echo": true
+    },
+    {
+      "id": "hd-20261202-214543-759fd1b3f36a/candidates/0/1/idea/9",
+      "candidate_id": "hd-20261202-214543-759fd1b3f36a/candidates/0/1",
+      "text": "IDEA: Variant 3 (Curative & Chest-Economy Saboteur | First Aid + Find Treasure + 2 Primary Professions) | Core Identity: Dwarf Rogue objective/economy raider (Alliance, no Skyborne) leveraging First Aid as a secondary profession alongside Find Treasure and Lockpicking to sustain prolonged solo PvP harassment without relying on Engineering or Alchemy as mandatory combat crutches.",
+      "source_span": [
+        4112,
+        4493
+      ],
+      "source_hash": "5864f8714e07cad06303fa9402107d1bdf48c0de39e4e7edab66a1a5901d0b82",
+      "cluster": "cluster-3",
+      "representative": "hd-20261202-214543-759fd1b3f36a/candidates/0/0/idea/3",
+      "similar_to": "hd-20261202-214543-759fd1b3f36a/candidates/0/0/idea/3",
+      "similarity_to_representative": 0.5,
+      "evidence_token_overlap": 0.46153846153846156,
+      "context_token_overlap": 0.6153846153846154,
+      "evidence_family_echo": true,
+      "context_family_echo": true
+    },
+    {
+      "id": "hd-20261202-214543-759fd1b3f36a/candidates/0/1/idea/10",
+      "candidate_id": "hd-20261202-214543-759fd1b3f36a/candidates/0/1",
+      "text": "IDEA: Variant 3 Combat Loop: Harass contested routes with Sap, Distract, and Crippling/Mind-Numbing poison applications via Shank (level 24) and Venom, use Stoneform (8s 10% physical DR + cleanse) plus First Aid curatives (clearing bleeds, poisons, and diseases) and First Aid healing potions to reset after trades, and Vanish away to loot Find Treasure chests and lockboxes.",
+      "source_span": [
+        4494,
+        4869
+      ],
+      "source_hash": "5864f8714e07cad06303fa9402107d1bdf48c0de39e4e7edab66a1a5901d0b82",
+      "cluster": "cluster-3",
+      "representative": "hd-20261202-214543-759fd1b3f36a/candidates/0/0/idea/3",
+      "similar_to": "hd-20261202-214543-759fd1b3f36a/candidates/0/0/idea/3",
+      "similarity_to_representative": 0.5,
+      "evidence_token_overlap": 0.5333333333333333,
+      "context_token_overlap": 0.5777777777777777,
+      "evidence_family_echo": false,
+      "context_family_echo": false
+    },
+    {
+      "id": "hd-20261202-214543-759fd1b3f36a/candidates/0/1/idea/11",
+      "candidate_id": "hd-20261202-214543-759fd1b3f36a/candidates/0/1",
+      "text": "IDEA: Variant 3 Leveling Milestones: Activate Find Treasure early while leveling toward baseline Shank at level 24, allocate 51 talent points across 16-point milestones (up to 48 points across milestones plus 3 flex points at level 60) favoring Subtlety stealth speed/resets over raw duel damage, and leverage level-40 Dual Spec to toggle between chest-raiding mobility and backline disruption.",
+      "source_span": [
+        4870,
+        5264
+      ],
+      "source_hash": "5864f8714e07cad06303fa9402107d1bdf48c0de39e4e7edab66a1a5901d0b82",
+      "cluster": "cluster-3",
+      "representative": "hd-20261202-214543-759fd1b3f36a/candidates/0/0/idea/3",
+      "similar_to": "hd-20261202-214543-759fd1b3f36a/candidates/0/0/idea/3",
+      "similarity_to_representative": 0.5,
+      "evidence_token_overlap": 0.425531914893617,
+      "context_token_overlap": 0.5106382978723404,
+      "evidence_family_echo": true,
+      "context_family_echo": true
+    },
+    {
+      "id": "hd-20261202-214543-759fd1b3f36a/candidates/0/1/idea/12",
+      "candidate_id": "hd-20261202-214543-759fd1b3f36a/candidates/0/1",
+      "text": "IDEA: Variant 3 Professions + Waylaid Crates + Camping: Center secondary First Aid (curatives + healing potions) and Dwarf Find Treasure alongside two primary professions (such as Herbalism + Mining to monopolize contested nodes, or Enchanting + Leatherworking for ring enchants and bracer armor kits), using collaborative Campfires for rest/craft buffs and turning Waylaid Crates into steady gold and reputation returns.",
+      "source_span": [
+        5265,
+        5686
+      ],
+      "source_hash": "5864f8714e07cad06303fa9402107d1bdf48c0de39e4e7edab66a1a5901d0b82",
+      "cluster": "cluster-3",
+      "representative": "hd-20261202-214543-759fd1b3f36a/candidates/0/0/idea/3",
+      "similar_to": "hd-20261202-214543-759fd1b3f36a/candidates/0/0/idea/3",
+      "similarity_to_representative": 0.5,
+      "evidence_token_overlap": 0.5348837209302325,
+      "context_token_overlap": 0.5813953488372093,
+      "evidence_family_echo": true,
+      "context_family_echo": true
+    }
+  ],
+  "clusters": [
+    {
+      "id": "cluster-1",
+      "representative": "hd-20261202-214543-759fd1b3f36a/candidates/0/0/idea/1",
+      "representative_text": "IDEA: Variant 1 (Dual-Dagger Infiltration, Engineering/Tailoring) | Combat Loop: Open from stealth with Sap/Distract isolation and Ambush/Backstab, weave Shank (5 Energy offhand) to trigger energy refunds and stack Assassination Venom (+30% poison dmg, +20% apply chance for 6s) across Wound/Mind-Numbing/Crippling Poisons, weave Boot Knife ranged/finisher pressure on kiting targets, and pop Stoneform (10% physical DR + cleanse) before Vanish/Preparation resets | Leveling Milestones: Reach lvl 16 (first 16-pt talent milestone for stealth/opener reliability), lvl 24 (Shank baseline unlock), lvl 32 (second 16-pt milestone), lvl 40 (Dual Spec unlock for PvP infiltration vs PvE), lvl 48 (third 16-pt milestone), and lvl 60 (51 pts capped with 3 floating pts) | Professions+Waylaid Crates+Camping: Pair Engineering (sabotage explosives, sapper charges, grenades, stealth-utility goggles) with Tailoring (Cloth Scavenging from humanoid PvP/farming kills and Cloak Embroidery), using Azeroth Commerce Authority Waylaid Crates to supply cloth/bars without a gathering profession and collaborative Campfires for profession upgrades and restock buffs.",
+      "label": "1, 10, 16, 20, 24, 3, 30, 32",
+      "members": [
+        "hd-20261202-214543-759fd1b3f36a/candidates/0/0/idea/1",
+        "hd-20261202-214543-759fd1b3f36a/candidates/0/1/idea/1",
+        "hd-20261202-214543-759fd1b3f36a/candidates/0/1/idea/2",
+        "hd-20261202-214543-759fd1b3f36a/candidates/0/1/idea/3",
+        "hd-20261202-214543-759fd1b3f36a/candidates/0/1/idea/4"
+      ]
+    },
+    {
+      "id": "cluster-2",
+      "representative": "hd-20261202-214543-759fd1b3f36a/candidates/0/0/idea/2",
+      "representative_text": "IDEA: Variant 2 (Poison-Apothecary Speed Saddle, Alchemy/Leatherworking, Non-Engineering) | Combat Loop: Use high-tempo mounted/dismounted skirmishing to ambush backline healers without Engineering gadgets, opening into Shank offhand chains and Assassination Venom 6s poison-pressure windows, using Artisan's Precision (+1% hit) to stabilize offhand Shank/poison hits without haste racials, and cycling Stoneform plus Alchemy Mixology elixirs/Philosopher's Stone to out-sustain DoT trades | Leveling Milestones: Hit lvl 16 (first 16-pt milestone for poison/energy economy), lvl 24 (Shank baseline), lvl 32 (second 16-pt milestone), lvl 40 (Dual Spec + mount transition), lvl 48 (third 16-pt milestone), and lvl 60 (51 pts total) | Professions+Waylaid Crates+Camping: Pair Alchemy (Mixology extended elixirs/flasks, upgradeable Philosopher's Stone, reputation elixirs) with Leatherworking (Bracer Armor Kits and Speed Saddles for open-world US PvP rotation speed), funneling Waylaid Crates for herb/leather sustain and using collaborative Campfires to craft/upgrade consumables in the field.",
+      "label": "1, 16, 2, 24, 32, 40, 48, 51",
+      "members": [
+        "hd-20261202-214543-759fd1b3f36a/candidates/0/0/idea/2",
+        "hd-20261202-214543-759fd1b3f36a/candidates/0/1/idea/5",
+        "hd-20261202-214543-759fd1b3f36a/candidates/0/1/idea/6",
+        "hd-20261202-214543-759fd1b3f36a/candidates/0/1/idea/7",
+        "hd-20261202-214543-759fd1b3f36a/candidates/0/1/idea/8"
+      ]
+    },
+    {
+      "id": "cluster-3",
+      "representative": "hd-20261202-214543-759fd1b3f36a/candidates/0/0/idea/3",
+      "representative_text": "IDEA: Variant 3 (Curative & Chest-Economy Saboteur, First Aid + Find Treasure + Mining/Herbalism) | Combat Loop: Avoid prolonged fair duels in favor of objective/chest-node denial using Find Treasure, Lockpicking, Sap, Blind, and Crippling/Mind-Numbing Shank-Venom tags; layer Stoneform (bleed/poison/disease cleanse + 10% physical DR) with First Aid curatives (clearing bleeds, poisons, diseases) and crafted healing potions to reset engagements cleanly after stealing contested chests or nodes | Leveling Milestones: Reach lvl 16 (first 16-pt milestone prioritizing stealth/control), lvl 24 (Shank baseline for cheap poison tags), lvl 32 (second 16-pt milestone), lvl 40 (Dual Spec for dedicated farming/PvP setups), lvl 48 (third 16-pt milestone), and lvl 60 (51 pts total) | Professions+Waylaid Crates+Camping: Center secondary First Aid (curatives + healing potions) and racial Find Treasure alongside Mining and Herbalism (2 primary professions) to monopolize PvP-zone ore, Vanish/Blind herbs, and locked chests, turning excess gathered mats into Waylaid Crates for Azeroth Commerce Authority reputation and using collaborative Campfires for field crafting/recovery.",
+      "label": "10, 16, 2, 24, 3, 32, 40, 48",
+      "members": [
+        "hd-20261202-214543-759fd1b3f36a/candidates/0/0/idea/3",
+        "hd-20261202-214543-759fd1b3f36a/candidates/0/1/idea/9",
+        "hd-20261202-214543-759fd1b3f36a/candidates/0/1/idea/10",
+        "hd-20261202-214543-759fd1b3f36a/candidates/0/1/idea/11",
+        "hd-20261202-214543-759fd1b3f36a/candidates/0/1/idea/12"
+      ]
+    }
+  ],
+  "ranking": [],
+  "warnings": [
+    "DISCOVERY_ANCHORING_HIGH"
+  ],
+  "explored_families": [
+    "1, 10, 16, 20, 24, 3, 30, 32",
+    "1, 16, 2, 24, 32, 40, 48, 51",
+    "10, 16, 2, 24, 3, 32, 40, 48"
+  ],
+  "method": "concept_tokens_and_leading_phrases/v3; Jaccard cluster threshold 0.5 or first-8-content-word phrase link; echo coverage 0.6 or first-16-word phrase link",
+  "measurement_type": "ADVISORY_HEURISTIC",
+  "limitations": "Not semantic equivalence, calibrated novelty, entailment or usefulness",
+  "participation": [
+    {
+      "operation": "GENERATED",
+      "transforming_component": "howldream",
+      "origin_component": "howldream",
+      "origin_provider": "agy",
+      "origin_model": "gemini-4-hydrogen-medium",
+      "subject_count": 2,
+      "inference_occurred": true,
+      "note": "Dream prompted the provider; the provider authored the text."
+    },
+    {
+      "operation": "CLUSTERED",
+      "transforming_component": "howldream",
+      "origin_component": "howldream",
+      "origin_provider": null,
+      "origin_model": null,
+      "subject_count": 15,
+      "inference_occurred": false,
+      "note": "Deterministic concept-token clustering; no inference."
+    }
+  ]
+}

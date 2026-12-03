@@ -1,0 +1,157 @@
+{
+  "schema_version": "howl.candidate/v1",
+  "candidate_id": "hd-20261203-022822-67097ca435f7/candidates/0/0/idea/2",
+  "source_run_id": "hd-20261203-022822-67097ca435f7",
+  "parent_request_id": "wow-forever-c1a-rogues",
+  "objective": "World of Warcraft Forever (US PvP, Alliance, level 60 max, Skyborne EXCLUDED). Discover 4 to 5 materially distinct, unconventional Rogue concepts each pass, prioritizing Dwarf Rogue (Shank/Venom poison synergy without haste racials, Stoneform, Find Treasure/Lockpicking, bleed/parry/Riposte counterattacking, shinobi infiltration, Engineering sabotage) and Gnome Rogue (Expansive Mind +5% max energy, Eureka! -10% cost/+10% dmg window, Escape Artist, rapid attacks, gadgets, unusual weapons). Output 4 to 5 IDEA lines per response (each naming race, archetype, core mechanics, weapons, and integrated professions) plus ASSUMPTION lines for unverified interactions. Avoid cookie-cutter raid Sword Combat.",
+  "text": "IDEA: Dwarf Rogue — Shinobi Saboteur & Poison-Trap Infiltrator — Assassination/Subtlety build leveraging Shank/Venom poison synergy, Master of Deception, Sap, Distract, and Find Treasure/Lockpicking for stealth route control, chest contesting, and ambush-into-blind resets in US PvP — Dual fast Daggers — Engineering and Herbalism.",
+  "condition": "dream",
+  "trust": "UNVERIFIED",
+  "status": "UNRESOLVED",
+  "authority": {
+    "type": "ADVISORY",
+    "executable": false
+  },
+  "claims": [
+    {
+      "id": "hd-20261203-022822-67097ca435f7/candidates/0/0/idea/2/claim/1",
+      "candidate_id": "hd-20261203-022822-67097ca435f7/candidates/0/0/idea/2",
+      "kind": "IDEA",
+      "text": "Dwarf Rogue — Shinobi Saboteur & Poison-Trap Infiltrator — Assassination/Subtlety build leveraging Shank/Venom poison synergy, Master of Deception, Sap, Distract, and Find Treasure/Lockpicking for stealth route control, chest contesting, and ambush-into-blind resets in US PvP — Dual fast Daggers — Engineering and Herbalism.",
+      "status": "UNVERIFIED",
+      "extractor": "line_grammar/v1"
+    }
+  ],
+  "evidence_refs": [
+    "wow_forever_scope_constraints",
+    "wow_forever_alliance_races_and_classes",
+    "wow_forever_racials_2026",
+    "wow_forever_class_mechanics_2026",
+    "wow_forever_professions_camping_2026"
+  ],
+  "assumptions": [
+    "Dwarf Shank/Venom poison synergy scales with Rogue talent modifiers (Improved Poisons and Vile Poisons) rather than overriding or failing to stack with standard Rogue weapon poisons.",
+    "WoW Forever's Riposte, Setup, and Ghostly Strike interact reliably in US PvP against players despite latency, dodge/parry diminishing returns, or weapon-chain disarm immunity.",
+    "Gnome Expansive Mind (+5% max energy) stacks additively or multiplicatively with Vigor (+10 max energy) and 4-piece/set energy bonuses without rounding down to zero practical gain on energy tick thresholds.",
+    "Gnome Eureka! (-10% cost / +10% damage window) applies to Rogue energy finishers and openers cleanly without clipping combo-point generation or triggering an unexpected shared cooldown with trinkets/Thistle Tea.",
+    "Engineering PvP gadgets (Iron Grenade, Gnomish Net-o-Matic Projector, Goblin Rocket Boots) and Alchemy consumables remain usable alongside Rogue stealth/Vanish rules in WoW Forever PvP without sharing prohibitive cooldowns."
+  ],
+  "unresolved_issues": [
+    "Dwarf Shank/Venom poison synergy scales with Rogue talent modifiers (Improved Poisons and Vile Poisons) rather than overriding or failing to stack with standard Rogue weapon poisons.",
+    "WoW Forever's Riposte, Setup, and Ghostly Strike interact reliably in US PvP against players despite latency, dodge/parry diminishing returns, or weapon-chain disarm immunity.",
+    "Gnome Expansive Mind (+5% max energy) stacks additively or multiplicatively with Vigor (+10 max energy) and 4-piece/set energy bonuses without rounding down to zero practical gain on energy tick thresholds.",
+    "Gnome Eureka! (-10% cost / +10% damage window) applies to Rogue energy finishers and openers cleanly without clipping combo-point generation or triggering an unexpected shared cooldown with trinkets/Thistle Tea.",
+    "Engineering PvP gadgets (Iron Grenade, Gnomish Net-o-Matic Projector, Goblin Rocket Boots) and Alchemy consumables remain usable alongside Rogue stealth/Vanish rules in WoW Forever PvP without sharing prohibitive cooldowns.",
+    "Dwarf Rogue — Shinobi Saboteur & Poison-Trap Infiltrator — Assassination/Subtlety build leveraging Shank/Venom poison synergy, Master of Deception, Sap, Distract, and Find Treasure/Lockpicking for stealth route control, chest contesting, and ambush-into-blind resets in US PvP — Dual fast Daggers — Engineering and Herbalism."
+  ],
+  "contradictions": [],
+  "verified_constraints": [],
+  "provenance": {
+    "run_id": "hd-20261203-022822-67097ca435f7",
+    "producer_component": "howldream",
+    "producer_version": "0.4.5",
+    "model_or_provider": "gemini-4-hydrogen-medium",
+    "observation_kind": "EXTERNALLY_OBSERVED",
+    "created_at": "2026-12-03T02:29:19.744001+00:00",
+    "transformations": [
+      "generated",
+      "idea_unit_selection"
+    ],
+    "participation": [
+      {
+        "operation": "GENERATED",
+        "transforming_component": "howldream",
+        "origin_component": "howldream",
+        "origin_provider": "agy",
+        "origin_model": "gemini-4-hydrogen-medium",
+        "subject_count": 1,
+        "inference_occurred": true,
+        "note": "Dream prompted the provider; the provider authored the text."
+      },
+      {
+        "operation": "CLUSTERED",
+        "transforming_component": "howldream",
+        "origin_component": "howldream",
+        "origin_provider": null,
+        "origin_model": null,
+        "subject_count": 10,
+        "inference_occurred": false,
+        "note": "Deterministic concept-token clustering; no inference."
+      },
+      {
+        "operation": "SELECTED",
+        "transforming_component": "howldream",
+        "origin_component": "howldream",
+        "origin_provider": "agy",
+        "origin_model": "gemini-4-hydrogen-medium",
+        "subject_count": 1,
+        "inference_occurred": false,
+        "note": "Operator selected this idea unit through `howldream export`."
+      }
+    ],
+    "prior_art_checked": false,
+    "prior_art_match": null,
+    "novelty_status": "NOT_CHECKED",
+    "request_id": "wow-forever-c1a-rogues",
+    "originating_component": "howldream-dogfood",
+    "execution": {
+      "requested_provider": "command",
+      "selected_provider": "command",
+      "actual_provider": "agy",
+      "adapter": "generic-json",
+      "model": "gemini-4-hydrogen-medium",
+      "requested_model": "gemini-4-hydrogen-medium",
+      "deterministic": false,
+      "mocked": false,
+      "inference_occurred": true,
+      "remote": true,
+      "remote_observation": "OPERATOR_DECLARED",
+      "fallback_reason": null,
+      "elapsed_seconds": 16.365897997049615,
+      "usage": {
+        "input_tokens": 12999,
+        "output_tokens": 2272,
+        "thinking_tokens": 1593,
+        "cache_read_tokens": 0,
+        "total_tokens": 15271
+      },
+      "cost": null,
+      "request_id": "ec97e051-151f-45b4-b0ea-f855d837530d",
+      "raw_output_received": true,
+      "parse_status": "VALID",
+      "repair_attempted": false,
+      "sampling": null
+    },
+    "source_candidate_refs": [],
+    "source_candidates_location": "exploration_envelope.json#/provenance/source_candidates",
+    "hard_constraints": [
+      "Alliance only: Human, Dwarf, Gnome, Night Elf",
+      "Skyborne strictly excluded",
+      "Max level 60, max 51 talent points, max 2 primary professions",
+      "No invented combat simulation stats or DPS claims"
+    ],
+    "constraint_scope": "UNVERIFIED_GENERATION_GUIDANCE",
+    "purpose": "discovery",
+    "candidate_index": 0,
+    "trial": 0,
+    "prompt_hash": "bfec38d4bfea313a31bff7dd1896bd17a66f89a9c668dd4f788112acbb8ca3a5",
+    "output_hash": "ec02fab2582d4543ed5f88b45d7c5442c5721a031deaa0fcb512a35352ad2f9e",
+    "selection": {
+      "selected_by": "operator",
+      "operation": "SELECTED",
+      "via": "howldream export"
+    },
+    "parent_candidate_id": "hd-20261203-022822-67097ca435f7/candidates/0/0",
+    "source_unit": {
+      "id": "hd-20261203-022822-67097ca435f7/candidates/0/0/idea/2",
+      "source_span": [
+        403,
+        734
+      ],
+      "source_hash": "ec02fab2582d4543ed5f88b45d7c5442c5721a031deaa0fcb512a35352ad2f9e",
+      "cluster": "cluster-2"
+    },
+    "parent_verification_ref": "verification.jsonl#candidate=hd-20261203-022822-67097ca435f7/candidates/0/0",
+    "unit_selection_scope": "Single IDEA line; batch assumptions/unresolved issues retained without claim-specific association. Parent rejection/contradiction gates retained."
+  }
+}

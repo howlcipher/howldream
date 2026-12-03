@@ -1,0 +1,280 @@
+{
+  "context_echo_ratio": 0.2,
+  "evidence_echo_ratio": 0.0,
+  "novel_concept_ratio": 0.4,
+  "repeated_family_ratio": 0.8,
+  "idea_count": 10,
+  "cluster_count": 2,
+  "units": [
+    {
+      "id": "hd-20261202-212359-a4e1a613de05/candidates/0/0/idea/1",
+      "candidate_id": "hd-20261202-212359-a4e1a613de05/candidates/0/0",
+      "text": "IDEA: Gnome Mage Coldflame Spellblade Skirmisher weaves close-range Frost Nova, Cone of Cold, and Frost Armor with a fast one-handed sword or dagger enchanted via Imbue Blade (Coldflame Saber +98 Fire vs Frozen) and Quickening or Frost imbue scrolls, leveraging Escape Artist to stick or reset, Expansive Mind (+5% max mana) and Eureka! (-10% cost/+10% output) for burst windows, and Engineering plus Enchanting alongside Comprehension for melee-range gadgets and weapon augments.",
+      "source_span": [
+        0,
+        480
+      ],
+      "source_hash": "953ff8d61400753c374717732d502c42184c2c70604c03b6dc53b7340dd281f8",
+      "cluster": "cluster-1",
+      "representative": "hd-20261202-212359-a4e1a613de05/candidates/0/0/idea/1",
+      "similar_to": null,
+      "similarity_to_representative": 1.0,
+      "evidence_token_overlap": 0.5471698113207547,
+      "context_token_overlap": 0.6226415094339622,
+      "evidence_family_echo": false,
+      "context_family_echo": false
+    },
+    {
+      "id": "hd-20261202-212359-a4e1a613de05/candidates/0/0/idea/2",
+      "candidate_id": "hd-20261202-212359-a4e1a613de05/candidates/0/0",
+      "text": "IDEA: Gnome Mage Arcane-Frost Wand-Weave Controller targets an accessible leveling-to-60 PvP path by pairing Arcane Wand Specialization, chill snares, and Frost/Striking imbue scrolls via Comprehend Scroll with a high-speed wand, a stat-stick main-hand blade, and an off-hand item, using Tailoring and Enchanting alongside Comprehension to self-craft wands and caster gear while minimizing drinking downtime.",
+      "source_span": [
+        481,
+        889
+      ],
+      "source_hash": "953ff8d61400753c374717732d502c42184c2c70604c03b6dc53b7340dd281f8",
+      "cluster": "cluster-1",
+      "representative": "hd-20261202-212359-a4e1a613de05/candidates/0/0/idea/1",
+      "similar_to": "hd-20261202-212359-a4e1a613de05/candidates/0/0/idea/1",
+      "similarity_to_representative": 0.5,
+      "evidence_token_overlap": 0.3111111111111111,
+      "context_token_overlap": 0.4666666666666667,
+      "evidence_family_echo": false,
+      "context_family_echo": false
+    },
+    {
+      "id": "hd-20261202-212359-a4e1a613de05/candidates/0/0/idea/3",
+      "candidate_id": "hd-20261202-212359-a4e1a613de05/candidates/0/0",
+      "text": "IDEA: Gnome Mage Arcane-Fire Mana-Shield Attrition Duelist avoids raid Fireball/Pyroblast builds by coupling Arcane Mana Shield, Counterspell, and instant Fire Blast or Scorch pressure with a Striking-imbued or Coldflame-imbued main-hand sword and fire wand, converting Expansive Mind (+5% max mana) and Eureka! (-10% cost/+10% output) into extra effective health and mana efficiency while pairing Alchemy and Herbalism alongside Comprehension for Free Action, mana, and protection potions.",
+      "source_span": [
+        890,
+        1380
+      ],
+      "source_hash": "953ff8d61400753c374717732d502c42184c2c70604c03b6dc53b7340dd281f8",
+      "cluster": "cluster-1",
+      "representative": "hd-20261202-212359-a4e1a613de05/candidates/0/0/idea/1",
+      "similar_to": "hd-20261202-212359-a4e1a613de05/candidates/0/0/idea/1",
+      "similarity_to_representative": 0.5,
+      "evidence_token_overlap": 0.32,
+      "context_token_overlap": 0.44,
+      "evidence_family_echo": false,
+      "context_family_echo": false
+    },
+    {
+      "id": "hd-20261202-212359-a4e1a613de05/candidates/0/0/idea/4",
+      "candidate_id": "hd-20261202-212359-a4e1a613de05/candidates/0/0",
+      "text": "IDEA: Human Warlock Spirit-Battery Dual-Curse/Bane Controller exploits the Banes vs Curses split and Affliction Wrack plus Dark Pact to stack a Bane with a utility Curse while fueling sustained casts via The Human Spirit (+10% Spirit)-amplified Life Tap and pet mana siphoning, wielding a high-Spirit staff or Spirit-weighted dagger/off-hand and Shadow wand, supported by Perception, Will to Survive, and Tailoring plus Enchanting for Spirit-heavy cloth and enchants.",
+      "source_span": [
+        1381,
+        1848
+      ],
+      "source_hash": "953ff8d61400753c374717732d502c42184c2c70604c03b6dc53b7340dd281f8",
+      "cluster": "cluster-2",
+      "representative": "hd-20261202-212359-a4e1a613de05/candidates/0/0/idea/4",
+      "similar_to": null,
+      "similarity_to_representative": 1.0,
+      "evidence_token_overlap": 0.34,
+      "context_token_overlap": 0.5,
+      "evidence_family_echo": false,
+      "context_family_echo": false
+    },
+    {
+      "id": "hd-20261202-212359-a4e1a613de05/candidates/0/0/idea/5",
+      "candidate_id": "hd-20261202-212359-a4e1a613de05/candidates/0/0",
+      "text": "IDEA: Human Warlock Soul Link Ambush Summoner & Explorer pairs Demonology Soul Link and Demonic Pact with low-tier Destruction burst and Ruthless (+1% crit), using Ritual of Summoning, Eye of Kilrogg, Underwater Breathing, Perception, and Will to Survive to stage contested-zone world-PvP ambushes and remote exploration with a Stamina/spell-power one-handed blade, off-hand, and Shadow wand, backed by Engineering and Mining for explosive finishers, Rocket Boots, and recovery gadgets.",
+      "source_span": [
+        1849,
+        2335
+      ],
+      "source_hash": "953ff8d61400753c374717732d502c42184c2c70604c03b6dc53b7340dd281f8",
+      "cluster": "cluster-2",
+      "representative": "hd-20261202-212359-a4e1a613de05/candidates/0/0/idea/4",
+      "similar_to": "hd-20261202-212359-a4e1a613de05/candidates/0/0/idea/4",
+      "similarity_to_representative": 0.5,
+      "evidence_token_overlap": 0.22641509433962265,
+      "context_token_overlap": 0.41509433962264153,
+      "evidence_family_echo": false,
+      "context_family_echo": false
+    },
+    {
+      "id": "hd-20261202-212359-a4e1a613de05/candidates/0/1/idea/1",
+      "candidate_id": "hd-20261202-212359-a4e1a613de05/candidates/0/1",
+      "text": "IDEA: Gnome Mage — Coldflame Shatter-Saber Skirmisher (close-range Frost/Arcane hybrid) using Frost Nova, Cone of Cold, and Ice Armor chills to set up Comprehension secondary skill and Comprehend Scroll Imbue Blade (Coldflame Saber for +98 Fire vs Frozen, swapping Frost or Quickening imbue scrolls), backed by Expansive Mind (+5% max mana), Eureka! (-10% cost/+10% output), Escape Artist, a fast Spellblade/Dagger with an off-hand tome and a Frost/Fire Wand via Wand Specialization, and Tailoring + Enchanting for self-crafted cloth survivability and gear/weapon enchants within 51 talent points at level 60.",
+      "source_span": [
+        0,
+        609
+      ],
+      "source_hash": "78112faa9e2630748c3e76866880b929b251ef4f8ef38fb4d2fa3bc7ae92d424",
+      "cluster": "cluster-1",
+      "representative": "hd-20261202-212359-a4e1a613de05/candidates/0/0/idea/1",
+      "similar_to": "hd-20261202-212359-a4e1a613de05/candidates/0/0/idea/1",
+      "similarity_to_representative": 0.5,
+      "evidence_token_overlap": 0.5714285714285714,
+      "context_token_overlap": 0.6714285714285714,
+      "evidence_family_echo": false,
+      "context_family_echo": false
+    },
+    {
+      "id": "hd-20261202-212359-a4e1a613de05/candidates/0/1/idea/2",
+      "candidate_id": "hd-20261202-212359-a4e1a613de05/candidates/0/1",
+      "text": "IDEA: Gnome Mage — Eureka Wand-Tempo Attritionist (accessible leveling-to-60 Arcane/Fire hybrid) weaving Wand Specialization wand pressure with Scorch, Fire Blast, Clearcasting, and Expansive Mind (+5% max mana) while timing Eureka! (-10% cost/+10% output) burst windows and Comprehension/Comprehend Scroll Striking or Quickening imbues on a backup Caster Sword and Spirit/Intellect Off-hand (plus a progression Wand), integrated with Herbalism + Alchemy for Free Action, protection, and mana potions in US PvP.",
+      "source_span": [
+        610,
+        1121
+      ],
+      "source_hash": "78112faa9e2630748c3e76866880b929b251ef4f8ef38fb4d2fa3bc7ae92d424",
+      "cluster": "cluster-1",
+      "representative": "hd-20261202-212359-a4e1a613de05/candidates/0/0/idea/1",
+      "similar_to": "hd-20261202-212359-a4e1a613de05/candidates/0/0/idea/1",
+      "similarity_to_representative": 0.5,
+      "evidence_token_overlap": 0.42592592592592593,
+      "context_token_overlap": 0.5740740740740741,
+      "evidence_family_echo": false,
+      "context_family_echo": false
+    },
+    {
+      "id": "hd-20261202-212359-a4e1a613de05/candidates/0/1/idea/3",
+      "candidate_id": "hd-20261202-212359-a4e1a613de05/candidates/0/1",
+      "text": "IDEA: Gnome Mage — Prismatic Tri-School Comprehension Tactician (Arcane/Fire/Frost 51-point control hybrid) skipping deep Blizzard AoE and Pyroblast to layer Frost chills, Blast Wave or Scorch pressure, Counterspell utility, and Escape Artist resets alongside Comprehension secondary skill scroll-swaps (Coldflame Saber vs Frost/Quickening imbues) on a main-hand Caster Sword, Stamina/Spell-hit Off-hand, and utility Wand with Wand Specialization, paired with Mining + Engineering for grenades, reflectors, and trinket crowd control.",
+      "source_span": [
+        1122,
+        1655
+      ],
+      "source_hash": "78112faa9e2630748c3e76866880b929b251ef4f8ef38fb4d2fa3bc7ae92d424",
+      "cluster": "cluster-1",
+      "representative": "hd-20261202-212359-a4e1a613de05/candidates/0/0/idea/1",
+      "similar_to": "hd-20261202-212359-a4e1a613de05/candidates/0/0/idea/1",
+      "similarity_to_representative": 0.5,
+      "evidence_token_overlap": 0.3157894736842105,
+      "context_token_overlap": 0.45614035087719296,
+      "evidence_family_echo": false,
+      "context_family_echo": false
+    },
+    {
+      "id": "hd-20261202-212359-a4e1a613de05/candidates/0/1/idea/4",
+      "candidate_id": "hd-20261202-212359-a4e1a613de05/candidates/0/1",
+      "text": "IDEA: Human Warlock — Spirit-Battery Bane/Curse Blaster (Destruction/Affliction hybrid) pairing The Human Spirit (+10% Spirit feeding Spirit-scaling Life Tap) and Ruthless (+1% crit) with the Banes vs Curses split (layering an offensive Bane alongside a utility Curse), Wrack or Dark Pact sustain, Will to Survive, and Perception stealth-counterplay, wielding a high-Spirit Staff (or Spellblade + Spirit Off-hand) and Shadow/Fire Wand during five-second regeneration gaps with Tailoring + Enchanting for Spirit-heavy cloth and self-crafted enchanting/wand upgrades.",
+      "source_span": [
+        1656,
+        2221
+      ],
+      "source_hash": "78112faa9e2630748c3e76866880b929b251ef4f8ef38fb4d2fa3bc7ae92d424",
+      "cluster": "cluster-2",
+      "representative": "hd-20261202-212359-a4e1a613de05/candidates/0/0/idea/4",
+      "similar_to": "hd-20261202-212359-a4e1a613de05/candidates/0/0/idea/4",
+      "similarity_to_representative": 0.5,
+      "evidence_token_overlap": 0.3157894736842105,
+      "context_token_overlap": 0.49122807017543857,
+      "evidence_family_echo": false,
+      "context_family_echo": false
+    },
+    {
+      "id": "hd-20261202-212359-a4e1a613de05/candidates/0/1/idea/5",
+      "candidate_id": "hd-20261202-212359-a4e1a613de05/candidates/0/1",
+      "text": "IDEA: Human Warlock — Pact-Bound Pathfinder & Contested-Node Stalker (Demonology/Affliction exploration and summoning build) combining Demonic Pact and Soul Link with the Banes vs Curses split, Spirit-scaling Life Tap via The Human Spirit (+10% Spirit), Perception to detect stealthed ambushers, and Will to Survive stun breaks, wielding a defensive Spell-Dagger, Stamina/Spellstone Off-hand, and fast Wand alongside dual-gathering Mining + Herbalism to secure remote world PvP nodes and stage Ritual of Summoning rallies.",
+      "source_span": [
+        2222,
+        2744
+      ],
+      "source_hash": "78112faa9e2630748c3e76866880b929b251ef4f8ef38fb4d2fa3bc7ae92d424",
+      "cluster": "cluster-2",
+      "representative": "hd-20261202-212359-a4e1a613de05/candidates/0/0/idea/4",
+      "similar_to": "hd-20261202-212359-a4e1a613de05/candidates/0/0/idea/4",
+      "similarity_to_representative": 0.5,
+      "evidence_token_overlap": 0.21052631578947367,
+      "context_token_overlap": 0.45614035087719296,
+      "evidence_family_echo": false,
+      "context_family_echo": false
+    }
+  ],
+  "clusters": [
+    {
+      "id": "cluster-1",
+      "representative": "hd-20261202-212359-a4e1a613de05/candidates/0/0/idea/1",
+      "representative_text": "IDEA: Gnome Mage Coldflame Spellblade Skirmisher weaves close-range Frost Nova, Cone of Cold, and Frost Armor with a fast one-handed sword or dagger enchanted via Imbue Blade (Coldflame Saber +98 Fire vs Frozen) and Quickening or Frost imbue scrolls, leveraging Escape Artist to stick or reset, Expansive Mind (+5% max mana) and Eureka! (-10% cost/+10% output) for burst windows, and Engineering plus Enchanting alongside Comprehension for melee-range gadgets and weapon augments.",
+      "label": "10, 5, 98, alongside, armor, artist, augments, blade",
+      "members": [
+        "hd-20261202-212359-a4e1a613de05/candidates/0/0/idea/1",
+        "hd-20261202-212359-a4e1a613de05/candidates/0/0/idea/2",
+        "hd-20261202-212359-a4e1a613de05/candidates/0/0/idea/3",
+        "hd-20261202-212359-a4e1a613de05/candidates/0/1/idea/1",
+        "hd-20261202-212359-a4e1a613de05/candidates/0/1/idea/2",
+        "hd-20261202-212359-a4e1a613de05/candidates/0/1/idea/3"
+      ]
+    },
+    {
+      "id": "cluster-2",
+      "representative": "hd-20261202-212359-a4e1a613de05/candidates/0/0/idea/4",
+      "representative_text": "IDEA: Human Warlock Spirit-Battery Dual-Curse/Bane Controller exploits the Banes vs Curses split and Affliction Wrack plus Dark Pact to stack a Bane with a utility Curse while fueling sustained casts via The Human Spirit (+10% Spirit)-amplified Life Tap and pet mana siphoning, wielding a high-Spirit staff or Spirit-weighted dagger/off-hand and Shadow wand, supported by Perception, Will to Survive, and Tailoring plus Enchanting for Spirit-heavy cloth and enchants.",
+      "label": "10, affliction, amplified, bane, banes, battery, casts, cloth",
+      "members": [
+        "hd-20261202-212359-a4e1a613de05/candidates/0/0/idea/4",
+        "hd-20261202-212359-a4e1a613de05/candidates/0/0/idea/5",
+        "hd-20261202-212359-a4e1a613de05/candidates/0/1/idea/4",
+        "hd-20261202-212359-a4e1a613de05/candidates/0/1/idea/5"
+      ]
+    }
+  ],
+  "ranking": [
+    {
+      "cluster": "cluster-2",
+      "representative": "hd-20261202-212359-a4e1a613de05/candidates/0/0/idea/4",
+      "score": 0.4986328291890968,
+      "criteria": {
+        "novelty": 0.8554216867469879,
+        "objective_fit": 0.14184397163120568
+      },
+      "rationale": "Equal-weight concept-token overlap/distance; no execution authority"
+    },
+    {
+      "cluster": "cluster-1",
+      "representative": "hd-20261202-212359-a4e1a613de05/candidates/0/0/idea/1",
+      "score": 0.3529411764705882,
+      "criteria": {
+        "novelty": 0.5,
+        "objective_fit": 0.20588235294117646
+      },
+      "rationale": "Equal-weight concept-token overlap/distance; no execution authority"
+    }
+  ],
+  "warnings": [],
+  "explored_families": [
+    "10, 5, 98, alongside, armor, artist, augments, blade",
+    "10, affliction, amplified, bane, banes, battery, casts, cloth"
+  ],
+  "method": "concept_tokens_and_leading_phrases/v3; Jaccard cluster threshold 0.5 or first-8-content-word phrase link; echo coverage 0.6 or first-16-word phrase link",
+  "measurement_type": "ADVISORY_HEURISTIC",
+  "limitations": "Not semantic equivalence, calibrated novelty, entailment or usefulness",
+  "participation": [
+    {
+      "operation": "GENERATED",
+      "transforming_component": "howldream",
+      "origin_component": "howldream",
+      "origin_provider": "agy",
+      "origin_model": "gemini-4-hydrogen-high",
+      "subject_count": 2,
+      "inference_occurred": true,
+      "note": "Dream prompted the provider; the provider authored the text."
+    },
+    {
+      "operation": "CLUSTERED",
+      "transforming_component": "howldream",
+      "origin_component": "howldream",
+      "origin_provider": null,
+      "origin_model": null,
+      "subject_count": 10,
+      "inference_occurred": false,
+      "note": "Deterministic concept-token clustering; no inference."
+    },
+    {
+      "operation": "RANKED",
+      "transforming_component": "howldream",
+      "origin_component": "howldream",
+      "origin_provider": null,
+      "origin_model": null,
+      "subject_count": 2,
+      "inference_occurred": false,
+      "note": "Advisory heuristic ranking; no execution authority."
+    }
+  ]
+}

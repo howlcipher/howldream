@@ -1,0 +1,736 @@
+{
+  "context_echo_ratio": 0.3333333333333333,
+  "evidence_echo_ratio": 0.24242424242424243,
+  "novel_concept_ratio": 0.6060606060606061,
+  "repeated_family_ratio": 0.9090909090909091,
+  "idea_count": 33,
+  "cluster_count": 3,
+  "units": [
+    {
+      "id": "hd-20261202-212803-d64edae40c8e/candidates/0/0/idea/1",
+      "candidate_id": "hd-20261202-212803-d64edae40c8e/candidates/0/0",
+      "text": "IDEA: Concept 1 is a Night Elf Discipline or Shadow Priest using Tailoring (Scavenging/Embroidery) and Enchanting (rings/oils) as a stealth-enabled attrition caster and cloth-to-enchant converter rather than an Engineering bomber.",
+      "source_span": [
+        0,
+        230
+      ],
+      "source_hash": "e0137e1f5347836cf2ba91deb214a65dd34c9a44bb360a6549fefd41c9b79ecb",
+      "cluster": "cluster-1",
+      "representative": "hd-20261202-212803-d64edae40c8e/candidates/0/0/idea/1",
+      "similar_to": null,
+      "similarity_to_representative": 1.0,
+      "evidence_token_overlap": 0.0,
+      "context_token_overlap": 0.2916666666666667,
+      "evidence_family_echo": false,
+      "context_family_echo": false
+    },
+    {
+      "id": "hd-20261202-212803-d64edae40c8e/candidates/0/0/idea/2",
+      "candidate_id": "hd-20261202-212803-d64edae40c8e/candidates/0/0",
+      "text": "IDEA: Concept 1 pairs Night Elf Shadowmeld with Collaborative Camping buffs to anchor contested farming camps, refresh party recovery buffs between skirmishes, and re-enter stealth before drinking or repositioning on a US PvP server.",
+      "source_span": [
+        231,
+        464
+      ],
+      "source_hash": "e0137e1f5347836cf2ba91deb214a65dd34c9a44bb360a6549fefd41c9b79ecb",
+      "cluster": "cluster-1",
+      "representative": "hd-20261202-212803-d64edae40c8e/candidates/0/0/idea/1",
+      "similar_to": "hd-20261202-212803-d64edae40c8e/candidates/0/0/idea/1",
+      "similarity_to_representative": 0.5,
+      "evidence_token_overlap": 0.1111111111111111,
+      "context_token_overlap": 0.18518518518518517,
+      "evidence_family_echo": false,
+      "context_family_echo": false
+    },
+    {
+      "id": "hd-20261202-212803-d64edae40c8e/candidates/0/0/idea/3",
+      "candidate_id": "hd-20261202-212803-d64edae40c8e/candidates/0/0",
+      "text": "IDEA: Concept 1 uses Tailoring Scavenging to boost cloth drops from humanoid camps, applies Embroidery for sustained caster throughput, and disenchants crafted cloth surpluses into Enchanting oils and ring enchants for combat efficiency.",
+      "source_span": [
+        465,
+        702
+      ],
+      "source_hash": "e0137e1f5347836cf2ba91deb214a65dd34c9a44bb360a6549fefd41c9b79ecb",
+      "cluster": "cluster-1",
+      "representative": "hd-20261202-212803-d64edae40c8e/candidates/0/0/idea/1",
+      "similar_to": "hd-20261202-212803-d64edae40c8e/candidates/0/0/idea/1",
+      "similarity_to_representative": 0.5,
+      "evidence_token_overlap": 0.0,
+      "context_token_overlap": 0.24,
+      "evidence_family_echo": false,
+      "context_family_echo": false
+    },
+    {
+      "id": "hd-20261202-212803-d64edae40c8e/candidates/0/0/idea/4",
+      "candidate_id": "hd-20261202-212803-d64edae40c8e/candidates/0/0",
+      "text": "IDEA: Concept 1 pairs First Aid curatives with Priest defensive cooldowns to preserve mana during silence windows or post-fight resets while saving spell casts for dispels and shields.",
+      "source_span": [
+        703,
+        887
+      ],
+      "source_hash": "e0137e1f5347836cf2ba91deb214a65dd34c9a44bb360a6549fefd41c9b79ecb",
+      "cluster": "cluster-1",
+      "representative": "hd-20261202-212803-d64edae40c8e/candidates/0/0/idea/1",
+      "similar_to": "hd-20261202-212803-d64edae40c8e/candidates/0/0/idea/1",
+      "similarity_to_representative": 0.5,
+      "evidence_token_overlap": 0.13043478260869565,
+      "context_token_overlap": 0.13043478260869565,
+      "evidence_family_echo": true,
+      "context_family_echo": true
+    },
+    {
+      "id": "hd-20261202-212803-d64edae40c8e/candidates/0/0/idea/5",
+      "candidate_id": "hd-20261202-212803-d64edae40c8e/candidates/0/0",
+      "text": "IDEA: Concept 1 builds its economic identity around turning scavenged cloth and disenchanted materials into Azeroth Commerce Authority Waylaid Crate shipments and consumable weapon oils without needing a gathering profession.",
+      "source_span": [
+        888,
+        1113
+      ],
+      "source_hash": "e0137e1f5347836cf2ba91deb214a65dd34c9a44bb360a6549fefd41c9b79ecb",
+      "cluster": "cluster-1",
+      "representative": "hd-20261202-212803-d64edae40c8e/candidates/0/0/idea/1",
+      "similar_to": "hd-20261202-212803-d64edae40c8e/candidates/0/0/idea/1",
+      "similarity_to_representative": 0.5,
+      "evidence_token_overlap": 0.2,
+      "context_token_overlap": 0.32,
+      "evidence_family_echo": false,
+      "context_family_echo": false
+    },
+    {
+      "id": "hd-20261202-212803-d64edae40c8e/candidates/0/0/idea/6",
+      "candidate_id": "hd-20261202-212803-d64edae40c8e/candidates/0/0",
+      "text": "IDEA: Concept 2 is a Dwarf Arms or Protection-hybrid Warrior pairing Blacksmithing (Repair/buckles) and Leatherworking (kits/saddles) as a mobile armored quartermaster and anti-bleed vanguard instead of an Engineering bruiser.",
+      "source_span": [
+        1648,
+        1874
+      ],
+      "source_hash": "e0137e1f5347836cf2ba91deb214a65dd34c9a44bb360a6549fefd41c9b79ecb",
+      "cluster": "cluster-2",
+      "representative": "hd-20261202-212803-d64edae40c8e/candidates/0/0/idea/6",
+      "similar_to": null,
+      "similarity_to_representative": 1.0,
+      "evidence_token_overlap": 0.043478260869565216,
+      "context_token_overlap": 0.34782608695652173,
+      "evidence_family_echo": false,
+      "context_family_echo": false
+    },
+    {
+      "id": "hd-20261202-212803-d64edae40c8e/candidates/0/0/idea/7",
+      "candidate_id": "hd-20261202-212803-d64edae40c8e/candidates/0/0",
+      "text": "IDEA: Concept 2 stacks Blacksmithing belt buckles and field repair utility with Leatherworking armor kits to sustain peak gear durability and flat physical mitigation during prolonged contested-zone sieges.",
+      "source_span": [
+        1875,
+        2081
+      ],
+      "source_hash": "e0137e1f5347836cf2ba91deb214a65dd34c9a44bb360a6549fefd41c9b79ecb",
+      "cluster": "cluster-2",
+      "representative": "hd-20261202-212803-d64edae40c8e/candidates/0/0/idea/6",
+      "similar_to": "hd-20261202-212803-d64edae40c8e/candidates/0/0/idea/6",
+      "similarity_to_representative": 0.5,
+      "evidence_token_overlap": 0.041666666666666664,
+      "context_token_overlap": 0.25,
+      "evidence_family_echo": false,
+      "context_family_echo": false
+    },
+    {
+      "id": "hd-20261202-212803-d64edae40c8e/candidates/0/0/idea/8",
+      "candidate_id": "hd-20261202-212803-d64edae40c8e/candidates/0/0",
+      "text": "IDEA: Concept 2 uses Leatherworking saddles for mounted pursuit, escape, and objective interception in open-world PvP while relying on Dwarf Stoneform plus First Aid curatives to clear bleeds or poisons after disengaging.",
+      "source_span": [
+        2082,
+        2303
+      ],
+      "source_hash": "e0137e1f5347836cf2ba91deb214a65dd34c9a44bb360a6549fefd41c9b79ecb",
+      "cluster": "cluster-2",
+      "representative": "hd-20261202-212803-d64edae40c8e/candidates/0/0/idea/6",
+      "similar_to": "hd-20261202-212803-d64edae40c8e/candidates/0/0/idea/6",
+      "similarity_to_representative": 0.5,
+      "evidence_token_overlap": 0.15384615384615385,
+      "context_token_overlap": 0.3076923076923077,
+      "evidence_family_echo": false,
+      "context_family_echo": false
+    },
+    {
+      "id": "hd-20261202-212803-d64edae40c8e/candidates/0/0/idea/9",
+      "candidate_id": "hd-20261202-212803-d64edae40c8e/candidates/0/0",
+      "text": "IDEA: Concept 2 deploys Collaborative Camping buffs at forward staging points for melee squads, pairing campfire recovery with on-site repair and kit maintenance to keep groups active without hearthing.",
+      "source_span": [
+        2304,
+        2506
+      ],
+      "source_hash": "e0137e1f5347836cf2ba91deb214a65dd34c9a44bb360a6549fefd41c9b79ecb",
+      "cluster": "cluster-2",
+      "representative": "hd-20261202-212803-d64edae40c8e/candidates/0/0/idea/6",
+      "similar_to": "hd-20261202-212803-d64edae40c8e/candidates/0/0/idea/6",
+      "similarity_to_representative": 0.5,
+      "evidence_token_overlap": 0.16666666666666666,
+      "context_token_overlap": 0.20833333333333334,
+      "evidence_family_echo": false,
+      "context_family_echo": false
+    },
+    {
+      "id": "hd-20261202-212803-d64edae40c8e/candidates/0/0/idea/10",
+      "candidate_id": "hd-20261202-212803-d64edae40c8e/candidates/0/0",
+      "text": "IDEA: Concept 2 establishes an economic identity by fulfilling Azeroth Commerce Authority Waylaid Crates with buckles, armor kits, and saddles sourced through auction-house material arbitrage and group loot splits.",
+      "source_span": [
+        2507,
+        2721
+      ],
+      "source_hash": "e0137e1f5347836cf2ba91deb214a65dd34c9a44bb360a6549fefd41c9b79ecb",
+      "cluster": "cluster-2",
+      "representative": "hd-20261202-212803-d64edae40c8e/candidates/0/0/idea/6",
+      "similar_to": "hd-20261202-212803-d64edae40c8e/candidates/0/0/idea/6",
+      "similarity_to_representative": 0.5,
+      "evidence_token_overlap": 0.25,
+      "context_token_overlap": 0.4583333333333333,
+      "evidence_family_echo": false,
+      "context_family_echo": false
+    },
+    {
+      "id": "hd-20261202-212803-d64edae40c8e/candidates/0/0/idea/11",
+      "candidate_id": "hd-20261202-212803-d64edae40c8e/candidates/0/0",
+      "text": "IDEA: Concept 3 is a Gnome Subtlety Rogue pairing Alchemy (Mixology/Philosopher's Stone) and Leatherworking (kits/saddles) as a consumable-fueled solo scout and caravan raider rather than an Engineering gadgeteer.",
+      "source_span": [
+        3283,
+        3496
+      ],
+      "source_hash": "e0137e1f5347836cf2ba91deb214a65dd34c9a44bb360a6549fefd41c9b79ecb",
+      "cluster": "cluster-3",
+      "representative": "hd-20261202-212803-d64edae40c8e/candidates/0/0/idea/11",
+      "similar_to": null,
+      "similarity_to_representative": 1.0,
+      "evidence_token_overlap": 0.20833333333333334,
+      "context_token_overlap": 0.4166666666666667,
+      "evidence_family_echo": true,
+      "context_family_echo": true
+    },
+    {
+      "id": "hd-20261202-212803-d64edae40c8e/candidates/0/0/idea/12",
+      "candidate_id": "hd-20261202-212803-d64edae40c8e/candidates/0/0",
+      "text": "IDEA: Concept 3 structures its PvP combat loop around Blind, Vanish, and Gnome Escape Artist resets to trigger First Aid curatives alongside Philosopher's Stone-amplified potions and Mixology-extended elixirs.",
+      "source_span": [
+        3497,
+        3706
+      ],
+      "source_hash": "e0137e1f5347836cf2ba91deb214a65dd34c9a44bb360a6549fefd41c9b79ecb",
+      "cluster": "cluster-3",
+      "representative": "hd-20261202-212803-d64edae40c8e/candidates/0/0/idea/11",
+      "similar_to": "hd-20261202-212803-d64edae40c8e/candidates/0/0/idea/11",
+      "similarity_to_representative": 0.5,
+      "evidence_token_overlap": 0.34615384615384615,
+      "context_token_overlap": 0.46153846153846156,
+      "evidence_family_echo": true,
+      "context_family_echo": true
+    },
+    {
+      "id": "hd-20261202-212803-d64edae40c8e/candidates/0/0/idea/13",
+      "candidate_id": "hd-20261202-212803-d64edae40c8e/candidates/0/0",
+      "text": "IDEA: Concept 3 equips Leatherworking armor kits to survive anti-melee burst trades and Leatherworking saddles to dictate open-world engagement and disengagement ranges across level-60 PvP zones.",
+      "source_span": [
+        3707,
+        3902
+      ],
+      "source_hash": "e0137e1f5347836cf2ba91deb214a65dd34c9a44bb360a6549fefd41c9b79ecb",
+      "cluster": "cluster-3",
+      "representative": "hd-20261202-212803-d64edae40c8e/candidates/0/0/idea/11",
+      "similar_to": "hd-20261202-212803-d64edae40c8e/candidates/0/0/idea/11",
+      "similarity_to_representative": 0.5,
+      "evidence_token_overlap": 0.0,
+      "context_token_overlap": 0.34782608695652173,
+      "evidence_family_echo": false,
+      "context_family_echo": false
+    },
+    {
+      "id": "hd-20261202-212803-d64edae40c8e/candidates/0/0/idea/14",
+      "candidate_id": "hd-20261202-212803-d64edae40c8e/candidates/0/0",
+      "text": "IDEA: Concept 3 coordinates Collaborative Camping buffs with stealth-capable allies prior to ambush rotations so defensive and regeneration bonuses are banked before initiating fights.",
+      "source_span": [
+        3903,
+        4087
+      ],
+      "source_hash": "e0137e1f5347836cf2ba91deb214a65dd34c9a44bb360a6549fefd41c9b79ecb",
+      "cluster": "cluster-3",
+      "representative": "hd-20261202-212803-d64edae40c8e/candidates/0/0/idea/11",
+      "similar_to": "hd-20261202-212803-d64edae40c8e/candidates/0/0/idea/11",
+      "similarity_to_representative": 0.5,
+      "evidence_token_overlap": 0.15,
+      "context_token_overlap": 0.2,
+      "evidence_family_echo": false,
+      "context_family_echo": false
+    },
+    {
+      "id": "hd-20261202-212803-d64edae40c8e/candidates/0/0/idea/15",
+      "candidate_id": "hd-20261202-212803-d64edae40c8e/candidates/0/0",
+      "text": "IDEA: Concept 3 funds its gear and raid/PvP upkeep by combining Rogue pickpocketed coin and lockbox income with high-margin Alchemy elixirs, Leatherworking kits/saddles, and Azeroth Commerce Authority Waylaid Crate turn-ins.",
+      "source_span": [
+        4088,
+        4312
+      ],
+      "source_hash": "e0137e1f5347836cf2ba91deb214a65dd34c9a44bb360a6549fefd41c9b79ecb",
+      "cluster": "cluster-3",
+      "representative": "hd-20261202-212803-d64edae40c8e/candidates/0/0/idea/11",
+      "similar_to": "hd-20261202-212803-d64edae40c8e/candidates/0/0/idea/11",
+      "similarity_to_representative": 0.5,
+      "evidence_token_overlap": 0.2222222222222222,
+      "context_token_overlap": 0.4074074074074074,
+      "evidence_family_echo": false,
+      "context_family_echo": false
+    },
+    {
+      "id": "hd-20261202-212803-d64edae40c8e/candidates/0/1/idea/1",
+      "candidate_id": "hd-20261202-212803-d64edae40c8e/candidates/0/1",
+      "text": "IDEA: Concept 1 proposes a level 60 Alliance Night Elf Feral and Restoration hybrid Druid pairing Leatherworking (kits and saddles) with Enchanting (rings and oils) as a mounted Waylaid Crate interceptor and road-ambush skirmisher without Skyborne or Engineering.",
+      "source_span": [
+        0,
+        263
+      ],
+      "source_hash": "56d8ebe73d421985a7625211c2d066e244205f467293061521677f0e7328ea2b",
+      "cluster": "cluster-1",
+      "representative": "hd-20261202-212803-d64edae40c8e/candidates/0/0/idea/1",
+      "similar_to": "hd-20261202-212803-d64edae40c8e/candidates/0/0/idea/1",
+      "similarity_to_representative": 0.5,
+      "evidence_token_overlap": 0.034482758620689655,
+      "context_token_overlap": 0.41379310344827586,
+      "evidence_family_echo": false,
+      "context_family_echo": true
+    },
+    {
+      "id": "hd-20261202-212803-d64edae40c8e/candidates/0/1/idea/2",
+      "candidate_id": "hd-20261202-212803-d64edae40c8e/candidates/0/1",
+      "text": "IDEA: Concept 1 equips Leatherworking saddles to extend mounted pursuit, evasion, and dismount resilience along contested US PvP transit corridors while bonding Leatherworking armor kits to hybrid leather pieces for bear-form survivability.",
+      "source_span": [
+        264,
+        504
+      ],
+      "source_hash": "56d8ebe73d421985a7625211c2d066e244205f467293061521677f0e7328ea2b",
+      "cluster": "cluster-1",
+      "representative": "hd-20261202-212803-d64edae40c8e/candidates/0/0/idea/1",
+      "similar_to": "hd-20261202-212803-d64edae40c8e/candidates/0/0/idea/1",
+      "similarity_to_representative": 0.5,
+      "evidence_token_overlap": 0.0,
+      "context_token_overlap": 0.18518518518518517,
+      "evidence_family_echo": false,
+      "context_family_echo": true
+    },
+    {
+      "id": "hd-20261202-212803-d64edae40c8e/candidates/0/1/idea/3",
+      "candidate_id": "hd-20261202-212803-d64edae40c8e/candidates/0/1",
+      "text": "IDEA: Concept 1 leverages Enchanting ring enchants and swappable weapon oils so the Druid toggles between mana oil for Restoration sustain and melee damage or stat oil for Feral finishers depending on skirmish pacing.",
+      "source_span": [
+        505,
+        722
+      ],
+      "source_hash": "56d8ebe73d421985a7625211c2d066e244205f467293061521677f0e7328ea2b",
+      "cluster": "cluster-1",
+      "representative": "hd-20261202-212803-d64edae40c8e/candidates/0/0/idea/1",
+      "similar_to": "hd-20261202-212803-d64edae40c8e/candidates/0/0/idea/1",
+      "similarity_to_representative": 0.5,
+      "evidence_token_overlap": 0.0,
+      "context_token_overlap": 0.08,
+      "evidence_family_echo": false,
+      "context_family_echo": false
+    },
+    {
+      "id": "hd-20261202-212803-d64edae40c8e/candidates/0/1/idea/4",
+      "candidate_id": "hd-20261202-212803-d64edae40c8e/candidates/0/1",
+      "text": "IDEA: Concept 1 pairs Night Elf Shadowmeld with Collaborative Camping buffs at hidden off-road staging nodes so small escort or ambush teams enter road engagements with stacked camp stat bonuses before breaking stealth.",
+      "source_span": [
+        723,
+        942
+      ],
+      "source_hash": "56d8ebe73d421985a7625211c2d066e244205f467293061521677f0e7328ea2b",
+      "cluster": "cluster-1",
+      "representative": "hd-20261202-212803-d64edae40c8e/candidates/0/0/idea/1",
+      "similar_to": "hd-20261202-212803-d64edae40c8e/candidates/0/0/idea/1",
+      "similarity_to_representative": 0.5,
+      "evidence_token_overlap": 0.10714285714285714,
+      "context_token_overlap": 0.10714285714285714,
+      "evidence_family_echo": false,
+      "context_family_echo": false
+    },
+    {
+      "id": "hd-20261202-212803-d64edae40c8e/candidates/0/1/idea/5",
+      "candidate_id": "hd-20261202-212803-d64edae40c8e/candidates/0/1",
+      "text": "IDEA: Concept 1 resets duels via Bash, Entangling Roots, or Prowl escapes to apply First Aid curatives, preserving scarce hybrid mana for Shapeshift breaks and emergency heals.",
+      "source_span": [
+        943,
+        1119
+      ],
+      "source_hash": "56d8ebe73d421985a7625211c2d066e244205f467293061521677f0e7328ea2b",
+      "cluster": "cluster-1",
+      "representative": "hd-20261202-212803-d64edae40c8e/candidates/0/0/idea/1",
+      "similar_to": "hd-20261202-212803-d64edae40c8e/candidates/0/0/idea/1",
+      "similarity_to_representative": 0.5,
+      "evidence_token_overlap": 0.13636363636363635,
+      "context_token_overlap": 0.13636363636363635,
+      "evidence_family_echo": true,
+      "context_family_echo": true
+    },
+    {
+      "id": "hd-20261202-212803-d64edae40c8e/candidates/0/1/idea/6",
+      "candidate_id": "hd-20261202-212803-d64edae40c8e/candidates/0/1",
+      "text": "IDEA: Concept 1 anchors its economic identity in intercepting or escorting Azeroth Commerce Authority Waylaid Crates, disenchanting PvP-farmed gear into Enchanting oils and ring services, and supplying Leatherworking saddles and kits to Alliance caravan groups.",
+      "source_span": [
+        1120,
+        1381
+      ],
+      "source_hash": "56d8ebe73d421985a7625211c2d066e244205f467293061521677f0e7328ea2b",
+      "cluster": "cluster-1",
+      "representative": "hd-20261202-212803-d64edae40c8e/candidates/0/0/idea/1",
+      "similar_to": "hd-20261202-212803-d64edae40c8e/candidates/0/0/idea/1",
+      "similarity_to_representative": 0.5,
+      "evidence_token_overlap": 0.17857142857142858,
+      "context_token_overlap": 0.5,
+      "evidence_family_echo": false,
+      "context_family_echo": false
+    },
+    {
+      "id": "hd-20261202-212803-d64edae40c8e/candidates/0/1/idea/7",
+      "candidate_id": "hd-20261202-212803-d64edae40c8e/candidates/0/1",
+      "text": "IDEA: Concept 2 proposes a level 60 Alliance Gnome Subtlety and Combat Rogue pairing Tailoring (Scavenging and Embroidery) with Alchemy (Mixology and Philosopher's Stone) as a stealth humanoid-camp scavenger and attrition duelist without Skyborne or Engineering.",
+      "source_span": [
+        2120,
+        2382
+      ],
+      "source_hash": "56d8ebe73d421985a7625211c2d066e244205f467293061521677f0e7328ea2b",
+      "cluster": "cluster-2",
+      "representative": "hd-20261202-212803-d64edae40c8e/candidates/0/0/idea/6",
+      "similar_to": "hd-20261202-212803-d64edae40c8e/candidates/0/0/idea/6",
+      "similarity_to_representative": 0.5,
+      "evidence_token_overlap": 0.21428571428571427,
+      "context_token_overlap": 0.5357142857142857,
+      "evidence_family_echo": true,
+      "context_family_echo": true
+    },
+    {
+      "id": "hd-20261202-212803-d64edae40c8e/candidates/0/1/idea/8",
+      "candidate_id": "hd-20261202-212803-d64edae40c8e/candidates/0/1",
+      "text": "IDEA: Concept 2 exploits Tailoring Scavenging to multiply cloth drops at contested humanoid farming camps, funneling scavenged cloth straight into high-tier First Aid curatives and cloth-stocked Azeroth Commerce Authority Waylaid Crates.",
+      "source_span": [
+        2383,
+        2620
+      ],
+      "source_hash": "56d8ebe73d421985a7625211c2d066e244205f467293061521677f0e7328ea2b",
+      "cluster": "cluster-2",
+      "representative": "hd-20261202-212803-d64edae40c8e/candidates/0/0/idea/6",
+      "similar_to": "hd-20261202-212803-d64edae40c8e/candidates/0/0/idea/6",
+      "similarity_to_representative": 0.5,
+      "evidence_token_overlap": 0.32142857142857145,
+      "context_token_overlap": 0.39285714285714285,
+      "evidence_family_echo": false,
+      "context_family_echo": false
+    },
+    {
+      "id": "hd-20261202-212803-d64edae40c8e/candidates/0/1/idea/9",
+      "candidate_id": "hd-20261202-212803-d64edae40c8e/candidates/0/1",
+      "text": "IDEA: Concept 2 applies Tailoring Embroidery to the cloak slot for unconventional melee proc or utility value while relying on Gnome Escape Artist to break roots during stealth disengages.",
+      "source_span": [
+        2621,
+        2809
+      ],
+      "source_hash": "56d8ebe73d421985a7625211c2d066e244205f467293061521677f0e7328ea2b",
+      "cluster": "cluster-2",
+      "representative": "hd-20261202-212803-d64edae40c8e/candidates/0/0/idea/6",
+      "similar_to": "hd-20261202-212803-d64edae40c8e/candidates/0/0/idea/6",
+      "similarity_to_representative": 0.5,
+      "evidence_token_overlap": 0.047619047619047616,
+      "context_token_overlap": 0.14285714285714285,
+      "evidence_family_echo": false,
+      "context_family_echo": false
+    },
+    {
+      "id": "hd-20261202-212803-d64edae40c8e/candidates/0/1/idea/10",
+      "candidate_id": "hd-20261202-212803-d64edae40c8e/candidates/0/1",
+      "text": "IDEA: Concept 2 uses Alchemy Mixology and Philosopher's Stone scaling to amplify self-crafted combat elixirs and healing or utility potions so sustained micro-skirmishes stay cheap over multi-hour territory holds.",
+      "source_span": [
+        2810,
+        3023
+      ],
+      "source_hash": "56d8ebe73d421985a7625211c2d066e244205f467293061521677f0e7328ea2b",
+      "cluster": "cluster-2",
+      "representative": "hd-20261202-212803-d64edae40c8e/candidates/0/0/idea/6",
+      "similar_to": "hd-20261202-212803-d64edae40c8e/candidates/0/0/idea/6",
+      "similarity_to_representative": 0.5,
+      "evidence_token_overlap": 0.32142857142857145,
+      "context_token_overlap": 0.35714285714285715,
+      "evidence_family_echo": true,
+      "context_family_echo": true
+    },
+    {
+      "id": "hd-20261202-212803-d64edae40c8e/candidates/0/1/idea/11",
+      "candidate_id": "hd-20261202-212803-d64edae40c8e/candidates/0/1",
+      "text": "IDEA: Concept 2 weaves Blind, Gouge, and Vanish resets into First Aid curatives to cleanse bleeds, poisons, or low-health pressure mid-fight while carrying pre-staged Collaborative Camping buffs from safe Alliance outposts into enemy farming lanes.",
+      "source_span": [
+        3024,
+        3272
+      ],
+      "source_hash": "56d8ebe73d421985a7625211c2d066e244205f467293061521677f0e7328ea2b",
+      "cluster": "cluster-2",
+      "representative": "hd-20261202-212803-d64edae40c8e/candidates/0/0/idea/6",
+      "similar_to": "hd-20261202-212803-d64edae40c8e/candidates/0/0/idea/6",
+      "similarity_to_representative": 0.5,
+      "evidence_token_overlap": 0.21875,
+      "context_token_overlap": 0.25,
+      "evidence_family_echo": true,
+      "context_family_echo": true
+    },
+    {
+      "id": "hd-20261202-212803-d64edae40c8e/candidates/0/1/idea/12",
+      "candidate_id": "hd-20261202-212803-d64edae40c8e/candidates/0/1",
+      "text": "IDEA: Concept 2 builds an economic loop by converting zero-gathering-cost humanoid cloth drops into Waylaid Crate turn-ins, First Aid curative stockpiles, and Mixology-paired Alchemy consumables for guildmates.",
+      "source_span": [
+        3273,
+        3483
+      ],
+      "source_hash": "56d8ebe73d421985a7625211c2d066e244205f467293061521677f0e7328ea2b",
+      "cluster": "cluster-2",
+      "representative": "hd-20261202-212803-d64edae40c8e/candidates/0/0/idea/6",
+      "similar_to": "hd-20261202-212803-d64edae40c8e/candidates/0/0/idea/6",
+      "similarity_to_representative": 0.5,
+      "evidence_token_overlap": 0.23076923076923078,
+      "context_token_overlap": 0.2692307692307692,
+      "evidence_family_echo": false,
+      "context_family_echo": false
+    },
+    {
+      "id": "hd-20261202-212803-d64edae40c8e/candidates/0/1/idea/13",
+      "candidate_id": "hd-20261202-212803-d64edae40c8e/candidates/0/1",
+      "text": "IDEA: Concept 3 proposes a level 60 Alliance Dwarf Survival and Beast Mastery Hunter pairing Blacksmithing (Repair and buckles) with Enchanting (rings and oils) as a forward siege-camp quartermaster and trap-weaving kiter without Skyborne or Engineering.",
+      "source_span": [
+        4195,
+        4449
+      ],
+      "source_hash": "56d8ebe73d421985a7625211c2d066e244205f467293061521677f0e7328ea2b",
+      "cluster": "cluster-3",
+      "representative": "hd-20261202-212803-d64edae40c8e/candidates/0/0/idea/11",
+      "similar_to": "hd-20261202-212803-d64edae40c8e/candidates/0/0/idea/11",
+      "similarity_to_representative": 0.5,
+      "evidence_token_overlap": 0.0,
+      "context_token_overlap": 0.42857142857142855,
+      "evidence_family_echo": false,
+      "context_family_echo": true
+    },
+    {
+      "id": "hd-20261202-212803-d64edae40c8e/candidates/0/1/idea/14",
+      "candidate_id": "hd-20261202-212803-d64edae40c8e/candidates/0/1",
+      "text": "IDEA: Concept 3 equips Blacksmithing belt buckles for defensive or trap-scaling stat slots while deploying Blacksmithing Repair in the field so the Hunter and frontline allies sustain prolonged open-world camp sieges without retreating to Ironforge.",
+      "source_span": [
+        4450,
+        4699
+      ],
+      "source_hash": "56d8ebe73d421985a7625211c2d066e244205f467293061521677f0e7328ea2b",
+      "cluster": "cluster-3",
+      "representative": "hd-20261202-212803-d64edae40c8e/candidates/0/0/idea/11",
+      "similar_to": "hd-20261202-212803-d64edae40c8e/candidates/0/0/idea/11",
+      "similarity_to_representative": 0.5,
+      "evidence_token_overlap": 0.0,
+      "context_token_overlap": 0.17857142857142858,
+      "evidence_family_echo": false,
+      "context_family_echo": false
+    },
+    {
+      "id": "hd-20261202-212803-d64edae40c8e/candidates/0/1/idea/15",
+      "candidate_id": "hd-20261202-212803-d64edae40c8e/candidates/0/1",
+      "text": "IDEA: Concept 3 uses Enchanting ring enchants and weapon oils on melee-weaving stat sticks to sharpen Raptor Strike, Wing Clip, and Counterattack trades whenever opponents close past deadzone ranges.",
+      "source_span": [
+        4700,
+        4899
+      ],
+      "source_hash": "56d8ebe73d421985a7625211c2d066e244205f467293061521677f0e7328ea2b",
+      "cluster": "cluster-3",
+      "representative": "hd-20261202-212803-d64edae40c8e/candidates/0/0/idea/11",
+      "similar_to": "hd-20261202-212803-d64edae40c8e/candidates/0/0/idea/11",
+      "similarity_to_representative": 0.5,
+      "evidence_token_overlap": 0.0,
+      "context_token_overlap": 0.12,
+      "evidence_family_echo": false,
+      "context_family_echo": false
+    },
+    {
+      "id": "hd-20261202-212803-d64edae40c8e/candidates/0/1/idea/16",
+      "candidate_id": "hd-20261202-212803-d64edae40c8e/candidates/0/1",
+      "text": "IDEA: Concept 3 combines Dwarf Stoneform with Freezing Trap or Frost Trap kiting windows to trigger First Aid curatives cleanly under poison or bleed pressure.",
+      "source_span": [
+        4900,
+        5059
+      ],
+      "source_hash": "56d8ebe73d421985a7625211c2d066e244205f467293061521677f0e7328ea2b",
+      "cluster": "cluster-3",
+      "representative": "hd-20261202-212803-d64edae40c8e/candidates/0/0/idea/11",
+      "similar_to": "hd-20261202-212803-d64edae40c8e/candidates/0/0/idea/11",
+      "similarity_to_representative": 0.5,
+      "evidence_token_overlap": 0.15789473684210525,
+      "context_token_overlap": 0.21052631578947367,
+      "evidence_family_echo": true,
+      "context_family_echo": true
+    },
+    {
+      "id": "hd-20261202-212803-d64edae40c8e/candidates/0/1/idea/17",
+      "candidate_id": "hd-20261202-212803-d64edae40c8e/candidates/0/1",
+      "text": "IDEA: Concept 3 establishes Collaborative Camping buffs at contested choke points alongside Blacksmithing field repairs so raiding parties hold crate routes and resource camps across extended US PvP battles.",
+      "source_span": [
+        5060,
+        5267
+      ],
+      "source_hash": "56d8ebe73d421985a7625211c2d066e244205f467293061521677f0e7328ea2b",
+      "cluster": "cluster-3",
+      "representative": "hd-20261202-212803-d64edae40c8e/candidates/0/0/idea/11",
+      "similar_to": "hd-20261202-212803-d64edae40c8e/candidates/0/0/idea/11",
+      "similarity_to_representative": 0.5,
+      "evidence_token_overlap": 0.1111111111111111,
+      "context_token_overlap": 0.25925925925925924,
+      "evidence_family_echo": false,
+      "context_family_echo": false
+    },
+    {
+      "id": "hd-20261202-212803-d64edae40c8e/candidates/0/1/idea/18",
+      "candidate_id": "hd-20261202-212803-d64edae40c8e/candidates/0/1",
+      "text": "IDEA: Concept 3 forms an economic identity around turning ore-heavy and enchanting-material Azeroth Commerce Authority Waylaid Crates into self-funded field repair services, Blacksmithing buckles, and Enchanting ring or oil contracts for siege teams.",
+      "source_span": [
+        5268,
+        5518
+      ],
+      "source_hash": "56d8ebe73d421985a7625211c2d066e244205f467293061521677f0e7328ea2b",
+      "cluster": "cluster-3",
+      "representative": "hd-20261202-212803-d64edae40c8e/candidates/0/0/idea/11",
+      "similar_to": "hd-20261202-212803-d64edae40c8e/candidates/0/0/idea/11",
+      "similarity_to_representative": 0.5,
+      "evidence_token_overlap": 0.17857142857142858,
+      "context_token_overlap": 0.42857142857142855,
+      "evidence_family_echo": false,
+      "context_family_echo": false
+    }
+  ],
+  "clusters": [
+    {
+      "id": "cluster-1",
+      "representative": "hd-20261202-212803-d64edae40c8e/candidates/0/0/idea/1",
+      "representative_text": "IDEA: Concept 1 is a Night Elf Discipline or Shadow Priest using Tailoring (Scavenging/Embroidery) and Enchanting (rings/oils) as a stealth-enabled attrition caster and cloth-to-enchant converter rather than an Engineering bomber.",
+      "label": "1, attrition, bomber, caster, cloth, concept, converter, developer",
+      "members": [
+        "hd-20261202-212803-d64edae40c8e/candidates/0/0/idea/1",
+        "hd-20261202-212803-d64edae40c8e/candidates/0/0/idea/2",
+        "hd-20261202-212803-d64edae40c8e/candidates/0/0/idea/3",
+        "hd-20261202-212803-d64edae40c8e/candidates/0/0/idea/4",
+        "hd-20261202-212803-d64edae40c8e/candidates/0/0/idea/5",
+        "hd-20261202-212803-d64edae40c8e/candidates/0/1/idea/1",
+        "hd-20261202-212803-d64edae40c8e/candidates/0/1/idea/2",
+        "hd-20261202-212803-d64edae40c8e/candidates/0/1/idea/3",
+        "hd-20261202-212803-d64edae40c8e/candidates/0/1/idea/4",
+        "hd-20261202-212803-d64edae40c8e/candidates/0/1/idea/5",
+        "hd-20261202-212803-d64edae40c8e/candidates/0/1/idea/6"
+      ]
+    },
+    {
+      "id": "cluster-2",
+      "representative": "hd-20261202-212803-d64edae40c8e/candidates/0/0/idea/6",
+      "representative_text": "IDEA: Concept 2 is a Dwarf Arms or Protection-hybrid Warrior pairing Blacksmithing (Repair/buckles) and Leatherworking (kits/saddles) as a mobile armored quartermaster and anti-bleed vanguard instead of an Engineering bruiser.",
+      "label": "2, anti, armored, arms, blacksmithing, bleed, bruiser, buckles",
+      "members": [
+        "hd-20261202-212803-d64edae40c8e/candidates/0/0/idea/6",
+        "hd-20261202-212803-d64edae40c8e/candidates/0/0/idea/7",
+        "hd-20261202-212803-d64edae40c8e/candidates/0/0/idea/8",
+        "hd-20261202-212803-d64edae40c8e/candidates/0/0/idea/9",
+        "hd-20261202-212803-d64edae40c8e/candidates/0/0/idea/10",
+        "hd-20261202-212803-d64edae40c8e/candidates/0/1/idea/7",
+        "hd-20261202-212803-d64edae40c8e/candidates/0/1/idea/8",
+        "hd-20261202-212803-d64edae40c8e/candidates/0/1/idea/9",
+        "hd-20261202-212803-d64edae40c8e/candidates/0/1/idea/10",
+        "hd-20261202-212803-d64edae40c8e/candidates/0/1/idea/11",
+        "hd-20261202-212803-d64edae40c8e/candidates/0/1/idea/12"
+      ]
+    },
+    {
+      "id": "cluster-3",
+      "representative": "hd-20261202-212803-d64edae40c8e/candidates/0/0/idea/11",
+      "representative_text": "IDEA: Concept 3 is a Gnome Subtlety Rogue pairing Alchemy (Mixology/Philosopher's Stone) and Leatherworking (kits/saddles) as a consumable-fueled solo scout and caravan raider rather than an Engineering gadgeteer.",
+      "label": "3, alchemy, caravan, concept, consumable, developer, fueled, gadgeteer",
+      "members": [
+        "hd-20261202-212803-d64edae40c8e/candidates/0/0/idea/11",
+        "hd-20261202-212803-d64edae40c8e/candidates/0/0/idea/12",
+        "hd-20261202-212803-d64edae40c8e/candidates/0/0/idea/13",
+        "hd-20261202-212803-d64edae40c8e/candidates/0/0/idea/14",
+        "hd-20261202-212803-d64edae40c8e/candidates/0/0/idea/15",
+        "hd-20261202-212803-d64edae40c8e/candidates/0/1/idea/13",
+        "hd-20261202-212803-d64edae40c8e/candidates/0/1/idea/14",
+        "hd-20261202-212803-d64edae40c8e/candidates/0/1/idea/15",
+        "hd-20261202-212803-d64edae40c8e/candidates/0/1/idea/16",
+        "hd-20261202-212803-d64edae40c8e/candidates/0/1/idea/17",
+        "hd-20261202-212803-d64edae40c8e/candidates/0/1/idea/18"
+      ]
+    }
+  ],
+  "ranking": [
+    {
+      "cluster": "cluster-3",
+      "representative": "hd-20261202-212803-d64edae40c8e/candidates/0/0/idea/11",
+      "score": 0.5456794624720038,
+      "criteria": {
+        "novelty": 0.9543726235741445,
+        "objective_fit": 0.136986301369863
+      },
+      "rationale": "Equal-weight concept-token overlap/distance; no execution authority"
+    },
+    {
+      "cluster": "cluster-2",
+      "representative": "hd-20261202-212803-d64edae40c8e/candidates/0/0/idea/6",
+      "score": 0.5156589147286822,
+      "criteria": {
+        "novelty": 0.937984496124031,
+        "objective_fit": 0.09333333333333334
+      },
+      "rationale": "Equal-weight concept-token overlap/distance; no execution authority"
+    },
+    {
+      "cluster": "cluster-1",
+      "representative": "hd-20261202-212803-d64edae40c8e/candidates/0/0/idea/1",
+      "score": 0.29605263157894735,
+      "criteria": {
+        "novelty": 0.5,
+        "objective_fit": 0.09210526315789473
+      },
+      "rationale": "Equal-weight concept-token overlap/distance; no execution authority"
+    }
+  ],
+  "warnings": [],
+  "explored_families": [
+    "1, attrition, bomber, caster, cloth, concept, converter, developer",
+    "2, anti, armored, arms, blacksmithing, bleed, bruiser, buckles",
+    "3, alchemy, caravan, concept, consumable, developer, fueled, gadgeteer"
+  ],
+  "method": "concept_tokens_and_leading_phrases/v3; Jaccard cluster threshold 0.5 or first-8-content-word phrase link; echo coverage 0.6 or first-16-word phrase link",
+  "measurement_type": "ADVISORY_HEURISTIC",
+  "limitations": "Not semantic equivalence, calibrated novelty, entailment or usefulness",
+  "participation": [
+    {
+      "operation": "GENERATED",
+      "transforming_component": "howldream",
+      "origin_component": "howldream",
+      "origin_provider": "agy",
+      "origin_model": "gemini-4-hydrogen-high",
+      "subject_count": 2,
+      "inference_occurred": true,
+      "note": "Dream prompted the provider; the provider authored the text."
+    },
+    {
+      "operation": "CLUSTERED",
+      "transforming_component": "howldream",
+      "origin_component": "howldream",
+      "origin_provider": null,
+      "origin_model": null,
+      "subject_count": 33,
+      "inference_occurred": false,
+      "note": "Deterministic concept-token clustering; no inference."
+    },
+    {
+      "operation": "RANKED",
+      "transforming_component": "howldream",
+      "origin_component": "howldream",
+      "origin_provider": null,
+      "origin_model": null,
+      "subject_count": 3,
+      "inference_occurred": false,
+      "note": "Advisory heuristic ranking; no execution authority."
+    }
+  ]
+}

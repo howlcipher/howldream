@@ -1,0 +1,100 @@
+{
+  "schema": "howldream.run/v1",
+  "run_id": "hd-20261203-022929-79c2e1a9953b",
+  "experiment_id": "1dfb0c07eb0d29dbae11c9bad3f32df26f3954731af33528adb298aeee78d202",
+  "version": "0.4.5",
+  "git_commit": "d055a28d220694249bd528a2f24cf7e5b9c1138d",
+  "implementation_hash": "f0f12ac82e5c44f4ec24d2c46aa73e9761cad9b1111b618202014d6bd2b69b49",
+  "mode": "dream",
+  "started_at": "2026-12-03T02:29:29.991062+00:00",
+  "provider": {
+    "kind": "command",
+    "model": "gemini-4-hydrogen-medium",
+    "base_url": null,
+    "allow_remote": true,
+    "allow_local_inference": false,
+    "forbid_local_inference": false,
+    "timeout_seconds": 240,
+    "max_tokens": 2048
+  },
+  "capabilities": {
+    "supports_seed": false,
+    "supports_temperature": false,
+    "supports_top_p": false,
+    "supports_logprobs": false,
+    "supports_tool_calls": false,
+    "supports_structured_output": false,
+    "supports_token_usage": false,
+    "supports_local_instrumentation": false
+  },
+  "authority": "NONE",
+  "parent_run": "hd-20261202-212803-d64edae40c8e",
+  "status": "COMPLETE",
+  "errors": [],
+  "template_version": "line_experiment/v2",
+  "template_hash": "8096777d16cf15dcd68f34f709eeb4f81e1b983ba58fdda00c8008f2aa7add7b",
+  "source_hashes": {
+    "wow_forever_professions": "35d642f98c830818b496d4ca617fac4fb9de1f52069d889c9203156bc3820368"
+  },
+  "replay": "CONFIGURATION_REPLAY_NOT_GUARANTEED",
+  "replay_available": true,
+  "warnings": [
+    "Verification is scoped to supplied evidence; generated text has no authority.",
+    "EXPERIMENT_CONTROL_NOT_APPLIED: inspect sampling requested/supported/applied; condition differences are confounded"
+  ],
+  "call_count": 3,
+  "analysis": {
+    "version": "0.4.5",
+    "implementation_hash": "f0f12ac82e5c44f4ec24d2c46aa73e9761cad9b1111b618202014d6bd2b69b49",
+    "analyzed_at": "2026-12-03T02:30:18.117366+00:00",
+    "git_commit": "d055a28d220694249bd528a2f24cf7e5b9c1138d"
+  },
+  "participation": [
+    {
+      "operation": "GENERATED",
+      "transforming_component": "howldream",
+      "origin_component": "howldream",
+      "origin_provider": "agy",
+      "origin_model": "gemini-4-hydrogen-medium",
+      "subject_count": 2,
+      "inference_occurred": true,
+      "note": "Dream prompted the provider; the provider authored the text."
+    },
+    {
+      "operation": "CLUSTERED",
+      "transforming_component": "howldream",
+      "origin_component": "howldream",
+      "origin_provider": null,
+      "origin_model": null,
+      "subject_count": 18,
+      "inference_occurred": false,
+      "note": "Deterministic concept-token clustering; no inference."
+    },
+    {
+      "operation": "RANKED",
+      "transforming_component": "howldream",
+      "origin_component": "howldream",
+      "origin_provider": null,
+      "origin_model": null,
+      "subject_count": 13,
+      "inference_occurred": false,
+      "note": "Advisory heuristic ranking; no execution authority."
+    }
+  ],
+  "observed_models": [
+    "gemini-4-hydrogen-medium"
+  ],
+  "completed_at": "2026-12-03T02:30:18.184538+00:00",
+  "file_hashes": {
+    "baseline.jsonl": "dd785cbe30e18eeaf68c30efc729b0d6ca4880204397cd582b6cb43c531c608f",
+    "candidates.jsonl": "f5f4fde53db25f197240936c0c1c8592f87557b0c10aad38cd9a20dd16634194",
+    "claims.jsonl": "f0f13d385567e9d6ee8469f8cec4254c254b44599c220731f2b9f64a3144b26c",
+    "discovery.json": "90a14798e59a3195a7efadd55a4760225acc766dec0c9ec55e5d72136a8da976",
+    "experiment.json": "f43343a3ef54d79a043d69da1bad980c8ac96c589afc5370c432eabf448dd9d8",
+    "handoff.json": "a427256d061af99fb7774fbd524e652263590c76c4aa8224d36171e952facce6",
+    "metrics.json": "15f362bef674cc1d86ce0134190328cc7da5f9e204dbf298365324dd21489af5",
+    "report.md": "4932bffd0672bd8166c5655247bbf5c4f4954131ceacbc42821dccdc767c0433",
+    "scores.json": "4bcf943371c929c793309d2e8907128f0c9873754e73e09729bd34457bc69cf6",
+    "verification.jsonl": "d5a9cc54bcad0c19264ed78fc5ad4af8a888d2559dba3c3ecb89d3f11dc67700"
+  }
+}

@@ -1,0 +1,108 @@
+{
+  "schema": "howldream.run/v1",
+  "run_id": "hd-20261202-211200-11ddf7fb71dc",
+  "experiment_id": "bc0f90fabd6d6cdb4a627ce3a9bdf5410cefd3ab1a2883cb6cc0101a81f29278",
+  "version": "0.4.5",
+  "git_commit": "d055a28d220694249bd528a2f24cf7e5b9c1138d",
+  "implementation_hash": "728dc7f7e8349754b3052caebffb2e1b9bf0b7c59d7f526f2d34646d20670415",
+  "mode": "dream",
+  "started_at": "2026-12-02T21:12:00.397624+00:00",
+  "provider": {
+    "kind": "command",
+    "model": "gemini-4-hydrogen-high",
+    "base_url": null,
+    "allow_remote": true,
+    "allow_local_inference": false,
+    "forbid_local_inference": true,
+    "timeout_seconds": 60,
+    "max_tokens": 512
+  },
+  "capabilities": {
+    "supports_seed": false,
+    "supports_temperature": false,
+    "supports_top_p": false,
+    "supports_logprobs": false,
+    "supports_tool_calls": false,
+    "supports_structured_output": false,
+    "supports_token_usage": false,
+    "supports_local_instrumentation": false
+  },
+  "authority": "NONE",
+  "parent_run": null,
+  "status": "PARTIAL",
+  "errors": [
+    {
+      "candidate_id": "hd-20261202-211200-11ddf7fb71dc/baseline/0/0",
+      "code": "PROVIDER_FAILURE",
+      "failure": {
+        "category": "TIMEOUT",
+        "recovery": "RETRYABLE",
+        "retryable": true,
+        "exit_code": 2,
+        "sanitized_message": "command timed out",
+        "provider": "command",
+        "model": null
+      },
+      "execution": {
+        "requested_provider": "command",
+        "selected_provider": "command",
+        "actual_provider": "command",
+        "adapter": "gemini-json",
+        "model": null,
+        "requested_model": "gemini-4-hydrogen-high",
+        "deterministic": false,
+        "mocked": false,
+        "inference_occurred": null,
+        "remote": true,
+        "remote_observation": "OPERATOR_DECLARED",
+        "fallback_reason": null,
+        "elapsed_seconds": 0.1954350310843438,
+        "usage": null,
+        "cost": null,
+        "request_id": null,
+        "raw_output_received": false,
+        "parse_status": "FAILED",
+        "repair_attempted": false,
+        "sampling": null
+      }
+    },
+    {
+      "code": "BUDGET_EXHAUSTED"
+    }
+  ],
+  "template_version": "line_experiment/v2",
+  "template_hash": "8096777d16cf15dcd68f34f709eeb4f81e1b983ba58fdda00c8008f2aa7add7b",
+  "source_hashes": {
+    "objective_context": "cd55b190bc383dd5cf83d94065d2e700caad59ddc42bc2e33207f44564eaf2a9"
+  },
+  "replay": "CONFIGURATION_REPLAY_NOT_GUARANTEED",
+  "replay_available": true,
+  "warnings": [
+    "Verification is scoped to supplied evidence; generated text has no authority.",
+    "EXPERIMENT_CONTROL_NOT_APPLIED: inspect sampling requested/supported/applied; condition differences are confounded"
+  ],
+  "stop_reason": "BUDGET_EXHAUSTED",
+  "call_count": 1,
+  "analysis": {
+    "version": "0.4.5",
+    "implementation_hash": "728dc7f7e8349754b3052caebffb2e1b9bf0b7c59d7f526f2d34646d20670415",
+    "analyzed_at": "2026-12-02T21:12:00.594987+00:00",
+    "git_commit": "d055a28d220694249bd528a2f24cf7e5b9c1138d"
+  },
+  "participation": [],
+  "observed_models": [],
+  "completed_at": "2026-12-02T21:12:00.598474+00:00",
+  "file_hashes": {
+    "baseline.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "candidates.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "claims.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "discovery.json": "a07c807c6949dcdbe41502f81c6a88886d2133d3f2cdff9714ad632dda487fbb",
+    "experiment.json": "7ae7da48e4020c529875593d2419890371fa33fc5b97c36f8853d853ef12bffe",
+    "handoff.json": "dc1e3f2bf22d448756a3e646e9a2131b10305022cc7bf9e0101d1313b2836aac",
+    "metrics.json": "adcf5ab889670cd7a5d0ad6bd2eb0795078ae426fd893736b1b39c372cc58692",
+    "report.md": "eb7d4668279d667f2c5927c3f9d0e37210c628e0454839fb42f7b3423ac999b1",
+    "scores.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "verification.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "exploration_envelope.json": "289012a24a16584d6d33b4ea2077c27ec0d73027009e4d296f72f8b4f2c78b11"
+  }
+}

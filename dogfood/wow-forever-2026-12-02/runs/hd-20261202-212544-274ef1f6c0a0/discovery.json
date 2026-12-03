@@ -1,0 +1,339 @@
+{
+  "context_echo_ratio": 1.0,
+  "evidence_echo_ratio": 0.9,
+  "novel_concept_ratio": 0.8,
+  "repeated_family_ratio": 0.5,
+  "idea_count": 10,
+  "cluster_count": 5,
+  "units": [
+    {
+      "id": "hd-20261202-212544-274ef1f6c0a0/candidates/0/0/idea/1",
+      "candidate_id": "hd-20261202-212544-274ef1f6c0a0/candidates/0/0",
+      "text": "IDEA: Dwarf Shaman — Totemic Projection Spell-Melee Bruiser and Situational Peeler (explicitly not a formal raid-tank role) — uses 51 talent points at level 60 across Elemental Devastation and Maelstrom Weapon to weave melee crits into instant casts while maintaining 60-minute Rockbiter and Flametongue imbues stacked with weapon oils or sharpening stones, 5-minute totems repositioned via Totemic Projection and refunded via Totemic Recall, Stoneform debuff cleansing, and Artisan's Precision (+1% hit), wielding a fast 1H spell-hybrid mace or axe with a shield (or dual 1H weapons when pressing Maelstrom stacks) and integrating Alchemy and Engineering.",
+      "source_span": [
+        0,
+        656
+      ],
+      "source_hash": "f887d774b77b39b8efc54464e703f32a55bfcee2251b8096a8a61ecfaf7b5076",
+      "cluster": "cluster-1",
+      "representative": "hd-20261202-212544-274ef1f6c0a0/candidates/0/0/idea/1",
+      "similar_to": null,
+      "similarity_to_representative": 1.0,
+      "evidence_token_overlap": 0.45714285714285713,
+      "context_token_overlap": 0.5857142857142857,
+      "evidence_family_echo": false,
+      "context_family_echo": true
+    },
+    {
+      "id": "hd-20261202-212544-274ef1f6c0a0/candidates/0/0/idea/2",
+      "candidate_id": "hd-20261202-212544-274ef1f6c0a0/candidates/0/0",
+      "text": "IDEA: Night Elf Druid — Shifting Power and Eclipse In-Form Alchemist Skirmisher — uses 51 talent points at level 60 bridging Balance and Feral to alternate Solar and Lunar Eclipse cast windows with bleed and melee pressure via Shifting Power while exploiting in-form potion consumption and Shadowmeld/Dodge racials, wielding a Feral-caster hybrid staff or 1H mace with an armor/intellect off-hand and integrating Herbalism and Alchemy.",
+      "source_span": [
+        657,
+        1092
+      ],
+      "source_hash": "f887d774b77b39b8efc54464e703f32a55bfcee2251b8096a8a61ecfaf7b5076",
+      "cluster": "cluster-2",
+      "representative": "hd-20261202-212544-274ef1f6c0a0/candidates/0/0/idea/2",
+      "similar_to": null,
+      "similarity_to_representative": 1.0,
+      "evidence_token_overlap": 0.3958333333333333,
+      "context_token_overlap": 0.4583333333333333,
+      "evidence_family_echo": true,
+      "context_family_echo": true
+    },
+    {
+      "id": "hd-20261202-212544-274ef1f6c0a0/candidates/0/0/idea/3",
+      "candidate_id": "hd-20261202-212544-274ef1f6c0a0/candidates/0/0",
+      "text": "IDEA: Human Paladin — Shieldsworn Spell-Block and Champion of the Light Hybrid Duelist — uses 51 talent points at level 60 centered on non-consumed Seals for continuous passive weapon triggers, Holy Strike instant melee-holy pressure, Shieldsworn spell-block mitigation into caster lobbies, Champion of the Light scaling, and Perception plus Human weapon skill racials, wielding a fast 1H sword or mace with a high-block-value shield and integrating Blacksmithing and Engineering.",
+      "source_span": [
+        1093,
+        1573
+      ],
+      "source_hash": "f887d774b77b39b8efc54464e703f32a55bfcee2251b8096a8a61ecfaf7b5076",
+      "cluster": "cluster-3",
+      "representative": "hd-20261202-212544-274ef1f6c0a0/candidates/0/0/idea/3",
+      "similar_to": null,
+      "similarity_to_representative": 1.0,
+      "evidence_token_overlap": 0.42857142857142855,
+      "context_token_overlap": 0.5510204081632653,
+      "evidence_family_echo": true,
+      "context_family_echo": true
+    },
+    {
+      "id": "hd-20261202-212544-274ef1f6c0a0/candidates/0/0/idea/4",
+      "candidate_id": "hd-20261202-212544-274ef1f6c0a0/candidates/0/0",
+      "text": "IDEA: Gnome Priest — Escape-Artist Gadget Smite-Shadow Disruptor — uses 51 talent points at level 60 in a Discipline/Holy or Discipline/Shadow PvP control split combining Expansive Mind, Escape Artist, and Arcane Resistance with dispel/mana-burn attrition and wand finishing between spell lockouts, wielding a high-intellect/spell-power dagger or 1H mace with a stamina off-hand and burst wand and integrating Engineering and Tailoring.",
+      "source_span": [
+        1574,
+        2010
+      ],
+      "source_hash": "f887d774b77b39b8efc54464e703f32a55bfcee2251b8096a8a61ecfaf7b5076",
+      "cluster": "cluster-4",
+      "representative": "hd-20261202-212544-274ef1f6c0a0/candidates/0/0/idea/4",
+      "similar_to": null,
+      "similarity_to_representative": 1.0,
+      "evidence_token_overlap": 0.3958333333333333,
+      "context_token_overlap": 0.4583333333333333,
+      "evidence_family_echo": true,
+      "context_family_echo": true
+    },
+    {
+      "id": "hd-20261202-212544-274ef1f6c0a0/candidates/0/0/idea/5",
+      "candidate_id": "hd-20261202-212544-274ef1f6c0a0/candidates/0/0",
+      "text": "IDEA: Night Elf Warrior — Shadowmeld Ambush Weaponmaster Stance-Dancer — uses 51 talent points at level 60 built around Weaponmaster, Bloodthrill sustain, and Tactical Mastery rage retention to open from Shadowmeld and swap dynamically between offensive pressure and shield mitigation without relying on conventional dual-wield raid fury, wielding a heavy 2H axe or polearm alongside a 1H sword/mace and shield swap macro set and integrating Mining and Engineering.",
+      "source_span": [
+        2011,
+        2476
+      ],
+      "source_hash": "f887d774b77b39b8efc54464e703f32a55bfcee2251b8096a8a61ecfaf7b5076",
+      "cluster": "cluster-2",
+      "representative": "hd-20261202-212544-274ef1f6c0a0/candidates/0/0/idea/2",
+      "similar_to": "hd-20261202-212544-274ef1f6c0a0/candidates/0/0/idea/2",
+      "similarity_to_representative": 0.5,
+      "evidence_token_overlap": 0.2692307692307692,
+      "context_token_overlap": 0.46153846153846156,
+      "evidence_family_echo": true,
+      "context_family_echo": true
+    },
+    {
+      "id": "hd-20261202-212544-274ef1f6c0a0/candidates/0/1/idea/1",
+      "candidate_id": "hd-20261202-212544-274ef1f6c0a0/candidates/0/1",
+      "text": "IDEA: Dwarf Shaman — Totem-Projected Rockbiter Bruiser and Skirmisher (level 60, 51 talent points): pairs 60-minute Rockbiter weapon imbues stacked with sharpening stones or weapon oils, 5-minute totems dynamically repositioned via Totemic Projection and recycled via Totemic Recall, Elemental Devastation crits feeding Maelstrom Weapon instant casts, Stoneform disease/poison/bleed cleansing, and Artisan's Precision (+1% hit) for PvP skirmishing and dungeon off-tanking without claiming a formal raid-tank role, wielding a one-handed mace or axe with a shield and integrating Alchemy and Engineering.",
+      "source_span": [
+        0,
+        602
+      ],
+      "source_hash": "1fae5d0bca05f800d7d724c4c9c8d66772d57c6dcfed8766b740e35736ad4f89",
+      "cluster": "cluster-1",
+      "representative": "hd-20261202-212544-274ef1f6c0a0/candidates/0/0/idea/1",
+      "similar_to": "hd-20261202-212544-274ef1f6c0a0/candidates/0/0/idea/1",
+      "similarity_to_representative": 0.5340909090909091,
+      "evidence_token_overlap": 0.49230769230769234,
+      "context_token_overlap": 0.6153846153846154,
+      "evidence_family_echo": true,
+      "context_family_echo": true
+    },
+    {
+      "id": "hd-20261202-212544-274ef1f6c0a0/candidates/0/1/idea/2",
+      "candidate_id": "hd-20261202-212544-274ef1f6c0a0/candidates/0/1",
+      "text": "IDEA: Night Elf Druid — Eclipse-Weaving In-Form Skirmish Hybrid (level 60, 51 talent points): cycles Eclipse Wrath/Starfire windows into Bear and Cat control using Shifting Power for mana continuity, in-form potion consumption, and Night Elf Shadowmeld ambushes or combat resets, wielding a high-stamina intellect-and-feral-attack-power two-handed staff and integrating Alchemy and Enchanting for in-form Free Action or Swiftness potions and Smoking Heart of the Mountain durability.",
+      "source_span": [
+        1056,
+        1539
+      ],
+      "source_hash": "1fae5d0bca05f800d7d724c4c9c8d66772d57c6dcfed8766b740e35736ad4f89",
+      "cluster": "cluster-2",
+      "representative": "hd-20261202-212544-274ef1f6c0a0/candidates/0/0/idea/2",
+      "similar_to": "hd-20261202-212544-274ef1f6c0a0/candidates/0/0/idea/2",
+      "similarity_to_representative": 0.5,
+      "evidence_token_overlap": 0.3137254901960784,
+      "context_token_overlap": 0.35294117647058826,
+      "evidence_family_echo": true,
+      "context_family_echo": true
+    },
+    {
+      "id": "hd-20261202-212544-274ef1f6c0a0/candidates/0/1/idea/3",
+      "candidate_id": "hd-20261202-212544-274ef1f6c0a0/candidates/0/1",
+      "text": "IDEA: Human Hunter — Perception Trap-Anchor and Melee-Weave Duelist (level 60, 51 talent points): uses Human Perception to disrupt Rogue and Druid stealth openers in US PvP, chaining Survival trap lockdowns and Wing Clip/Raptor Strike melee-weaving between ranged shots alongside sustained pet pressure, wielding a stat-heavy two-handed polearm paired with a slow crossbow or gun and integrating Engineering and Leatherworking for spell reflectors, grenades, and stamina/resistance armor.",
+      "source_span": [
+        1825,
+        2313
+      ],
+      "source_hash": "1fae5d0bca05f800d7d724c4c9c8d66772d57c6dcfed8766b740e35736ad4f89",
+      "cluster": "cluster-5",
+      "representative": "hd-20261202-212544-274ef1f6c0a0/candidates/0/1/idea/3",
+      "similar_to": null,
+      "similarity_to_representative": 1.0,
+      "evidence_token_overlap": 0.38181818181818183,
+      "context_token_overlap": 0.4,
+      "evidence_family_echo": true,
+      "context_family_echo": true
+    },
+    {
+      "id": "hd-20261202-212544-274ef1f6c0a0/candidates/0/1/idea/4",
+      "candidate_id": "hd-20261202-212544-274ef1f6c0a0/candidates/0/1",
+      "text": "IDEA: Gnome Priest — Escape-Artist Discipline Burn and Saboteur Controller (level 60, 51 talent points): combines Gnome Escape Artist root/snare escapes and Intellect scaling with Discipline survivability, Mana Burn attrition, and Smite/Holy Fire/Mind Blast burst windows instead of passive raid healing, wielding a one-handed spell-power mace, stamina off-hand, and high-tempo wand while integrating Engineering and Tailoring for stun-grenade kiting, reflectors, and crafted cloth survivability gear.",
+      "source_span": [
+        2527,
+        3028
+      ],
+      "source_hash": "1fae5d0bca05f800d7d724c4c9c8d66772d57c6dcfed8766b740e35736ad4f89",
+      "cluster": "cluster-4",
+      "representative": "hd-20261202-212544-274ef1f6c0a0/candidates/0/0/idea/4",
+      "similar_to": "hd-20261202-212544-274ef1f6c0a0/candidates/0/0/idea/4",
+      "similarity_to_representative": 0.5,
+      "evidence_token_overlap": 0.3090909090909091,
+      "context_token_overlap": 0.38181818181818183,
+      "evidence_family_echo": true,
+      "context_family_echo": true
+    },
+    {
+      "id": "hd-20261202-212544-274ef1f6c0a0/candidates/0/1/idea/5",
+      "candidate_id": "hd-20261202-212544-274ef1f6c0a0/candidates/0/1",
+      "text": "IDEA: Human Paladin — Shieldsworn Spell-Block and Non-Consumed Seal Bastion (level 60, 51 talent points): leverages non-consumed Seals to maintain continuous Seal and Judgement layering without constant mana or GCD tax, pairs Shieldsworn spell-blocking with Holy Strike melee bursts and Champion of the Light group utility, and exploits Human Sword/Mace weapon skill with a one-handed sword or mace and high-block shield while integrating Blacksmithing and Engineering for shield spikes, anti-fear trinkets, and spell reflectors.",
+      "source_span": [
+        3239,
+        3768
+      ],
+      "source_hash": "1fae5d0bca05f800d7d724c4c9c8d66772d57c6dcfed8766b740e35736ad4f89",
+      "cluster": "cluster-3",
+      "representative": "hd-20261202-212544-274ef1f6c0a0/candidates/0/0/idea/3",
+      "similar_to": "hd-20261202-212544-274ef1f6c0a0/candidates/0/0/idea/3",
+      "similarity_to_representative": 0.5,
+      "evidence_token_overlap": 0.40384615384615385,
+      "context_token_overlap": 0.5192307692307693,
+      "evidence_family_echo": true,
+      "context_family_echo": true
+    }
+  ],
+  "clusters": [
+    {
+      "id": "cluster-1",
+      "representative": "hd-20261202-212544-274ef1f6c0a0/candidates/0/0/idea/1",
+      "representative_text": "IDEA: Dwarf Shaman — Totemic Projection Spell-Melee Bruiser and Situational Peeler (explicitly not a formal raid-tank role) — uses 51 talent points at level 60 across Elemental Devastation and Maelstrom Weapon to weave melee crits into instant casts while maintaining 60-minute Rockbiter and Flametongue imbues stacked with weapon oils or sharpening stones, 5-minute totems repositioned via Totemic Projection and refunded via Totemic Recall, Stoneform debuff cleansing, and Artisan's Precision (+1% hit), wielding a fast 1H spell-hybrid mace or axe with a shield (or dual 1H weapons when pressing Maelstrom stacks) and integrating Alchemy and Engineering.",
+      "label": "1, 1h, 5, 51, 60, across, alchemy, artisan",
+      "members": [
+        "hd-20261202-212544-274ef1f6c0a0/candidates/0/0/idea/1",
+        "hd-20261202-212544-274ef1f6c0a0/candidates/0/1/idea/1"
+      ]
+    },
+    {
+      "id": "cluster-2",
+      "representative": "hd-20261202-212544-274ef1f6c0a0/candidates/0/0/idea/2",
+      "representative_text": "IDEA: Night Elf Druid — Shifting Power and Eclipse In-Form Alchemist Skirmisher — uses 51 talent points at level 60 bridging Balance and Feral to alternate Solar and Lunar Eclipse cast windows with bleed and melee pressure via Shifting Power while exploiting in-form potion consumption and Shadowmeld/Dodge racials, wielding a Feral-caster hybrid staff or 1H mace with an armor/intellect off-hand and integrating Herbalism and Alchemy.",
+      "label": "1h, 51, 60, alchemist, alchemy, alternate, armor, at",
+      "members": [
+        "hd-20261202-212544-274ef1f6c0a0/candidates/0/0/idea/2",
+        "hd-20261202-212544-274ef1f6c0a0/candidates/0/0/idea/5",
+        "hd-20261202-212544-274ef1f6c0a0/candidates/0/1/idea/2"
+      ]
+    },
+    {
+      "id": "cluster-3",
+      "representative": "hd-20261202-212544-274ef1f6c0a0/candidates/0/0/idea/3",
+      "representative_text": "IDEA: Human Paladin — Shieldsworn Spell-Block and Champion of the Light Hybrid Duelist — uses 51 talent points at level 60 centered on non-consumed Seals for continuous passive weapon triggers, Holy Strike instant melee-holy pressure, Shieldsworn spell-block mitigation into caster lobbies, Champion of the Light scaling, and Perception plus Human weapon skill racials, wielding a fast 1H sword or mace with a high-block-value shield and integrating Blacksmithing and Engineering.",
+      "label": "1h, 51, 60, at, blacksmithing, block, caster, centered",
+      "members": [
+        "hd-20261202-212544-274ef1f6c0a0/candidates/0/0/idea/3",
+        "hd-20261202-212544-274ef1f6c0a0/candidates/0/1/idea/5"
+      ]
+    },
+    {
+      "id": "cluster-4",
+      "representative": "hd-20261202-212544-274ef1f6c0a0/candidates/0/0/idea/4",
+      "representative_text": "IDEA: Gnome Priest — Escape-Artist Gadget Smite-Shadow Disruptor — uses 51 talent points at level 60 in a Discipline/Holy or Discipline/Shadow PvP control split combining Expansive Mind, Escape Artist, and Arcane Resistance with dispel/mana-burn attrition and wand finishing between spell lockouts, wielding a high-intellect/spell-power dagger or 1H mace with a stamina off-hand and burst wand and integrating Engineering and Tailoring.",
+      "label": "1h, 51, 60, arcane, artist, at, attrition, between",
+      "members": [
+        "hd-20261202-212544-274ef1f6c0a0/candidates/0/0/idea/4",
+        "hd-20261202-212544-274ef1f6c0a0/candidates/0/1/idea/4"
+      ]
+    },
+    {
+      "id": "cluster-5",
+      "representative": "hd-20261202-212544-274ef1f6c0a0/candidates/0/1/idea/3",
+      "representative_text": "IDEA: Human Hunter — Perception Trap-Anchor and Melee-Weave Duelist (level 60, 51 talent points): uses Human Perception to disrupt Rogue and Druid stealth openers in US PvP, chaining Survival trap lockdowns and Wing Clip/Raptor Strike melee-weaving between ranged shots alongside sustained pet pressure, wielding a stat-heavy two-handed polearm paired with a slow crossbow or gun and integrating Engineering and Leatherworking for spell reflectors, grenades, and stamina/resistance armor.",
+      "label": "51, 60, alongside, anchor, armor, between, chaining, clip",
+      "members": [
+        "hd-20261202-212544-274ef1f6c0a0/candidates/0/1/idea/3"
+      ]
+    }
+  ],
+  "ranking": [
+    {
+      "cluster": "cluster-3",
+      "representative": "hd-20261202-212544-274ef1f6c0a0/candidates/0/0/idea/3",
+      "score": 0.49912390488110137,
+      "criteria": {
+        "novelty": 0.8705882352941177,
+        "objective_fit": 0.1276595744680851
+      },
+      "rationale": "Equal-weight concept-token overlap/distance; no execution authority"
+    },
+    {
+      "cluster": "cluster-2",
+      "representative": "hd-20261202-212544-274ef1f6c0a0/candidates/0/0/idea/2",
+      "score": 0.48704183635690484,
+      "criteria": {
+        "novelty": 0.8918918918918919,
+        "objective_fit": 0.0821917808219178
+      },
+      "rationale": "Equal-weight concept-token overlap/distance; no execution authority"
+    },
+    {
+      "cluster": "cluster-5",
+      "representative": "hd-20261202-212544-274ef1f6c0a0/candidates/0/1/idea/3",
+      "score": 0.47962648556876064,
+      "criteria": {
+        "novelty": 0.8947368421052632,
+        "objective_fit": 0.06451612903225806
+      },
+      "rationale": "Equal-weight concept-token overlap/distance; no execution authority"
+    },
+    {
+      "cluster": "cluster-4",
+      "representative": "hd-20261202-212544-274ef1f6c0a0/candidates/0/0/idea/4",
+      "score": 0.46882315386252393,
+      "criteria": {
+        "novelty": 0.8700787401574803,
+        "objective_fit": 0.06756756756756757
+      },
+      "rationale": "Equal-weight concept-token overlap/distance; no execution authority"
+    },
+    {
+      "cluster": "cluster-1",
+      "representative": "hd-20261202-212544-274ef1f6c0a0/candidates/0/0/idea/1",
+      "score": 0.3622448979591837,
+      "criteria": {
+        "novelty": 0.5,
+        "objective_fit": 0.22448979591836735
+      },
+      "rationale": "Equal-weight concept-token overlap/distance; no execution authority"
+    }
+  ],
+  "warnings": [
+    "DISCOVERY_ANCHORING_HIGH"
+  ],
+  "explored_families": [
+    "1, 1h, 5, 51, 60, across, alchemy, artisan",
+    "1h, 51, 60, alchemist, alchemy, alternate, armor, at",
+    "1h, 51, 60, at, blacksmithing, block, caster, centered",
+    "1h, 51, 60, arcane, artist, at, attrition, between",
+    "51, 60, alongside, anchor, armor, between, chaining, clip"
+  ],
+  "method": "concept_tokens_and_leading_phrases/v3; Jaccard cluster threshold 0.5 or first-8-content-word phrase link; echo coverage 0.6 or first-16-word phrase link",
+  "measurement_type": "ADVISORY_HEURISTIC",
+  "limitations": "Not semantic equivalence, calibrated novelty, entailment or usefulness",
+  "participation": [
+    {
+      "operation": "GENERATED",
+      "transforming_component": "howldream",
+      "origin_component": "howldream",
+      "origin_provider": "agy",
+      "origin_model": "gemini-4-hydrogen-high",
+      "subject_count": 2,
+      "inference_occurred": true,
+      "note": "Dream prompted the provider; the provider authored the text."
+    },
+    {
+      "operation": "CLUSTERED",
+      "transforming_component": "howldream",
+      "origin_component": "howldream",
+      "origin_provider": null,
+      "origin_model": null,
+      "subject_count": 10,
+      "inference_occurred": false,
+      "note": "Deterministic concept-token clustering; no inference."
+    },
+    {
+      "operation": "RANKED",
+      "transforming_component": "howldream",
+      "origin_component": "howldream",
+      "origin_provider": null,
+      "origin_model": null,
+      "subject_count": 5,
+      "inference_occurred": false,
+      "note": "Advisory heuristic ranking; no execution authority."
+    }
+  ]
+}

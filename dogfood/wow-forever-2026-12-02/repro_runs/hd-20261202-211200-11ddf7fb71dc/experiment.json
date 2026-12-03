@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "name": "exp-wow-forever-direct-agy-repro",
+  "objective": "Smoke test direct agy command profile without wrapper.",
+  "hypothesis": "",
+  "mode": "dream",
+  "purpose": "discovery",
+  "constraints": [],
+  "explored_families": [],
+  "diversity_memory": false,
+  "ranking_criteria": [],
+  "provider": {
+    "kind": "command",
+    "model": "gemini-4-hydrogen-high",
+    "base_url": null,
+    "allow_remote": true,
+    "allow_local_inference": false,
+    "forbid_local_inference": true,
+    "timeout_seconds": 60,
+    "max_tokens": 512
+  },
+  "baseline": {
+    "candidates": 1,
+    "temperature": 0.2
+  },
+  "generation": {
+    "candidates": 1,
+    "temperature": 1.1
+  },
+  "max_calls": 1,
+  "trials": 1,
+  "seed": 42,
+  "evidence": [
+    {
+      "id": "objective_context",
+      "text": "Smoke test direct agy command profile without wrapper.",
+      "facts": {},
+      "provenance": {
+        "source_type": "UNCLASSIFIED",
+        "produced_by": "unknown",
+        "source_ref": "",
+        "independent_of_implementation": false,
+        "represents_observed_reality": false
+      },
+      "acquisition": null,
+      "methodology_quote": ""
+    }
+  ],
+  "context": [],
+  "speculative_candidates": [],
+  "perturbations": [],
+  "retain_text": true
+}
