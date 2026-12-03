@@ -39,6 +39,10 @@ howldream benchmark run dreambench --split development
 howldream evaluate dreamvalue
 ```
 
+If an existing `.venv` reports `howldream` or `howl_provider_core` as missing, it was
+probably created under another path; run `python3 scripts/dev_env.py check` (see
+[CONTRIBUTING](CONTRIBUTING.md#development-environment)).
+
 No credentials or network inference are needed for the deterministic demo. Its
 authored catalog is clearly labeled, not presented as AI discovery. Optional
 Ollama and compatible HTTP providers support actual model experiments.

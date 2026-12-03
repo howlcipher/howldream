@@ -16,7 +16,7 @@ against the live repos before starting — this audit is a point-in-time snapsho
 | 3 | [Merge the HowlFrame candidate_evaluator branch](#3-merge-the-howlframe-candidate_evaluator-branch) | Closed (2026-09-11) | howlframe |
 | 4 | [Replace the one-off dogfood run with a repeatable, path-agnostic reproduction](#4-replace-the-one-off-dogfood-run-with-a-repeatable-path-agnostic-reproduction) | Open | howldream |
 | 5 | [Sibling `howl-provider-core` CLI adapter & timeout classification gaps](#5-sibling-howl-provider-core-cli-adapter--timeout-classification-gaps-from-2026-12-02-dogfooding) | Closed locally (`howl-provider-core@4931128`, unpushed) | howl-provider-core |
-| 6 | [Local environment `.venv` mount drift, dependency CVEs, & Playwright revision](#6-local-environment-venv-mount-drift-dependency-cves--playwright-revision-from-2026-12-02-dogfooding) | Partial (CVEs & Chromium fixed; container/host mount drift host-side) | local env |
+| 6 | [Local environment `.venv` mount drift, dependency CVEs, & Playwright revision](#6-local-environment-venv-mount-drift-dependency-cves--playwright-revision-from-2026-12-02-dogfooding) | Closed (2026-12-03: root cause documented, `scripts/dev_env.py check/create`) | local env |
 | 7 | [Optional `explore --from-candidate` + request-file config merging](#7-optional-explore---from-candidate--request-file-config-merging) | Open | howldream |
 | 8 | [Persistent cross-session discovery catalog](#8-persistent-cross-session-discovery-catalog) | Open (P2) | howldream |
 | 9 | [Pluggable semantic/fingerprint comparator for clustering and dedup](#9-pluggable-semanticfingerprint-comparator-for-clustering-and-dedup) | Open (P2) | howldream |
@@ -204,6 +204,16 @@ transitive deps, and run `python -m playwright install chromium`) cleanly outsid
 shebangs and editable `.pth` files pointed at `/run/media/howlcipher/tallgeese/dev/*` rather than
 overwriting them for the container `/run/host/...` mount; run `test_quickstart.py` on the host
 or via `python -m howldream` in the container.
+
+**Resolved (2026-12-03):** root cause is that virtual environments are not relocatable.
+The shared `.venv` was created at `/var/home/howlcipher/howldream/.venv` and used from
+`/run/media/howlcipher/...`; inside the container the same checkout is
+`/run/host/run/media/system/...`, so every shebang and editable path is dead. No repository
+code was at fault, and `test_quickstart` is correct. Fix: `scripts/dev_env.py check` detects
+the drift and `create` builds a checkout-local venv (`--siblings` adds howlcreate and
+howlproof). A clean install from the pinned `howl-provider-core@v0.2.1` passes the full suite
+with nothing deselected (398 passed, 0 skipped with siblings). The host `.venv` was left
+untouched because it is valid on the host.
 
 ### 7. Optional `explore --from-candidate` + request-file config merging
 

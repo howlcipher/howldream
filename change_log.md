@@ -2,6 +2,14 @@
 
 ## Unreleased
 
+- **Portable development environment (`scripts/dev_env.py`, issue #6 closed):** the
+  recurring "missing `howldream` entry point" and excluded quickstart test were a
+  non-relocatable venv used across mount paths, not a code defect. `dev_env.py check`
+  reports dead shebangs and editable paths with a repair command; `create` builds a
+  checkout-local venv (`--siblings` adds howlcreate/howlproof so cross-repo tests run).
+  Clean install from the pinned provider core: full suite with nothing deselected.
+  Tests: `tests/test_dev_env.py`.
+
 Claude Opus WoW Forever dogfood (`dogfood/wow-forever-claude-2026-12-02/`): native Claude
 Opus 5.5 dreaming through the existing `claude-json` command adapter; 26 structurally
 checked builds generated from one canonical JSON; cumulative discovery catalog; dogfood
