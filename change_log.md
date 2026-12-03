@@ -2,6 +2,17 @@
 
 ## Unreleased
 
+- **`LedgerPriorArt` reports the closest known concept (`prior_art.py`):** an entry now
+  matches only when the idea shares at least two of its concept tokens covering half of it
+  (or names a one-token entry such as a tool), and the entry sharing the most tokens wins
+  instead of the first that passes. Measured against an independent curator on 65 Claude
+  Opus dream ideas and 78 historical concepts (ledger concept = race + class + defining
+  interaction; `dogfood/wow-forever-claude-2026-12-02/scripts/eval_ledger_prior_art.py`):
+  ideas judged new that were flagged fell from 13/13 to 1/13, and wrong-class matches from 58
+  to 2. The cost is recall: confirmed rediscoveries flagged fell from 28/28 to 17/28 (the old
+  rule flagged everything). Results depend on how ledger entries are written; matching stays
+  lexical. Independently reviewed. Tests: `tests/test_ledger_prior_art.py`.
+
 - **Stop on persistent rate limits (`engine.py`):** two consecutive `RATE_LIMIT` failures now
   stop the run, keeping completed calls, instead of spending the remaining call budget on
   immediate failures (seen in four Claude Opus mission runs, up to 3 failures in a row). An

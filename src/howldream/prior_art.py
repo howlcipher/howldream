@@ -131,8 +131,16 @@ class LedgerPriorArt:
         self.prior_entries = prior_entries
 
     def research(self, text: str, objective: str = "") -> PriorArtMatch | None:
-        ideas = extract_idea_lines(text)
-        for idea in ideas:
+        """Return the known concept an idea contains most of, if it contains most of one.
+
+        An entry matches when the idea shares at least two of its concept tokens and they
+        cover at least half of the entry, or when a one-token entry (a tool or product
+        name) appears in the idea. Among matches, the entry sharing the most tokens wins,
+        then the higher coverage, then the earlier IDEA line and ledger entry. Matching is
+        lexical: no stemming or synonyms beyond the discovery alias map.
+        """
+        best: tuple[int, float, dict, str, set[str]] | None = None
+        for idea in extract_idea_lines(text):
             idea_tokens = concept_tokens(idea)
             if not idea_tokens:
                 continue
@@ -140,17 +148,24 @@ class LedgerPriorArt:
                 concept = entry.get("concept") or entry.get("text") or entry.get("title") or ""
                 entry_tokens = concept_tokens(concept)
                 intersection = idea_tokens & entry_tokens
-                if len(intersection) >= 2 or (
-                    len(entry_tokens) > 0 and len(intersection) / len(entry_tokens) >= 0.5
-                ):
-                    return PriorArtMatch(
-                        title=entry.get("id") or concept[:80],
-                        source_ref=entry.get("source_ref") or "local_ledger",
-                        summary=concept,
-                        matched_terms=sorted(intersection),
-                        confidence="MEDIUM",
-                    )
-        return None
+                if not entry_tokens or not intersection:
+                    continue
+                coverage = len(intersection) / len(entry_tokens)
+                single_name = len(entry_tokens) == 1
+                if not single_name and (len(intersection) < 2 or coverage < 0.5):
+                    continue
+                if best is None or (len(intersection), coverage) > (best[0], best[1]):
+                    best = (len(intersection), coverage, entry, concept, intersection)
+        if best is None:
+            return None
+        _, _, entry, concept, intersection = best
+        return PriorArtMatch(
+            title=entry.get("id") or concept[:80],
+            source_ref=entry.get("source_ref") or "local_ledger",
+            summary=concept,
+            matched_terms=sorted(intersection),
+            confidence="MEDIUM",
+        )
 
 
 class CommandPriorArt:

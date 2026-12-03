@@ -366,3 +366,6 @@ improved HowlDream's practical usability while keeping non-authority guarantees 
   `phrase_link`); `phrase_only_merge_ratio` and the `CLUSTER_MERGES_PHRASE_LINK_ONLY`
   warning flag batches whose clusters rest only on shared opening phrases, which joins
   distinct ideas in templated output. See [discovery validation](docs/discovery_validation.md).
+- `LedgerPriorArt` matches an idea to a ledger entry it mostly contains (at least two shared
+  concept tokens covering half the entry, or a named one-token entry) and reports the entry
+  sharing the most tokens. Matching is lexical; how entries are worded changes the result.
