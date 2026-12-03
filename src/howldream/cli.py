@@ -2,6 +2,7 @@
 
 import argparse
 import json
+import signal
 import sys
 from pathlib import Path
 
@@ -43,6 +44,9 @@ def build_parser() -> argparse.ArgumentParser:
             "--output", type=Path, default=Path(".howldream/runs"), help="artifact storage root"
         )
     commands.add_parser("advise-improvement").add_argument("target", type=Path)
+    commands.add_parser(
+        "recover", help="rebuild a PARTIAL run from the checkpoint an interrupted run left"
+    ).add_argument("target", type=Path)
     benchmark_parser = commands.add_parser("benchmark")
     benchmark_parser.add_argument(
         "action", nargs="?", choices=["list", "run", "report", "dreambench"]
@@ -151,9 +155,22 @@ def build_parser() -> argparse.ArgumentParser:
     return parser
 
 
+def _exit_on_signal(signum, _frame):
+    # Raise instead of dying silently, so an interrupted run persists its completed calls.
+    raise SystemExit(128 + signum)
+
+
+def _install_termination_handlers() -> None:
+    for name in ("SIGTERM", "SIGHUP"):
+        if hasattr(signal, name):
+            signal.signal(getattr(signal, name), _exit_on_signal)
+
+
 def main() -> int:
     parser = build_parser()
     args = parser.parse_args()
+    if args.command in {"run", "dream", "nightmare", "replay", "explore"}:
+        _install_termination_handlers()
     if args.command == "interop":
         print(json.dumps(describe(build_parser()), indent=2))
         return 0
@@ -169,6 +186,22 @@ def main() -> int:
             if not args.allow_remote:
                 raise ValueError("command requires --allow-remote after reviewing the profile")
             provider_override = RemoteCommandProvider(CommandConfig.read(args.command_config))
+        if args.command == "recover":
+            from howldream.engine import recover_run
+
+            recovered = load_run(recover_run(args.target))
+            print(
+                json.dumps(
+                    {
+                        "run": str(args.target),
+                        "status": recovered["manifest"]["status"],
+                        "recovered_generations": len(recovered["baseline"])
+                        + len(recovered["candidates"]),
+                        "call_count": recovered["manifest"]["call_count"],
+                    }
+                )
+            )
+            return 1 if recovered["manifest"]["status"] == "PARTIAL" else 0
         if args.command == "validate":
             from howldream.validation import validate_artifact
 
@@ -449,6 +482,12 @@ def main() -> int:
             else "experiment"
         )
         print(json.dumps({"error": f"invalid {artifact}", "details": details}), file=sys.stderr)
+    except (KeyboardInterrupt, SystemExit) as stop:
+        # Signal exits print nothing by default; surface where the partial run was kept.
+        notes = getattr(stop, "__notes__", None)
+        if notes:
+            print(json.dumps({"interrupted": True, "notes": scrub(notes)}), file=sys.stderr)
+        raise
     except (OSError, YAMLError, ValueError, KeyError, TypeError) as error:
         message = (
             str(error)

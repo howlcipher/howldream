@@ -314,6 +314,25 @@ Provider artifacts use shared credential redaction, including bearer-prefixed
 assignments and hyphenated GitHub token bodies. Synthetic persistence regressions
 cover unknown provider echoes as well as configured secrets.
 
+### Interrupted runs and recovery
+
+Long remote runs write each completed provider call to a private `checkpoint.jsonl` in the
+run directory. If the process is interrupted (Ctrl-C, or SIGTERM/SIGHUP to the CLI, for
+example a supervisor stop or a closed terminal), Dream still persists a `PARTIAL` run
+with `stop_reason: INTERRUPTED` before exiting. If it is killed outright (SIGKILL, power
+loss), rebuild the run from the checkpoint:
+
+```bash
+howldream recover .howldream/runs/hd-YYYYMMDD-HHMMSS-xxxxxxxxxxxx
+```
+
+Only completed calls are recovered; a call in flight is lost. Recovery refuses while the
+run's own process is still alive, validates the checkpoint like any stored run, keeps the
+redaction signal (replay stays unavailable when output was redacted), is idempotent, and
+never overwrites a persisted run. Like `run`, it exits 1 because the result is `PARTIAL`.
+Runs with text retention disabled are not checkpointed.
+`--progress` prints each call's outcome, including failure category and retryability.
+
 ### Improvement advisories
 
 With HowlLoop installed in the same Python environment, run

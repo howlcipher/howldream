@@ -2,6 +2,36 @@
 
 ## Unreleased
 
+Interrupted-run recovery (Claude Opus WoW Forever dogfooding,
+`dogfood/wow-forever-claude-2026-12-02/`):
+- **No more lost generations (`engine.py`, `artifacts.py`):** `run()` used to keep every
+  generation in memory and write nothing until the end, so Ctrl-C, a terminal close, or a
+  crash during a long remote run lost every completed call (observed live: two Opus runs left
+  empty directories). Runs now append each completed call or provider error to a private
+  (`0600`, fsynced) `checkpoint.jsonl`. An in-process interruption persists a normal,
+  integrity-indexed `PARTIAL` run with `stop_reason: INTERRUPTED`, then re-raises. The
+  checkpoint is removed once the run is persisted and is never part of `file_hashes`.
+  Runs with text retention disabled are not checkpointed.
+- **`howldream recover RUN_DIR`:** rebuilds a `PARTIAL` run from the checkpoint a killed
+  process left, with `RECOVERED_FROM_CHECKPOINT` (and `RECOVERY_IMPLEMENTATION_CHANGED` when
+  the code changed). It recovers completed calls only, rejects foreign, symlinked, corrupt or
+  non-`NONE`-authority checkpoints, skips a truncated final line, and is idempotent on an
+  already persisted run.
+- **Per-call progress outcomes:** `--progress` now reports each call's result
+  (`call N ok in Ns (k IDEA lines)` or `call N failed: CATEGORY (retryable=...)`), so a timeout
+  is visible when it happens instead of after the run.
+- **Independent review hardening:** the CLI converts SIGTERM/SIGHUP into an interrupt for
+  `run`/`dream`/`nightmare`/`replay`/`explore` so those stops persist too; a failure while
+  persisting after an interrupt re-raises the interrupt (chained) and keeps the checkpoint;
+  the checkpoint is `flock`ed so `recover` refuses a live run; recovery keeps the redaction
+  signal, rebuilds `PRIOR_ART:` explored families, validates candidate trust and the header
+  against the run, drops unknown manifest keys, and only deletes the checkpoint after the
+  rebuilt run passes `load_run`; only an unterminated final line counts as truncation;
+  `recover .` resolves the path; JSON artifacts are written atomically; `recover` exits 1
+  for `PARTIAL`. `docs/trust_privacy.md` documents the checkpoint's plaintext lifetime.
+- Tests: `tests/test_run_checkpoint_recovery.py` (25 tests, including real SIGKILL, SIGTERM and
+  SIGHUP subprocess tests); each review fix was mutation-checked to fail without it.
+
 WoW Forever real-world dogfooding and engine/discovery/CLI hardening
 (`dogfood/wow-forever-2026-12-02/`):
 - **Command replay & override security (`cli.py`, `engine.py`):** Added `--command-config`
