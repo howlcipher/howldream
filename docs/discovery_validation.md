@@ -47,6 +47,16 @@ content-token overlap, a small synonym map, and leading content phrase links, no
 calibrated semantic similarity. Phrase links may over-cluster distinct mechanisms;
 inspect representatives and keep the raw units. This heuristic was revised after a
 remote smoke exposed long-paraphrase false negatives.
+Each merged unit records `merge_basis` (`token_overlap`, `containment` or `phrase_link`),
+and `phrase_only_merge_ratio` reports the share of merges that rest only on a shared
+opening phrase. When at least five units merge and 80% or more are phrase-only, Dream
+warns `CLUSTER_MERGES_PHRASE_LINK_ONLY`. In the Claude Opus WoW Forever dogfood, an
+independent curator judged 660 of 710 phrase-linked pairs to be different mechanisms,
+because every idea began with the same structured header; tuning thresholds could not fix
+this on both labeled sets, so treat such clusters as unreviewed.
+The ratio and warning only catch merges carried by the phrase link alone. When idea
+bodies are short beside a shared template, the template tokens can push Jaccard over 0.5,
+so those merges report `token_overlap`; a ratio of 0.0 does not validate a cluster.
 The report labels their scope and emits advisory `DISCOVERY_ANCHORING_HIGH` at high
 context coverage. Optional equal-weight ranking uses only explicitly supplied
 `novelty`/`objective_fit` criteria; neither proves usefulness or grants authority.

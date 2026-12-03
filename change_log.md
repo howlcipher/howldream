@@ -2,6 +2,16 @@
 
 ## Unreleased
 
+Clustering transparency (Claude Opus WoW Forever dogfooding):
+- **`merge_basis` and `CLUSTER_MERGES_PHRASE_LINK_ONLY` (`discovery.py`):** clusters are
+  unchanged, but every merged unit now records why it merged, discovery metrics report
+  `phrase_only_merge_ratio`, and a warning fires when phrase-only merges dominate. Evidence:
+  native clustering put 20 distinct priest builds in one cluster; an independent curator
+  judged 660 of 710 phrase-linked pairs to be different mechanisms. Two candidate fixes
+  (corpus-frequent token suppression; frequent-bigram suppression) and a Jaccard floor were
+  evaluated against two labeled sets and rejected: each helped one set and hurt the other.
+  The report prints the ratio. Tests: `tests/test_cluster_merge_basis.py` (mutation-checked).
+
 Interrupted-run recovery (Claude Opus WoW Forever dogfooding,
 `dogfood/wow-forever-claude-2026-12-02/`):
 - **No more lost generations (`engine.py`, `artifacts.py`):** `run()` used to keep every

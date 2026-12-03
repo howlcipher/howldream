@@ -359,3 +359,7 @@ improved HowlDream's practical usability while keeping non-authority guarantees 
   unrelated builds, ignore withheld `discovery`-mode evidence and `objective_context` echoes,
   and normalize `IDEA:` prefixes across `cluster --external`, `export`, and multi-`IDEA`
   prior-art research (`MockPriorArt`, `LedgerPriorArt`, `CommandPriorArt`, `WebSearchPriorArt`).
+- Each merged discovery unit records `merge_basis` (`token_overlap`, `containment` or
+  `phrase_link`); `phrase_only_merge_ratio` and the `CLUSTER_MERGES_PHRASE_LINK_ONLY`
+  warning flag batches whose clusters rest only on shared opening phrases, which joins
+  distinct ideas in templated output. See [discovery validation](docs/discovery_validation.md).

@@ -123,6 +123,16 @@ def leading_phrases(text: str, limit: int = 16) -> set[tuple[str, str]]:
 
 
 def similarity(a: str, b: str) -> float:
+    return similarity_basis(a, b)[0]
+
+
+def similarity_basis(a: str, b: str) -> tuple[float, str]:
+    """Similarity plus which rule produced it: token_overlap, containment, phrase_link, none.
+
+    Recording the basis lets reviewers see when clusters rest only on shared opening
+    phrases, which in templated text (field labels, shared headers) can join distinct
+    mechanisms.
+    """
     left, right = concept_tokens(a), concept_tokens(b)
     shared = left & right
     jaccard = len(shared) / len(left | right) if left | right else 0.0
@@ -139,7 +149,13 @@ def similarity(a: str, b: str) -> float:
     phrase_link = (
         bool(shared_phrases) and extra_shared >= 2 and (len(shared_phrases) >= 2 or jaccard >= 0.18)
     )
-    return max(jaccard, 0.5 if (phrase_link or containment >= 0.8) else 0.0)
+    if jaccard >= 0.5:
+        return jaccard, "token_overlap"
+    if containment >= 0.8:
+        return 0.5, "containment"
+    if phrase_link:
+        return 0.5, "phrase_link"
+    return jaccard, "none"
 
 
 def idea_units(candidates: list[dict]) -> list[dict]:
@@ -190,11 +206,12 @@ def analyze_discovery(
     clusters: list[dict] = []
     for unit in units:
         nearest = max(
-            ((similarity(unit["text"], c["representative_text"]), c) for c in clusters),
+            ((*similarity_basis(unit["text"], c["representative_text"]), c) for c in clusters),
             key=lambda row: row[0],
             default=None,
         )
-        match = nearest[1] if nearest and nearest[0] >= 0.5 else None
+        match = nearest[2] if nearest and nearest[0] >= 0.5 else None
+        unit["merge_basis"] = nearest[1] if match is not None and nearest else None
         if match is None:
             match = {
                 "id": f"cluster-{len(clusters) + 1}",
@@ -266,7 +283,15 @@ def analyze_discovery(
         "novel_concept_ratio": ratio(counts["novel"]),
         "repeated_family_ratio": ratio(n - len(clusters)),
     }
+    merged = [u["merge_basis"] for u in units if u["merge_basis"]]
+    summary["phrase_only_merge_ratio"] = (
+        merged.count("phrase_link") / len(merged) if merged else None
+    )
     warnings = ["DISCOVERY_ANCHORING_HIGH"] if n and counts["context"] / n >= 0.6 else []
+    if len(merged) >= 5 and merged.count("phrase_link") / len(merged) >= 0.8:
+        # Evidence: Claude Opus WoW mission, 660 of 710 phrase-linked pairs joined distinct
+        # mechanisms because every idea opened with the same structured header.
+        warnings.append("CLUSTER_MERGES_PHRASE_LINK_ONLY")
     ranking = []
     if ranking_criteria:
         for cluster in clusters:

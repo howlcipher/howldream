@@ -224,6 +224,7 @@ def report(artifacts: dict) -> str:
                 f"Repeated families: {d['repeated_family_ratio']}; "
                 f"novelty proxy: {d['novel_concept_ratio']}"
             ),
+            f"Phrase-only merges: {d.get('phrase_only_merge_ratio')}",
             str(d["warnings"]),
             d["limitations"],
         ]
