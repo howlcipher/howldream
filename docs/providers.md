@@ -50,6 +50,12 @@ redirects are disabled, and DNS destinations are validated before connecting to
 literal addresses. Non-public destinations are conservatively treated as local.
 Unknown explicit kinds fail schema validation. There is no runtime provider
 fallback in Dream; failures preserve partial results and return nonzero status.
+A run stops at the first authentication, session-limit, cancellation or budget-exhausted
+failure, and after two consecutive rate-limit failures (an isolated 429 costs one call and
+the run continues). Dream does not retry or back off; a stopped run keeps its completed
+calls and records `stop_reason: PROVIDER_<CATEGORY>`, so rerun it later. `retryable: true`
+on the error describes the failure class, not a retry Dream performed. Other provider
+failures skip that call and continue.
 
 Commands must be configured explicitly by the operator, never through an artifact:
 

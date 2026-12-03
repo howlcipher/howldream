@@ -349,6 +349,16 @@ def persist(path: Path, artifacts: dict, retain: bool):
     save_run(path, artifacts)
 
 
+# Failures after which further calls in the same run are futile. RATE_LIMIT joined after
+# the Claude Opus WoW mission: every observed rate limit persisted for the rest of its run,
+# and the engine spent the remaining call budget on ~1 s failures.
+PROVIDER_STOP_CATEGORIES = frozenset(
+    {"AUTHENTICATION", "SESSION_LIMIT", "RATE_LIMIT", "CANCELLED", "BUDGET_EXHAUSTED"}
+)
+# Failures that may be transient (an HTTP 429 from a per-minute quota): stop only after this
+# many in a row, so one isolated rate limit costs one slot, not the rest of the run.
+CONSECUTIVE_FAILURES_TO_STOP = {"RATE_LIMIT": 2}
+
 CHECKPOINT_NAME = CHECKPOINT_FILE
 CHECKPOINT_SCHEMA = "howldream.checkpoint/v1"
 REDACTION_WARNING = "Output redaction prevents faithful re-verification."
@@ -735,6 +745,7 @@ def run(
         )
     call_count = 0
     provider_stopped = False
+    consecutive_failures: dict[str, int] = {}
     checkpoint = _open_checkpoint(path, artifacts, experiment, wake_now)
     interrupted: BaseException | None = None
     try:
@@ -850,6 +861,7 @@ def run(
                                 experiment.explored_families.append(matched_label)
                             latest_avoidance = prior_art_match.title
                             attempt += 1
+                            consecutive_failures.clear()
                             continue
 
                         artifacts[group].append(cand_rec)
@@ -859,6 +871,7 @@ def run(
                         index += 1
                         attempt = 0
                         latest_avoidance = None
+                        consecutive_failures.clear()
                     except ValueError as error:
                         artifacts["manifest"]["errors"].append(
                             {
@@ -889,13 +902,28 @@ def run(
                                 file=sys.stderr,
                                 flush=True,
                             )
-                        if isinstance(error, ProviderError) and error.failure["category"] in {
-                            "AUTHENTICATION",
-                            "SESSION_LIMIT",
-                            "CANCELLED",
-                            "BUDGET_EXHAUSTED",
-                        }:
+                        category = (
+                            error.failure.get("category")
+                            if isinstance(error, ProviderError)
+                            else None
+                        )
+                        if category:
+                            consecutive_failures = {
+                                category: consecutive_failures.get(category, 0) + 1
+                            }
+                        if category in PROVIDER_STOP_CATEGORIES and consecutive_failures[
+                            category
+                        ] >= CONSECUTIVE_FAILURES_TO_STOP.get(category, 1):
                             provider_stopped = True
+                            artifacts["manifest"]["stop_reason"] = f"PROVIDER_{category}"
+                            if progress:
+                                print(
+                                    f"[howldream] stopping: {category} "
+                                    f"({consecutive_failures[category]} in a row); "
+                                    "completed calls are kept, rerun later",
+                                    file=sys.stderr,
+                                    flush=True,
+                                )
                             break
                         index += 1
                         attempt = 0

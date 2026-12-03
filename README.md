@@ -332,6 +332,9 @@ redaction signal (replay stays unavailable when output was redacted), is idempot
 never overwrites a persisted run. Like `run`, it exits 1 because the result is `PARTIAL`.
 Runs with text retention disabled are not checkpointed.
 `--progress` prints each call's outcome, including failure category and retryability.
+A run stops at the first authentication, session-limit, cancellation or budget-exhausted
+failure, or after two consecutive rate limits, and records `stop_reason: PROVIDER_<CATEGORY>`;
+completed calls are kept (see [providers](docs/providers.md)).
 
 ### Improvement advisories
 

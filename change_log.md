@@ -2,6 +2,14 @@
 
 ## Unreleased
 
+- **Stop on persistent rate limits (`engine.py`):** two consecutive `RATE_LIMIT` failures now
+  stop the run, keeping completed calls, instead of spending the remaining call budget on
+  immediate failures (seen in four Claude Opus mission runs, up to 3 failures in a row). An
+  isolated HTTP 429 still costs only one call. Every provider stop records
+  `stop_reason: PROVIDER_<CATEGORY>` and `--progress` prints a stopping line. Independently
+  reviewed (the review moved the rate-limit stop from the first to the second consecutive
+  failure). Tests: `tests/test_provider_stop.py`, mutation-checked.
+
 Clustering transparency (Claude Opus WoW Forever dogfooding):
 - **`merge_basis` and `CLUSTER_MERGES_PHRASE_LINK_ONLY` (`discovery.py`):** clusters are
   unchanged, but every merged unit now records why it merged, discovery metrics report
