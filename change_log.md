@@ -2,6 +2,18 @@
 
 ## Unreleased
 
+- **Catalog review fixes (`store.py`, `catalog.py`, `participation.py`):** a complete final
+  line without its newline no longer corrupts the next append (blocker); writes are
+  transactions (state re-read under the lock, so concurrent imports of the same ids add once);
+  batches are single writes with batch ids, and an incomplete final batch is ignored and dropped;
+  tail repair is durable (`O_EXCL|O_NOFOLLOW` temp, file and directory fsync); idempotence
+  compares scrubbed content; orphan events are reported instead of breaking reads; symmetric
+  relationships share one key and keep review history; `catalog relate` defaults to a
+  `proposed` review by `cli`; exports are 0600, scrubbed and re-importable (JSON or JSONL);
+  `verify` reports corruption, the head digest and last sequence; one shared generation-credit
+  rule (`generated_by_provider`) and a normalization-hardened `claims_howldream` check, also
+  applied to `export_external` per-idea origins.
+
 - **Persistent discovery catalog (`store.py`, `catalog.py`, `howldream catalog`; backlog #8
   foundation):** workspace catalogs stored as an append-only, hash-chained, fsynced JSONL event
   log with `flock`-serialized writers and truncated-tail recovery. Idempotent imports, full

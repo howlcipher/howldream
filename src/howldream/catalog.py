@@ -20,7 +20,9 @@ from typing import Any, Literal
 
 from pydantic import BaseModel, ConfigDict, Field, ValidationError, field_validator
 
-from howldream.store import EventStore, StoreError
+from howldream.artifacts import scrub
+from howldream.participation import claims_howldream, generated_by_provider
+from howldream.store import EventStore, StoreError, write_private
 
 SCHEMA = "howldream.catalog/v1"
 ID_PATTERN = r"^[A-Za-z0-9][A-Za-z0-9_.:-]{0,119}$"
@@ -39,6 +41,13 @@ RELATIONS = (
 )
 STATUSES = ("candidate", "accepted", "retired")
 REVIEW_STATES = ("proposed", "confirmed", "rejected")
+SYMMETRIC = {"equivalent_to", "conflicts_with", "related_but_distinct"}
+
+
+class UnknownDiscoveryError(KeyError):
+    """A referenced discovery id is not in this catalog."""
+
+
 TEXT_LIMIT = 20000
 LIST_LIMIT = 200
 
@@ -121,7 +130,12 @@ class Relationship(_Strict):
 
     @property
     def key(self) -> str:
-        return f"{self.source}|{self.type}|{self.target}"
+        ends = (
+            sorted((self.source, self.target))
+            if self.type in SYMMETRIC
+            else [self.source, self.target]
+        )
+        return f"{ends[0]}|{self.type}|{ends[1]}"
 
 
 def stable_id(prefix: str, *parts: str) -> str:
@@ -152,10 +166,12 @@ class DiscoveryCatalog:
         return str(self.store.header()["metadata"]["workspace"])
 
     # -- state -------------------------------------------------------------------------
-    def state(self) -> dict[str, Any]:
+    def state(self, events: list[dict] | None = None) -> dict[str, Any]:
+        """Current view rebuilt from the log; events naming unknown ids are reported, not fatal."""
         discoveries: dict[str, dict] = {}
         relationships: dict[str, dict] = {}
-        for event in self.store.events():
+        orphans: list[int] = []
+        for event in self.store.events() if events is None else events:
             kind = event.get("type")
             data = event.get("data", {})
             if kind == "discovery":
@@ -171,6 +187,9 @@ class DiscoveryCatalog:
                     }
                 )
             elif kind == "status":
+                if data.get("id") not in discoveries:
+                    orphans.append(event["seq"])
+                    continue
                 entry = discoveries[data["id"]]
                 entry["status"] = data["status"]
                 entry["status_history"].append(
@@ -181,17 +200,34 @@ class DiscoveryCatalog:
                     }
                 )
             elif kind == "relationship":
-                relationships[Relationship.model_validate(data).key] = {
+                rel = Relationship.model_validate(data)
+                if rel.source not in discoveries or rel.target not in discoveries:
+                    orphans.append(event["seq"])
+                    continue
+                history = relationships.get(rel.key, {}).get("history", [])
+                relationships[rel.key] = {
                     **data,
                     "seq": event["seq"],
                     "actor": event["actor"],
+                    "history": [
+                        *history,
+                        {
+                            "seq": event["seq"],
+                            "review_state": data["review_state"],
+                            "actor": event["actor"],
+                        },
+                    ],
                 }
-        return {"discoveries": discoveries, "relationships": relationships}
+        return {
+            "discoveries": discoveries,
+            "relationships": relationships,
+            "orphan_events": orphans,
+        }
 
     def get(self, discovery_id: str) -> dict:
         entry = self.state()["discoveries"].get(discovery_id)
         if entry is None:
-            raise KeyError(discovery_id)
+            raise UnknownDiscoveryError(discovery_id)
         current = entry["revisions"][-1]["discovery"]
         return {
             "discovery": current,
@@ -202,47 +238,67 @@ class DiscoveryCatalog:
 
     # -- writes ------------------------------------------------------------------------
     def add(self, discoveries: list[Discovery], actor: str) -> dict[str, list[str]]:
-        """Add or revise discoveries; identical content is a no-op (idempotent import)."""
-        existing = self.state()["discoveries"]
+        """Add or revise discoveries; identical content is a no-op (idempotent import).
+
+        Comparison uses the scrubbed payload (what is stored), so content containing
+        something that looks like a secret does not create a new revision on every import.
+        """
+        ids = [d.id for d in discoveries]
+        duplicate = next((i for i in ids if ids.count(i) > 1), None)
+        if duplicate:
+            raise ValueError(f"duplicate id {duplicate} in one import")
+        payloads = [scrub(json.loads(d.model_dump_json())) for d in discoveries]
         result: dict[str, list[str]] = {"added": [], "revised": [], "unchanged": []}
-        events = []
-        seen: set[str] = set()
-        for discovery in discoveries:
-            if discovery.id in seen:
-                raise ValueError(f"duplicate id {discovery.id} in one import")
-            seen.add(discovery.id)
-            payload = json.loads(discovery.model_dump_json())
-            prior = existing.get(discovery.id)
-            if prior and prior["revisions"][-1]["discovery"] == payload:
-                result["unchanged"].append(discovery.id)
-                continue
-            result["revised" if prior else "added"].append(discovery.id)
-            events.append({"type": "discovery", "data": payload})
-        if events:
-            self.store.append(events, actor)
+
+        def build(events: list[dict]) -> list[dict]:
+            existing = self.state(events)["discoveries"]
+            out = []
+            for payload in payloads:
+                prior = existing.get(payload["id"])
+                if prior and prior["revisions"][-1]["discovery"] == payload:
+                    result["unchanged"].append(payload["id"])
+                    continue
+                result["revised" if prior else "added"].append(payload["id"])
+                out.append({"type": "discovery", "data": payload})
+            return out
+
+        self.store.transact(build, actor)
         return result
 
     def set_status(self, discovery_id: str, status: str, reason: str, actor: str) -> None:
         if status not in STATUSES:
             raise ValueError(f"status must be one of {STATUSES}")
-        self.get(discovery_id)
-        self.store.append(
-            [{"type": "status", "data": {"id": discovery_id, "status": status, "reason": reason}}],
-            actor,
-        )
+
+        def build(events: list[dict]) -> list[dict]:
+            if discovery_id not in self.state(events)["discoveries"]:
+                raise UnknownDiscoveryError(discovery_id)
+            return [
+                {"type": "status", "data": {"id": discovery_id, "status": status, "reason": reason}}
+            ]
+
+        self.store.transact(build, actor)
 
     def relate(self, relationships: list[Relationship], actor: str) -> list[str]:
         """Record relationships; both ends must exist (referential integrity)."""
-        known = self.state()["discoveries"]
-        events = []
+        if not relationships:
+            return []
         for rel in relationships:
-            missing = [i for i in (rel.source, rel.target) if i not in known]
-            if missing:
-                raise KeyError(f"unknown discovery id(s): {', '.join(missing)}")
             if rel.source == rel.target:
                 raise ValueError("a discovery cannot relate to itself")
-            events.append({"type": "relationship", "data": json.loads(rel.model_dump_json())})
-        self.store.append(events, actor)
+
+        def build(events: list[dict]) -> list[dict]:
+            known = self.state(events)["discoveries"]
+            missing = sorted(
+                {i for r in relationships for i in (r.source, r.target) if i not in known}
+            )
+            if missing:
+                raise UnknownDiscoveryError(", ".join(missing))
+            return [
+                {"type": "relationship", "data": json.loads(r.model_dump_json())}
+                for r in relationships
+            ]
+
+        self.store.transact(build, actor)
         return [r.key for r in relationships]
 
     # -- queries -----------------------------------------------------------------------
@@ -293,26 +349,27 @@ class DiscoveryCatalog:
         ]
 
     def export(self) -> dict:
-        """Portable snapshot: header, current discoveries with status and revision count."""
+        """Portable snapshot. ``discoveries`` re-imports with ``catalog add``; status,
+        revision counts and relationship review history are kept alongside, not inside."""
         state = self.state()
         return {
             "schema": SCHEMA,
             "workspace": self.workspace,
             "discoveries": [
-                {
-                    **e["revisions"][-1]["discovery"],
-                    "_status": e["status"],
-                    "_revisions": len(e["revisions"]),
-                }
-                for _, e in sorted(state["discoveries"].items())
+                e["revisions"][-1]["discovery"] for _, e in sorted(state["discoveries"].items())
             ],
+            "status": {i: e["status"] for i, e in sorted(state["discoveries"].items())},
+            "revisions": {i: len(e["revisions"]) for i, e in sorted(state["discoveries"].items())},
             "relationships": sorted(state["relationships"].values(), key=lambda r: r["seq"]),
+            "orphan_events": state["orphan_events"],
             "verification": self.store.verify(),
         }
 
 
 def parse_discoveries(payload: Any, default_origin: dict | None = None) -> list[Discovery]:
     """Accept a list or {"discoveries": [...]}; an item without origin uses default_origin."""
+    if isinstance(payload, str):  # JSON Lines text
+        payload = [json.loads(line) for line in payload.splitlines() if line.strip()]
     items = payload.get("discoveries") if isinstance(payload, dict) else payload
     if not isinstance(items, list):
         raise ValueError("expected a list of discoveries or {'discoveries': [...]}")  # noqa: TRY004
@@ -324,9 +381,7 @@ def parse_discoveries(payload: Any, default_origin: dict | None = None) -> list[
             item = {**item, "origin": default_origin}
         raw_origin = item.get("origin")
         origin: dict = raw_origin if isinstance(raw_origin, dict) else {}
-        if str(origin.get("component", "")).strip().lower() == "howldream" or origin.get(
-            "generated_by_howldream"
-        ):
+        if claims_howldream(origin.get("component")) or origin.get("generated_by_howldream"):
             raise ValueError(
                 f"discoveries[{index}]: externally supplied ideas cannot claim howldream as origin"
             )
@@ -352,6 +407,7 @@ def discoveries_from_run(
     for unit in units:
         candidate = by_candidate.get(unit["candidate_id"], {})
         execution = candidate.get("execution") or {}
+        generated = generated_by_provider(execution)
         text = unit["text"][5:].strip() if unit["text"].startswith("IDEA:") else unit["text"]
         out.append(
             Discovery(
@@ -365,13 +421,11 @@ def discoveries_from_run(
                     or run["manifest"]["provider"].get("kind"),
                     requested_model=execution.get("requested_model")
                     or run["manifest"]["provider"].get("model"),
-                    observed_model=candidate.get("model")
-                    if execution.get("inference_occurred")
-                    else None,
+                    observed_model=candidate.get("model") if generated else None,
                     run_id=run["manifest"]["run_id"],
                     candidate_id=unit["id"],
                     import_source=str(run_dir),
-                    generated_by_howldream=bool(execution.get("inference_occurred")),
+                    generated_by_howldream=generated,
                 ),
                 metadata={"condition": candidate.get("condition"), "cluster": unit.get("cluster")},
             )
@@ -405,7 +459,7 @@ def add_cli(commands: Any) -> None:
     add = actions.add_parser("add", help="add or revise discoveries from a JSON file")
     add.add_argument("catalog", type=Path)
     add.add_argument("--file", type=Path, required=True)
-    add.add_argument("--actor", default="operator")
+    add.add_argument("--actor", default="cli")
     imp = actions.add_parser("import-run", help="register a native run's idea units")
     imp.add_argument("catalog", type=Path)
     imp.add_argument("run_dir", type=Path)
@@ -423,14 +477,14 @@ def add_cli(commands: Any) -> None:
     rel.add_argument("type", choices=RELATIONS)
     rel.add_argument("target")
     rel.add_argument("--rationale", default="")
-    rel.add_argument("--review-state", choices=REVIEW_STATES, default="confirmed")
-    rel.add_argument("--actor", default="operator")
+    rel.add_argument("--review-state", choices=REVIEW_STATES, default="proposed")
+    rel.add_argument("--actor", default="cli")
     status = actions.add_parser("status")
     status.add_argument("catalog", type=Path)
     status.add_argument("id")
     status.add_argument("status", choices=STATUSES)
     status.add_argument("--reason", default="")
-    status.add_argument("--actor", default="operator")
+    status.add_argument("--actor", default="cli")
     exp = actions.add_parser("export")
     exp.add_argument("catalog", type=Path)
     exp.add_argument("--format", choices=("json", "jsonl"), default="json")
@@ -448,7 +502,8 @@ def run_cli(args: Any) -> tuple[Any, int]:
             return {"catalog": str(args.catalog), "workspace": catalog.workspace}, 0
         catalog = DiscoveryCatalog.open(args.catalog)
         if action == "add":
-            items = parse_discoveries(json.loads(args.file.read_text()))
+            raw = args.file.read_text()
+            items = parse_discoveries(raw if args.file.suffix == ".jsonl" else json.loads(raw))
             return catalog.add(items, args.actor), 0
         if action == "import-run":
             items = discoveries_from_run(args.run_dir, args.domain)
@@ -481,13 +536,13 @@ def run_cli(args: Any) -> tuple[Any, int]:
             else:
                 text = json.dumps(data, indent=2) + "\n"
             if args.out:
-                args.out.write_text(text)
+                write_private(args.out, scrub(text))
                 return {"out": str(args.out), "discoveries": len(data["discoveries"])}, 0
             return data if args.format == "json" else data["discoveries"], 0
         if action == "verify":
             result = catalog.store.verify()
             return result, 0 if result["valid"] else 1
-    except KeyError as missing:
+    except UnknownDiscoveryError as missing:
         raise ValueError(f"unknown discovery id: {missing.args[0]}") from None
     except StoreError as error:
         raise ValueError(str(error)) from None

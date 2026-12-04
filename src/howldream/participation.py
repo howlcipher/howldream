@@ -124,12 +124,27 @@ def run_participation(candidates: list[dict], discovery: dict) -> list[dict]:
     return records
 
 
+def generated_by_provider(execution: dict | None) -> bool:
+    """The one rule for generation credit: real inference that was not mocked."""
+    execution = execution or {}
+    return execution.get("inference_occurred") is True and not execution.get("mocked")
+
+
+def claims_howldream(component: object) -> bool:
+    """True when a supplied origin name claims HowlDream authorship, however disguised."""
+    import unicodedata
+
+    text = unicodedata.normalize("NFKC", str(component or ""))
+    text = "".join(ch for ch in text if unicodedata.category(ch) != "Cf")
+    return "howldream" in "".join(ch for ch in text.lower() if ch.isalnum())
+
+
 def _origin(value: Any) -> dict:
     raw = value.get("component") if isinstance(value, dict) else None
     component = raw.strip() if isinstance(raw, str) else ""
     if not component:
         raise ValueError("external ideas require origin.component naming who authored them")
-    if component.lower() == "howldream":
+    if claims_howldream(component):
         raise ValueError("externally supplied ideas cannot claim howldream as their origin")
     return {
         "component": component[:200],
@@ -241,7 +256,7 @@ def export_external(discovery: dict, unit_id: str) -> dict:
     if unit is None:
         raise ValueError("idea unit not present in external discovery")
     # Per-idea origin when recorded (mixed-provider batches); batch origin for older artifacts.
-    origin = unit.get("origin") or discovery["origin"]
+    origin = _origin(unit.get("origin") or discovery.get("origin"))
     participation = list(discovery["participation"]) + [
         record(
             "SELECTED",

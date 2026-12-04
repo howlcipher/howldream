@@ -11,13 +11,13 @@ from howldream.contracts import (
     ExplorationAuthority,
     Provenance,
 )
-from howldream.participation import record
+from howldream.participation import generated_by_provider, record
 
 
 def candidate_participation(row: dict) -> dict:
     """What Dream did for this one candidate, from its own execution record."""
     execution = row.get("execution") or {}
-    if execution.get("inference_occurred") is True and not execution.get("mocked"):
+    if generated_by_provider(execution):
         return record(
             "GENERATED",
             subject_count=1,
