@@ -415,7 +415,7 @@ Templates fill `{field}` placeholders only. Structural validity is not factual v
 ### Versioned evidence and stale grounding
 
 An evidence registry records each version of a piece of evidence (`id@hash`, with its text
-snapshot so old runs stay replayable), explicit supersession and conflicts, and a per-record
+snapshot so old runs stay replayable unless redaction changed it), explicit supersession and conflicts, and a per-record
 freshness policy (`none`, `until_superseded`, `max_age_days`). Newer evidence is never
 assumed to be more authoritative, and conflicts are kept side by side.
 
@@ -428,8 +428,17 @@ howldream run experiment.yaml --evidence-registry reg/          # EVIDENCE_SUPER
 howldream evidence affected reg/ cat/                           # discoveries to revisit
 ```
 
-Runs only *report* the status of the evidence they use (`manifest.evidence_status` and
+Runs only *report* the status of the evidence they are given (`manifest.evidence_status` and
 warnings); they never swap or edit it, and affected discoveries are listed, not changed.
+A discovery-purpose prompt sends no evidence, so its manifest records
+`evidence_status_scope: supplied_not_sent_discovery_purpose` and adds no warnings.
+`retrieved_at` must be ISO 8601 (no timezone means UTC), and `max_age_days` is required with,
+and only with, that policy. "Latest" means most recently *registered*. Superseding a version
+twice, or into a cycle, is refused. If secret scrubbing changes a record's text (for example
+prose containing "password: ..."), the version is marked `redacted`: its stored text no longer
+matches its hash, and `snapshot` refuses it rather than writing evidence a run could not
+reproduce. A discovery's `evidence_refs[].content_hash` must be the registry's content hash
+(the hex part of `id@hash`). A link without a hash is checked against the latest version.
 
 ### Interrupted runs and recovery
 

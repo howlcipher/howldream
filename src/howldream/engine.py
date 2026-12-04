@@ -835,6 +835,15 @@ def run(
     resume_info: dict | None = None,
 ) -> Path:
     provider = provider_override or make_provider(experiment.provider)
+    evidence_report = None
+    if evidence_registry is not None:
+        # Before creating the run directory: a missing or broken registry leaves no orphan.
+        from howldream.evidence_registry import EvidenceRegistry
+        from howldream.evidence_registry import run_warnings as evidence_warnings
+
+        evidence_report = EvidenceRegistry.open(evidence_registry).check_evidence(
+            [e for e in experiment.evidence if e.id != "objective_context"]
+        )
     path = new_path(root)
     commit = current_commit()
     snapshot = experiment.model_dump()
@@ -882,15 +891,16 @@ def run(
         artifacts["manifest"]["warnings"].append(
             "Redaction changed input; original configuration replay is unavailable."
         )
-    if evidence_registry is not None:
-        # Report (never change) the freshness of the exact evidence versions this run uses.
-        from howldream.evidence_registry import EvidenceRegistry, run_warnings
-
-        report = EvidenceRegistry.open(evidence_registry).check_evidence(
-            [e for e in experiment.evidence if e.id != "objective_context"]
+    if evidence_report is not None:
+        # Report (never change) the freshness of the exact evidence versions supplied. A
+        # discovery-purpose prompt sends no evidence, so nothing is warned about then.
+        sent = experiment.purpose != "discovery"
+        artifacts["manifest"]["evidence_status"] = evidence_report
+        artifacts["manifest"]["evidence_status_scope"] = (
+            "supplied_and_sent" if sent else "supplied_not_sent_discovery_purpose"
         )
-        artifacts["manifest"]["evidence_status"] = report
-        artifacts["manifest"]["warnings"].extend(run_warnings(report))
+        if sent:
+            artifacts["manifest"]["warnings"].extend(evidence_warnings(evidence_report))
     call_count = 0
     provider_stopped = False
     consecutive_failures: dict[str, int] = {}

@@ -205,3 +205,99 @@ def test_registry_scrubs_and_verifies(tmp_path):
     )
     assert "sk-ant-api03" not in reg.store.events_path.read_text()
     assert reg.store.verify()["valid"]
+
+
+# -- review findings (evidence registry review, 2026-12-04) ---------------------------------
+def test_malformed_times_are_rejected_and_naive_now_is_accepted(tmp_path):
+    with pytest.raises(ValueError, match="ISO 8601"):
+        EvidenceRecord.model_validate({**OLD, "retrieved_at": "garbage"})
+    with pytest.raises(ValueError, match="max_age_days"):
+        EvidenceRecord.model_validate({**OLD, "freshness": {"policy": "max_age_days"}})
+    with pytest.raises(ValueError, match="max_age_days"):
+        EvidenceRecord.model_validate({**OLD, "freshness": {"policy": "none", "max_age_days": 3}})
+    reg = EvidenceRegistry.create(tmp_path / "reg", "ws")
+    aged = {
+        **OLD,
+        "retrieved_at": "2026-11-01",
+        "freshness": {"policy": "max_age_days", "max_age_days": 7},
+    }
+    ref = EvidenceRecord.model_validate(aged).ref
+    reg.register([EvidenceRecord.model_validate(aged)], "t")
+    assert "STALE" in reg.status(ref, now=datetime(2026, 12, 4))["flags"]  # naive now is UTC
+
+
+def test_a_legacy_bad_time_degrades_to_a_flag_not_a_crash(tmp_path):
+    reg = _registry(tmp_path)
+    state = reg.state()
+    old, _ = _refs()
+    state["versions"][old] = {
+        **state["versions"][old],
+        "retrieved_at": "garbage",
+        "freshness": {"policy": "max_age_days", "max_age_days": 1},
+    }
+    assert "FRESHNESS_UNKNOWN" in reg.status(old, state=state)["flags"]
+
+
+def test_redacted_versions_are_marked_and_cannot_be_snapshot(tmp_path):
+    import argparse
+
+    from howldream.evidence_registry import run_cli
+
+    reg = EvidenceRegistry.create(tmp_path / "reg", "ws")
+    secretish = {**OLD, "id": "doc", "text": "Set password: hunter2 in the docs."}
+    ref = EvidenceRecord.model_validate(secretish).ref
+    reg.register([EvidenceRecord.model_validate(secretish)], "t")
+    assert reg.status(ref).get("redacted") is True
+    args = argparse.Namespace(
+        evidence_action="snapshot", registry=tmp_path / "reg", keys=[ref], out=tmp_path / "s.json"
+    )
+    with pytest.raises(ValueError, match="redacted"):
+        run_cli(args)
+
+
+def test_discovery_purpose_runs_do_not_warn_about_evidence_they_never_sent(tmp_path):
+    reg = _registry(tmp_path)
+    old, new = _refs()
+    reg.supersede(old, new, "patch", "t")
+    experiment = _experiment([EvidenceRecord.model_validate(OLD).to_evidence()])
+    experiment.purpose = "discovery"
+    manifest = load_run(run(experiment, tmp_path / "runs", evidence_registry=tmp_path / "reg"))[
+        "manifest"
+    ]
+    assert manifest["evidence_status_scope"] == "supplied_not_sent_discovery_purpose"
+    assert not any(w.startswith("EVIDENCE_") for w in manifest["warnings"])
+
+
+def test_a_missing_registry_leaves_no_orphan_run_directory(tmp_path):
+    with pytest.raises(Exception):  # noqa: B017 - StoreError or ValueError, either is fine
+        run(
+            _experiment([EvidenceRecord.model_validate(OLD).to_evidence()]),
+            tmp_path / "runs",
+            evidence_registry=tmp_path / "missing",
+        )
+    assert not (tmp_path / "runs").exists() or not any((tmp_path / "runs").iterdir())
+
+
+def test_supersession_cycles_and_resupersession_are_refused(tmp_path):
+    reg = _registry(tmp_path)
+    old, new = _refs()
+    reg.supersede(old, new, "patch", "t")
+    with pytest.raises(ValueError, match="cycle"):
+        reg.supersede(new, old, "revert", "t")
+    third = {**NEW, "text": "Dark Pact returns."}
+    reg.register([EvidenceRecord.model_validate(third)], "t")
+    with pytest.raises(ValueError, match="already superseded"):
+        reg.supersede(old, EvidenceRecord.model_validate(third).ref, "again", "t")
+
+
+def test_ambiguous_prefixes_and_duplicate_records(tmp_path):
+    reg = EvidenceRegistry.create(tmp_path / "reg", "ws")
+    record = EvidenceRecord.model_validate(OLD)
+    assert reg.register([record, record], "t")["registered"] == [record.ref]
+    reg.register([EvidenceRecord.model_validate(NEW)], "t")
+    with pytest.raises(ValueError, match="ambiguous"):
+        reg.resolve("warlock-talents@")
+
+
+def test_fact_key_order_does_not_change_the_version():
+    assert content_hash("t", {"a": "1", "b": "2"}) == content_hash("t", {"b": "2", "a": "1"})

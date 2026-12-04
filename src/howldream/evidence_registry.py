@@ -20,7 +20,7 @@ from hashlib import sha256
 from pathlib import Path
 from typing import Any, Literal
 
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, ValidationError, field_validator, model_validator
 
 from howldream.artifacts import scrub
 from howldream.evidence import EvidenceProvenance
@@ -43,6 +43,18 @@ class Freshness(BaseModel):
     policy: Literal["none", "until_superseded", "max_age_days"] = "until_superseded"
     max_age_days: int | None = Field(default=None, ge=1, le=36500)
 
+    @model_validator(mode="after")
+    def days_match_policy(self) -> Freshness:
+        if (self.policy == "max_age_days") != (self.max_age_days is not None):
+            raise ValueError("max_age_days is required with, and only with, policy max_age_days")
+        return self
+
+
+def parse_time(value: str) -> datetime:
+    """ISO 8601; a value without a timezone is UTC."""
+    parsed = datetime.fromisoformat(value)
+    return parsed if parsed.tzinfo else parsed.replace(tzinfo=UTC)
+
 
 class EvidenceRecord(BaseModel):
     """One version of a piece of evidence."""
@@ -59,6 +71,15 @@ class EvidenceRecord(BaseModel):
     scope: str = Field(default="", max_length=2000)
     freshness: Freshness = Field(default_factory=Freshness)
     limitations: list[str] = Field(default_factory=list, max_length=50)
+
+    @field_validator("retrieved_at")
+    @classmethod
+    def iso_time(cls, value: str) -> str:
+        try:
+            parse_time(value)
+        except ValueError:
+            raise ValueError("retrieved_at must be an ISO 8601 date or datetime") from None
+        return value
 
     @property
     def hash(self) -> str:
@@ -99,7 +120,10 @@ class EvidenceRegistry:
             data = event.get("data", {})
             if event.get("type") == "evidence":
                 ref = data["ref"]
-                versions[ref] = data["record"]
+                versions[ref] = {
+                    **data["record"],
+                    **({"_redacted": True} if data.get("redacted") else {}),
+                }
                 latest[data["record"]["id"]] = ref
             elif event.get("type") == "supersede" and data.get("old") in versions:
                 superseded[data["old"]] = {
@@ -126,26 +150,47 @@ class EvidenceRegistry:
             if key not in state["latest"]:
                 raise UnknownEvidenceError(key)
             return state["latest"][key]
-        matches = [r for r in state["versions"] if r == key or r.startswith(key)]
-        if len(matches) != 1:
+        if key in state["versions"]:
+            return key
+        matches = sorted(r for r in state["versions"] if r.startswith(key))
+        if not matches:
             raise UnknownEvidenceError(key)
+        if len(matches) > 1:
+            raise ValueError(f"ambiguous evidence reference {key}: {', '.join(matches)}")
         return matches[0]
 
     # -- writes ------------------------------------------------------------------------
     def register(self, records: list[EvidenceRecord], actor: str) -> dict[str, list[str]]:
         """Register versions; re-registering identical content is a no-op."""
         result: dict[str, list[str]] = {"registered": [], "unchanged": []}
-        prepared = [(r.ref, scrub(json.loads(r.model_dump_json()))) for r in records]
+        prepared = []
+        for record in records:
+            raw = json.loads(record.model_dump_json())
+            data = scrub(raw)
+            # Scrubbing can redact ordinary prose ("password: ..."); the stored text then no
+            # longer matches the version hash, so the version cannot be replayed from here.
+            redacted = (data.get("text"), data.get("facts")) != (raw.get("text"), raw.get("facts"))
+            prepared.append((record.ref, data, redacted))
 
         def build(events: list[dict]) -> list[dict]:
-            known = self.state(events)["versions"]
+            known = set(self.state(events)["versions"])
             out = []
-            for ref, data in prepared:
+            for ref, data, redacted in prepared:
                 if ref in known:
                     result["unchanged"].append(ref)
                     continue
+                known.add(ref)  # duplicates within one call are stored once
                 result["registered"].append(ref)
-                out.append({"type": "evidence", "data": {"ref": ref, "record": data}})
+                out.append(
+                    {
+                        "type": "evidence",
+                        "data": {
+                            "ref": ref,
+                            "record": data,
+                            **({"redacted": True} if redacted else {}),
+                        },
+                    }
+                )
             return out
 
         self.store.transact(build, actor)
@@ -157,6 +202,16 @@ class EvidenceRegistry:
             old_ref, new_ref = self.resolve(old, state), self.resolve(new, state)
             if old_ref == new_ref:
                 raise ValueError("evidence cannot supersede itself")
+            if old_ref in state["superseded"]:
+                raise ValueError(
+                    f"{old_ref} is already superseded by {state['superseded'][old_ref]['by']}"
+                )
+            seen, cursor = set(), new_ref
+            while cursor in state["superseded"] and cursor not in seen:
+                seen.add(cursor)
+                cursor = state["superseded"][cursor]["by"]
+                if cursor == old_ref:
+                    raise ValueError("supersession would create a cycle")
             return [
                 {"type": "supersede", "data": {"old": old_ref, "new": new_ref, "reason": reason}}
             ]
@@ -193,13 +248,19 @@ class EvidenceRegistry:
         if state["latest"].get(record["id"]) != ref:
             flags.append("NEWER_VERSION_REGISTERED")
             detail["latest"] = state["latest"][record["id"]]
+        if record.get("_redacted"):
+            detail["redacted"] = True
         policy = record.get("freshness", {})
         if policy.get("policy") == "max_age_days" and policy.get("max_age_days"):
-            retrieved = datetime.fromisoformat(record["retrieved_at"])
-            if retrieved.tzinfo is None:
-                retrieved = retrieved.replace(tzinfo=UTC)
-            if (now or datetime.now(UTC)) - retrieved > timedelta(days=policy["max_age_days"]):
-                flags.append("STALE")
+            current = now or datetime.now(UTC)
+            current = current if current.tzinfo else current.replace(tzinfo=UTC)
+            try:
+                retrieved = parse_time(record["retrieved_at"])
+            except (ValueError, TypeError, KeyError):
+                flags.append("FRESHNESS_UNKNOWN")  # records stored before validation
+            else:
+                if current - retrieved > timedelta(days=policy["max_age_days"]):
+                    flags.append("STALE")
         if state["conflicts"].get(ref):
             flags.append("CONFLICTED")
             detail["conflicts_with"] = [c["with"] for c in state["conflicts"][ref]]
@@ -310,9 +371,14 @@ def run_cli(args: Any) -> tuple[Any, int]:
             items = raw.get("evidence") if isinstance(raw, dict) else raw
             if not isinstance(items, list):
                 raise ValueError("expected a list of evidence records or {'evidence': [...]}")
-            return registry.register(
-                [EvidenceRecord.model_validate(i) for i in items], args.actor
-            ), 0
+            try:
+                records = [EvidenceRecord.model_validate(i) for i in items]
+            except ValidationError as error:
+                first = error.errors()[0]
+                raise ValueError(
+                    f"invalid evidence record: {first['msg']} at {list(first['loc'])}"
+                ) from None
+            return registry.register(records, args.actor), 0
         if action == "supersede":
             return registry.supersede(args.old, args.new, args.reason, args.actor), 0
         if action == "conflict":
@@ -333,9 +399,25 @@ def run_cli(args: Any) -> tuple[Any, int]:
             return rows, 1 if rows else 0
         if action == "snapshot":
             state = registry.state()
+            redacted = [
+                k
+                for k in args.keys
+                if state["versions"][registry.resolve(k, state)].get("_redacted")
+            ]
+            if redacted:
+                raise ValueError(
+                    "cannot snapshot redacted versions (stored text no longer matches the "
+                    f"version hash, so a run would not reproduce it): {', '.join(redacted)}"
+                )
             snapshot = [
                 json.loads(
-                    EvidenceRecord.model_validate(state["versions"][registry.resolve(k, state)])
+                    EvidenceRecord.model_validate(
+                        {
+                            k2: v
+                            for k2, v in state["versions"][registry.resolve(k, state)].items()
+                            if not k2.startswith("_")
+                        }
+                    )
                     .to_evidence()
                     .model_dump_json()
                 )
@@ -343,9 +425,6 @@ def run_cli(args: Any) -> tuple[Any, int]:
             ]
             write_private(args.out, json.dumps(scrub(snapshot), indent=2) + "\n")
             return {"out": str(args.out), "evidence": len(snapshot)}, 0
-        if action == "verify":
-            result = registry.store.verify()
-            return result, 0 if result["valid"] else 1
     except UnknownEvidenceError as missing:
         raise ValueError(f"unknown evidence: {missing.args[0]}") from None
     except StoreError as error:
