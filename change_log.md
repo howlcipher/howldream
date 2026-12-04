@@ -2,6 +2,14 @@
 
 ## Unreleased
 
+- **Evidence registry (`evidence_registry.py`, `howldream evidence`, `--evidence-registry`;
+  backlog #11):** content-addressed evidence versions with text snapshots, explicit
+  supersession and conflict events, per-record freshness policies, status checks
+  (`SUPERSEDED`, `NEWER_VERSION_REGISTERED`, `STALE`, `CONFLICTED`, `UNREGISTERED`), run
+  manifest `evidence_status` and warnings without changing the evidence sent, `affected`
+  discoveries report, and `snapshot` to produce experiment evidence. Reuses the event store and
+  the existing `Evidence`/`EvidenceProvenance` models. Tests: `tests/test_evidence_registry.py`.
+
 - **Pluggable discovery comparison (`comparators.py`, `howldream catalog compare`; backlog #9):**
   `Comparator` protocol returning a typed classification (exact/conceptual duplicate,
   independent rediscovery, meaningful variant, substantial evolution, related but distinct,

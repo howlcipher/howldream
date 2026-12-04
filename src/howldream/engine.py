@@ -384,6 +384,7 @@ _HEADER_MANIFEST_KEYS = {
     "replay",
     "replay_available",
     "warnings",
+    "evidence_status",
 }
 
 
@@ -697,6 +698,7 @@ def run(
     provider_override: Provider | None = None,
     prior_art_researcher: PriorArtResearcher | None = None,
     progress: bool = False,
+    evidence_registry: Path | None = None,
 ) -> Path:
     provider = provider_override or make_provider(experiment.provider)
     path = new_path(root)
@@ -743,6 +745,15 @@ def run(
         artifacts["manifest"]["warnings"].append(
             "Redaction changed input; original configuration replay is unavailable."
         )
+    if evidence_registry is not None:
+        # Report (never change) the freshness of the exact evidence versions this run uses.
+        from howldream.evidence_registry import EvidenceRegistry, run_warnings
+
+        report = EvidenceRegistry.open(evidence_registry).check_evidence(
+            [e for e in experiment.evidence if e.id != "objective_context"]
+        )
+        artifacts["manifest"]["evidence_status"] = report
+        artifacts["manifest"]["warnings"].extend(run_warnings(report))
     call_count = 0
     provider_stopped = False
     consecutive_failures: dict[str, int] = {}
@@ -1012,6 +1023,7 @@ def explore(
     provider_override: Provider | None = None,
     prior_art_researcher: PriorArtResearcher | None = None,
     progress: bool = False,
+    evidence_registry: Path | None = None,
 ) -> tuple[Path, ExplorationResult]:
     """Execute bounded exploration request and emit versioned result with DescentDAG."""
     if request.authority.executable or request.authority.type != "ADVISORY":
@@ -1094,6 +1106,7 @@ def explore(
         provider_override=provider_override,
         prior_art_researcher=prior_art_researcher,
         progress=progress,
+        evidence_registry=evidence_registry,
     )
     artifacts = load_run(run_dir)
 

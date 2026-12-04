@@ -50,6 +50,9 @@ def build_parser() -> argparse.ArgumentParser:
     from howldream.catalog import add_cli as add_catalog_cli
 
     add_catalog_cli(commands)
+    from howldream.evidence_registry import add_cli as add_evidence_cli
+
+    add_evidence_cli(commands)
     benchmark_parser = commands.add_parser("benchmark")
     benchmark_parser.add_argument(
         "action", nargs="?", choices=["list", "run", "report", "dreambench"]
@@ -151,6 +154,11 @@ def build_parser() -> argparse.ArgumentParser:
         commands.choices[name].add_argument(
             "--progress", action="store_true", help="print per-call progress to stderr"
         )
+        commands.choices[name].add_argument(
+            "--evidence-registry",
+            type=Path,
+            help="report superseded, stale, conflicted or unregistered evidence in the manifest",
+        )
     commands.choices["replay"].add_argument("--command-config", type=Path)
     commands.choices["replay"].add_argument(
         "--progress", action="store_true", help="print per-call progress to stderr"
@@ -189,6 +197,12 @@ def main() -> int:
             if not args.allow_remote:
                 raise ValueError("command requires --allow-remote after reviewing the profile")
             provider_override = RemoteCommandProvider(CommandConfig.read(args.command_config))
+        if args.command == "evidence":
+            from howldream.evidence_registry import run_cli as run_evidence_cli
+
+            evidence_result, code = run_evidence_cli(args)
+            print(json.dumps(scrub(evidence_result), indent=2))
+            return code
         if args.command == "catalog":
             from howldream.catalog import run_cli as run_catalog_cli
 
@@ -366,6 +380,7 @@ def main() -> int:
                 provider_override=provider_override,
                 prior_art_researcher=prior_art_researcher,
                 progress=bool(getattr(args, "progress", False)),
+                evidence_registry=getattr(args, "evidence_registry", None),
             )
             print(exp_res.model_dump_json(indent=2))
             return 1 if load_run(_run_dir)["manifest"]["status"] == "PARTIAL" else 0
@@ -462,6 +477,7 @@ def main() -> int:
                     wake_now=args.command == "run",
                     provider_override=provider_override,
                     progress=bool(getattr(args, "progress", False)),
+                    evidence_registry=getattr(args, "evidence_registry", None),
                 )
             artifacts = load_run(path)
             result = {

@@ -356,6 +356,25 @@ for semantic recall; `lexical` is the legacy whole-text similarity. See
 External ideas in `cluster --external` may also carry their own `origin`, so mixed-provider
 batches keep per-idea provenance through clustering and export.
 
+### Versioned evidence and stale grounding
+
+An evidence registry records each version of a piece of evidence (`id@hash`, with its text
+snapshot so old runs stay replayable), explicit supersession and conflicts, and a per-record
+freshness policy (`none`, `until_superseded`, `max_age_days`). Newer evidence is never
+assumed to be more authoritative, and conflicts are kept side by side.
+
+```bash
+howldream evidence init reg/ --workspace wow
+howldream evidence register reg/ --file evidence_records.json
+howldream evidence supersede reg/ talents@1a2b3c4d talents@9f8e7d6c --reason "patch 1.60.1"
+howldream evidence snapshot reg/ talents --out ledger.json      # Evidence list for experiments
+howldream run experiment.yaml --evidence-registry reg/          # EVIDENCE_SUPERSEDED:... warnings
+howldream evidence affected reg/ cat/                           # discoveries to revisit
+```
+
+Runs only *report* the status of the evidence they use (`manifest.evidence_status` and
+warnings); they never swap or edit it, and affected discoveries are listed, not changed.
+
 ### Interrupted runs and recovery
 
 Long remote runs write each completed provider call to a private `checkpoint.jsonl` in the
