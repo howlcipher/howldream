@@ -55,3 +55,11 @@ def test_http_runs_send_max_tokens_and_mock_runs_have_no_timeout():
 def test_manifest_carries_budget_enforcement(tmp_path):
     manifest = load_run(run(_experiment(), tmp_path / "runs"))["manifest"]
     assert manifest["budget_enforcement"]["max_calls"] == {"limit": 2, "enforcement": "hard_dream"}
+
+
+def test_a_command_override_without_config_is_still_reported_as_enforced():
+    provider = RemoteCommandProvider(
+        CommandConfig((sys.executable, "-c", "print(1)"), True, timeout_seconds=450)
+    )
+    report = budget_enforcement(_experiment(), provider)  # kind is still "mock"
+    assert report["per_call_timeout_seconds"]["enforcement"] == "hard_provider"

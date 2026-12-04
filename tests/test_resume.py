@@ -335,3 +335,27 @@ def test_a_killed_unrecovered_child_counts_as_an_earlier_resume(tmp_path, monkey
         resume_run(parent, tmp_path / "out")
     second = resume_run(parent, tmp_path / "out", allow_repeat=True)
     assert load_run(second)["manifest"]["resume"]["call_budget"] == 1  # 4 - 2 - child's grant of 1
+
+
+def test_a_recovered_killed_child_is_charged_its_in_flight_call(tmp_path, monkeypatch):
+    parent = _interrupted(tmp_path, at=2, max_calls=6)  # 2 attempted
+
+    class Died(BaseException):
+        pass
+
+    class Kill(Counting):
+        def generate(self, *a, **k):
+            if self.calls == 1:  # killed inside the child's second call
+                self.calls += 1
+                raise Died()
+            return super().generate(*a, **k)
+
+    monkeypatch.setattr(engine, "persist", lambda *_a, **_k: (_ for _ in ()).throw(Died()))
+    with pytest.raises(Died):
+        resume_run(parent, tmp_path / "out", provider_override=Kill(), max_calls=3)
+    monkeypatch.undo()
+    child = next(p for p in (tmp_path / "out").iterdir() if p.is_dir())
+    recover_run(child)
+    second = resume_run(parent, tmp_path / "out", allow_repeat=True)
+    # 6 - 2 (parent) - 1 completed - 1 in flight in the killed child
+    assert load_run(second)["manifest"]["resume"]["call_budget"] == 2

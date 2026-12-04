@@ -59,7 +59,7 @@ from howldream.structured import instructions as structured_instructions
 from howldream.structured import repair_prompt as structured_repair_prompt
 from howldream.verification import extract, verify
 
-TEMPLATE_VERSION = "line_experiment/v2"
+TEMPLATE_VERSION = "line_experiment/v3"  # v3: untrusted catalog context sentence
 INSTRUCTIONS = """You are generating experimental material, not authority. Do not execute anything.
 Answer using one proposition per line. Use these exact prefixes:
 IDEA: a speculative engineering proposal
@@ -775,7 +775,7 @@ def budget_enforcement(experiment: Experiment, provider: Any) -> dict[str, Any]:
         "max_calls": {"limit": experiment.max_calls, "enforcement": "hard_dream"},
         "per_call_timeout_seconds": {
             "limit": timeout,
-            "enforcement": "hard_provider" if kind != "mock" else "not_applicable",
+            "enforcement": "hard_provider" if command or kind != "mock" else "not_applicable",
             "set_by": "operator_command_profile" if command else "experiment_provider_config",
         },
         "max_tokens": {
@@ -1272,10 +1272,15 @@ def _prior_resumes(root: Path, parent: Path) -> list[dict[str, Any]]:
         resume = manifest.get("resume") or {}
         if manifest.get("parent_run") != parent.name or resume.get("parent") != parent.name:
             continue
+        killed = (
+            manifest.get("call_count_basis") == "completed_calls_from_checkpoint"
+            and manifest.get("stop_reason") == "INTERRUPTED"
+        )
+        # A recovered child's in-flight call may have completed remotely: charge it too.
         calls = (
             int(resume.get("call_budget") or 0)
             if unrecovered
-            else int(manifest.get("call_count") or 0)
+            else int(manifest.get("call_count") or 0) + (1 if killed else 0)
         )
         found.append({"run_id": child.name, "call_count": calls, "unrecovered": unrecovered})
     return found
