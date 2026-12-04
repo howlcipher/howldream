@@ -1,0 +1,58 @@
+[howldream] call 1/6 baseline[0] (baseline)
+[howldream] call 2/6 baseline[1] (baseline)
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+    import sys; from howldream.cli import main; sys.argv[0]="howldream"; raise SystemExit(main())
+                                                                                          ~~~~^^
+  File "/run/host/run/media/system/tallgeese/dev/howldream-claude/src/howldream/cli.py", line 321, in main
+    _run_dir, exp_res = explore(
+                        ~~~~~~~^
+        req,
+        ^^^^
+    ...<3 lines>...
+        progress=bool(getattr(args, "progress", False)),
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/run/host/run/media/system/tallgeese/dev/howldream-claude/src/howldream/engine.py", line 758, in explore
+    run_dir = run(
+        experiment,
+    ...<5 lines>...
+        progress=progress,
+    )
+  File "/run/host/run/media/system/tallgeese/dev/howldream-claude/src/howldream/engine.py", line 506, in run
+    response = provider.generate(prompt, condition, index, config.temperature, seed)
+  File "/run/host/run/media/system/tallgeese/dev/howldream-claude/src/howldream/providers.py", line 284, in generate
+    text, execution = self.adapter.generate(prompt)
+                      ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^
+  File "/run/host/run/media/system/tallgeese/dev/howl-provider-core/src/howl_provider_core/runtime.py", line 735, in generate
+    for key, _ in selector.select(timeout=0.05):
+                  ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/selectors.py", line 452, in select
+    fd_event_list = self._selector.poll(timeout, max_ev)
+KeyboardInterrupt
+Command terminated by signal 2
+	Command being timed: "dogfood/wow-forever-claude-2026-12-02/scripts/hd.sh explore dogfood/wow-forever-claude-2026-12-02/phase_a/requests/a1_human_warlock.json --output dogfood/wow-forever-claude-2026-12-02/phase_a/runs --command-config dogfood/wow-forever-claude-2026-12-02/operator/claude_opus_max.json --allow-remote --max-calls 6 --progress"
+	User time (seconds): 6.00
+	System time (seconds): 1.86
+	Percent of CPU this job got: 1%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 11:17.55
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 242704
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 4
+	Minor (reclaiming a frame) page faults: 110321
+	Voluntary context switches: 55253
+	Involuntary context switches: 1228
+	Swaps: 0
+	File system inputs: 20528
+	File system outputs: 616
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+exit=130

@@ -1,0 +1,28 @@
+[howldream] call 1/4 baseline[0] (baseline)
+[howldream] call 2/4 candidates[0] (dream)
+[howldream] call 3/4 candidates[1] (dream)
+[howldream] call 4/4 candidates[2] (dream)
+	Command being timed: "scripts/hd.sh explore phase_c/requests/c1_human_warlock.json --output phase_c/runs --command-config operator/claude_opus_high.json --allow-remote --max-calls 4 --progress"
+	User time (seconds): 12.62
+	System time (seconds): 3.80
+	Percent of CPU this job got: 1%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 15:20.80
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 279184
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 61
+	Minor (reclaiming a frame) page faults: 243405
+	Voluntary context switches: 98736
+	Involuntary context switches: 2515
+	Swaps: 0
+	File system inputs: 151432
+	File system outputs: 10608
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+exit=0

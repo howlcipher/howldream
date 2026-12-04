@@ -1,0 +1,652 @@
+{
+ "units": [
+  {
+   "unit_id": "hd-20261203-153441-8d2e83495b66/baseline/0/0/idea/0",
+   "run_id": "hd-20261203-153441-8d2e83495b66",
+   "request": "exp-wow-forever-claude-c2_night_elf_priest",
+   "condition": "baseline",
+   "model": "claude-opus-5-5",
+   "text": "Build \"Weakened Soul Armorer\" | race Night Elf | class Priest | talents Discipline 31 / Holy 20 / Shadow 0: Twin Disciplines 5/5, Silent Resolve 2/3, Mental Strength 3/5, Improved Power Word: Shield 3/3, Inner Focus 1/1, Meditation 3/3, Soul Warding 1/1, Improved Inner Fire 3/3, Penance 1/1, Renewed Hope 5/5, Divine Aegis 3/3, Power Infusion 1/1, Holy Specialization 5/5, Divine Fury 5/5, Inspiration 3/3, Blessed Recovery 3/3, Improved Healing 3/3, Holy Binding 1/1 | core loop: shield the physical tank, or a hunter's or warlock's pet when duoing; the Weakened Soul debuff then becomes the crit window, because Renewed Hope gives Flash Heal, Heal and Penance extra crit on that target; each crit adds Inspiration armor and a Divine Aegis bubble, and each heal shortens Weakened Soul so the next shield comes sooner (Soul Warding also cuts its cooldown); Power Infusion goes to the party's caster on the hardest pull | resource engine: Soul Warding makes shields cheaper and Improved Healing makes heals cheaper; Meditation keeps regen going while casting; Inner Focus covers one free crit-boosted emergency heal | racial: Shadowmeld drops aggro when healing threat pulls a mob off the tank; Elune's Light is an optional bonus, not the engine | professions: Enchanting (ring enchants, enchanter-only) + Tailoring (cloak embroidery, tailor-only) | weapons: one-hand mace, off-hand, wand | environment: five-player dungeons, pet-class duo questing, battleground support against melee | assumption challenged: that Weakened Soul is only a lockout, rather than a state you deliberately cycle | closest explored family: Aegis Crit Lantern; it differs because the engine is the Weakened Soul state plus Inspiration armor against physical damage on tanks and pets, not an Elune's Light crit spike with Penance on a flag carrier",
+   "name": "Weakened Soul Armorer",
+   "race": "Night Elf",
+   "class": "Priest",
+   "split": {
+    "Discipline": 31,
+    "Holy": 20,
+    "Shadow": 0
+   },
+   "defining_talents": [],
+   "structural_flags": []
+  },
+  {
+   "unit_id": "hd-20261203-153441-8d2e83495b66/baseline/0/0/idea/1",
+   "run_id": "hd-20261203-153441-8d2e83495b66",
+   "request": "exp-wow-forever-claude-c2_night_elf_priest",
+   "condition": "baseline",
+   "model": "claude-opus-5-5",
+   "text": "Build \"Choke Warden\" | race Human | class Priest | talents Shadow 31 / Holy 20 / Discipline 0: Blackout 5/5, Shadow Focus 5/5, Shadow Reach 2/2, Improved Shadow Word: Pain 2/2, Improved Mind Blast 1/5, Improved Psychic Scream 2/2, Mind Flay 1/1, Improved Mind Flay 2/2, Vampiric Embrace 1/1, Shadow Weaving 3/3, Dark Inspiration 1/5, Silence 1/1, Darkness 5/5, Twilight Focus 3/3, Improved Renew 2/3, Spell Warding 5/5, Holy Nova 1/1, Blessed Recovery 3/3, Inspiration 1/3, Holy Reach 2/2, Holy Binding 1/1, Improved Healing 2/3 | core loop: hold a flag room or node; use Perception and periodic Holy Nova pulses (wider radius from Holy Reach) to find stealthers; aim Psychic Scream from a wall or corner so feared enemies scatter away from the objective; Blackout procs from Shadow damage and Mind Flay slows deny the return path; Silence stops casters who try to retake the spot; Flash Heal on defenders also heals you through Holy Binding | resource engine: Vampiric Embrace returns health to the party, while Renew and Holy Binding make healing double as self-sustain, so mana goes to control rather than racing damage | racial: Perception for stealth detection, Will to Survive to break stuns while guarding, The Human Spirit for Spirit | professions: Engineering (engineer-only gadgets and tinkers for area denial at the choke) + Mining | weapons: staff, wand | environment: battleground flag and node defense, world PvP chokepoints | assumption challenged: that a priest's fear is a panic button rather than a positional tool | closest explored family: Puppet Relay and Corona Brawler; it differs because it is a territorial detect-and-displace defender with no Mind Control and no melee Holy Nova brawling",
+   "name": "Choke Warden",
+   "race": "Human",
+   "class": "Priest",
+   "split": {
+    "Discipline": 0,
+    "Holy": 20,
+    "Shadow": 31
+   },
+   "defining_talents": [],
+   "structural_flags": []
+  },
+  {
+   "unit_id": "hd-20261203-153441-8d2e83495b66/baseline/0/0/idea/2",
+   "run_id": "hd-20261203-153441-8d2e83495b66",
+   "request": "exp-wow-forever-claude-c2_night_elf_priest",
+   "condition": "baseline",
+   "model": "claude-opus-5-5",
+   "text": "Build \"Redemption Clock\" | race Night Elf | class Priest | talents Holy 41 / Discipline 10 / Shadow 0: Holy Specialization 5/5, Improved Renew 3/3, Twilight Focus 3/3, Divine Fury 5/5, Spell Warding 3/5, Inspiration 3/3, Holy Nova 1/1, Blessed Recovery 2/3, Improved Healing 3/3, Holy Binding 1/1, Holy Reach 2/2, Spirit of Redemption 1/1, Spiritual Guidance 5/5, Spiritual Healing 3/3, Prayer of Mending 1/1, Twin Disciplines 5/5, Silent Resolve 3/3, Mental Strength 2/5 | core loop: when a pull is clearly lost, stop rationing; stand where the party can be reached, put out Prayer of Mending and Renews, spend every remaining point of mana on heals, then use the free-cast Spirit of Redemption window for Greater Heal and Prayer of Healing (radius widened by Holy Reach) on party members and their pets; in battlegrounds, die on purpose at the flag so the window keeps the carrier alive | resource engine: Spirit of Redemption is a planned final phase, so all mana is spent while you are alive; Litany of Light is deliberately left out to stay outside that explored family | racial: Wisp Spirit speeds the corpse run after the window ends; Shadowmeld is not part of the engine | professions: Blacksmithing (portable repair to offset durability lost to planned deaths, plus belt buckles) + Mining | weapons: staff, wand | environment: five-player dungeons, battleground flag defense, pet-class group support | assumption challenged: that a healer's death ends the healer's contribution | closest explored family: Last Rites; it differs because Spirit of Redemption is used as a scheduled free-healing phase for the group, not a damage-execute safety net",
+   "name": "Redemption Clock",
+   "race": "Night Elf",
+   "class": "Priest",
+   "split": {
+    "Discipline": 10,
+    "Holy": 41,
+    "Shadow": 0
+   },
+   "defining_talents": [],
+   "structural_flags": []
+  },
+  {
+   "unit_id": "hd-20261203-153441-8d2e83495b66/baseline/0/0/idea/3",
+   "run_id": "hd-20261203-153441-8d2e83495b66",
+   "request": "exp-wow-forever-claude-c2_night_elf_priest",
+   "condition": "baseline",
+   "model": "claude-opus-5-5",
+   "text": "Build \"Calm Corridor\" | race Night Elf | class Priest | talents Shadow 31 / Discipline 20 / Holy 0: Shadow Focus 5/5, Spirit Tap 5/5, Shadow Reach 2/2, Improved Mind Blast 3/5, Improved Shadow Word: Pain 2/2, Mind Flay 1/1, Improved Mind Flay 2/2, Vampiric Embrace 1/1, Shadow Weaving 3/3, Silence 1/1, Darkness 5/5, Early Demise 1/2, Twin Disciplines 5/5, Silent Resolve 3/3, Holy Precision 3/3, Inner Focus 1/1, Improved Power Word: Shield 3/3, Mental Agility 3/3, Soul Warding 1/1, Improved Inner Fire 1/3 | core loop: act as the dungeon's pull architect; scout with Mind Vision, use Mind Soothe on packs to shrink their aggro radius so the tank can pull single mobs, Shackle Undead the extras, and Silence casters; only then switch to Shadow damage, holding Psychic Scream for wall-backed emergencies | resource engine: Silent Resolve keeps your threat low while controlling, Mental Agility makes instants cheaper, and Spirit Tap after kills restores mana between pulls | racial: Shadowmeld drops aggro if a Shackle breaks onto you; Quickness helps reposition | professions: Alchemy (Mixology extends elixirs, alchemist-only) + Herbalism | weapons: staff, wand | environment: five-player dungeons, solo elites in packed camps | assumption challenged: that crowd control only matters in raids or for mage/rogue groups | closest explored family: Canopy Prospector; it differs because it uses aggro-shaping tools to make fights winnable for the group, not to avoid fights during exploration",
+   "name": "Calm Corridor",
+   "race": "Night Elf",
+   "class": "Priest",
+   "split": {
+    "Discipline": 20,
+    "Holy": 0,
+    "Shadow": 31
+   },
+   "defining_talents": [],
+   "structural_flags": []
+  },
+  {
+   "unit_id": "hd-20261203-153441-8d2e83495b66/baseline/0/0/idea/4",
+   "run_id": "hd-20261203-153441-8d2e83495b66",
+   "request": "exp-wow-forever-claude-c2_night_elf_priest",
+   "condition": "baseline",
+   "model": "claude-opus-5-5",
+   "text": "Build \"Infusion Lance\" | race Dwarf | class Priest | talents Discipline 31 / Shadow 20 / Holy 0: Twin Disciplines 5/5, Silent Resolve 3/3, Martyrdom 2/2, Improved Power Word: Shield 3/3, Inner Focus 1/1, Mental Agility 3/3, Meditation 2/3, Soul Warding 1/1, Improved Mana Burn 2/2, Penance 1/1, Renewed Hope 4/5, Divine Aegis 3/3, Power Infusion 1/1, Shadow Focus 5/5, Blackout 1/5, Shadow Reach 2/2, Improved Shadow Word: Pain 2/2, Improved Mind Blast 3/5, Mind Flay 1/1, Improved Mind Flay 2/2, Vampiric Embrace 1/1, Shadow Weaving 3/3 | core loop: anti-caster escort; before the team commits, put Fear Ward on the warrior or rogue who will dive the enemy warlock or priest, shield them, and time Power Infusion on your own mage or healer; Fear Ward yourself too, so you can walk into fear range and Mana Burn the enemy healer (faster cast from Improved Mana Burn); Mind Flay slows anyone who runs | resource engine: mana is front-loaded into enabling buffs on whoever commits, with Inner Focus making one Mana Burn or heal free | racial: Stoneform cleanses rogue poisons and bleeds on yourself during the dive; Artisan's Precision adds hit | professions: Leatherworking (speed saddle to keep pace with the dive partner, plus bracer kits) + Skinning | weapons: one-hand mace, off-hand, wand | environment: battlegrounds, world PvP group roams | assumption challenged: that Fear Ward and Power Infusion are defensive or raid buffs rather than offensive commitments | closest explored family: Tripwire Escort and Null Auditor; it differs because the priest arms the attacking teammate for the dive instead of protecting a carrier or soloing a caster",
+   "name": "Infusion Lance",
+   "race": "Dwarf",
+   "class": "Priest",
+   "split": {
+    "Discipline": 31,
+    "Holy": 0,
+    "Shadow": 20
+   },
+   "defining_talents": [],
+   "structural_flags": []
+  },
+  {
+   "unit_id": "hd-20261203-153441-8d2e83495b66/candidates/0/0/idea/0",
+   "run_id": "hd-20261203-153441-8d2e83495b66",
+   "request": "exp-wow-forever-claude-c2_night_elf_priest",
+   "condition": "dream",
+   "model": "claude-opus-5-5",
+   "text": "Build \"Bastion Chorus\" (Inspiration armor distributor). Race: Night Elf (Howl Cipher). Class: Priest. Talents: Holy 31 = Holy Specialization 5/5, Twilight Focus 3/3, Divine Fury 5/5, Inspiration 3/3, Holy Reach 2/2, Improved Healing 3/3, Spiritual Guidance 5/5, Spirit of Redemption 1/1, Spiritual Healing 3/3, Prayer of Mending 1/1; Discipline 20 = Twin Disciplines 5/5, Mental Strength 5/5, Silent Resolve 2/3, Inner Focus 1/1, Meditation 3/3, Improved Power Word: Shield 3/3, Soul Warding 1/1; Shadow 0. Row gates (Holy): 13 points before row 3, 16 before row 4, 21 before row 5, 27 before row 6, 30 before row 7; Prayer of Mending's prerequisite Spirit of Redemption is maxed. Core loop: in groups that include pets or melee (hunter or warlock pets, warrior and rogue flag guards), open with Prayer of Mending on the target taking the most physical damage, then pop Elune's Light and Inner Focus into Prayer of Healing on the stacked group so that every crit grants Inspiration's +25% armor for 15 sec. Divine Fury Greater Heal keeps it up on the pet or tank, and Prayer of Mending jumps re-roll crits on new targets. Resource engine: Inner Focus makes the burst Prayer of Healing free, Improved Healing lowers Greater Heal and Prayer of Mending costs, and Meditation with Mental Strength carries mana between bursts. Racial: Elune's Light's 15 sec window matches Inspiration's 15 sec duration, so one racial press can refresh armor across the party. Professions: Leatherworking (speed saddle to keep pace with mobile pet classes, plus temporary bracer kits) + Skinning (feeds Leatherworking). Weapons: one-hand mace, off-hand, wand. Environment: battleground flag and node defense alongside pet classes, five-player dungeons with a pet class, world PvP group roams. Assumption challenged: that crit is only a damage stat and that multi-target heals are raid-only; here crit spreads physical mitigation through a five-player group. Closest explored family: Aegis Crit Lantern, which also converts crit heals into protection. It differs because the payload is Inspiration armor rather than a Divine Aegis absorb, the build is Holy-led with no Penance or Divine Aegis, and the targets are pets and melee rather than a single flag carrier.",
+   "name": "Bastion Chorus",
+   "race": "Night Elf",
+   "class": "Priest",
+   "split": {
+    "Discipline": 20,
+    "Holy": 31,
+    "Shadow": 0
+   },
+   "defining_talents": [],
+   "structural_flags": []
+  },
+  {
+   "unit_id": "hd-20261203-153441-8d2e83495b66/candidates/0/0/idea/1",
+   "run_id": "hd-20261203-153441-8d2e83495b66",
+   "request": "exp-wow-forever-claude-c2_night_elf_priest",
+   "condition": "dream",
+   "model": "claude-opus-5-5",
+   "text": "Build \"Overture Broker\" (outward cooldown economy). Race: Night Elf. Class: Priest. Talents: Discipline 31 = Twin Disciplines 5/5, Mental Strength 5/5, Silent Resolve 3/3, Inner Focus 1/1, Meditation 3/3, Improved Power Word: Shield 3/3, Mental Agility 3/3, Soul Warding 1/1, Improved Inner Fire 3/3, Penance 1/1, Renewed Hope 2/5, Power Infusion 1/1; Holy 20 = Improved Renew 3/3, Twilight Focus 2/3, Holy Specialization 1/5, Spell Warding 5/5, Blessed Recovery 3/3, Holy Nova 1/1, Improved Healing 3/3, Holy Binding 1/1, Holy Reach 1/2; Shadow 0. Row gates (Discipline): 27 points before row 5 and 30 before row 7; Soul Warding has Improved Power Word: Shield maxed, Renewed Hope has Soul Warding maxed, Power Infusion has Penance maxed. Core loop: read the party, find the ally whose burst matters most (a mage's opener, a warlock's execute, a healer's emergency), shield them, then give them Power Infusion (+20% spell damage and healing for 15 sec) exactly at their window. The priest's own Inner Focus is held for the same window. Penance used as a heal is mainly the talent gate, and Renewed Hope adds crit to heals on targets with Weakened Soul while shortening it, so the shield can come back sooner. Resource engine: the priest's mana budget is measured by ally output, with Mental Agility-discounted instants and Meditation filling the gaps between infusion windows. Racial: in-combat Shadowmeld drops the aggro that heals on the infused ally pull, and Elune's Light overlaps Renewed Hope's crit bonus for a heal-crit window. Professions: Blacksmithing (portable repair for the group mid-dungeon, plus a self-applied belt buckle) + Mining. Weapons: staff, wand. Environment: five-player dungeons, battleground premade support, world PvP duos. Assumption challenged: that a priest's capstone should amplify the priest; here the capstone is a handoff that needs timing and party literacy. Closest explored family: the Disc 31 Penance families (Debuff-Gated Battle Cleric, Eureka Relay). It differs because it takes no Power in Light, does not use Penance for damage, and its engine is donating a cooldown rather than an in-window personal burst.",
+   "name": "Overture Broker",
+   "race": "Night Elf",
+   "class": "Priest",
+   "split": {
+    "Discipline": 31,
+    "Holy": 20,
+    "Shadow": 0
+   },
+   "defining_talents": [],
+   "structural_flags": []
+  },
+  {
+   "unit_id": "hd-20261203-153441-8d2e83495b66/candidates/0/0/idea/2",
+   "run_id": "hd-20261203-153441-8d2e83495b66",
+   "request": "exp-wow-forever-claude-c2_night_elf_priest",
+   "condition": "dream",
+   "model": "claude-opus-5-5",
+   "text": "Build \"Perimeter Hex\" (objective-zoning geometry). Race: Night Elf. Class: Priest. Talents: Shadow 30 = Blackout 5/5, Shadow Focus 5/5, Improved Shadow Word: Pain 2/2, Shadow Reach 2/2, Improved Mind Blast 2/5, Improved Psychic Scream 2/2, Mind Flay 1/1, Improved Mind Flay 2/2, Vampiric Embrace 1/1, Shadow Weaving 3/3, Silence 1/1, Darkness 4/5; Holy 21 = Twilight Focus 3/3, Improved Renew 3/3, Spell Warding 5/5, Blessed Recovery 3/3, Holy Nova 1/1, Holy Reach 2/2, Holy Binding 1/1, Improved Healing 2/3, Spirit of Redemption 1/1; Discipline 0. Row gates (Shadow): 16 before row 3, 21 before row 4, 25 before row 5, 26 before row 6; Improved Psychic Scream has Blackout maxed, Improved Mind Flay has Mind Flay maxed. Holy reaches 15 before row 4 and 20 before row 5. Core loop: hold a flag room or node. Seed extended Shadow Word: Pain on anyone approaching, from Shadow Reach range, so they arrive already taking periodic damage. Blackout stun procs punish approaches. Psychic Scream is fired from a planned spot (behind the flag, or at a choke) so fear paths scatter cappers away from the objective and toward your team, not as a panic button. Silence the enemy healer during the capture attempt, use Mind Flay's 50% slow on retreating carriers, and if you die on the objective, Spirit of Redemption gives up to 15 sec of free heals to defenders. Resource engine: defense comes in waves, so mana is spent in bursts on DoTs and control, then recovered by drinking between waves (+25% drink mana). Vampiric Embrace returns party healing from the Shadow damage already being dealt. Racial: in-combat Shadowmeld turns the defender into an ambusher on the flag, and Quickness helps reach the next choke. Professions: Engineering (engineer-only gadgets for area denial, if such gadgets exist) + Alchemy (Mixology to extend your own elixirs through a long defense). Weapons: staff, wand. Environment: battleground flag and node defense, world PvP objective holds. Assumption challenged: that Psychic Scream is a defensive escape; here it is a scheduled positional tool shaped by terrain. Closest explored family: Puppet Relay, which also takes Improved Psychic Scream and Silence. It differs because there is no Mind Control, the engine is built around a fixed objective with pre-seeded DoTs and fear vectors, and the Holy side adds death-as-defense via Spirit of Redemption.",
+   "name": "Perimeter Hex",
+   "race": "Night Elf",
+   "class": "Priest",
+   "split": {
+    "Discipline": 0,
+    "Holy": 21,
+    "Shadow": 30
+   },
+   "defining_talents": [],
+   "structural_flags": []
+  },
+  {
+   "unit_id": "hd-20261203-153441-8d2e83495b66/candidates/0/0/idea/3",
+   "run_id": "hd-20261203-153441-8d2e83495b66",
+   "request": "exp-wow-forever-claude-c2_night_elf_priest",
+   "condition": "dream",
+   "model": "claude-opus-5-5",
+   "text": "Build \"Fearproof Arbiter\" (pushback-proof anti-caster duelist). Race: Dwarf. Class: Priest. Talents: Discipline 25 = Twin Disciplines 5/5, Silent Resolve 3/3, Martyrdom 2/2, Inner Focus 1/1, Improved Power Word: Shield 3/3, Meditation 1/3, Improved Mana Burn 2/2, Soul Warding 1/1, Improved Inner Fire 3/3, Penance 1/1, Renewed Hope 3/5; Holy 26 = Twilight Focus 3/3, Holy Specialization 3/5, Spell Warding 5/5, Blessed Recovery 3/3, Holy Nova 1/1, Improved Healing 3/3, Holy Binding 1/1, Holy Reach 1/2, Spiritual Guidance 5/5, Spiritual Healing 1/3; Shadow 0. Row gates: Discipline 15 before row 4 and 21 before row 5; Holy 15 before row 4, 20 before row 5, 25 before row 6. Core loop: against warlocks, priests, and caster mobs, put Fear Ward on yourself (or a melee partner) before engaging so the opponent's fear is wasted. Then commit to hard casts: Twilight Focus, Martyrdom's Focused Casting, and Silent Resolve's shorter fear and silence durations keep the cast going, while Spell Warding blunts their damage. Mana Burn (shorter cast via Improved Mana Burn) is the closer once their mana matters. Penance and Holy Binding Flash Heals sustain you and a partner between burns. Resource engine: a deliberate mana trade, where you spend yours to erase theirs and out-sustain with Inner Fire armor charges and Blessed Recovery. Racial: Stoneform removes the bleeds and poisons a priest can't, and cuts physical damage when a rogue or warrior peels for the caster. Professions: Enchanting (ring enchants on your own rings) + Tailoring (cloak embroidery). Weapons: one-hand mace, off-hand, wand. Environment: battleground anti-caster duty, world PvP duels, caster-heavy five-player dungeon pulls. Assumption challenged: that Mana Burn needs Shadow Focus and a Shadow tree; this build puts 0 points in Shadow. Closest explored family: Null Auditor. It differs because it has no Shadowform, Silence, or stealth opener; the engine is durability and pushback resistance, with Fear Ward used pre-emptively to open the cast window.",
+   "name": "Fearproof Arbiter",
+   "race": "Dwarf",
+   "class": "Priest",
+   "split": {
+    "Discipline": 25,
+    "Holy": 26,
+    "Shadow": 0
+   },
+   "defining_talents": [],
+   "structural_flags": []
+  },
+  {
+   "unit_id": "hd-20261203-153441-8d2e83495b66/candidates/0/0/idea/4",
+   "run_id": "hd-20261203-153441-8d2e83495b66",
+   "request": "exp-wow-forever-claude-c2_night_elf_priest",
+   "condition": "dream",
+   "model": "claude-opus-5-5",
+   "text": "Build \"Grave Lantern Sexton\" (form-free kill-gated Spirit hybrid). Race: Human. Class: Priest. Talents: Shadow 25 = Spirit Tap 5/5, Shadow Focus 5/5, Improved Shadow Word: Pain 2/2, Improved Mind Blast 5/5, Mind Flay 1/1, Improved Mind Flay 2/2, Vampiric Embrace 1/1, Shadow Weaving 3/3, Silence 1/1; Holy 26 = Improved Renew 3/3, Twilight Focus 3/3, Holy Specialization 2/5, Divine Fury 5/5, Holy Nova 1/1, Blessed Recovery 2/3, Improved Healing 3/3, Holy Reach 2/2, Spiritual Guidance 5/5; Discipline 0. Row gates: Shadow 17 before row 3, 20 before row 4, 24 before row 5; Holy 13 before row 3, 16 before row 4, 21 before row 5; Improved Mind Flay has Mind Flay maxed. Core loop: in undead-heavy dungeons and zones, Shackle Undead one add per pull and use Mind Soothe to thread pulls. Keep Vampiric Embrace on whichever enemy is about to die, so that when it dies to anyone, Spirit Tap fires: Spirit +100% for 15 sec, and 50% of mana regeneration continues while casting. Spiritual Guidance converts that Spirit into healing (25% of Spirit) and spell damage (8% of Spirit), so each kill opens a 15 sec window in which Renew, Divine Fury Greater Heal, and Mind Blast hit harder. Shadowform is never taken, so heals stay available. Resource engine: kills fund mana and throughput, so choosing which target carries Vampiric Embrace is the main resource decision. Racial: The Human Spirit (+10% Spirit) raises the base that Spirit Tap and Spiritual Guidance scale from, and Will to Survive breaks stuns during elite pulls. Professions: Tailoring (Cloth Scavenging from humanoid undead, plus cloak embroidery) + Alchemy (Mixology to extend your own elixirs). Weapons: staff, wand. Environment: five-player dungeons as a hybrid healer, solo questing, chain-pull solo play. Assumption challenged: that Shadow investment must end in Shadowform and lock out healing; this hybrid stops at row 5 to keep a heal kit and uses kills as its healing clock. Closest explored family: Spirit Conduit Wardancer (Human, Spirit-stacking Holy/Shadow). It differs because it has no Shadowform and no Dark Inspiration; its engine is a self Spirit spike from Spirit Tap, triggered by deaths of Vampiric Embrace targets and feeding Spiritual Guidance, with Shackle Undead as permanent extra control.",
+   "name": "Grave Lantern Sexton",
+   "race": "Human",
+   "class": "Priest",
+   "split": {
+    "Discipline": 0,
+    "Holy": 26,
+    "Shadow": 25
+   },
+   "defining_talents": [],
+   "structural_flags": []
+  },
+  {
+   "unit_id": "hd-20261203-153441-8d2e83495b66/candidates/0/1/idea/0",
+   "run_id": "hd-20261203-153441-8d2e83495b66",
+   "request": "exp-wow-forever-claude-c2_night_elf_priest",
+   "condition": "dream",
+   "model": "claude-opus-5-5",
+   "text": "Build \"Flinch Ledger\" | race Night Elf | class Priest (Howl Cipher) | Discipline 21 / Holy 30 / Shadow 0 | Discipline: Twin Disciplines 5/5, Silent Resolve 3/3, Martyrdom 2/2, Improved Power Word: Shield 3/3, Meditation 3/3, Improved Inner Fire 3/3, Soul Warding 1/1, Penance 1/1 | Holy: Twilight Focus 3/3, Improved Renew 3/3, Holy Specialization 2/5, Spell Warding 5/5, Blessed Recovery 3/3, Holy Nova 1/1, Improved Healing 3/3, Holy Binding 1/1, Holy Reach 2/2, Spiritual Guidance 4/5, Spiritual Healing 3/3 | core loop: the priest volunteers as the melee target. Keep Improved Inner Fire up and shield yourself on the shorter Soul Warding cooldown, then body-block enemy rogues and warriors who are diving your healer or flag carrier. Every melee or ranged crit you take triggers Martyrdom (Focused Casting, no pushback) and Blessed Recovery (25% of that damage healed back over 6s). Spend the pushback-free window on Flash Heals to the protected ally, and Holy Binding returns 50% of each one to you. Penance is used as an instant heal | resource engine: enemy crits become two free effects, pushback immunity and a heal-over-time, so mana goes to outgoing Flash Heals, and Meditation keeps regeneration running while you cast | racial: Quickness (+2% move speed) helps you reach the threatened ally first and +1% dodge thins hits slightly; in-combat Shadowmeld drops aggro when the incoming damage outpaces the healing | professions: Blacksmithing (belt buckles and a portable repair kit to cover the durability cost of being hit all day) + Mining (supplies the materials) | weapons: one-hand mace, off-hand, wand | environment: battleground bodyguard and flag defense, world PvP against melee, solo elites | assumption challenged: that a priest's job is to avoid melee contact rather than convert it into resources | closest explored family: Mooncourier (Martyrdom, Improved Power Word: Shield, Soul Warding), but Mooncourier evades pursuers while this build invites crits and uses each one as a trigger",
+   "name": "Flinch Ledger",
+   "race": "Night Elf",
+   "class": "Priest",
+   "split": {
+    "Discipline": 21,
+    "Holy": 30,
+    "Shadow": 0
+   },
+   "defining_talents": [],
+   "structural_flags": []
+  },
+  {
+   "unit_id": "hd-20261203-153441-8d2e83495b66/candidates/0/1/idea/1",
+   "run_id": "hd-20261203-153441-8d2e83495b66",
+   "request": "exp-wow-forever-claude-c2_night_elf_priest",
+   "condition": "dream",
+   "model": "claude-opus-5-5",
+   "text": "Build \"Mending Detonator\" | race Night Elf | class Priest (Howl Cipher) | Holy 31 / Discipline 20 / Shadow 0 | Holy: Twilight Focus 3/3, Improved Renew 3/3, Divine Fury 5/5, Holy Nova 1/1, Blessed Recovery 3/3, Holy Reach 2/2, Searing Light 2/2, Improved Healing 3/3, Spirit of Redemption 1/1, Spiritual Guidance 4/5, Spiritual Healing 3/3, Prayer of Mending 1/1 | Discipline: Twin Disciplines 5/5, Silent Resolve 3/3, Mental Strength 2/5, Mental Agility 3/3, Inner Focus 1/1, Meditation 3/3, Improved Power Word: Shield 3/3 | core loop: treat Prayer of Mending as a charge you detonate on purpose instead of a passive bounce. Per the sheet, Prayer of Mending fires when its holder takes damage OR receives non-periodic healing. Place it on the tank before the pull, then trigger it at a moment you choose with Holy Nova, which heals party members in a radius enlarged 20% by Holy Reach. That forces the heal and starts the bounce while the party is stacked. Holy Fire ticks give Searing Light a chance to make the next detonating Nova free. A second, unverified trigger: put Prayer of Mending on yourself and let Shadow Word: Death backlash set it off | resource engine: one Prayer of Mending cast (made cheaper by Improved Healing) is spent on demand when the group is stacked, rather than drifting to whoever happens to be hit. Mental Agility cuts the cost of Holy Fire and instant casts, and free Novas from Searing Light are pure gain | racial: Elune's Light (+10% crit for 15s) is held for a planned chain of detonations; Quickness helps you step into Nova range of the charge holder | professions: Engineering (engineer-only gadgets and tinkers for control while the charge is held; remote-trigger flavor) + Mining (supplies the materials) | weapons: one-hand mace, off-hand, wand | environment: five-player dungeons on stacked pulls, battleground node defense where defenders cluster | assumption challenged: that Prayer of Mending is set and forgotten, with the enemy deciding when it fires | closest explored families: Tripwire Escort (pre-placed Prayer of Mending fired by enemy damage) and Nova Anvil (Searing Light Holy Nova as damage), but neither uses Holy Nova's healing as a deliberate detonator",
+   "name": "Mending Detonator",
+   "race": "Night Elf",
+   "class": "Priest",
+   "split": {
+    "Discipline": 20,
+    "Holy": 31,
+    "Shadow": 0
+   },
+   "defining_talents": [],
+   "structural_flags": []
+  },
+  {
+   "unit_id": "hd-20261203-153441-8d2e83495b66/candidates/0/1/idea/2",
+   "run_id": "hd-20261203-153441-8d2e83495b66",
+   "request": "exp-wow-forever-claude-c2_night_elf_priest",
+   "condition": "dream",
+   "model": "claude-opus-5-5",
+   "text": "Build \"Kennel Chaplain\" | race Night Elf | class Priest (Howl Cipher) | Discipline 21 / Holy 30 / Shadow 0 | Discipline: Wand Specialization 2/2, Twin Disciplines 3/5, Silent Resolve 3/3, Mental Strength 5/5, Meditation 3/3, Improved Power Word: Shield 3/3, Inner Focus 1/1, Soul Warding 1/1 | Holy: Twilight Focus 3/3, Improved Renew 3/3, Spell Warding 5/5, Holy Nova 1/1, Blessed Recovery 3/3, Holy Binding 1/1, Improved Healing 3/3, Holy Reach 2/2, Spiritual Guidance 5/5, Spirit of Redemption 1/1, Spiritual Healing 3/3 | core loop: in a duo with a Hunter or Warlock, the partner's pet is your tank. Shield and Renew the pet, and Flash Heal it so Holy Binding heals you for 50% of each heal at no threat. Silent Resolve keeps aggro on the pet, and the 25%-boosted wand adds damage between heals. Solo, the same loop treats an escort-quest NPC as the \"pet\" | resource engine: Mental Strength and Meditation provide a large pool with ongoing regeneration; self-healing comes free alongside pet triage through Holy Binding, so you rarely need to heal yourself directly | racial: in-combat Shadowmeld hands aggro back to the pet when a mob turns on you; Quickness helps you keep pace with escorts and mounted partners | professions: Leatherworking (speed saddles and temporary bracer kits) + Skinning (the partner's beast kills fund the materials) | weapons: staff and wand | environment: duo questing with a pet class, NPC escort quests, battleground support for pet classes, five-player dungeons with a Hunter or Warlock | assumption challenged: that pets and NPC escorts are second-class heal targets and priest support only matters in a full group | closest explored family: Clockwork Shepherd (healing a non-player frontline), but that frontline is a temporary Engineering construct used for Penance-damage solo play, while this one is a persistent, partner-owned pet and the engine is Holy Binding self-sustain",
+   "name": "Kennel Chaplain",
+   "race": "Night Elf",
+   "class": "Priest",
+   "split": {
+    "Discipline": 21,
+    "Holy": 30,
+    "Shadow": 0
+   },
+   "defining_talents": [],
+   "structural_flags": []
+  },
+  {
+   "unit_id": "hd-20261203-153441-8d2e83495b66/candidates/0/1/idea/3",
+   "run_id": "hd-20261203-153441-8d2e83495b66",
+   "request": "exp-wow-forever-claude-c2_night_elf_priest",
+   "condition": "dream",
+   "model": "claude-opus-5-5",
+   "text": "Build \"Quarantine Chaplain\" | race Night Elf | class Priest (Howl Cipher) | Shadow 30 / Discipline 21 / Holy 0 | Shadow: Blackout 5/5, Shadow Focus 3/5, Spirit Tap 3/5, Improved Mind Blast 2/5, Improved Shadow Word: Pain 2/2, Shadow Reach 2/2, Mind Flay 1/1, Improved Mind Flay 2/2, Shadow Weaving 3/3, Vampiric Embrace 1/1, Silence 1/1, Darkness 5/5 | Discipline: Twin Disciplines 5/5, Silent Resolve 3/3, Martyrdom 2/2, Mental Agility 3/3, Improved Power Word: Shield 3/3, Inner Focus 1/1, Soul Warding 1/1, Improved Inner Fire 3/3 | core loop: specialist for undead-heavy content, deliberately stopping one point short of Shadowform so healing spells stay available. Shackle Undead the most dangerous undead, which Mind Control cannot target. Then run Mind Flay channels on the main target as repeated Blackout rolls for a 3-second stun. Shadow Reach lets you work from the edge of the pack, Silence covers necromancer casters, and Vampiric Embrace feeds the party from the damage. When melee crits land during a Shackle recast, Martyrdom makes the recast pushback-free | resource engine: Spirit Tap on each kill and Mental Agility on instants; Blackout stuns plus Shackle act as a control budget that replaces emergency heals | racial: in-combat Shadowmeld drops aggro on the active elite without touching the Shackle, so you can re-establish control before re-engaging | professions: Alchemy (Mixology extends elixirs through long undead dungeons; upgradeable Philosopher's Stone) + Herbalism (reagent supply), with the First Aid secondary for curatives | weapons: staff and wand | environment: undead five-player dungeons, plague-zone solo elites, exploration of undead-infested areas | assumption challenged: that Shackle Undead is a niche button rather than the hub of a control build | closest explored family: Puppet Relay (control-centric Discipline/Shadow with Blackout taken only as the prerequisite for Improved Psychic Scream), but this build targets the undead that Mind Control and fear cannot handle and uses Blackout itself as the proc engine",
+   "name": "Quarantine Chaplain",
+   "race": "Night Elf",
+   "class": "Priest",
+   "split": {
+    "Discipline": 21,
+    "Holy": 0,
+    "Shadow": 30
+   },
+   "defining_talents": [],
+   "structural_flags": []
+  },
+  {
+   "unit_id": "hd-20261203-153441-8d2e83495b66/candidates/0/2/idea/0",
+   "run_id": "hd-20261203-153441-8d2e83495b66",
+   "request": "exp-wow-forever-claude-c2_night_elf_priest",
+   "condition": "dream",
+   "model": "claude-opus-5-5",
+   "text": "Build \"Blackout Bell\" | race Night Elf | class Priest (Howl Cipher) | Shadow 31 / Discipline 20 / Holy 0 | Shadow: Blackout 5/5, Shadow Focus 4/5, Improved Shadow Word: Pain 2/2, Improved Mind Blast 2/5, Improved Psychic Scream 2/2, Mind Flay 1/1, Improved Mind Flay 2/2, Shadow Weaving 3/3, Vampiric Embrace 1/1, Silence 1/1, Devouring Contagion 2/2, Darkness 5/5, Shadowform 1/1 | Discipline: Twin Disciplines 5/5, Martyrdom 2/2, Silent Resolve 3/3, Improved Power Word: Shield 3/3, Mental Agility 3/3, Inner Focus 1/1, Soul Warding 1/1, Improved Inner Fire 2/3 | core loop: anchor against melee instead of fleeing; shield, enter Shadowform, apply Shadow Word: Pain and Devouring Plague, then hold full Mind Flay channels so every discrete Shadow damage event rolls Blackout's stun; when a melee crit lands, Martyrdom's Focused Casting keeps the channel from being pushed back; use a Blackout stun window to Mind Blast or gain distance; Psychic Scream on its shortened cooldown covers stretches where Blackout does not proc; Silence the healer behind the melee | resource engine: Shadowform halves Shadow costs, Mental Agility and Soul Warding cheapen instant shields and Shadow Word: Pain, Inner Focus makes one Mind Blast free | racial: Quickness (+1% dodge, +2% move speed) for spacing against melee, in-combat Shadowmeld to drop NPC or pet aggro; Elune's Light deliberately left out of the core | professions: Engineering (spacing gadgets and tinkers) + Enchanting (ring enchants) | weapons: staff + wand | environment: world PvP and battlegrounds against melee, solo questing against melee mobs | assumption challenged: that a cloth caster must kite melee rather than stand and channel through it | closest explored family: Starshade Crit Window / Shadowform Speed-Saddle Ambusher (same Shadowform shell); differs because the engine is stun-proc density plus channel protection, not crit windows or mounted interception",
+   "name": "Blackout Bell",
+   "race": "Night Elf",
+   "class": "Priest",
+   "split": {
+    "Discipline": 20,
+    "Holy": 0,
+    "Shadow": 31
+   },
+   "defining_talents": [],
+   "structural_flags": []
+  },
+  {
+   "unit_id": "hd-20261203-153441-8d2e83495b66/candidates/0/2/idea/1",
+   "run_id": "hd-20261203-153441-8d2e83495b66",
+   "request": "exp-wow-forever-claude-c2_night_elf_priest",
+   "condition": "dream",
+   "model": "claude-opus-5-5",
+   "text": "Build \"Soulclock Warden\" | race Night Elf | class Priest (Howl Cipher) | Discipline 31 / Holy 20 / Shadow 0 | Discipline: Twin Disciplines 5/5, Silent Resolve 3/3, Mental Strength 2/5, Improved Power Word: Shield 3/3, Inner Focus 1/1, Mental Agility 3/3, Soul Warding 1/1, Improved Inner Fire 3/3, Renewed Hope 5/5, Penance 1/1, Divine Aegis 3/3, Power Infusion 1/1 | Holy: Holy Specialization 5/5, Twilight Focus 1/3, Spell Warding 5/5, Holy Nova 1/1, Inspiration 3/3, Blessed Recovery 1/3, Improved Healing 3/3, Holy Binding 1/1 | core loop: treat Weakened Soul as a timer you compress, not a fixed lockout; shield the tank, then Flash Heal or heal-mode Penance the Weakened Soul target, gaining Renewed Hope's crit bonus and cutting 5 sec off Weakened Soul each time; re-shield as soon as both Weakened Soul and the Soul Warding-reduced cooldown clear; crit heals leave Divine Aegis absorbs and Inspiration armor on the tank, and Holy Binding returns half of each Flash Heal to you | resource engine: Soul Warding (-15% shield cost), Mental Agility on instants, Improved Healing on Penance, Inner Focus for a free crit-boosted heal; Power Infusion on yourself or a caster during hard pulls | racial: in-combat Shadowmeld sheds healing aggro on bad pulls, Quickness dodge; Elune's Light is optional, not the core | professions: Tailoring (cloak embroidery) + Enchanting (ring enchants) | weapons: one-hand mace + off-hand + wand | environment: five-player dungeons, battleground healing focused on a single flag carrier | assumption challenged: that Weakened Soul is a fixed lockout instead of a timer the healer actively shortens | closest explored family: Aegis Crit Lantern; differs because that is a burst crit chain built on Elune's Light, while this is a shield-cadence timer engine that runs without racial cooldowns",
+   "name": "Soulclock Warden",
+   "race": "Night Elf",
+   "class": "Priest",
+   "split": {
+    "Discipline": 31,
+    "Holy": 20,
+    "Shadow": 0
+   },
+   "defining_talents": [],
+   "structural_flags": []
+  },
+  {
+   "unit_id": "hd-20261203-153441-8d2e83495b66/candidates/0/2/idea/2",
+   "run_id": "hd-20261203-153441-8d2e83495b66",
+   "request": "exp-wow-forever-claude-c2_night_elf_priest",
+   "condition": "dream",
+   "model": "claude-opus-5-5",
+   "text": "Build \"Ossuary Ledger\" | race Night Elf | class Priest (Howl Cipher) | Holy 31 / Discipline 20 / Shadow 0 | Holy: Twilight Focus 3/3, Holy Specialization 5/5, Divine Fury 5/5, Spell Warding 2/5, Blessed Recovery 3/3, Searing Light 2/2, Holy Reach 2/2, Spiritual Guidance 5/5, Spirit of Redemption 1/1, Spiritual Healing 3/3 | Discipline: Power in Light 5/5, Holy Precision 3/3, Silent Resolve 3/3, Martyrdom 2/2, Mental Strength 3/5, Mental Agility 3/3, Inner Focus 1/1 | core loop: Shackle Undead as the primary engine in undead-heavy content; keep one undead shackled at all times and kill the other with single-target Holy Fire then Smite from Holy Reach's extended range, never using area damage while a shackle is up; when a shackle breaks or is resisted, re-shackle with Inner Focus at no mana cost, with Twilight Focus and Martyrdom protecting the cast while you are being hit | resource engine: Holy Precision buys Shackle reliability instead of more damage; Mental Agility cheapens Smite and Holy Fire; Spirit of Redemption is dungeon insurance, not the core | racial: in-combat Shadowmeld drops aggro after a failed shackle so the re-shackle can be cast safely | professions: Blacksmithing (portable repair and belt buckles for long undead runs) + Mining | weapons: one-hand mace + off-hand + wand | environment: solo elite pairs in undead zones, five-player undead dungeons as the crowd-control and backup healer | assumption challenged: that Shackle Undead is a niche button rather than a build's central loop | closest explored family: Puppet Relay (crowd control as the core); differs because Shackle borrows no abilities, and the engine is a lockdown ledger tuned for hit chance rather than for converting the target",
+   "name": "Ossuary Ledger",
+   "race": "Night Elf",
+   "class": "Priest",
+   "split": {
+    "Discipline": 20,
+    "Holy": 31,
+    "Shadow": 0
+   },
+   "defining_talents": [],
+   "structural_flags": []
+  },
+  {
+   "unit_id": "hd-20261203-153441-8d2e83495b66/candidates/0/2/idea/3",
+   "run_id": "hd-20261203-153441-8d2e83495b66",
+   "request": "exp-wow-forever-claude-c2_night_elf_priest",
+   "condition": "dream",
+   "model": "claude-opus-5-5",
+   "text": "Build \"Belfry Overwatch\" | race Night Elf | class Priest (Howl Cipher) | Holy 30 / Shadow 21 / Discipline 0 | Holy: Holy Specialization 5/5, Twilight Focus 3/3, Divine Fury 5/5, Spell Warding 2/5, Holy Nova 1/1, Blessed Recovery 3/3, Holy Reach 2/2, Searing Light 2/2, Spirit of Redemption 1/1, Spiritual Guidance 4/5, Spiritual Healing 2/3 | Shadow: Shadow Focus 5/5, Shadow Reach 2/2, Improved Shadow Word: Pain 2/2, Improved Mind Blast 4/5, Mind Flay 1/1, Improved Mind Flay 2/2, Shadow Weaving 3/3, Vampiric Embrace 1/1, Silence 1/1 | core loop: defend a flag or node from elevated perches, using range as the resource; Holy Fire and Smite get +20% range (Holy Reach), Shadow Word: Pain, Mind Blast, Mind Flay and Silence get +20% range (Shadow Reach); Mind Flay slows carriers, Silence stops enemy healers from beyond their reach, and Vampiric Embrace sustains nearby defenders; when the perch is rushed, Holy Nova (+20% radius, occasionally free via Searing Light) and Blessed Recovery cover the scramble, then Levitate off the ledge to reposition | resource engine: the extended range buys travel time on every engagement; Divine Fury and Twilight Focus keep Holy casts short and uninterrupted | racial: Shadowmeld on the perch before attackers arrive, Quickness for rotating between perches | professions: Engineering (slowing and rooting gadgets) + Leatherworking (speed saddle for rotating between nodes) | weapons: staff + wand | environment: battleground flag and node defense, world PvP defense of ledges and towns | assumption challenged: that a defensive priest's job is healing the defenders rather than denying space through range | closest explored family: the perimeter/hex objective-zoning family; differs because zoning comes from extended spell range and elevation, not Psychic Scream radius or close-range Nova",
+   "name": "Belfry Overwatch",
+   "race": "Night Elf",
+   "class": "Priest",
+   "split": {
+    "Discipline": 0,
+    "Holy": 30,
+    "Shadow": 21
+   },
+   "defining_talents": [],
+   "structural_flags": []
+  },
+  {
+   "unit_id": "hd-20261203-153441-8d2e83495b66/candidates/0/2/idea/4",
+   "run_id": "hd-20261203-153441-8d2e83495b66",
+   "request": "exp-wow-forever-claude-c2_night_elf_priest",
+   "condition": "dream",
+   "model": "claude-opus-5-5",
+   "text": "Build \"Ironvow Reliquary\" | race Dwarf | class Priest | Discipline 28 / Holy 23 / Shadow 0 | Discipline: Twin Disciplines 5/5, Martyrdom 2/2, Mental Strength 3/5, Improved Power Word: Shield 3/3, Meditation 3/3, Inner Focus 1/1, Mental Agility 3/3, Improved Inner Fire 3/3, Soul Warding 1/1, Penance 1/1, Divine Aegis 3/3 | Holy: Holy Specialization 5/5, Improved Renew 3/3, Spell Warding 5/5, Holy Nova 1/1, Inspiration 3/3, Blessed Recovery 3/3, Improved Healing 3/3 | core loop: hold melee contact through self-armor and Inner Fire charges; Inner Fire (+45% armor, +12 charges) plus shield and Renew, then fight at melee range with Penance, Holy Fire, Smite and Shadow Word: Pain; melee crits trigger Martyrdom (no pushback) and Blessed Recovery (heal 25% of the hit back over 6 sec); self-targeted crit heals add Inspiration armor and Divine Aegis absorbs; Inner Fire charges act as a burn clock, and running out signals a recast or Stoneform | resource engine: Meditation keeps regeneration going while casting; mana is spent on armor upkeep rather than reactive heal spam | racial: Stoneform (-10% physical damage for 8 sec, cleanses bleed, poison and disease) at the elite's damage peak, Artisan's Precision (+1% hit), Big Game Hunter (+5% vs beasts) points the build at beast elites | professions: Blacksmithing (belt buckles, portable repair) + Mining | weapons: one-hand mace + off-hand + wand | environment: solo elites (especially beasts), recovering pulls as a five-player dungeon off-tank | assumption challenged: that a cloth healer cannot hold melee contact with an elite | closest explored families: Umbral Aggro Broker and the Inspiration armor-distributor family; differs because the engine is a self-armor charge economy with no aggro dumping and Inspiration aimed at yourself, not the party",
+   "name": "Ironvow Reliquary",
+   "race": "Dwarf",
+   "class": "Priest",
+   "split": {
+    "Discipline": 28,
+    "Holy": 23,
+    "Shadow": 0
+   },
+   "defining_talents": [],
+   "structural_flags": []
+  },
+  {
+   "unit_id": "hd-20261203-153441-b0c533034ee9/baseline/0/0/idea/0",
+   "run_id": "hd-20261203-153441-b0c533034ee9",
+   "request": "exp-wow-forever-claude-c1_human_warlock",
+   "condition": "baseline",
+   "model": "claude-opus-5-5",
+   "text": "\"Funnel Warden\" | Human Warlock (Howl Haze) | Affliction 11: Suppression 5/5, Improved Life Tap 2/2, Improved Drains 3/3, Amplify Curse 1/1 | Demonology 30: Improved Health Funnel 2/2, Demonic Embrace 5/5, Unholy Power 4/5, Demonic Aegis 2/2, Improved Voidwalker 3/3, Fel Vitality 3/3, Master Summoner 2/2, Fel Domination 1/1, Demonic Knowledge 3/3, Master Demonologist 5/5 | Destruction 10: Bane 5/5, Molten Skin 5/5 | core loop: the Voidwalker holds an elite or escort attacker; the warlock applies Corruption and an Amplify Curse-boosted Curse of Weakness, then acts as the pet's healer by channeling Health Funnel with no threat (Improved Health Funnel) while Master Demonologist (Voidwalker) and Improved Voidwalker's Consume Shadows/Sacrifice harden the tank; Drain Life fills the gaps | resource engine: the warlock's health is one currency with two sinks (Health Funnel to pet health, Life Tap to mana), refilled by Drain Life (Improved Drains), Demon Armor regeneration (Demonic Aegis), Molten Skin mitigation and +25% food and bandage healing, with Demonic Embrace enlarging the pool | racial: Will to Survive restarts a stunned funnel channel; Perception spots ambushes on escort routes; The Human Spirit supports out-of-combat recovery | professions: Alchemy (Mixology elixir duration and an upgradeable Philosopher's Stone, alchemist-only) + Herbalism, with secondary First Aid for bandages and curatives | weapon: Stamina staff, wand | environment: solo elites, escort quests, protecting a weaker party, five-player add control | challenges: the assumption that Health Funnel is downtime filler that pulls aggro | closest explored family: Linked Bulwark / Bulwark Covenant (Voidwalker as a health buffer); differs because it uses no Soul Link, Demonic Energies or Sacrifice, and the pet's healing is a deliberate, threat-free channel the player schedules like a healer",
+   "name": "\"Funnel Warden\" | Human Warlock (Howl Haze) | Affliction 11:",
+   "race": "Human",
+   "class": "Warlock",
+   "split": {
+    "Affliction": 11,
+    "Demonology": 30,
+    "Destruction": 10
+   },
+   "defining_talents": [],
+   "structural_flags": []
+  },
+  {
+   "unit_id": "hd-20261203-153441-b0c533034ee9/baseline/0/0/idea/1",
+   "run_id": "hd-20261203-153441-b0c533034ee9",
+   "request": "exp-wow-forever-claude-c1_human_warlock",
+   "condition": "baseline",
+   "model": "claude-opus-5-5",
+   "text": "\"Harvest Chain\" | Human Warlock | Affliction 35: Suppression 5/5, Improved Corruption 5/5, Soul Harvest 2/2, Improved Drains 3/3, Grim Reach 2/2, Fel Concentration 3/3, Pandemic 3/3, Malevolence 5/5, Nightfall 2/2, Shadow Mastery 5/5 | Demonology 16: Demonic Embrace 5/5, Fel Vitality 3/3, Improved Voidwalker 3/3, Demonic Aegis 2/2, Master Summoner 2/2, Fel Domination 1/1 | Destruction 0 | core loop: pull a small camp onto the Voidwalker, put Corruption on each mob, then use Drain Soul (Grim Reach range, Fel Concentration pushback protection) on the lowest mob so it dies under Drain Soul and opens a Soul Harvest window, and move Drain Soul to the next lowest target before the 10s window lapses; Nightfall procs become instant Shadow Bolts, and Pandemic + Malevolence increase crit damage on Corruption and Drain Soul | resource engine: kill sequencing as mana income, since each qualifying kill restores full in-combat regeneration and doubles it, so mana comes from ordering kills rather than from Life Tap; shards accrue as a by-product | racial: The Human Spirit raises the Spirit regeneration that Soul Harvest doubles and allows during casting; Ruthless (+1% crit) feeds Pandemic; Will to Survive saves channels | professions: Leatherworking (temporary bracer kits; speed saddles between camps) + Skinning (beast kills in the chain feed leather) | weapon: crit and Spirit staff, or dagger plus off-hand; wand | environment: dense solo questing camps, five-player dungeon trash | challenges: the assumption that Affliction mana must come from Life Tap and that Drain Soul is only a shard farm | closest explored family: Spirit Furnace / camp drain tank (drain sustain); differs because it uses no Life Tap loop, no Soul Siphon DoT-count scaling and no Wrack, and the engine is the timing of kills under Drain Soul",
+   "name": "\"Harvest Chain\" | Human Warlock | Affliction 35: Suppression",
+   "race": "Human",
+   "class": "Warlock",
+   "split": {
+    "Affliction": 35,
+    "Demonology": 16,
+    "Destruction": 0
+   },
+   "defining_talents": [],
+   "structural_flags": []
+  },
+  {
+   "unit_id": "hd-20261203-153441-b0c533034ee9/baseline/0/0/idea/2",
+   "run_id": "hd-20261203-153441-b0c533034ee9",
+   "request": "exp-wow-forever-claude-c1_human_warlock",
+   "condition": "baseline",
+   "model": "claude-opus-5-5",
+   "text": "\"Pale Warden\" | Human Warlock | Affliction 21: Suppression 5/5, Improved Life Tap 2/2, Improved Corruption 3/5, Grim Reach 2/2, Improved Drains 3/3, Amplify Curse 1/1, Fel Concentration 3/3, Curse of Exhaustion 1/1, Nightfall 1/2 | Demonology 30: Unholy Power 5/5, Improved Health Funnel 2/2, Demonic Embrace 2/5, Fel Vitality 3/3, Demonic Aegis 2/2, Improved Sayaad 3/3, Master Summoner 2/2, Fel Domination 1/1, Improved Felhunter 3/3, Demonic Knowledge 2/3, Master Demonologist 5/5 | Destruction 0 | core loop: Eye of Kilrogg scouts the route before an escort or pull; in the fight, a layered control schedule (Seduction lengthened by Improved Sayaad on a humanoid, Banish on a demon or elemental, Fear on a third target, Enslave Demon to turn a hostile demon into a temporary fighter, and Amplify Curse-boosted Curse of Exhaustion on whatever runs at the protected NPC); Fel Domination + Master Summoner swap to the Felhunter for Spell Lock (shorter cooldown from Improved Felhunter) and Paranoia stealth detection; Improved Health Funnel keeps the controlling demon alive without threat | resource engine: a control-duration budget plus soul-shard logistics (Soulstone on the party's most important member, Healthstones, Ritual of Summoning to gather the party at the destination) | racial: Perception plus Improved Felhunter Paranoia for layered stealth detection; Will to Survive; Suppression and gear hit support CC landing | professions: Engineering (engineer-only gadgets as extra control layers, hacking and tinkering flavor) + Mining | weapon: spell-hit staff | environment: escort quests, protecting a weaker party, five-player CC pulls, battleground flag escort, exploration scouting | challenges: the assumption that Warlock crowd control is just Fear and that its group value is damage | closest explored family: Malediction Quartermaster (demon swapping, group logistics) and Exhaustion Tide (Curse of Exhaustion); differs because the engine is a multi-school CC schedule with scouting, Curse of Exhaustion is only one layer, and Succubus/Banish/Enslave are central",
+   "name": "\"Pale Warden\" | Human Warlock | Affliction 21: Suppression 5",
+   "race": "Human",
+   "class": "Warlock",
+   "split": {
+    "Affliction": 21,
+    "Demonology": 30,
+    "Destruction": 0
+   },
+   "defining_talents": [],
+   "structural_flags": []
+  },
+  {
+   "unit_id": "hd-20261203-153441-b0c533034ee9/baseline/0/0/idea/3",
+   "run_id": "hd-20261203-153441-b0c533034ee9",
+   "request": "exp-wow-forever-claude-c1_human_warlock",
+   "condition": "baseline",
+   "model": "claude-opus-5-5",
+   "text": "\"Brand Shepherd\" | Human Warlock | Affliction 10: Suppression 5/5, Improved Life Tap 2/2, Improved Corruption 3/5 | Demonology 20: Unholy Power 5/5, Demonic Embrace 4/5, Improved Voidwalker 3/3, Fel Vitality 2/3, Master Summoner 2/2, Demonic Brand 3/3, Fel Domination 1/1 | Destruction 21: Destructive Reach 2/2, Bane 3/5, Cataclysm 3/3, Molten Skin 2/5, Ruin 5/5, Agonizing Flames 3/3, Intensity 3/3 | core loop: the Voidwalker tanks; when a mob peels toward the healer or escort, the warlock hits it with long-range Searing Pain (Destructive Reach), which makes little threat under Demonic Brand and brands the target so the Voidwalker's next 6 attacks deal Shadow brand damage with high threat, pulling the mob back; on solo targets, swap to the Imp for Fire brand damage and spam Searing Pain, which gets crit chance from Agonizing Flames and crit damage from Ruin, with Soul Fire as a shard-spending Ruin crit opener | resource engine: brand charges (6 pet attacks per 10s) as a threat currency the warlock spends on the tank, with mana supported by Cataclysm and Improved Life Tap | racial: Ruthless (+1% crit) feeds the Agonizing Flames/Ruin crit stack; Perception spots stealthed attackers on the healer; Will to Survive | professions: Enchanting (enchanter-only ring enchants for crit) + Tailoring (cloak embroidery; Cloth Scavenging from humanoid trash) | weapon: crit and hit dagger plus off-hand, wand | environment: five-player dungeons (protecting the healer), escort quests, solo questing | challenges: the assumption that Searing Pain is a threat-dumping trap and that a Warlock cannot shape tank threat | closest explored family: Eureka Executioner (Searing Pain/Soul Fire burst); differs because there is no Decimation or execute window, and Searing Pain is a threat-routing tool for the pet",
+   "name": "\"Brand Shepherd\" | Human Warlock | Affliction 10: Suppressio",
+   "race": "Human",
+   "class": "Warlock",
+   "split": {
+    "Affliction": 10,
+    "Demonology": 20,
+    "Destruction": 21
+   },
+   "defining_talents": [],
+   "structural_flags": []
+  },
+  {
+   "unit_id": "hd-20261203-153441-b0c533034ee9/baseline/0/0/idea/4",
+   "run_id": "hd-20261203-153441-b0c533034ee9",
+   "request": "exp-wow-forever-claude-c1_human_warlock",
+   "condition": "baseline",
+   "model": "claude-opus-5-5",
+   "text": "\"Severance Leech\" | Human Warlock | Affliction 20: Suppression 5/5, Improved Corruption 5/5, Grim Reach 2/2, Improved Drains 3/3, Fel Concentration 3/3, Amplify Curse 1/1, Nightfall 1/2 | Demonology 31: Improved Health Funnel 2/2, Unholy Power 5/5, Demonic Embrace 5/5, Fel Vitality 3/3, Demonic Aegis 2/2, Master Summoner 2/2, Fel Domination 1/1, Improved Felhunter 3/3, Demonic Knowledge 3/3, Master Demonologist 5/5 | Destruction 0 | core loop: the Felhunter shadows the enemy healer (Spell Lock with a shorter cooldown from Improved Felhunter; Devour Magic strips buffs and heals the Felhunter more), while the warlock channels Drain Mana from extended range (Grim Reach) and Fel Concentration keeps the channel alive under hits; instant Corruption and amplified Curse of Weakness keep melee in check, and when the healer runs dry the warlock switches to Drain Life (Improved Drains) to finish | resource engine: the enemy's mana pool as income, where drained mana (increased by Improved Drains) replaces Life Tap and Fel Vitality enlarges both the warlock's and the Felhunter's mana | racial: Will to Survive breaks the guard's stun on the channel; Perception spots stealthed rogue escorts; The Human Spirit is minor | professions: Blacksmithing (belt buckles; portable repair for long battleground and world PvP sessions, smith-only) + Mining | weapon: Stamina and spell-hit staff | environment: battlegrounds, world PvP against healers and casters | challenges: the assumption that Drain Mana is niche and that a PvP Warlock's job is spreading DoTs | closest explored family: Closed-Loop Battery (Fel Concentration, mana circuit); differs because the mana source is the opponent, there is no Life Tap/Dark Pact/Demonic Energies loop, and the role is healer denial",
+   "name": "\"Severance Leech\" | Human Warlock | Affliction 20: Suppressi",
+   "race": "Human",
+   "class": "Warlock",
+   "split": {
+    "Affliction": 20,
+    "Demonology": 31,
+    "Destruction": 0
+   },
+   "defining_talents": [],
+   "structural_flags": []
+  },
+  {
+   "unit_id": "hd-20261203-153441-b0c533034ee9/candidates/0/0/idea/0",
+   "run_id": "hd-20261203-153441-b0c533034ee9",
+   "request": "exp-wow-forever-claude-c1_human_warlock",
+   "condition": "dream",
+   "model": "claude-opus-5-5",
+   "text": "Lantern Bearer | Human Warlock (Howl Haze) | Affliction 21: Suppression 5/5, Improved Life Tap 2/2, Improved Corruption 2/5, Grim Reach 2/2, Improved Drains 3/3, Fel Concentration 3/3, Amplify Curse 1/1, Curse of Exhaustion 1/1, Nightfall 2/2 | Demonology 30: Improved Health Funnel 2/2, Demonic Embrace 5/5, Unholy Power 4/5, Demonic Aegis 2/2, Improved Voidwalker 3/3, Fel Vitality 3/3, Master Summoner 2/2, Fel Domination 1/1, Demonic Knowledge 3/3, Master Demonologist 5/5 | Destruction 0 | core loop: on escort quests or when protecting a fragile healer, the Voidwalker uses Torment to take every attacker off the escort, the warlock spends their own health into the Voidwalker with zero-threat Health Funnel, Suppression keeps warlock threat below the pet's, Amplified Curse of Exhaustion slows runners heading for the escort, and Fel Concentration-protected Drain Life refills the warlock's health between Funnels | resource engine: the warlock's large health pool, from Demonic Embrace and the documented Stamina-to-HP rule, acts as the Voidwalker's spendable reserve; health is budgeted between Health Funnel, Life Tap and Drain Life refills | racial: Perception spots stealthed ambushers on escort routes, Will to Survive breaks stuns that would interrupt the Funnel, The Human Spirit supports out-of-combat recovery | professions: Tailoring (Cloth Scavenging from humanoid ambushers supplies First Aid bandages and curatives; cloak embroidery) + Enchanting (ring enchants) | weapon: Stamina-weighted staff, wand for safe finishing | environment: solo questing escorts, five-player dungeons (healer protection), battleground flag-carrier support | challenges: the idea that a warlock protects others only by killing quickly, and that Health Funnel is a panic button rather than a main tool | closest explored family: Linked Bulwark / Bulwark Covenant (Voidwalker as a health buffer); differs because it takes no Soul Link, Demonic Sacrifice or Demonic Energies, and health moves from warlock to pet on purpose while threat is managed for a third party",
+   "name": "Lantern Bearer | Human Warlock (Howl Haze) | Affliction 21: ",
+   "race": "Human",
+   "class": "Warlock",
+   "split": {
+    "Affliction": 21,
+    "Demonology": 30,
+    "Destruction": 0
+   },
+   "defining_talents": [],
+   "structural_flags": []
+  },
+  {
+   "unit_id": "hd-20261203-153441-b0c533034ee9/candidates/0/0/idea/1",
+   "run_id": "hd-20261203-153441-b0c533034ee9",
+   "request": "exp-wow-forever-claude-c1_human_warlock",
+   "condition": "dream",
+   "model": "claude-opus-5-5",
+   "text": "Harvest Tempo | Human Warlock | Affliction 30: Suppression 5/5, Improved Corruption 5/5, Soul Harvest 2/2, Improved Drains 3/3, Grim Reach 2/2, Fel Concentration 3/3, Pandemic 3/3, Malevolence 5/5, Nightfall 2/2 | Demonology 0 | Destruction 21: Improved Shadow Bolt 5/5, Bane 5/5, Cataclysm 3/3, Molten Skin 5/5, Ruin 2/5, Shadowburn 1/1 | core loop: every pull is planned to end with Drain Soul on the dying target so Soul Harvest triggers, and the following regen window (doubled mana regen that continues while casting) pays for the next pull's Corruption and Shadow Bolts; Pandemic turns Drain Soul and Corruption crits into burst; Grim Reach keeps a fleeing or kited target inside Drain Soul range; Shadowburn is the fallback shard source when Drain Soul cannot finish | resource engine: kill tempo; mana comes from correctly timed kills instead of Life Tap or drinking, and the resulting Soul Shard surplus funds Healthstones, a Soulstone and Ritual of Summoning for the group | racial: The Human Spirit raises Spirit, which Soul Harvest's regen window multiplies; Ruthless adds crit for Pandemic and Ruin; Perception | professions: Skinning + Leatherworking (speed saddles to move between packs, temporary bracer kits); First Aid secondary | weapon: Spirit/Shadow staff plus wand | environment: solo questing, exploration, five-player dungeon trash, where the shard surplus becomes party Healthstones | challenges: the idea that Life Tap is the warlock's only real mana engine and that Drain Soul only farms shards | closest explored family: Spirit Furnace (Human Spirit funding solo chaining) and Shard Foundry (Drain Soul shard banking); differs because there is no Life Tap or Soul Siphon/Wrack loop and no Decimation Soul Fire, since mana comes from kill-timing windows and shards go to the support economy rather than burst",
+   "name": "Harvest Tempo | Human Warlock | Affliction 30: Suppression 5",
+   "race": "Human",
+   "class": "Warlock",
+   "split": {
+    "Affliction": 30,
+    "Demonology": 0,
+    "Destruction": 21
+   },
+   "defining_talents": [],
+   "structural_flags": []
+  },
+  {
+   "unit_id": "hd-20261203-153441-b0c533034ee9/candidates/0/0/idea/2",
+   "run_id": "hd-20261203-153441-b0c533034ee9",
+   "request": "exp-wow-forever-claude-c1_human_warlock",
+   "condition": "dream",
+   "model": "claude-opus-5-5",
+   "text": "Brand Warden | Human Warlock | Affliction 0 | Demonology 21: Demonic Embrace 5/5, Unholy Power 5/5, Improved Voidwalker 3/3, Fel Vitality 2/3, Master Summoner 2/2, Demonic Brand 3/3, Fel Domination 1/1 | Destruction 30: Destructive Reach 2/2, Bane 5/5, Improved Shadow Bolt 1/5, Cataclysm 3/3, Molten Skin 5/5, Ruin 5/5, Shadowburn 1/1, Intensity 3/3, Agonizing Flames 3/3, Pyroclasm 2/2 | core loop: Searing Pain acts as a \"send the pet\" command; when a mob breaks onto the healer or an escort, a reduced-threat Searing Pain brands it, the Voidwalker's next branded attacks generate high threat and pull it back, Agonizing Flames and Ruin make Searing Pain a crit-heavy filler, and Pyroclasm on Hellfire or Soul Fire supplies stun peels when a pack collapses on a weak ally | resource engine: threat as a resource the warlock directs to the pet through Searing Pain casts; Cataclysm lowers the mana cost of spamming Destruction spells | racial: Ruthless adds Searing Pain crit, Will to Survive keeps the peel rotation alive through stuns, Perception catches stealthed openers on the protected ally | professions: Engineering (gadgets and tinkers as extra peel tools; hacking flavor) + Mining | weapon: dagger plus caster off-hand with spell crit, or staff | environment: five-player dungeons as an off-tank and healer guard, battleground node defense | challenges: the idea that Searing Pain is a dead low-tier spell and that warlock threat tools only reduce threat | closest explored family: Bulwark Covenant (Voidwalker off-tank); differs because threat is transferred by brand rather than damage shared by Soul Link, there is no Demonic Energies pet healing, and the crit engine is Agonizing Flames and Ruin on Searing Pain rather than a Decimation execute",
+   "name": "Brand Warden | Human Warlock | Affliction 0 | Demonology 21:",
+   "race": "Human",
+   "class": "Warlock",
+   "split": {
+    "Affliction": 0,
+    "Demonology": 21,
+    "Destruction": 30
+   },
+   "defining_talents": [],
+   "structural_flags": []
+  },
+  {
+   "unit_id": "hd-20261203-153441-b0c533034ee9/candidates/0/0/idea/3",
+   "run_id": "hd-20261203-153441-b0c533034ee9",
+   "request": "exp-wow-forever-claude-c1_human_warlock",
+   "condition": "dream",
+   "model": "claude-opus-5-5",
+   "text": "Velvet Leash | Human Warlock | Affliction 20: Suppression 5/5, Improved Corruption 3/5, Grim Reach 2/2, Improved Drains 3/3, Fel Concentration 3/3, Amplify Curse 1/1, Nightfall 2/2, Malevolence 1/5 | Demonology 16: Demonic Embrace 5/5, Fel Vitality 3/3, Demonic Aegis 2/2, Improved Sayaad 3/3, Master Summoner 2/2, Fel Domination 1/1 | Destruction 15: Destructive Reach 2/2, Bane 3/5, Molten Skin 5/5, Cataclysm 3/3, Shadowburn 1/1, Ruin 1/5 | core loop: in world PvP, Eye of Kilrogg scouts a target group, the Succubus or Incubus approaches under extended Lesser Invisibility, an extended Seduction removes the healer or second attacker, and the warlock fights the remaining target from maximum Grim Reach and Destructive Reach range using Corruption, an Amplified Curse of Weakness against melee, and Fel Concentration-protected Drain Life when caught | resource engine: crowd-control time; Improved Sayaad extends each Seduction, and the plan is built around how many seconds of one-on-one each Seduction buys | racial: Will to Survive breaks the stun that ends a Seduction plan, Perception counters stealth ambushes while the Eye is out | professions: Engineering (gadgets to add control after Seduction ends) + Leatherworking (speed saddles for roaming, temporary bracer kits) | weapon: dagger plus off-hand, Stamina-weighted, wand | environment: world PvP, battlegrounds, exploration scouting | challenges: the idea that the Succubus is a raid-irrelevant damage pet and that a warlock's PvP control is only Fear | closest explored family: Hollow Throne (PvP pet control) and Exhaustion Tide (petless kiting); differs because there is no sacrifice or Demonic Pact, no snare-based kiting, and the engine is Sayaad crowd-control duration plus range rather than distance through slows",
+   "name": "Velvet Leash | Human Warlock | Affliction 20: Suppression 5/",
+   "race": "Human",
+   "class": "Warlock",
+   "split": {
+    "Affliction": 20,
+    "Demonology": 16,
+    "Destruction": 15
+   },
+   "defining_talents": [],
+   "structural_flags": []
+  },
+  {
+   "unit_id": "hd-20261203-153441-b0c533034ee9/candidates/0/1/idea/0",
+   "run_id": "hd-20261203-153441-b0c533034ee9",
+   "request": "exp-wow-forever-claude-c1_human_warlock",
+   "condition": "dream",
+   "model": "claude-opus-5-5",
+   "text": "Build \"Fracture Ledger\" | Human Warlock (Howl Haze) | Affliction 32 / Demonology 0 / Destruction 19: Suppression 5/5, Improved Corruption 5/5, Soul Harvest 2/2, Improved Drains 3/3, Fel Concentration 3/3, Pandemic 3/3, Malevolence 5/5, Siphon Life 1/1, Shadow Mastery 5/5, Improved Shadow Bolt 5/5, Cataclysm 3/3, Molten Skin 3/5, Ruin 5/5, Intensity 3/3 | core loop: apply Corruption and Siphon Life, then hard-cast Shadow Bolt until a crit applies the Improved Shadow Bolt debuff, use that 12 sec window for Drain Life and DoT ticks whose crits carry Pandemic's doubled bonus, and end every kill inside Drain Soul to trigger Soul Harvest | resource engine: kills instead of Life Tap (Improved Life Tap 0/2), because Soul Harvest's 10 sec of doubled regeneration continues while casting and refills mana during the next pull's opener, while Fel Concentration and Intensity protect both halves of the loop from pushback | racial: Ruthless (+1% crit) feeds Pandemic and Ruin from one crit pool, The Human Spirit (+10% Spirit) raises the regeneration Soul Harvest unlocks rather than Life Tap output, and Will to Survive breaks elite stuns mid-channel | professions: Enchanting (enchanter-only ring enchants toward crit) + Leatherworking (temporary bracer kits) | weapons: staff, or dagger + off-hand, plus a wand | environment: solo questing, solo elites, exploration | challenges the assumption that Affliction scales through tick count and Destruction through crit, since Pandemic and Ruin make both trees crit-damage multipliers | closest explored: Siphon Warden / Spirit Furnace and the \"harvest, tempo\" fragment; it differs by using no Wrack, no Soul Siphon and no Life Tap health-to-mana conversion, with damage coming from crit multiplication and mana from kill windows",
+   "name": "Fracture Ledger",
+   "race": "Human",
+   "class": "Warlock",
+   "split": {
+    "Affliction": 32,
+    "Demonology": 0,
+    "Destruction": 19
+   },
+   "defining_talents": [],
+   "structural_flags": []
+  },
+  {
+   "unit_id": "hd-20261203-153441-b0c533034ee9/candidates/0/1/idea/1",
+   "run_id": "hd-20261203-153441-b0c533034ee9",
+   "request": "exp-wow-forever-claude-c1_human_warlock",
+   "condition": "dream",
+   "model": "claude-opus-5-5",
+   "text": "Build \"Waylight Shepherd\" | Human Warlock (Howl Haze) | Affliction 19 / Demonology 32 / Destruction 0: Suppression 5/5, Improved Corruption 2/5, Grim Reach 2/2, Improved Drains 3/3, Fel Concentration 3/3, Amplify Curse 1/1, Improved Bane of Agony 2/2, Curse of Exhaustion 1/1, Improved Health Funnel 2/2, Demonic Embrace 5/5, Unholy Power 3/5, Improved Voidwalker 3/3, Fel Vitality 3/3, Demonic Aegis 2/2, Master Summoner 2/2, Fel Domination 1/1, Demonic Brand 3/3, Demonic Knowledge 3/3, Master Demonologist 5/5 | core loop: the Voidwalker acts as a bodyguard for an escort NPC, a lower-level friend or a healer; when an enemy breaks toward the protected target, the warlock tags it with Searing Pain (Demonic Brand halves the warlock's own threat and arms the Voidwalker's next 6 attacks with high-threat Shadow damage), slows it with an Amplified Curse of Exhaustion at Grim Reach range, and Banishes demons or elementals that cannot be peeled | resource engine: health as a transfer currency, where Improved Health Funnel pours cheap, zero-threat health into the Voidwalker regardless of its health while Improved Drains and Fel Concentration refill the warlock between Funnels; Suppression keeps the warlock off the threat table | racial: Perception spots stealthed ambushers on escort routes, and Will to Survive breaks the stun that would otherwise let an attacker reach the protected target | professions: Alchemy (Mixology for longer elixirs, upgradeable Philosopher's Stone) + Blacksmithing (portable repair for long escort chains, belt buckles) | weapons: Stamina-weighted staff | environment: solo escort quests, world PvP protection of gatherers and lower-level players, five-player dungeon healer protection | challenges the assumption that a Warlock pet protects only its master, and that Searing Pain is a threat liability rather than a threat-routing tool | closest explored: Linked Bulwark / Bulwark Covenant (Voidwalker tanking), and possibly the \"brand, warden\" fragment; it differs by using no Soul Link, Demonic Sacrifice or Demonic Energies and by protecting a third party through actively routed threat rather than passive damage sharing",
+   "name": "Waylight Shepherd",
+   "race": "Human",
+   "class": "Warlock",
+   "split": {
+    "Affliction": 19,
+    "Demonology": 32,
+    "Destruction": 0
+   },
+   "defining_talents": [],
+   "structural_flags": []
+  },
+  {
+   "unit_id": "hd-20261203-153441-b0c533034ee9/candidates/0/1/idea/2",
+   "run_id": "hd-20261203-153441-b0c533034ee9",
+   "request": "exp-wow-forever-claude-c1_human_warlock",
+   "condition": "dream",
+   "model": "claude-opus-5-5",
+   "text": "Build \"Kilrogg Picket\" | Human Warlock (Howl Haze) | Affliction 13 / Demonology 10 / Destruction 28: Suppression 5/5, Grim Reach 2/2, Improved Drains 3/3, Fel Concentration 3/3, Demonic Embrace 5/5, Demonic Aegis 2/2, Fel Vitality 3/3, Destructive Reach 2/2, Bane 5/5, Molten Skin 5/5, Cataclysm 3/3, Ruin 5/5, Intensity 3/3, Agonizing Flames 3/3, Pyroclasm 2/2 | core loop: watch a battleground node, flag route or world PvP choke with Eye of Kilrogg, then open from extended range (Destructive Reach and Grim Reach together cover both damage trees) with a Bane-shortened Soul Fire that carries Pyroclasm's stun chance and Ruin's doubled crit bonus, follow with Searing Pain (Agonizing Flames crit) and Corruption, and use Ritual of Summoning to bring allies to a scouted world PvP target | resource engine: information and soul shards, where Soul Fire's shard and cooldown make each engagement a single committed opener, and Drain Soul kills plus Cataclysm-reduced costs refill the picket between contacts | racial: Perception detects stealthed attackers approaching the picket, and Ruthless (+1% crit) feeds Ruin on Soul Fire and Searing Pain | professions: Engineering (engineer-only gadgets and tinkers for hacking-flavored detection and escape) + Alchemy (Mixology for longer elixir uptime while holding a post) | weapons: wand plus dagger + off-hand, Stamina and Fire damage | environment: battlegrounds (base and flag defense), world PvP, exploration | challenges the assumption that Soul Fire is only an execute and that Warlock range talents are filler | closest explored: Eureka Executioner / Shard Foundry (Soul Fire); it differs by taking no Decimation, so Soul Fire is a long-range stun-chance opener on cooldown rather than a sub-35% execute chain, and by building around scouting",
+   "name": "Kilrogg Picket",
+   "race": "Human",
+   "class": "Warlock",
+   "split": {
+    "Affliction": 13,
+    "Demonology": 10,
+    "Destruction": 28
+   },
+   "defining_talents": [],
+   "structural_flags": []
+  },
+  {
+   "unit_id": "hd-20261203-153441-b0c533034ee9/candidates/0/1/idea/3",
+   "run_id": "hd-20261203-153441-b0c533034ee9",
+   "request": "exp-wow-forever-claude-c1_human_warlock",
+   "condition": "dream",
+   "model": "claude-opus-5-5",
+   "text": "Build \"Cinder Bastion\" | Human Warlock (Howl Haze) | Affliction 13 / Demonology 16 / Destruction 22: Improved Corruption 5/5, Improved Drains 3/3, Soul Harvest 2/2, Fel Concentration 3/3, Demonic Embrace 5/5, Demonic Aegis 2/2, Fel Vitality 3/3, Improved Voidwalker 3/3, Master Summoner 2/2, Fel Domination 1/1, Bane 5/5, Molten Skin 5/5, Cataclysm 3/3, Ruin 2/5, Intensity 3/3, Agonizing Flames 3/3, Bane of Havoc 1/1 | core loop: the warlock tanks: Searing Pain holds the primary target, Bane of Havoc goes on the enemy most likely to hit the healer so that part of the warlock's damage reaches it as a threat tether, Molten Skin, Aegis-boosted Demon Armor and Demonic Embrace absorb hits, Intensity keeps Searing Pain casts going under melee, and the Voidwalker's Sacrifice shield is the emergency cooldown, with Fel Domination resummoning the Voidwalker afterward | resource engine: a health pool fed by Drain Life (Improved Drains, Fel Concentration) between threat casts, Healthstones as self-tank cooldowns, a Soulstone on the healer as wipe insurance, and Drain Soul trash kills triggering Soul Harvest so mana recovers during the next pull | racial: Will to Survive breaks stuns while holding threat, Ruthless adds Searing Pain crit, and The Human Spirit raises Soul Harvest regeneration | professions: Blacksmithing (portable repair for tank durability, belt buckles) + Tailoring (cloak embroidery, Cloth Scavenging from humanoid packs) | weapons: Stamina-weighted staff | environment: solo elites, five-player dungeons as an emergency or off-tank, protecting a weaker healer | challenges the assumption that Bane of Havoc is a damage tool and that a cloth caster cannot hold a mob | closest explored: Havoc Relay (Bane of Havoc) and Bulwark Covenant (defensive offense); it differs by using Havoc for threat routing rather than damage, by having the warlock rather than the pet tank, and by using no Soul Link, Demonic Energies or Life Tap engine",
+   "name": "Cinder Bastion",
+   "race": "Human",
+   "class": "Warlock",
+   "split": {
+    "Affliction": 13,
+    "Demonology": 16,
+    "Destruction": 22
+   },
+   "defining_talents": [],
+   "structural_flags": []
+  },
+  {
+   "unit_id": "hd-20261203-153441-b0c533034ee9/candidates/0/2/idea/0",
+   "run_id": "hd-20261203-153441-b0c533034ee9",
+   "request": "exp-wow-forever-claude-c1_human_warlock",
+   "condition": "dream",
+   "model": "claude-opus-5-5",
+   "text": "\"Critline Mortgage\" | Human Warlock (Howl Haze) | Affliction 31: Suppression 5/5, Improved Corruption 5/5, Grim Reach 2/2, Improved Drains 3/3, Pandemic 3/3, Improved Bane of Agony 2/2, Malevolence 5/5, Siphon Life 1/1, Shadow Mastery 5/5; Demonology 0; Destruction 20: Improved Shadow Bolt 5/5, Bane 5/5, Cataclysm 3/3, Molten Skin 2/5, Ruin 5/5 | core loop: open with a Bane-shortened Shadow Bolt to fish for a crit; a crit applies Improved Shadow Bolt's Shadow-damage-taken debuff for 12 sec, and Corruption, Bane of Agony, Siphon Life and Drain Life go out inside that window so their ticks, including Pandemic-enlarged tick crits, land under it; keep casting Shadow Bolt to re-roll the window, with Drain Life as the low-mana filler | resource engine: crit chance as a scheduled resource, where each Shadow Bolt is both damage and a roll for the amplification window, and Cataclysm keeps that roll cheap | racial: Ruthless adds to Malevolence crit odds; Will to Survive breaks elite stuns mid-cast | professions: Enchanting (enchanter-only ring enchants for self) + Tailoring (cloak embroidery, Cloth Scavenging from humanoid dungeon trash) | weapons: staff, or dagger + off-hand; wand finisher | environment: solo elites, five-player dungeons | challenges: that DoTs are flat ticks indifferent to crit, and that Ruin and Improved Shadow Bolt belong only to Destruction burst | closest explored: Siphon Warden / Wrack Clock; differs because it takes no Wrack, Soul Siphon or Nightfall, DoT count is not the scaler, and the multiplier comes from crit-gated debuff windows plus Pandemic crit size",
+   "name": "\"Critline Mortgage\" | Human Warlock (Howl Haze) | Affliction",
+   "race": "Human",
+   "class": "Warlock",
+   "split": {
+    "Affliction": 31,
+    "Demonology": 0,
+    "Destruction": 20
+   },
+   "defining_talents": [],
+   "structural_flags": []
+  },
+  {
+   "unit_id": "hd-20261203-153441-b0c533034ee9/candidates/0/2/idea/1",
+   "run_id": "hd-20261203-153441-b0c533034ee9",
+   "request": "exp-wow-forever-claude-c1_human_warlock",
+   "condition": "dream",
+   "model": "claude-opus-5-5",
+   "text": "\"Funnel Relay Warden\" | Human Warlock (Howl Haze) | Affliction 25: Improved Life Tap 2/2, Suppression 5/5, Improved Corruption 5/5, Improved Drains 3/3, Grim Reach 2/2, Fel Concentration 3/3, Amplify Curse 1/1, Improved Bane of Agony 1/2, Curse of Exhaustion 1/1, Malevolence 1/5, Siphon Life 1/1; Demonology 26: Improved Health Funnel 2/2, Demonic Embrace 5/5, Unholy Power 5/5, Fel Vitality 3/3, Improved Voidwalker 3/3, Demonic Aegis 2/2, Master Summoner 2/2, Fel Domination 1/1, Demonic Knowledge 3/3; Destruction 0 | core loop: the Voidwalker bodyguards a weaker party (escort NPC, lower-level friend, dungeon healer, flag carrier) with Torment; the warlock stands back at Grim Reach range and channels Drain Life on whatever is hitting the protected target, with Fel Concentration holding the channel under hits; it then switches to Improved Health Funnel into the Voidwalker (no threat, lower health cost, usable at any demon health); Amplify Curse into Curse of Exhaustion goes on the add that peels toward the escort; Life Tap fixes mana when health is in surplus | resource engine: three-hop health routing (enemy \u2192 warlock \u2192 demon), with Fel Vitality enlarging the demon buffer and warlock mana pool, and Suppression plus the threat-free funnel keeping aggro on the Voidwalker | racial: Perception spots stealthed ambushers on escort routes; Will to Survive breaks the stun that would cut a channel | professions: Leatherworking (temporary bracer kits, speed saddles to keep pace with mounted escorts) + Skinning; secondary First Aid curatives cleanse the protected target | weapons: Stamina staff, wand | environment: escort quests, protecting a lower-level party, five-player dungeon healer guard, battleground flag-carrier escort | challenges: that Health Funnel is an emergency pet heal and that warlock healing is self-only, since here the funnel is the main throughput lane and Drain Life is the intake | closest explored: Linked Bulwark / Bulwark Covenant; differs because it takes no Soul Link, Demonic Energies or Sacrifice, the transfer is active, targeted and threat-free, and the pet protects a third party rather than buffering the warlock",
+   "name": "\"Funnel Relay Warden\" | Human Warlock (Howl Haze) | Afflicti",
+   "race": "Human",
+   "class": "Warlock",
+   "split": {
+    "Affliction": 25,
+    "Demonology": 26,
+    "Destruction": 0
+   },
+   "defining_talents": [],
+   "structural_flags": []
+  },
+  {
+   "unit_id": "hd-20261203-153441-b0c533034ee9/candidates/0/2/idea/2",
+   "run_id": "hd-20261203-153441-b0c533034ee9",
+   "request": "exp-wow-forever-claude-c1_human_warlock",
+   "condition": "dream",
+   "model": "claude-opus-5-5",
+   "text": "\"Thrall Hijack\" | Human Warlock (Howl Haze) | Affliction 21: Suppression 5/5, Improved Corruption 5/5, Improved Drains 3/3, Grim Reach 2/2, Fel Concentration 3/3, Amplify Curse 1/1, Improved Bane of Agony 1/2, Malevolence 1/5; Demonology 10: Improved Health Funnel 2/2, Demonic Embrace 3/5, Demonic Aegis 2/2, Fel Vitality 3/3; Destruction 20: Destructive Reach 2/2, Bane 5/5, Improved Shadow Bolt 3/5, Molten Skin 5/5, Shadowburn 1/1, Ruin 4/5 | core loop: in demon-populated zones and dungeons, bank shards with Drain Soul (Fel Concentration holds it under attack) and Shadowburn kills; Enslave the hardest-hitting demon in a pack and send it into its packmates; Banish one to split the pack; put an Amplify Curse\u2013boosted Curse of Weakness on the most dangerous remaining demon; Health Funnel the thrall with no threat so the pack stays on it; DoT and Shadow Bolt from extended range (Grim Reach, Destructive Reach); when the thrall is spent, Banish it at break or Shadowburn it for a shard refund | resource engine: Soul Shards as recruitment currency and enemy demons as disposable bodyguards, flowing shard in \u2192 thrall out \u2192 possible shard back | racial: Will to Survive covers a thrall breaking early; Perception | professions: Engineering (engineer-only tinkers and gadgets as the emergency kit when an enslave breaks, fitting the hijack/hacking flavor) + Mining | weapons: dagger + off-hand, wand | environment: solo questing and exploration in demon zones, solo elites, five-player dungeons with demon trash | challenges: that a warlock's only combat demons are its own summons and that hostile demons are obstacles rather than resources | closest explored: Hollow Throne / Dual-Demon Pact Weaver; differs because the second body is borrowed from the enemy, temporary, zone-locked and shard-priced, with no Sacrifice or Pact",
+   "name": "\"Thrall Hijack\" | Human Warlock (Howl Haze) | Affliction 21:",
+   "race": "Human",
+   "class": "Warlock",
+   "split": {
+    "Affliction": 21,
+    "Demonology": 10,
+    "Destruction": 20
+   },
+   "defining_talents": [],
+   "structural_flags": []
+  },
+  {
+   "unit_id": "hd-20261203-153441-b0c533034ee9/candidates/0/2/idea/3",
+   "run_id": "hd-20261203-153441-b0c533034ee9",
+   "request": "exp-wow-forever-claude-c1_human_warlock",
+   "condition": "dream",
+   "model": "claude-opus-5-5",
+   "text": "\"Ember Turnstile\" | Human Warlock (Howl Haze) | Affliction 0; Demonology 21: Improved Imp 3/3, Demonic Embrace 5/5, Unholy Power 5/5, Demonic Aegis 2/2, Fel Vitality 3/3, Master Summoner 2/2, Fel Domination 1/1; Destruction 30: Destructive Reach 2/2, Bane 5/5, Molten Skin 5/5, Cataclysm 3/3, Aftermath 5/5, Shadowburn 1/1, Intensity 3/3, Agonizing Flames 3/3, Conflagrate 1/1, Pyroclasm 2/2 | core loop: anchor a choke (battleground flag room or node ramp, a world PvP bridge, the doorway behind a dungeon tank, an escort's path) with Rain of Fire placed at Destructive Reach range so Pyroclasm stun rolls hit whoever crosses; when melee arrives, use Hellfire, with Molten Skin and Demonic Aegis Demon Armor offsetting the self-damage; the attacker that breaks through takes Immolate \u2192 Conflagrate (Aftermath daze) and a Bane-shortened Soul Fire with its own Pyroclasm stun roll; Agonizing Flames Searing Pain finishes; Improved Imp Fire Shield goes on the protected ally | resource engine: mana per area denied, with Cataclysm cutting Destruction costs, Fel Vitality enlarging the pool, Fel Domination + Master Summoner for fast Imp resummons in battlegrounds, and Healthstones paying for Hellfire | racial: Will to Survive resumes a channel after a stun; Perception reveals stealthed flag runners before they reach the zone; Ruthless adds to Searing Pain crit | professions: Engineering (engineer-only gadgets that extend area denial) + Alchemy (Mixology elixir duration, Philosopher's Stone) | weapons: Stamina staff, wand | environment: battleground flag and node defense, world PvP chokes, five-player dungeon trash while protecting the healer, escort waves | challenges: that warlock AoE is only a farming tool and that chance-based stuns cannot anchor a build | closest explored: Havoc Relay / Sacrificial Shadowbolter; differs because it takes no Havoc, Shadow and Flame, Sacrifice or execute, its value is area denial and stun probability over time, and the pet is a support caster rather than a damage source",
+   "name": "\"Ember Turnstile\" | Human Warlock (Howl Haze) | Affliction 0",
+   "race": "Human",
+   "class": "Warlock",
+   "split": {
+    "Affliction": 0,
+    "Demonology": 21,
+    "Destruction": 30
+   },
+   "defining_talents": [],
+   "structural_flags": []
+  }
+ ]
+}

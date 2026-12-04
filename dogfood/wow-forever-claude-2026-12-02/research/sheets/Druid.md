@@ -1,0 +1,56 @@
+# Druid talents (WoW Forever 1.60.1; row N needs 5*(N-1) points in that tree)
+## Balance
+- r1 Starlight Wrath (max 5): Reduces the cast time of your Wrath and Starfire spells by 0.5 sec and the Mana cost of your Wrath spell by 50%.
+- r1 Genesis (max 5): Increases the periodic damage and healing done by your spells and abilities by 10%.
+- r2 Moonglow (max 3): Reduces the Mana cost of your damaging spells by 25%.
+- r2 Moon and Stars (max 2): Increases the damage and critical strike chance of your Moonfire spell by 10% and gives your Starfire spell a 100% chance not to lose casting time from taking damage.
+- r2 Nature's Majesty (max 2): Increases your critical strike chance with spells and melee attacks by 4%.
+- r2 Nature's Reach (max 2): Increases the range of your offensive Balance spells by 20% and improves your chance to hit by 4%.
+- r3 Improved Entangling Roots (max 3): Increases the damage done by your Entangling Roots spell by 75%, and its victims can take up to 75% more damage without interrupting the effect.
+- r3 Nature's Splendor (max 1) [needs Nature's Majesty maxed]: Increases the duration of your Moonfire and Rejuvenation spells by 3 sec, your Regrowth spell by 6 sec, and your Insect Swarm spell by 2 sec.
+- r4 Insect Swarm (max 1): The enemy target is swarmed by insects, decreasing their chance to hit with attacks by 2% and causing 48 Nature damage over 12 sec.
+- r4 Vengeance (max 5) [needs Moon and Stars maxed]: Increases the critical strike damage bonus of your Arcane and Nature spells by 100%.
+- r4 Improved Starfire (max 2): Your Starfire spell has a 15% chance to stun its target for 3 sec.
+- r5 Overgrowth (max 2): Increases the maximum number of targets you may have affected by Entangling Roots by 2.
+- r5 Nature's Grace (max 1): All non-periodic spell criticals grace you with a blessing of nature, increasing your spellcasting speed and reducing your global cooldown by 10% for 3 sec.
+- r5 Eclipse (max 3): Increases the critical strike chance of your Wrath spell by 20%, and your Wrath spell reduces the cast time of your next 2 Starfire spells by 0.50 sec. Stores up to 4 charges. Lasts 15 sec.
+- r6 Dreamstate (max 5): When you cast Innervate on a target other than yourself, you gain 100% of the effect as well.
+- r7 Moonkin Form (max 1): Shapeshift into Moonkin Form, increasing Arcane and Nature damage done by 10%, Omen of Clarity's chance to trigger by 100%, Armor contribution from items by 360%, and all party or raid members within 45 yards have their Critical Strike chance increased by 3%. 
+## Feral Combat
+- r1 Ferocity (max 5): Reduces the cost of your Maul, Primal Bite, Swipe, Claw, and Rake abilities by 5 Rage or Energy.
+- r1 Furor (max 5): Gives you a 100% chance to gain 10 Rage when shapeshifting into Bear Form or Dire Bear Form. Shapeshifting into Cat Form restores 100% of the Energy you had when last in Cat Form, plus 10 Energy per second spent outside Bear Form or Dire Bear Form, up to 100 E
+- r2 Feral Swiftness (max 2): Increases your movement speed while in Cat Form by 30%, and increases your chance to Dodge by 4%.
+- r2 Feral Instinct (max 3): Increases damage done by your Swipe ability by 30% and reduces the chance enemies have to detect you while Prowling as if you were 3 levels higher.
+- r2 Brutal Impact (max 2): Increases the stun duration of your Bash and Pounce abilities by 1 sec and reduces the cooldown of Bash by 30 sec.
+- r2 Thick Hide (max 3): While in Bear Form, Cat Form, Dire Bear Form, or Moonkin Form, you gain 3 additional base Armor per level and another 2.00 base Armor for each point of defense skill beyond five times your level. This amount can be further increased by multipliers from those f
+- r3 Shredding Attacks (max 3): Reduces the Energy cost of your Shred ability by 18 and reduces the Rage cost of your Lacerate ability by 3.
+- r3 Savage Fury (max 2): Increases the damage caused by your Claw, Rake, Shred, Maul, and Swipe abilities by 10%.
+- r3 Feral Charge (max 1): Charge an enemy, immobilizing them and interrupting any spell they are casting for 4 sec. Feral Charge (Cat): 8-25 yd range, Instant, 30 sec cooldown, Requires Cat Form. Leap behind an enemy.
+- r3 Sharpened Claws (max 2): Increases your critical strike chance while in Bear Form, Dire Bear Form, or Cat Form by 6%.
+- r4 Predatory Strikes (max 3): Increases your melee Attack Power in Cat Form, Bear Form, and Dire Bear Form by 150% of your level.
+- r4 Lacerate (max 1) [needs Savage Fury maxed]: Lacerates the enemy target, making them bleed for 20 damage over 15 sec plus 10% weapon damage per existing application of Lacerate on the target. Causes a high amount of threat. This effect stacks up to 5 times on the same target.
+- r4 Predatory Discipline (max 1): Your Ferocious Bite ability no longer converts extra Energy into damage, but still deals extra damage based on your excess Energy.
+- r4 Blood Frenzy (max 2) [needs Sharpened Claws maxed]: Gives you a 100% chance to gain an additional 5 Rage any time you get a critical strike while in Bear Form or Dire Bear Form. In addition, your non-periodic critical strikes from Cat Form abilities that generate Combo Points have a 100% chance to add an additi
+- r5 Leader of the Pack (max 1): While in Cat Form, Bear Form, or Dire Bear Form, the Leader of the Pack increases the Critical Strike chance of all party or raid members within 45 yards by 3%.
+- r5 Natural Instinct (max 2): Increases the critical strike damage bonus of your melee abilities by 20% and increases your spell healing by 25% of your Intellect.
+- r6 Rend and Tear (max 5) [needs Predatory Strikes maxed]: Increases damage done by your melee abilities on Bleeding targets by 15%.
+- r6 Natural Reaction (max 5): Increases your dodge chance by 5%, and gives you a 100% chance to gain 5 Rage each time you dodge.
+- r7 Primal Bite (max 1) [needs Leader of the Pack maxed]: Bite the target, dealing 100% normal damage plus 42 and generating a high amount of threat.
+- r7 Shifting Power (max 1) [needs Predatory Discipline maxed]: Instantly convert 55% of base Mana into 40 Energy. Shifting Power's cost is reduced by effects that reduce the cost of Shapeshifting.
+## Restoration
+- r1 Nature's Focus (max 5): Gives your Arcane and Nature spells a 70% chance to not lose casting time when you take damage.
+- r1 Heart of the Wild (max 5): Increases your Intellect by 10%. In addition, while in Bear Form or Dire Bear Form your Stamina is increased by 20% and while in Cat Form your Strength is increased by 10%.
+- r2 Naturalist (max 5): Reduces the cast time of your Healing Touch and Wild Growth spells by 0.5 sec and increases all damage you deal by 10%.
+- r2 Reflection (max 3): Allows 50% of your Mana regeneration to continue while casting.
+- r2 Natural Shapeshifter (max 3): Reduces the mana cost of all shapeshifting by 30%.
+- r3 Subtlety (max 3): Reduces the threat generated by your Nature and Arcane spells by 30%.
+- r3 Gift of Nature (max 5): Increases the effect of all your healing spells by 10%.
+- r3 Bloom (max 1): When your Rejuvenation or Regrowth spell expires due to its duration, the target is instantly healed for an amount equal to 100% of your Spirit. If either spell expires due to being dispelled, the target is healed for 50% of your Spirit instead.
+- r4 Tranquil Spirit (max 5): Reduces the mana cost of your Healing Touch and Tranquility spells by 10%.
+- r4 Improved Rejuvenation (max 3): Increases the effect of your Rejuvenation spell by 15%.
+- r4 Swiftmend (max 1): Instantly heals a target with your active Rejuvenation or Regrowth effect for an amount equal to the full duration of the periodic effect.
+- r5 Nature's Swiftness (max 1) [needs Naturalist maxed]: When activated, your next Nature spell becomes an instant cast spell.
+- r5 Living Spirit (max 3): Increases your Spirit by 15%.
+- r5 Improved Tranquility (max 2): Reduces threat caused by Tranquility by 100% and its cooldown by 60%.
+- r6 Improved Regrowth (max 5) [needs Improved Rejuvenation maxed]: Increases the critical effect chance of your Regrowth spell by 50%.
+- r7 Wild Growth (max 1) [needs Living Spirit maxed]: Heals the target and their party for 336 over 7 sec. Party members must be within 43.5 yards of target. The amount healed is applied quickly at first, and slows down as Wild Growth reaches its full duration.

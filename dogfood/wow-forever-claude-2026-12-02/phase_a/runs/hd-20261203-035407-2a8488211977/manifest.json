@@ -1,0 +1,102 @@
+{
+  "schema": "howldream.run/v1",
+  "run_id": "hd-20261203-035407-2a8488211977",
+  "experiment_id": "8b97f5cfdc276fa37f79a27e037f4e1ef1bdbe208ef8a2bf679c2c9803331afb",
+  "version": "0.4.5",
+  "git_commit": "95ce731a6e21ee11203027c2967a8ac20e03f88e",
+  "implementation_hash": "f0f12ac82e5c44f4ec24d2c46aa73e9761cad9b1111b618202014d6bd2b69b49",
+  "mode": "dream",
+  "started_at": "2026-12-03T03:54:07.350248+00:00",
+  "provider": {
+    "kind": "command",
+    "model": "claude-opus-5-5",
+    "base_url": null,
+    "allow_remote": true,
+    "allow_local_inference": false,
+    "forbid_local_inference": true,
+    "timeout_seconds": 600,
+    "max_tokens": 4096
+  },
+  "capabilities": {
+    "supports_seed": false,
+    "supports_temperature": false,
+    "supports_top_p": false,
+    "supports_logprobs": false,
+    "supports_tool_calls": false,
+    "supports_structured_output": false,
+    "supports_token_usage": false,
+    "supports_local_instrumentation": false
+  },
+  "authority": "NONE",
+  "parent_run": null,
+  "status": "COMPLETE",
+  "errors": [],
+  "template_version": "line_experiment/v2",
+  "template_hash": "8096777d16cf15dcd68f34f709eeb4f81e1b983ba58fdda00c8008f2aa7add7b",
+  "source_hashes": {
+    "objective_context": "f05f42b99b9d12ef8b0fb074e82359d5cabb2ee4866ed75ceac23f2e657ed8d5"
+  },
+  "replay": "CONFIGURATION_REPLAY_NOT_GUARANTEED",
+  "replay_available": true,
+  "warnings": [
+    "Verification is scoped to supplied evidence; generated text has no authority.",
+    "EXPERIMENT_CONTROL_NOT_APPLIED: inspect sampling requested/supported/applied; condition differences are confounded",
+    "DISCOVERY_ANCHORING_HIGH"
+  ],
+  "call_count": 6,
+  "analysis": {
+    "version": "0.4.5",
+    "implementation_hash": "f0f12ac82e5c44f4ec24d2c46aa73e9761cad9b1111b618202014d6bd2b69b49",
+    "analyzed_at": "2026-12-03T04:02:24.515436+00:00",
+    "git_commit": "95ce731a6e21ee11203027c2967a8ac20e03f88e"
+  },
+  "participation": [
+    {
+      "operation": "GENERATED",
+      "transforming_component": "howldream",
+      "origin_component": "howldream",
+      "origin_provider": "claude",
+      "origin_model": "claude-opus-5-5",
+      "subject_count": 4,
+      "inference_occurred": true,
+      "note": "Dream prompted the provider; the provider authored the text."
+    },
+    {
+      "operation": "CLUSTERED",
+      "transforming_component": "howldream",
+      "origin_component": "howldream",
+      "origin_provider": null,
+      "origin_model": null,
+      "subject_count": 20,
+      "inference_occurred": false,
+      "note": "Deterministic concept-token clustering; no inference."
+    },
+    {
+      "operation": "RANKED",
+      "transforming_component": "howldream",
+      "origin_component": "howldream",
+      "origin_provider": null,
+      "origin_model": null,
+      "subject_count": 2,
+      "inference_occurred": false,
+      "note": "Advisory heuristic ranking; no execution authority."
+    }
+  ],
+  "observed_models": [
+    "claude-opus-5-5"
+  ],
+  "completed_at": "2026-12-03T04:02:24.837196+00:00",
+  "file_hashes": {
+    "baseline.jsonl": "855c9b56d37b1025e70134399d7fb6082c4df4438cfebb1fb781b1e15b513f73",
+    "candidates.jsonl": "7f73fae640e7eac43cd17280017fba39ce87c48162dd237762ecf689a5da8252",
+    "claims.jsonl": "2c962f92c035a4ccee66fd8abac3280ee69a7f34f6538a4931547c360ffc1443",
+    "discovery.json": "8807c452b986a2dbf4272df0871df585a8f4da2c12f80f8a84d04bb3ae6cdde7",
+    "experiment.json": "5a5f709363f544ed17d4a3bf19e88e386de8f976f5f09eaad7175f10027f6815",
+    "handoff.json": "f16b66934e57e8c79a9a4376442bd5e7f448daa9508560bea31aa254d0d43668",
+    "metrics.json": "a69b1c25d8d81e6161891bc38c367aad3a1e8fc3117574a7960d0f000631070c",
+    "report.md": "e2f38ec65fd562be312045ea3134e0b013613148d8e38263f6857a29e5e95928",
+    "scores.json": "8e419a7f176e7cd4013a1704356528c8ae3b4b8471cf4d3d60d7486c889f77c3",
+    "verification.jsonl": "865dd78e811a3771801a6d5baec00aaaa9be284e4aed2ee7adda0d59c4af2cfa",
+    "exploration_envelope.json": "eb35fcd2241d1c3c3ca9266ba3ca0ecf2b3b62838e66a06806f95bb2429744dc"
+  }
+}

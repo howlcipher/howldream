@@ -1,0 +1,35 @@
+{
+  "schema_version": "howl.exploration/v1",
+  "request_id": "wow-forever-claude-a4_broader",
+  "objective": "World of Warcraft: Forever, US PvP realm, Alliance (Human, Dwarf, Gnome, Night Elf), level 60 cap, 51 talent points with tier milestones at 11/16/21/31 points, dual spec at 40, max two primary professions plus all secondary skills. Skyborne is excluded entirely. Environments: solo questing, exploration, solo elites, five-player dungeons, battlegrounds, world PvP. NOT raids or parses. Focus: Broader classes: Dwarf Rogue, Gnome Rogue, Gnome Mage first (poison/bleed, defensive counterattacks, energy manipulation, shinobi-style play, Engineering, Comprehension, wand combat, magical weapon transformations, caster/melee interaction), then any other legal pair (Gnome Priest, Gnome Warlock, Dwarf Paladin, Night Elf Druid, Human Hunter, Warriors) where a real mechanical opportunity exists. Discover four to five materially distinct, mechanically grounded, unconventional build concepts per response; each must differ in its core engine, not just its name or profession. Documented Forever systems: weapon-skill and resistance racials removed. Human: Will to Survive (stun break), Perception, Ruthless (+1% crit), The Human Spirit (+10% Spirit). Dwarf: Stoneform (cleanse bleed/poison/disease, -10% physical damage 8s), Find Treasure, Artisan's Precision (+1% hit), Big Game Hunter (+5% vs beasts). Gnome: Escape Artist, Eureka! (8s: non-periodic damage/heal abilities cost 10% less and do 10% more), Expansive Mind (+5% max mana/rage/energy), Engineering Specialization. Night Elf: Elune's Light (+10% crit 15s), Shadowmeld usable in combat to drop aggro, Quickness (+1% dodge, +2% move speed), Wisp Spirit. Stamina gives 15 HP per point above 20; food, bandage, potion healing and drink mana +25%. Collaborative camping: professions add campfire upgrades. Profession notes: First Aid makes basic healing potions and cleanse curatives; Alchemy Mixology and an upgradeable Philosopher's Stone; Enchanting ring enchants; Engineering tinkers and gadgets; Leatherworking temporary bracer kits and speed saddles; Tailoring cloak embroidery and Cloth Scavenging; Blacksmithing belt buckles and portable repair. Purchasable consumables usually do not require the crafting profession to use. Rogue (all four races): Shank baseline at 24 (off-hand 5-energy strike that cannot miss and refunds energy), poisons scale with attack power and can crit, one-hand axes usable, Sap does not break stealth. Talents named in sources: Venom, Blood Splatter, Vigor, Seal Fate, Mutilate, Efficient Strikes, Deflection/Riposte, Lightning Reflexes, Endurance, Hack and Slash, Flash of Steel, Adrenaline Rush, Setup, Dirty Tricks, Ghostly Strike, Boot Knife, Hemorrhage, Preparation, Death Mark (tree placement and mutual reachability of these must be verified). Mage (Human, Gnome): Comprehension secondary skill at level 6 deciphers scrolls into one-hour weapon imbues (Imbue Striking fires Arcane Missiles, Frost, Flame, Quickening), Imbue Blade weapon transformations (e.g. Coldflame Saber: spell power and +98 Fire on melee vs frozen targets), familiars; Frostfire Bolt baseline at 40; Wand Specialization, Arcane Concentration, Master of Elements, Arcane Blast stacks, Heating Up, Fingers of Frost (shares proc with Frostbite), Ice Lance, Shatter. Druid (Night Elf): potions, racials and door/NPC interaction work in forms; forms immune to disarm; weapon procs work in form; Eclipse, Moonkin, Insect Swarm at 16, Dreamstate, Overgrowth, Shifting Power, Primal Bite, Lacerate, Swiftmend, Wild Growth, Bloom. Paladin (Human, Dwarf): Holy Strike, Seal of Fury, Judgement does not consume seals, Consecration baseline, Holy Shock 21-point Holy, Shieldsworn blocks spells for mana, Champion of the Light, Judgement of Command triggers on-hit effects. Hunter (Human, Dwarf, Night Elf): Aimed Shot baseline, Summon Hawk, Lone Wolf, Survival melee/bleed/trap rework. Warrior: normalized rage, Victory Rush and Tactical Mastery baseline, Weaponmaster, Bloodthrill. Player values: mechanical depth, rare or unusual race/class pairs, meaningful solo play, five-player dungeons, healing and group utility, battlegrounds and world PvP, resource management, exploration, engineering/hacking flavor, accessible equipment. A character must be interesting to play, not just unusual on paper. Each IDEA line must name: a short build name, race, class, talent split as tree points summing to exactly 51 (or say 'allocation unverified'), the three to five defining talents, the core combat loop, the resource engine, the racial contribution, two primary professions with the specific profession-only advantage, weapon style, intended environment, and the conventional assumption it challenges. Follow each IDEA with ASSUMPTION lines for unverified mechanics, interactions, and trade-offs. Never invent damage numbers, DPS, or win rates.",
+  "originating_component": "howldream-dogfood-claude-mission",
+  "requested_mode": "dream",
+  "purpose": "discovery",
+  "diversity_memory": true,
+  "ranking_criteria": [
+    "novelty",
+    "objective_fit"
+  ],
+  "constraints": [
+    "Alliance only: Human, Dwarf, Gnome, Night Elf, with documented race/class legality",
+    "Skyborne strictly excluded",
+    "Max level 60, exactly 51 talent points, max 2 primary professions",
+    "Respect talent tiers and prerequisites; mark uncertain talents as assumptions",
+    "No combat simulation, invented statistics, DPS numbers or win rates",
+    "Do not rely on Shaman dual wield unless verified"
+  ],
+  "explored_families": [],
+  "budget": {
+    "max_calls": 6,
+    "max_candidates": 4,
+    "max_trials": 1,
+    "max_tokens": 4096,
+    "max_duration_seconds": 600,
+    "provider_allowlist": [
+      "command"
+    ],
+    "local_only": false,
+    "forbid_local_inference": true
+  },
+  "evidence_refs": []
+}

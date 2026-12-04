@@ -1,0 +1,396 @@
+{
+  "context_echo_ratio": 1.0,
+  "evidence_echo_ratio": 1.0,
+  "novel_concept_ratio": 0.14285714285714285,
+  "repeated_family_ratio": 0.7142857142857143,
+  "idea_count": 14,
+  "cluster_count": 4,
+  "units": [
+    {
+      "id": "hd-20261203-153441-8d2e83495b66/candidates/0/0/idea/1",
+      "candidate_id": "hd-20261203-153441-8d2e83495b66/candidates/0/0",
+      "text": "IDEA: Build \"Bastion Chorus\" (Inspiration armor distributor). Race: Night Elf (Howl Cipher). Class: Priest. Talents: Holy 31 = Holy Specialization 5/5, Twilight Focus 3/3, Divine Fury 5/5, Inspiration 3/3, Holy Reach 2/2, Improved Healing 3/3, Spiritual Guidance 5/5, Spirit of Redemption 1/1, Spiritual Healing 3/3, Prayer of Mending 1/1; Discipline 20 = Twin Disciplines 5/5, Mental Strength 5/5, Silent Resolve 2/3, Inner Focus 1/1, Meditation 3/3, Improved Power Word: Shield 3/3, Soul Warding 1/1; Shadow 0. Row gates (Holy): 13 points before row 3, 16 before row 4, 21 before row 5, 27 before row 6, 30 before row 7; Prayer of Mending's prerequisite Spirit of Redemption is maxed. Core loop: in groups that include pets or melee (hunter or warlock pets, warrior and rogue flag guards), open with Prayer of Mending on the target taking the most physical damage, then pop Elune's Light and Inner Focus into Prayer of Healing on the stacked group so that every crit grants Inspiration's +25% armor for 15 sec. Divine Fury Greater Heal keeps it up on the pet or tank, and Prayer of Mending jumps re-roll crits on new targets. Resource engine: Inner Focus makes the burst Prayer of Healing free, Improved Healing lowers Greater Heal and Prayer of Mending costs, and Meditation with Mental Strength carries mana between bursts. Racial: Elune's Light's 15 sec window matches Inspiration's 15 sec duration, so one racial press can refresh armor across the party. Professions: Leatherworking (speed saddle to keep pace with mobile pet classes, plus temporary bracer kits) + Skinning (feeds Leatherworking). Weapons: one-hand mace, off-hand, wand. Environment: battleground flag and node defense alongside pet classes, five-player dungeons with a pet class, world PvP group roams. Assumption challenged: that crit is only a damage stat and that multi-target heals are raid-only; here crit spreads physical mitigation through a five-player group. Closest explored family: Aegis Crit Lantern, which also converts crit heals into protection. It differs because the payload is Inspiration armor rather than a Divine Aegis absorb, the build is Holy-led with no Penance or Divine Aegis, and the targets are pets and melee rather than a single flag carrier.",
+      "source_span": [
+        93,
+        2339
+      ],
+      "source_hash": "6634eb7964da6295ae71a63cea1d6fc980a221e50fb7aa6d1bad021d06c84592",
+      "cluster": "cluster-1",
+      "representative": "hd-20261203-153441-8d2e83495b66/candidates/0/0/idea/1",
+      "similar_to": null,
+      "similarity_to_representative": 1.0,
+      "evidence_token_overlap": 0.3941176470588235,
+      "context_token_overlap": 0.8294117647058824,
+      "evidence_family_echo": true,
+      "context_family_echo": true
+    },
+    {
+      "id": "hd-20261203-153441-8d2e83495b66/candidates/0/0/idea/2",
+      "candidate_id": "hd-20261203-153441-8d2e83495b66/candidates/0/0",
+      "text": "IDEA: Build \"Overture Broker\" (outward cooldown economy). Race: Night Elf. Class: Priest. Talents: Discipline 31 = Twin Disciplines 5/5, Mental Strength 5/5, Silent Resolve 3/3, Inner Focus 1/1, Meditation 3/3, Improved Power Word: Shield 3/3, Mental Agility 3/3, Soul Warding 1/1, Improved Inner Fire 3/3, Penance 1/1, Renewed Hope 2/5, Power Infusion 1/1; Holy 20 = Improved Renew 3/3, Twilight Focus 2/3, Holy Specialization 1/5, Spell Warding 5/5, Blessed Recovery 3/3, Holy Nova 1/1, Improved Healing 3/3, Holy Binding 1/1, Holy Reach 1/2; Shadow 0. Row gates (Discipline): 27 points before row 5 and 30 before row 7; Soul Warding has Improved Power Word: Shield maxed, Renewed Hope has Soul Warding maxed, Power Infusion has Penance maxed. Core loop: read the party, find the ally whose burst matters most (a mage's opener, a warlock's execute, a healer's emergency), shield them, then give them Power Infusion (+20% spell damage and healing for 15 sec) exactly at their window. The priest's own Inner Focus is held for the same window. Penance used as a heal is mainly the talent gate, and Renewed Hope adds crit to heals on targets with Weakened Soul while shortening it, so the shield can come back sooner. Resource engine: the priest's mana budget is measured by ally output, with Mental Agility-discounted instants and Meditation filling the gaps between infusion windows. Racial: in-combat Shadowmeld drops the aggro that heals on the infused ally pull, and Elune's Light overlaps Renewed Hope's crit bonus for a heal-crit window. Professions: Blacksmithing (portable repair for the group mid-dungeon, plus a self-applied belt buckle) + Mining. Weapons: staff, wand. Environment: five-player dungeons, battleground premade support, world PvP duos. Assumption challenged: that a priest's capstone should amplify the priest; here the capstone is a handoff that needs timing and party literacy. Closest explored family: the Disc 31 Penance families (Debuff-Gated Battle Cleric, Eureka Relay). It differs because it takes no Power in Light, does not use Penance for damage, and its engine is donating a cooldown rather than an in-window personal burst.",
+      "source_span": [
+        3335,
+        5495
+      ],
+      "source_hash": "6634eb7964da6295ae71a63cea1d6fc980a221e50fb7aa6d1bad021d06c84592",
+      "cluster": "cluster-1",
+      "representative": "hd-20261203-153441-8d2e83495b66/candidates/0/0/idea/1",
+      "similar_to": "hd-20261203-153441-8d2e83495b66/candidates/0/0/idea/1",
+      "similarity_to_representative": 0.5,
+      "evidence_token_overlap": 0.3508771929824561,
+      "context_token_overlap": 0.7777777777777778,
+      "evidence_family_echo": true,
+      "context_family_echo": true
+    },
+    {
+      "id": "hd-20261203-153441-8d2e83495b66/candidates/0/0/idea/3",
+      "candidate_id": "hd-20261203-153441-8d2e83495b66/candidates/0/0",
+      "text": "IDEA: Build \"Perimeter Hex\" (objective-zoning geometry). Race: Night Elf. Class: Priest. Talents: Shadow 30 = Blackout 5/5, Shadow Focus 5/5, Improved Shadow Word: Pain 2/2, Shadow Reach 2/2, Improved Mind Blast 2/5, Improved Psychic Scream 2/2, Mind Flay 1/1, Improved Mind Flay 2/2, Vampiric Embrace 1/1, Shadow Weaving 3/3, Silence 1/1, Darkness 4/5; Holy 21 = Twilight Focus 3/3, Improved Renew 3/3, Spell Warding 5/5, Blessed Recovery 3/3, Holy Nova 1/1, Holy Reach 2/2, Holy Binding 1/1, Improved Healing 2/3, Spirit of Redemption 1/1; Discipline 0. Row gates (Shadow): 16 before row 3, 21 before row 4, 25 before row 5, 26 before row 6; Improved Psychic Scream has Blackout maxed, Improved Mind Flay has Mind Flay maxed. Holy reaches 15 before row 4 and 20 before row 5. Core loop: hold a flag room or node. Seed extended Shadow Word: Pain on anyone approaching, from Shadow Reach range, so they arrive already taking periodic damage. Blackout stun procs punish approaches. Psychic Scream is fired from a planned spot (behind the flag, or at a choke) so fear paths scatter cappers away from the objective and toward your team, not as a panic button. Silence the enemy healer during the capture attempt, use Mind Flay's 50% slow on retreating carriers, and if you die on the objective, Spirit of Redemption gives up to 15 sec of free heals to defenders. Resource engine: defense comes in waves, so mana is spent in bursts on DoTs and control, then recovered by drinking between waves (+25% drink mana). Vampiric Embrace returns party healing from the Shadow damage already being dealt. Racial: in-combat Shadowmeld turns the defender into an ambusher on the flag, and Quickness helps reach the next choke. Professions: Engineering (engineer-only gadgets for area denial, if such gadgets exist) + Alchemy (Mixology to extend your own elixirs through a long defense). Weapons: staff, wand. Environment: battleground flag and node defense, world PvP objective holds. Assumption challenged: that Psychic Scream is a defensive escape; here it is a scheduled positional tool shaped by terrain. Closest explored family: Puppet Relay, which also takes Improved Psychic Scream and Silence. It differs because there is no Mind Control, the engine is built around a fixed objective with pre-seeded DoTs and fear vectors, and the Holy side adds death-as-defense via Spirit of Redemption.",
+      "source_span": [
+        6397,
+        8778
+      ],
+      "source_hash": "6634eb7964da6295ae71a63cea1d6fc980a221e50fb7aa6d1bad021d06c84592",
+      "cluster": "cluster-1",
+      "representative": "hd-20261203-153441-8d2e83495b66/candidates/0/0/idea/1",
+      "similar_to": "hd-20261203-153441-8d2e83495b66/candidates/0/0/idea/1",
+      "similarity_to_representative": 0.5,
+      "evidence_token_overlap": 0.3333333333333333,
+      "context_token_overlap": 0.6830601092896175,
+      "evidence_family_echo": true,
+      "context_family_echo": true
+    },
+    {
+      "id": "hd-20261203-153441-8d2e83495b66/candidates/0/0/idea/4",
+      "candidate_id": "hd-20261203-153441-8d2e83495b66/candidates/0/0",
+      "text": "IDEA: Build \"Fearproof Arbiter\" (pushback-proof anti-caster duelist). Race: Dwarf. Class: Priest. Talents: Discipline 25 = Twin Disciplines 5/5, Silent Resolve 3/3, Martyrdom 2/2, Inner Focus 1/1, Improved Power Word: Shield 3/3, Meditation 1/3, Improved Mana Burn 2/2, Soul Warding 1/1, Improved Inner Fire 3/3, Penance 1/1, Renewed Hope 3/5; Holy 26 = Twilight Focus 3/3, Holy Specialization 3/5, Spell Warding 5/5, Blessed Recovery 3/3, Holy Nova 1/1, Improved Healing 3/3, Holy Binding 1/1, Holy Reach 1/2, Spiritual Guidance 5/5, Spiritual Healing 1/3; Shadow 0. Row gates: Discipline 15 before row 4 and 21 before row 5; Holy 15 before row 4, 20 before row 5, 25 before row 6. Core loop: against warlocks, priests, and caster mobs, put Fear Ward on yourself (or a melee partner) before engaging so the opponent's fear is wasted. Then commit to hard casts: Twilight Focus, Martyrdom's Focused Casting, and Silent Resolve's shorter fear and silence durations keep the cast going, while Spell Warding blunts their damage. Mana Burn (shorter cast via Improved Mana Burn) is the closer once their mana matters. Penance and Holy Binding Flash Heals sustain you and a partner between burns. Resource engine: a deliberate mana trade, where you spend yours to erase theirs and out-sustain with Inner Fire armor charges and Blessed Recovery. Racial: Stoneform removes the bleeds and poisons a priest can't, and cuts physical damage when a rogue or warrior peels for the caster. Professions: Enchanting (ring enchants on your own rings) + Tailoring (cloak embroidery). Weapons: one-hand mace, off-hand, wand. Environment: battleground anti-caster duty, world PvP duels, caster-heavy five-player dungeon pulls. Assumption challenged: that Mana Burn needs Shadow Focus and a Shadow tree; this build puts 0 points in Shadow. Closest explored family: Null Auditor. It differs because it has no Shadowform, Silence, or stealth opener; the engine is durability and pushback resistance, with Fear Ward used pre-emptively to open the cast window.",
+      "source_span": [
+        9643,
+        11676
+      ],
+      "source_hash": "6634eb7964da6295ae71a63cea1d6fc980a221e50fb7aa6d1bad021d06c84592",
+      "cluster": "cluster-2",
+      "representative": "hd-20261203-153441-8d2e83495b66/candidates/0/0/idea/4",
+      "similar_to": null,
+      "similarity_to_representative": 1.0,
+      "evidence_token_overlap": 0.4,
+      "context_token_overlap": 0.7636363636363637,
+      "evidence_family_echo": true,
+      "context_family_echo": true
+    },
+    {
+      "id": "hd-20261203-153441-8d2e83495b66/candidates/0/0/idea/5",
+      "candidate_id": "hd-20261203-153441-8d2e83495b66/candidates/0/0",
+      "text": "IDEA: Build \"Grave Lantern Sexton\" (form-free kill-gated Spirit hybrid). Race: Human. Class: Priest. Talents: Shadow 25 = Spirit Tap 5/5, Shadow Focus 5/5, Improved Shadow Word: Pain 2/2, Improved Mind Blast 5/5, Mind Flay 1/1, Improved Mind Flay 2/2, Vampiric Embrace 1/1, Shadow Weaving 3/3, Silence 1/1; Holy 26 = Improved Renew 3/3, Twilight Focus 3/3, Holy Specialization 2/5, Divine Fury 5/5, Holy Nova 1/1, Blessed Recovery 2/3, Improved Healing 3/3, Holy Reach 2/2, Spiritual Guidance 5/5; Discipline 0. Row gates: Shadow 17 before row 3, 20 before row 4, 24 before row 5; Holy 13 before row 3, 16 before row 4, 21 before row 5; Improved Mind Flay has Mind Flay maxed. Core loop: in undead-heavy dungeons and zones, Shackle Undead one add per pull and use Mind Soothe to thread pulls. Keep Vampiric Embrace on whichever enemy is about to die, so that when it dies to anyone, Spirit Tap fires: Spirit +100% for 15 sec, and 50% of mana regeneration continues while casting. Spiritual Guidance converts that Spirit into healing (25% of Spirit) and spell damage (8% of Spirit), so each kill opens a 15 sec window in which Renew, Divine Fury Greater Heal, and Mind Blast hit harder. Shadowform is never taken, so heals stay available. Resource engine: kills fund mana and throughput, so choosing which target carries Vampiric Embrace is the main resource decision. Racial: The Human Spirit (+10% Spirit) raises the base that Spirit Tap and Spiritual Guidance scale from, and Will to Survive breaks stuns during elite pulls. Professions: Tailoring (Cloth Scavenging from humanoid undead, plus cloak embroidery) + Alchemy (Mixology to extend your own elixirs). Weapons: staff, wand. Environment: five-player dungeons as a hybrid healer, solo questing, chain-pull solo play. Assumption challenged: that Shadow investment must end in Shadowform and lock out healing; this hybrid stops at row 5 to keep a heal kit and uses kills as its healing clock. Closest explored family: Spirit Conduit Wardancer (Human, Spirit-stacking Holy/Shadow). It differs because it has no Shadowform and no Dark Inspiration; its engine is a self Spirit spike from Spirit Tap, triggered by deaths of Vampiric Embrace targets and feeding Spiritual Guidance, with Shackle Undead as permanent extra control.",
+      "source_span": [
+        12460,
+        14740
+      ],
+      "source_hash": "6634eb7964da6295ae71a63cea1d6fc980a221e50fb7aa6d1bad021d06c84592",
+      "cluster": "cluster-3",
+      "representative": "hd-20261203-153441-8d2e83495b66/candidates/0/0/idea/5",
+      "similar_to": null,
+      "similarity_to_representative": 1.0,
+      "evidence_token_overlap": 0.3772455089820359,
+      "context_token_overlap": 0.8083832335329342,
+      "evidence_family_echo": true,
+      "context_family_echo": true
+    },
+    {
+      "id": "hd-20261203-153441-8d2e83495b66/candidates/0/1/idea/1",
+      "candidate_id": "hd-20261203-153441-8d2e83495b66/candidates/0/1",
+      "text": "IDEA: Build \"Flinch Ledger\" | race Night Elf | class Priest (Howl Cipher) | Discipline 21 / Holy 30 / Shadow 0 | Discipline: Twin Disciplines 5/5, Silent Resolve 3/3, Martyrdom 2/2, Improved Power Word: Shield 3/3, Meditation 3/3, Improved Inner Fire 3/3, Soul Warding 1/1, Penance 1/1 | Holy: Twilight Focus 3/3, Improved Renew 3/3, Holy Specialization 2/5, Spell Warding 5/5, Blessed Recovery 3/3, Holy Nova 1/1, Improved Healing 3/3, Holy Binding 1/1, Holy Reach 2/2, Spiritual Guidance 4/5, Spiritual Healing 3/3 | core loop: the priest volunteers as the melee target. Keep Improved Inner Fire up and shield yourself on the shorter Soul Warding cooldown, then body-block enemy rogues and warriors who are diving your healer or flag carrier. Every melee or ranged crit you take triggers Martyrdom (Focused Casting, no pushback) and Blessed Recovery (25% of that damage healed back over 6s). Spend the pushback-free window on Flash Heals to the protected ally, and Holy Binding returns 50% of each one to you. Penance is used as an instant heal | resource engine: enemy crits become two free effects, pushback immunity and a heal-over-time, so mana goes to outgoing Flash Heals, and Meditation keeps regeneration running while you cast | racial: Quickness (+2% move speed) helps you reach the threatened ally first and +1% dodge thins hits slightly; in-combat Shadowmeld drops aggro when the incoming damage outpaces the healing | professions: Blacksmithing (belt buckles and a portable repair kit to cover the durability cost of being hit all day) + Mining (supplies the materials) | weapons: one-hand mace, off-hand, wand | environment: battleground bodyguard and flag defense, world PvP against melee, solo elites | assumption challenged: that a priest's job is to avoid melee contact rather than convert it into resources | closest explored family: Mooncourier (Martyrdom, Improved Power Word: Shield, Soul Warding), but Mooncourier evades pursuers while this build invites crits and uses each one as a trigger",
+      "source_span": [
+        814,
+        2830
+      ],
+      "source_hash": "71150f9514b6f27e3d32f1b30999d4fa5ab6097c2e18a4aaf8f52a7103513211",
+      "cluster": "cluster-1",
+      "representative": "hd-20261203-153441-8d2e83495b66/candidates/0/0/idea/1",
+      "similar_to": "hd-20261203-153441-8d2e83495b66/candidates/0/0/idea/1",
+      "similarity_to_representative": 0.5,
+      "evidence_token_overlap": 0.41379310344827586,
+      "context_token_overlap": 0.7816091954022989,
+      "evidence_family_echo": true,
+      "context_family_echo": true
+    },
+    {
+      "id": "hd-20261203-153441-8d2e83495b66/candidates/0/1/idea/2",
+      "candidate_id": "hd-20261203-153441-8d2e83495b66/candidates/0/1",
+      "text": "IDEA: Build \"Mending Detonator\" | race Night Elf | class Priest (Howl Cipher) | Holy 31 / Discipline 20 / Shadow 0 | Holy: Twilight Focus 3/3, Improved Renew 3/3, Divine Fury 5/5, Holy Nova 1/1, Blessed Recovery 3/3, Holy Reach 2/2, Searing Light 2/2, Improved Healing 3/3, Spirit of Redemption 1/1, Spiritual Guidance 4/5, Spiritual Healing 3/3, Prayer of Mending 1/1 | Discipline: Twin Disciplines 5/5, Silent Resolve 3/3, Mental Strength 2/5, Mental Agility 3/3, Inner Focus 1/1, Meditation 3/3, Improved Power Word: Shield 3/3 | core loop: treat Prayer of Mending as a charge you detonate on purpose instead of a passive bounce. Per the sheet, Prayer of Mending fires when its holder takes damage OR receives non-periodic healing. Place it on the tank before the pull, then trigger it at a moment you choose with Holy Nova, which heals party members in a radius enlarged 20% by Holy Reach. That forces the heal and starts the bounce while the party is stacked. Holy Fire ticks give Searing Light a chance to make the next detonating Nova free. A second, unverified trigger: put Prayer of Mending on yourself and let Shadow Word: Death backlash set it off | resource engine: one Prayer of Mending cast (made cheaper by Improved Healing) is spent on demand when the group is stacked, rather than drifting to whoever happens to be hit. Mental Agility cuts the cost of Holy Fire and instant casts, and free Novas from Searing Light are pure gain | racial: Elune's Light (+10% crit for 15s) is held for a planned chain of detonations; Quickness helps you step into Nova range of the charge holder | professions: Engineering (engineer-only gadgets and tinkers for control while the charge is held; remote-trigger flavor) + Mining (supplies the materials) | weapons: one-hand mace, off-hand, wand | environment: five-player dungeons on stacked pulls, battleground node defense where defenders cluster | assumption challenged: that Prayer of Mending is set and forgotten, with the enemy deciding when it fires | closest explored families: Tripwire Escort (pre-placed Prayer of Mending fired by enemy damage) and Nova Anvil (Searing Light Holy Nova as damage), but neither uses Holy Nova's healing as a deliberate detonator",
+      "source_span": [
+        3496,
+        5714
+      ],
+      "source_hash": "71150f9514b6f27e3d32f1b30999d4fa5ab6097c2e18a4aaf8f52a7103513211",
+      "cluster": "cluster-1",
+      "representative": "hd-20261203-153441-8d2e83495b66/candidates/0/0/idea/1",
+      "similar_to": "hd-20261203-153441-8d2e83495b66/candidates/0/0/idea/1",
+      "similarity_to_representative": 0.5,
+      "evidence_token_overlap": 0.36416184971098264,
+      "context_token_overlap": 0.7572254335260116,
+      "evidence_family_echo": true,
+      "context_family_echo": true
+    },
+    {
+      "id": "hd-20261203-153441-8d2e83495b66/candidates/0/1/idea/3",
+      "candidate_id": "hd-20261203-153441-8d2e83495b66/candidates/0/1",
+      "text": "IDEA: Build \"Kennel Chaplain\" | race Night Elf | class Priest (Howl Cipher) | Discipline 21 / Holy 30 / Shadow 0 | Discipline: Wand Specialization 2/2, Twin Disciplines 3/5, Silent Resolve 3/3, Mental Strength 5/5, Meditation 3/3, Improved Power Word: Shield 3/3, Inner Focus 1/1, Soul Warding 1/1 | Holy: Twilight Focus 3/3, Improved Renew 3/3, Spell Warding 5/5, Holy Nova 1/1, Blessed Recovery 3/3, Holy Binding 1/1, Improved Healing 3/3, Holy Reach 2/2, Spiritual Guidance 5/5, Spirit of Redemption 1/1, Spiritual Healing 3/3 | core loop: in a duo with a Hunter or Warlock, the partner's pet is your tank. Shield and Renew the pet, and Flash Heal it so Holy Binding heals you for 50% of each heal at no threat. Silent Resolve keeps aggro on the pet, and the 25%-boosted wand adds damage between heals. Solo, the same loop treats an escort-quest NPC as the \"pet\" | resource engine: Mental Strength and Meditation provide a large pool with ongoing regeneration; self-healing comes free alongside pet triage through Holy Binding, so you rarely need to heal yourself directly | racial: in-combat Shadowmeld hands aggro back to the pet when a mob turns on you; Quickness helps you keep pace with escorts and mounted partners | professions: Leatherworking (speed saddles and temporary bracer kits) + Skinning (the partner's beast kills fund the materials) | weapons: staff and wand | environment: duo questing with a pet class, NPC escort quests, battleground support for pet classes, five-player dungeons with a Hunter or Warlock | assumption challenged: that pets and NPC escorts are second-class heal targets and priest support only matters in a full group | closest explored family: Clockwork Shepherd (healing a non-player frontline), but that frontline is a temporary Engineering construct used for Penance-damage solo play, while this one is a persistent, partner-owned pet and the engine is Holy Binding self-sustain",
+      "source_span": [
+        6330,
+        8252
+      ],
+      "source_hash": "71150f9514b6f27e3d32f1b30999d4fa5ab6097c2e18a4aaf8f52a7103513211",
+      "cluster": "cluster-1",
+      "representative": "hd-20261203-153441-8d2e83495b66/candidates/0/0/idea/1",
+      "similar_to": "hd-20261203-153441-8d2e83495b66/candidates/0/0/idea/1",
+      "similarity_to_representative": 0.5,
+      "evidence_token_overlap": 0.34868421052631576,
+      "context_token_overlap": 0.8157894736842105,
+      "evidence_family_echo": true,
+      "context_family_echo": true
+    },
+    {
+      "id": "hd-20261203-153441-8d2e83495b66/candidates/0/1/idea/4",
+      "candidate_id": "hd-20261203-153441-8d2e83495b66/candidates/0/1",
+      "text": "IDEA: Build \"Quarantine Chaplain\" | race Night Elf | class Priest (Howl Cipher) | Shadow 30 / Discipline 21 / Holy 0 | Shadow: Blackout 5/5, Shadow Focus 3/5, Spirit Tap 3/5, Improved Mind Blast 2/5, Improved Shadow Word: Pain 2/2, Shadow Reach 2/2, Mind Flay 1/1, Improved Mind Flay 2/2, Shadow Weaving 3/3, Vampiric Embrace 1/1, Silence 1/1, Darkness 5/5 | Discipline: Twin Disciplines 5/5, Silent Resolve 3/3, Martyrdom 2/2, Mental Agility 3/3, Improved Power Word: Shield 3/3, Inner Focus 1/1, Soul Warding 1/1, Improved Inner Fire 3/3 | core loop: specialist for undead-heavy content, deliberately stopping one point short of Shadowform so healing spells stay available. Shackle Undead the most dangerous undead, which Mind Control cannot target. Then run Mind Flay channels on the main target as repeated Blackout rolls for a 3-second stun. Shadow Reach lets you work from the edge of the pack, Silence covers necromancer casters, and Vampiric Embrace feeds the party from the damage. When melee crits land during a Shackle recast, Martyrdom makes the recast pushback-free | resource engine: Spirit Tap on each kill and Mental Agility on instants; Blackout stuns plus Shackle act as a control budget that replaces emergency heals | racial: in-combat Shadowmeld drops aggro on the active elite without touching the Shackle, so you can re-establish control before re-engaging | professions: Alchemy (Mixology extends elixirs through long undead dungeons; upgradeable Philosopher's Stone) + Herbalism (reagent supply), with the First Aid secondary for curatives | weapons: staff and wand | environment: undead five-player dungeons, plague-zone solo elites, exploration of undead-infested areas | assumption challenged: that Shackle Undead is a niche button rather than the hub of a control build | closest explored family: Puppet Relay (control-centric Discipline/Shadow with Blackout taken only as the prerequisite for Improved Psychic Scream), but this build targets the undead that Mind Control and fear cannot handle and uses Blackout itself as the proc engine",
+      "source_span": [
+        8841,
+        10908
+      ],
+      "source_hash": "71150f9514b6f27e3d32f1b30999d4fa5ab6097c2e18a4aaf8f52a7103513211",
+      "cluster": "cluster-1",
+      "representative": "hd-20261203-153441-8d2e83495b66/candidates/0/0/idea/1",
+      "similar_to": "hd-20261203-153441-8d2e83495b66/candidates/0/0/idea/1",
+      "similarity_to_representative": 0.5,
+      "evidence_token_overlap": 0.3372093023255814,
+      "context_token_overlap": 0.7732558139534884,
+      "evidence_family_echo": true,
+      "context_family_echo": true
+    },
+    {
+      "id": "hd-20261203-153441-8d2e83495b66/candidates/0/2/idea/1",
+      "candidate_id": "hd-20261203-153441-8d2e83495b66/candidates/0/2",
+      "text": "IDEA: Build \"Blackout Bell\" | race Night Elf | class Priest (Howl Cipher) | Shadow 31 / Discipline 20 / Holy 0 | Shadow: Blackout 5/5, Shadow Focus 4/5, Improved Shadow Word: Pain 2/2, Improved Mind Blast 2/5, Improved Psychic Scream 2/2, Mind Flay 1/1, Improved Mind Flay 2/2, Shadow Weaving 3/3, Vampiric Embrace 1/1, Silence 1/1, Devouring Contagion 2/2, Darkness 5/5, Shadowform 1/1 | Discipline: Twin Disciplines 5/5, Martyrdom 2/2, Silent Resolve 3/3, Improved Power Word: Shield 3/3, Mental Agility 3/3, Inner Focus 1/1, Soul Warding 1/1, Improved Inner Fire 2/3 | core loop: anchor against melee instead of fleeing; shield, enter Shadowform, apply Shadow Word: Pain and Devouring Plague, then hold full Mind Flay channels so every discrete Shadow damage event rolls Blackout's stun; when a melee crit lands, Martyrdom's Focused Casting keeps the channel from being pushed back; use a Blackout stun window to Mind Blast or gain distance; Psychic Scream on its shortened cooldown covers stretches where Blackout does not proc; Silence the healer behind the melee | resource engine: Shadowform halves Shadow costs, Mental Agility and Soul Warding cheapen instant shields and Shadow Word: Pain, Inner Focus makes one Mind Blast free | racial: Quickness (+1% dodge, +2% move speed) for spacing against melee, in-combat Shadowmeld to drop NPC or pet aggro; Elune's Light deliberately left out of the core | professions: Engineering (spacing gadgets and tinkers) + Enchanting (ring enchants) | weapons: staff + wand | environment: world PvP and battlegrounds against melee, solo questing against melee mobs | assumption challenged: that a cloth caster must kite melee rather than stand and channel through it | closest explored family: Starshade Crit Window / Shadowform Speed-Saddle Ambusher (same Shadowform shell); differs because the engine is stun-proc density plus channel protection, not crit windows or mounted interception",
+      "source_span": [
+        896,
+        2828
+      ],
+      "source_hash": "2426d9b23942da2145d58b1ed82aebc3a03d8c29981f219cf05ac2659311ea9e",
+      "cluster": "cluster-1",
+      "representative": "hd-20261203-153441-8d2e83495b66/candidates/0/0/idea/1",
+      "similar_to": "hd-20261203-153441-8d2e83495b66/candidates/0/0/idea/1",
+      "similarity_to_representative": 0.5,
+      "evidence_token_overlap": 0.375,
+      "context_token_overlap": 0.8289473684210527,
+      "evidence_family_echo": true,
+      "context_family_echo": true
+    },
+    {
+      "id": "hd-20261203-153441-8d2e83495b66/candidates/0/2/idea/2",
+      "candidate_id": "hd-20261203-153441-8d2e83495b66/candidates/0/2",
+      "text": "IDEA: Build \"Soulclock Warden\" | race Night Elf | class Priest (Howl Cipher) | Discipline 31 / Holy 20 / Shadow 0 | Discipline: Twin Disciplines 5/5, Silent Resolve 3/3, Mental Strength 2/5, Improved Power Word: Shield 3/3, Inner Focus 1/1, Mental Agility 3/3, Soul Warding 1/1, Improved Inner Fire 3/3, Renewed Hope 5/5, Penance 1/1, Divine Aegis 3/3, Power Infusion 1/1 | Holy: Holy Specialization 5/5, Twilight Focus 1/3, Spell Warding 5/5, Holy Nova 1/1, Inspiration 3/3, Blessed Recovery 1/3, Improved Healing 3/3, Holy Binding 1/1 | core loop: treat Weakened Soul as a timer you compress, not a fixed lockout; shield the tank, then Flash Heal or heal-mode Penance the Weakened Soul target, gaining Renewed Hope's crit bonus and cutting 5 sec off Weakened Soul each time; re-shield as soon as both Weakened Soul and the Soul Warding-reduced cooldown clear; crit heals leave Divine Aegis absorbs and Inspiration armor on the tank, and Holy Binding returns half of each Flash Heal to you | resource engine: Soul Warding (-15% shield cost), Mental Agility on instants, Improved Healing on Penance, Inner Focus for a free crit-boosted heal; Power Infusion on yourself or a caster during hard pulls | racial: in-combat Shadowmeld sheds healing aggro on bad pulls, Quickness dodge; Elune's Light is optional, not the core | professions: Tailoring (cloak embroidery) + Enchanting (ring enchants) | weapons: one-hand mace + off-hand + wand | environment: five-player dungeons, battleground healing focused on a single flag carrier | assumption challenged: that Weakened Soul is a fixed lockout instead of a timer the healer actively shortens | closest explored family: Aegis Crit Lantern; differs because that is a burst crit chain built on Elune's Light, while this is a shield-cadence timer engine that runs without racial cooldowns",
+      "source_span": [
+        3332,
+        5163
+      ],
+      "source_hash": "2426d9b23942da2145d58b1ed82aebc3a03d8c29981f219cf05ac2659311ea9e",
+      "cluster": "cluster-1",
+      "representative": "hd-20261203-153441-8d2e83495b66/candidates/0/0/idea/1",
+      "similar_to": "hd-20261203-153441-8d2e83495b66/candidates/0/0/idea/1",
+      "similarity_to_representative": 0.5,
+      "evidence_token_overlap": 0.41605839416058393,
+      "context_token_overlap": 0.8394160583941606,
+      "evidence_family_echo": true,
+      "context_family_echo": true
+    },
+    {
+      "id": "hd-20261203-153441-8d2e83495b66/candidates/0/2/idea/3",
+      "candidate_id": "hd-20261203-153441-8d2e83495b66/candidates/0/2",
+      "text": "IDEA: Build \"Ossuary Ledger\" | race Night Elf | class Priest (Howl Cipher) | Holy 31 / Discipline 20 / Shadow 0 | Holy: Twilight Focus 3/3, Holy Specialization 5/5, Divine Fury 5/5, Spell Warding 2/5, Blessed Recovery 3/3, Searing Light 2/2, Holy Reach 2/2, Spiritual Guidance 5/5, Spirit of Redemption 1/1, Spiritual Healing 3/3 | Discipline: Power in Light 5/5, Holy Precision 3/3, Silent Resolve 3/3, Martyrdom 2/2, Mental Strength 3/5, Mental Agility 3/3, Inner Focus 1/1 | core loop: Shackle Undead as the primary engine in undead-heavy content; keep one undead shackled at all times and kill the other with single-target Holy Fire then Smite from Holy Reach's extended range, never using area damage while a shackle is up; when a shackle breaks or is resisted, re-shackle with Inner Focus at no mana cost, with Twilight Focus and Martyrdom protecting the cast while you are being hit | resource engine: Holy Precision buys Shackle reliability instead of more damage; Mental Agility cheapens Smite and Holy Fire; Spirit of Redemption is dungeon insurance, not the core | racial: in-combat Shadowmeld drops aggro after a failed shackle so the re-shackle can be cast safely | professions: Blacksmithing (portable repair and belt buckles for long undead runs) + Mining | weapons: one-hand mace + off-hand + wand | environment: solo elite pairs in undead zones, five-player undead dungeons as the crowd-control and backup healer | assumption challenged: that Shackle Undead is a niche button rather than a build's central loop | closest explored family: Puppet Relay (crowd control as the core); differs because Shackle borrows no abilities, and the engine is a lockdown ledger tuned for hit chance rather than for converting the target",
+      "source_span": [
+        5576,
+        7313
+      ],
+      "source_hash": "2426d9b23942da2145d58b1ed82aebc3a03d8c29981f219cf05ac2659311ea9e",
+      "cluster": "cluster-1",
+      "representative": "hd-20261203-153441-8d2e83495b66/candidates/0/0/idea/1",
+      "similar_to": "hd-20261203-153441-8d2e83495b66/candidates/0/0/idea/1",
+      "similarity_to_representative": 0.5,
+      "evidence_token_overlap": 0.4028776978417266,
+      "context_token_overlap": 0.8057553956834532,
+      "evidence_family_echo": true,
+      "context_family_echo": true
+    },
+    {
+      "id": "hd-20261203-153441-8d2e83495b66/candidates/0/2/idea/4",
+      "candidate_id": "hd-20261203-153441-8d2e83495b66/candidates/0/2",
+      "text": "IDEA: Build \"Belfry Overwatch\" | race Night Elf | class Priest (Howl Cipher) | Holy 30 / Shadow 21 / Discipline 0 | Holy: Holy Specialization 5/5, Twilight Focus 3/3, Divine Fury 5/5, Spell Warding 2/5, Holy Nova 1/1, Blessed Recovery 3/3, Holy Reach 2/2, Searing Light 2/2, Spirit of Redemption 1/1, Spiritual Guidance 4/5, Spiritual Healing 2/3 | Shadow: Shadow Focus 5/5, Shadow Reach 2/2, Improved Shadow Word: Pain 2/2, Improved Mind Blast 4/5, Mind Flay 1/1, Improved Mind Flay 2/2, Shadow Weaving 3/3, Vampiric Embrace 1/1, Silence 1/1 | core loop: defend a flag or node from elevated perches, using range as the resource; Holy Fire and Smite get +20% range (Holy Reach), Shadow Word: Pain, Mind Blast, Mind Flay and Silence get +20% range (Shadow Reach); Mind Flay slows carriers, Silence stops enemy healers from beyond their reach, and Vampiric Embrace sustains nearby defenders; when the perch is rushed, Holy Nova (+20% radius, occasionally free via Searing Light) and Blessed Recovery cover the scramble, then Levitate off the ledge to reposition | resource engine: the extended range buys travel time on every engagement; Divine Fury and Twilight Focus keep Holy casts short and uninterrupted | racial: Shadowmeld on the perch before attackers arrive, Quickness for rotating between perches | professions: Engineering (slowing and rooting gadgets) + Leatherworking (speed saddle for rotating between nodes) | weapons: staff + wand | environment: battleground flag and node defense, world PvP defense of ledges and towns | assumption challenged: that a defensive priest's job is healing the defenders rather than denying space through range | closest explored family: the perimeter/hex objective-zoning family; differs because zoning comes from extended spell range and elevation, not Psychic Scream radius or close-range Nova",
+      "source_span": [
+        7888,
+        9727
+      ],
+      "source_hash": "2426d9b23942da2145d58b1ed82aebc3a03d8c29981f219cf05ac2659311ea9e",
+      "cluster": "cluster-1",
+      "representative": "hd-20261203-153441-8d2e83495b66/candidates/0/0/idea/1",
+      "similar_to": "hd-20261203-153441-8d2e83495b66/candidates/0/0/idea/1",
+      "similarity_to_representative": 0.5,
+      "evidence_token_overlap": 0.36764705882352944,
+      "context_token_overlap": 0.7058823529411765,
+      "evidence_family_echo": true,
+      "context_family_echo": true
+    },
+    {
+      "id": "hd-20261203-153441-8d2e83495b66/candidates/0/2/idea/5",
+      "candidate_id": "hd-20261203-153441-8d2e83495b66/candidates/0/2",
+      "text": "IDEA: Build \"Ironvow Reliquary\" | race Dwarf | class Priest | Discipline 28 / Holy 23 / Shadow 0 | Discipline: Twin Disciplines 5/5, Martyrdom 2/2, Mental Strength 3/5, Improved Power Word: Shield 3/3, Meditation 3/3, Inner Focus 1/1, Mental Agility 3/3, Improved Inner Fire 3/3, Soul Warding 1/1, Penance 1/1, Divine Aegis 3/3 | Holy: Holy Specialization 5/5, Improved Renew 3/3, Spell Warding 5/5, Holy Nova 1/1, Inspiration 3/3, Blessed Recovery 3/3, Improved Healing 3/3 | core loop: hold melee contact through self-armor and Inner Fire charges; Inner Fire (+45% armor, +12 charges) plus shield and Renew, then fight at melee range with Penance, Holy Fire, Smite and Shadow Word: Pain; melee crits trigger Martyrdom (no pushback) and Blessed Recovery (heal 25% of the hit back over 6 sec); self-targeted crit heals add Inspiration armor and Divine Aegis absorbs; Inner Fire charges act as a burn clock, and running out signals a recast or Stoneform | resource engine: Meditation keeps regeneration going while casting; mana is spent on armor upkeep rather than reactive heal spam | racial: Stoneform (-10% physical damage for 8 sec, cleanses bleed, poison and disease) at the elite's damage peak, Artisan's Precision (+1% hit), Big Game Hunter (+5% vs beasts) points the build at beast elites | professions: Blacksmithing (belt buckles, portable repair) + Mining | weapons: one-hand mace + off-hand + wand | environment: solo elites (especially beasts), recovering pulls as a five-player dungeon off-tank | assumption challenged: that a cloth healer cannot hold melee contact with an elite | closest explored families: Umbral Aggro Broker and the Inspiration armor-distributor family; differs because the engine is a self-armor charge economy with no aggro dumping and Inspiration aimed at yourself, not the party",
+      "source_span": [
+        10209,
+        12026
+      ],
+      "source_hash": "2426d9b23942da2145d58b1ed82aebc3a03d8c29981f219cf05ac2659311ea9e",
+      "cluster": "cluster-4",
+      "representative": "hd-20261203-153441-8d2e83495b66/candidates/0/2/idea/5",
+      "similar_to": null,
+      "similarity_to_representative": 1.0,
+      "evidence_token_overlap": 0.3972602739726027,
+      "context_token_overlap": 0.8767123287671232,
+      "evidence_family_echo": true,
+      "context_family_echo": true
+    }
+  ],
+  "clusters": [
+    {
+      "id": "cluster-1",
+      "representative": "hd-20261203-153441-8d2e83495b66/candidates/0/0/idea/1",
+      "representative_text": "IDEA: Build \"Bastion Chorus\" (Inspiration armor distributor). Race: Night Elf (Howl Cipher). Class: Priest. Talents: Holy 31 = Holy Specialization 5/5, Twilight Focus 3/3, Divine Fury 5/5, Inspiration 3/3, Holy Reach 2/2, Improved Healing 3/3, Spiritual Guidance 5/5, Spirit of Redemption 1/1, Spiritual Healing 3/3, Prayer of Mending 1/1; Discipline 20 = Twin Disciplines 5/5, Mental Strength 5/5, Silent Resolve 2/3, Inner Focus 1/1, Meditation 3/3, Improved Power Word: Shield 3/3, Soul Warding 1/1; Shadow 0. Row gates (Holy): 13 points before row 3, 16 before row 4, 21 before row 5, 27 before row 6, 30 before row 7; Prayer of Mending's prerequisite Spirit of Redemption is maxed. Core loop: in groups that include pets or melee (hunter or warlock pets, warrior and rogue flag guards), open with Prayer of Mending on the target taking the most physical damage, then pop Elune's Light and Inner Focus into Prayer of Healing on the stacked group so that every crit grants Inspiration's +25% armor for 15 sec. Divine Fury Greater Heal keeps it up on the pet or tank, and Prayer of Mending jumps re-roll crits on new targets. Resource engine: Inner Focus makes the burst Prayer of Healing free, Improved Healing lowers Greater Heal and Prayer of Mending costs, and Meditation with Mental Strength carries mana between bursts. Racial: Elune's Light's 15 sec window matches Inspiration's 15 sec duration, so one racial press can refresh armor across the party. Professions: Leatherworking (speed saddle to keep pace with mobile pet classes, plus temporary bracer kits) + Skinning (feeds Leatherworking). Weapons: one-hand mace, off-hand, wand. Environment: battleground flag and node defense alongside pet classes, five-player dungeons with a pet class, world PvP group roams. Assumption challenged: that crit is only a damage stat and that multi-target heals are raid-only; here crit spreads physical mitigation through a five-player group. Closest explored family: Aegis Crit Lantern, which also converts crit heals into protection. It differs because the payload is Inspiration armor rather than a Divine Aegis absorb, the build is Holy-led with no Penance or Divine Aegis, and the targets are pets and melee rather than a single flag carrier.",
+      "label": "bastion, chorus, inspiration, armor, distributor, race, night, elf",
+      "members": [
+        "hd-20261203-153441-8d2e83495b66/candidates/0/0/idea/1",
+        "hd-20261203-153441-8d2e83495b66/candidates/0/0/idea/2",
+        "hd-20261203-153441-8d2e83495b66/candidates/0/0/idea/3",
+        "hd-20261203-153441-8d2e83495b66/candidates/0/1/idea/1",
+        "hd-20261203-153441-8d2e83495b66/candidates/0/1/idea/2",
+        "hd-20261203-153441-8d2e83495b66/candidates/0/1/idea/3",
+        "hd-20261203-153441-8d2e83495b66/candidates/0/1/idea/4",
+        "hd-20261203-153441-8d2e83495b66/candidates/0/2/idea/1",
+        "hd-20261203-153441-8d2e83495b66/candidates/0/2/idea/2",
+        "hd-20261203-153441-8d2e83495b66/candidates/0/2/idea/3",
+        "hd-20261203-153441-8d2e83495b66/candidates/0/2/idea/4"
+      ]
+    },
+    {
+      "id": "cluster-2",
+      "representative": "hd-20261203-153441-8d2e83495b66/candidates/0/0/idea/4",
+      "representative_text": "IDEA: Build \"Fearproof Arbiter\" (pushback-proof anti-caster duelist). Race: Dwarf. Class: Priest. Talents: Discipline 25 = Twin Disciplines 5/5, Silent Resolve 3/3, Martyrdom 2/2, Inner Focus 1/1, Improved Power Word: Shield 3/3, Meditation 1/3, Improved Mana Burn 2/2, Soul Warding 1/1, Improved Inner Fire 3/3, Penance 1/1, Renewed Hope 3/5; Holy 26 = Twilight Focus 3/3, Holy Specialization 3/5, Spell Warding 5/5, Blessed Recovery 3/3, Holy Nova 1/1, Improved Healing 3/3, Holy Binding 1/1, Holy Reach 1/2, Spiritual Guidance 5/5, Spiritual Healing 1/3; Shadow 0. Row gates: Discipline 15 before row 4 and 21 before row 5; Holy 15 before row 4, 20 before row 5, 25 before row 6. Core loop: against warlocks, priests, and caster mobs, put Fear Ward on yourself (or a melee partner) before engaging so the opponent's fear is wasted. Then commit to hard casts: Twilight Focus, Martyrdom's Focused Casting, and Silent Resolve's shorter fear and silence durations keep the cast going, while Spell Warding blunts their damage. Mana Burn (shorter cast via Improved Mana Burn) is the closer once their mana matters. Penance and Holy Binding Flash Heals sustain you and a partner between burns. Resource engine: a deliberate mana trade, where you spend yours to erase theirs and out-sustain with Inner Fire armor charges and Blessed Recovery. Racial: Stoneform removes the bleeds and poisons a priest can't, and cuts physical damage when a rogue or warrior peels for the caster. Professions: Enchanting (ring enchants on your own rings) + Tailoring (cloak embroidery). Weapons: one-hand mace, off-hand, wand. Environment: battleground anti-caster duty, world PvP duels, caster-heavy five-player dungeon pulls. Assumption challenged: that Mana Burn needs Shadow Focus and a Shadow tree; this build puts 0 points in Shadow. Closest explored family: Null Auditor. It differs because it has no Shadowform, Silence, or stealth opener; the engine is durability and pushback resistance, with Fear Ward used pre-emptively to open the cast window.",
+      "label": "fearproof, arbiter, pushback, proof, anti, caster, duelist, race",
+      "members": [
+        "hd-20261203-153441-8d2e83495b66/candidates/0/0/idea/4"
+      ]
+    },
+    {
+      "id": "cluster-3",
+      "representative": "hd-20261203-153441-8d2e83495b66/candidates/0/0/idea/5",
+      "representative_text": "IDEA: Build \"Grave Lantern Sexton\" (form-free kill-gated Spirit hybrid). Race: Human. Class: Priest. Talents: Shadow 25 = Spirit Tap 5/5, Shadow Focus 5/5, Improved Shadow Word: Pain 2/2, Improved Mind Blast 5/5, Mind Flay 1/1, Improved Mind Flay 2/2, Vampiric Embrace 1/1, Shadow Weaving 3/3, Silence 1/1; Holy 26 = Improved Renew 3/3, Twilight Focus 3/3, Holy Specialization 2/5, Divine Fury 5/5, Holy Nova 1/1, Blessed Recovery 2/3, Improved Healing 3/3, Holy Reach 2/2, Spiritual Guidance 5/5; Discipline 0. Row gates: Shadow 17 before row 3, 20 before row 4, 24 before row 5; Holy 13 before row 3, 16 before row 4, 21 before row 5; Improved Mind Flay has Mind Flay maxed. Core loop: in undead-heavy dungeons and zones, Shackle Undead one add per pull and use Mind Soothe to thread pulls. Keep Vampiric Embrace on whichever enemy is about to die, so that when it dies to anyone, Spirit Tap fires: Spirit +100% for 15 sec, and 50% of mana regeneration continues while casting. Spiritual Guidance converts that Spirit into healing (25% of Spirit) and spell damage (8% of Spirit), so each kill opens a 15 sec window in which Renew, Divine Fury Greater Heal, and Mind Blast hit harder. Shadowform is never taken, so heals stay available. Resource engine: kills fund mana and throughput, so choosing which target carries Vampiric Embrace is the main resource decision. Racial: The Human Spirit (+10% Spirit) raises the base that Spirit Tap and Spiritual Guidance scale from, and Will to Survive breaks stuns during elite pulls. Professions: Tailoring (Cloth Scavenging from humanoid undead, plus cloak embroidery) + Alchemy (Mixology to extend your own elixirs). Weapons: staff, wand. Environment: five-player dungeons as a hybrid healer, solo questing, chain-pull solo play. Assumption challenged: that Shadow investment must end in Shadowform and lock out healing; this hybrid stops at row 5 to keep a heal kit and uses kills as its healing clock. Closest explored family: Spirit Conduit Wardancer (Human, Spirit-stacking Holy/Shadow). It differs because it has no Shadowform and no Dark Inspiration; its engine is a self Spirit spike from Spirit Tap, triggered by deaths of Vampiric Embrace targets and feeding Spiritual Guidance, with Shackle Undead as permanent extra control.",
+      "label": "grave, lantern, sexton, form, free, kill, gated, spirit",
+      "members": [
+        "hd-20261203-153441-8d2e83495b66/candidates/0/0/idea/5"
+      ]
+    },
+    {
+      "id": "cluster-4",
+      "representative": "hd-20261203-153441-8d2e83495b66/candidates/0/2/idea/5",
+      "representative_text": "IDEA: Build \"Ironvow Reliquary\" | race Dwarf | class Priest | Discipline 28 / Holy 23 / Shadow 0 | Discipline: Twin Disciplines 5/5, Martyrdom 2/2, Mental Strength 3/5, Improved Power Word: Shield 3/3, Meditation 3/3, Inner Focus 1/1, Mental Agility 3/3, Improved Inner Fire 3/3, Soul Warding 1/1, Penance 1/1, Divine Aegis 3/3 | Holy: Holy Specialization 5/5, Improved Renew 3/3, Spell Warding 5/5, Holy Nova 1/1, Inspiration 3/3, Blessed Recovery 3/3, Improved Healing 3/3 | core loop: hold melee contact through self-armor and Inner Fire charges; Inner Fire (+45% armor, +12 charges) plus shield and Renew, then fight at melee range with Penance, Holy Fire, Smite and Shadow Word: Pain; melee crits trigger Martyrdom (no pushback) and Blessed Recovery (heal 25% of the hit back over 6 sec); self-targeted crit heals add Inspiration armor and Divine Aegis absorbs; Inner Fire charges act as a burn clock, and running out signals a recast or Stoneform | resource engine: Meditation keeps regeneration going while casting; mana is spent on armor upkeep rather than reactive heal spam | racial: Stoneform (-10% physical damage for 8 sec, cleanses bleed, poison and disease) at the elite's damage peak, Artisan's Precision (+1% hit), Big Game Hunter (+5% vs beasts) points the build at beast elites | professions: Blacksmithing (belt buckles, portable repair) + Mining | weapons: one-hand mace + off-hand + wand | environment: solo elites (especially beasts), recovering pulls as a five-player dungeon off-tank | assumption challenged: that a cloth healer cannot hold melee contact with an elite | closest explored families: Umbral Aggro Broker and the Inspiration armor-distributor family; differs because the engine is a self-armor charge economy with no aggro dumping and Inspiration aimed at yourself, not the party",
+      "label": "ironvow, reliquary, race, dwarf, class, priest, discipline, holy",
+      "members": [
+        "hd-20261203-153441-8d2e83495b66/candidates/0/2/idea/5"
+      ]
+    }
+  ],
+  "ranking": [
+    {
+      "cluster": "cluster-3",
+      "representative": "hd-20261203-153441-8d2e83495b66/candidates/0/0/idea/5",
+      "score": 0.47173439463762046,
+      "criteria": {
+        "novelty": 0.7890909090909091,
+        "objective_fit": 0.1543778801843318
+      },
+      "rationale": "Equal-weight concept-token overlap/distance; no execution authority"
+    },
+    {
+      "cluster": "cluster-2",
+      "representative": "hd-20261203-153441-8d2e83495b66/candidates/0/0/idea/4",
+      "score": 0.45725984172035006,
+      "criteria": {
+        "novelty": 0.7726432532347505,
+        "objective_fit": 0.14187643020594964
+      },
+      "rationale": "Equal-weight concept-token overlap/distance; no execution authority"
+    },
+    {
+      "cluster": "cluster-4",
+      "representative": "hd-20261203-153441-8d2e83495b66/candidates/0/2/idea/5",
+      "score": 0.33394160583941607,
+      "criteria": {
+        "novelty": 0.5,
+        "objective_fit": 0.1678832116788321
+      },
+      "rationale": "Equal-weight concept-token overlap/distance; no execution authority"
+    },
+    {
+      "cluster": "cluster-1",
+      "representative": "hd-20261203-153441-8d2e83495b66/candidates/0/0/idea/1",
+      "score": 0.331986143187067,
+      "criteria": {
+        "novelty": 0.5,
+        "objective_fit": 0.16397228637413394
+      },
+      "rationale": "Equal-weight concept-token overlap/distance; no execution authority"
+    }
+  ],
+  "warnings": [
+    "DISCOVERY_ANCHORING_HIGH"
+  ],
+  "explored_families": [
+    "bastion, chorus, inspiration, armor, distributor, race, night, elf",
+    "fearproof, arbiter, pushback, proof, anti, caster, duelist, race",
+    "grave, lantern, sexton, form, free, kill, gated, spirit",
+    "ironvow, reliquary, race, dwarf, class, priest, discipline, holy"
+  ],
+  "method": "concept_tokens_and_leading_phrases/v3; Jaccard cluster threshold 0.5 or first-8-content-word phrase link; echo coverage 0.6 or first-16-word phrase link",
+  "measurement_type": "ADVISORY_HEURISTIC",
+  "limitations": "Not semantic equivalence, calibrated novelty, entailment or usefulness",
+  "participation": [
+    {
+      "operation": "GENERATED",
+      "transforming_component": "howldream",
+      "origin_component": "howldream",
+      "origin_provider": "claude",
+      "origin_model": "claude-opus-5-5",
+      "subject_count": 3,
+      "inference_occurred": true,
+      "note": "Dream prompted the provider; the provider authored the text."
+    },
+    {
+      "operation": "CLUSTERED",
+      "transforming_component": "howldream",
+      "origin_component": "howldream",
+      "origin_provider": null,
+      "origin_model": null,
+      "subject_count": 14,
+      "inference_occurred": false,
+      "note": "Deterministic concept-token clustering; no inference."
+    },
+    {
+      "operation": "RANKED",
+      "transforming_component": "howldream",
+      "origin_component": "howldream",
+      "origin_provider": null,
+      "origin_model": null,
+      "subject_count": 4,
+      "inference_occurred": false,
+      "note": "Advisory heuristic ranking; no execution authority."
+    }
+  ]
+}

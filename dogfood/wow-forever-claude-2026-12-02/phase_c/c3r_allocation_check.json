@@ -1,0 +1,154 @@
+[
+ {
+  "unit_id": "hd-20261203-205522-c65cf4cd40e9/baseline/0/0/idea/0",
+  "name": "\"Riptide Relay Warden\" (conventional con",
+  "class": "Shaman",
+  "condition": "baseline",
+  "points": 51,
+  "errors": []
+ },
+ {
+  "unit_id": "hd-20261203-205522-c65cf4cd40e9/baseline/0/0/idea/1",
+  "name": "\"Parry-Current Duelist\"",
+  "class": "Shaman",
+  "condition": "baseline",
+  "points": 51,
+  "errors": []
+ },
+ {
+  "unit_id": "hd-20261203-205522-c65cf4cd40e9/baseline/0/0/idea/2",
+  "name": "\"Farseer Intellect Engine\"",
+  "class": "Shaman",
+  "condition": "baseline",
+  "points": 51,
+  "errors": []
+ },
+ {
+  "unit_id": "hd-20261203-205522-c65cf4cd40e9/baseline/0/0/idea/3",
+  "name": "\"Lowbie Shepherd\"",
+  "class": "Shaman",
+  "condition": "baseline",
+  "points": 51,
+  "errors": []
+ },
+ {
+  "unit_id": "hd-20261203-205522-c65cf4cd40e9/baseline/0/0/idea/4",
+  "name": "\"Anvil Caster\"",
+  "class": "Shaman",
+  "condition": "baseline",
+  "points": 51,
+  "errors": []
+ },
+ {
+  "unit_id": "hd-20261203-205522-c65cf4cd40e9/candidates/0/0/idea/0",
+  "name": "Parry-Reset Healer Hunter",
+  "class": "Shaman",
+  "condition": "dream",
+  "points": 51,
+  "errors": []
+ },
+ {
+  "unit_id": "hd-20261203-205522-c65cf4cd40e9/candidates/0/0/idea/1",
+  "name": "Totem-Caravan Shepherd",
+  "class": "Shaman",
+  "condition": "dream",
+  "points": 51,
+  "errors": []
+ },
+ {
+  "unit_id": "hd-20261203-205522-c65cf4cd40e9/candidates/0/0/idea/2",
+  "name": "Unflinching Thunderwell",
+  "class": "Shaman",
+  "condition": "dream",
+  "points": 51,
+  "errors": []
+ },
+ {
+  "unit_id": "hd-20261203-205522-c65cf4cd40e9/candidates/0/0/idea/3",
+  "name": "Root-Pulse Node Anchor",
+  "class": "Shaman",
+  "condition": "dream",
+  "points": 51,
+  "errors": []
+ },
+ {
+  "unit_id": "hd-20261203-205522-c65cf4cd40e9/candidates/0/0/idea/4",
+  "name": "Stormtap Field Medic",
+  "class": "Shaman",
+  "condition": "dream",
+  "points": 51,
+  "errors": []
+ },
+ {
+  "unit_id": "hd-20261203-205522-c65cf4cd40e9/candidates/0/1/idea/0",
+  "name": "Lodestone Savant \u2014 Dwarf Shaman \u2014 Enhanc",
+  "class": "Shaman",
+  "condition": "dream",
+  "points": 51,
+  "errors": []
+ },
+ {
+  "unit_id": "hd-20261203-205522-c65cf4cd40e9/candidates/0/1/idea/1",
+  "name": "Kiln Circle \u2014 Dwarf Shaman \u2014 Elemental 3",
+  "class": "Shaman",
+  "condition": "dream",
+  "points": 51,
+  "errors": []
+ },
+ {
+  "unit_id": "hd-20261203-205522-c65cf4cd40e9/candidates/0/1/idea/2",
+  "name": "Ironclad Second \u2014 Dwarf Shaman \u2014 Restora",
+  "class": "Shaman",
+  "condition": "dream",
+  "points": 51,
+  "errors": []
+ },
+ {
+  "unit_id": "hd-20261203-205522-c65cf4cd40e9/candidates/0/1/idea/3",
+  "name": "Thunderhide Mentor \u2014 Dwarf Shaman \u2014 Enha",
+  "class": "Shaman",
+  "condition": "dream",
+  "points": 51,
+  "errors": []
+ },
+ {
+  "unit_id": "hd-20261203-205522-c65cf4cd40e9/candidates/0/2/idea/0",
+  "name": "Reel-Line Shepherd",
+  "class": "Shaman",
+  "condition": "dream",
+  "points": 0,
+  "errors": [
+   "no rank allocation found"
+  ]
+ },
+ {
+  "unit_id": "hd-20261203-205522-c65cf4cd40e9/candidates/0/2/idea/1",
+  "name": "Thornwire Fence",
+  "class": "Shaman",
+  "condition": "dream",
+  "points": 0,
+  "errors": [
+   "no rank allocation found"
+  ]
+ },
+ {
+  "unit_id": "hd-20261203-205522-c65cf4cd40e9/candidates/0/2/idea/2",
+  "name": "Single-Ledger Farseer",
+  "class": "Shaman",
+  "condition": "dream",
+  "points": 0,
+  "errors": [
+   "no rank allocation found"
+  ]
+ },
+ {
+  "unit_id": "hd-20261203-205522-c65cf4cd40e9/candidates/0/2/idea/3",
+  "name": "Ridgeline Overwatch",
+  "class": "Shaman",
+  "condition": "dream",
+  "points": 0,
+  "errors": [
+   "no rank allocation found"
+  ]
+ }
+]

@@ -52,3 +52,12 @@ remote-provider budget invariants, and verified quantitative improvements in
 `post_improvement_runs/`. Remaining external items (sibling `howl-provider-core` `agy` adapter &
 failure classification, environment `.venv`/Playwright refreshes, and `--from-candidate` request
 merging) are tracked in `issues.md`.
+
+Completed the Claude Opus WoW Forever dogfooding pass (2026-12-03,
+`dogfood/wow-forever-claude-2026-12-02/`): native Claude Opus dreaming through the existing
+`claude-json` command adapter; fixed interrupted-run data loss with checkpoints and
+`howldream recover`, rate-limit stops, `LedgerPriorArt` matching, and made phrase-only
+cluster merges visible. Next priorities from that evidence: a persistent cross-session
+discovery catalog, a pluggable semantic comparator for dedup, per-idea provenance in
+`cluster --external`, and evidence freshness (`issues.md` #8–#14).
+

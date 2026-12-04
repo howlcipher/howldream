@@ -1,0 +1,1460 @@
+{
+ "class": "Rogue",
+ "source_urls": [
+  "https://talentsforever.com/export/rogue.json",
+  "https://talentsforever.com/",
+  "https://timesaver.gg/tools/wow-forever/talent-calculator/rogue",
+  "https://gamingcy.com/blog/assets/tools/wow-forever-talents.json",
+  "https://gamingcy.com/blog/wow-forever-talent-calculator"
+ ],
+ "retrieved": "2026-12-02",
+ "source_versions": {
+  "talentsforever": {
+   "generated": "2026-11-27",
+   "talents_source": "Talent trees and every rank's text from the WoW Forever client, build 1.60.1.70755. Some Rogue numbers follow Blizzard's development notes of 2 Nov 2026, ahead of any game data. The Rogue trees carry the server's hotfixes of 3 Nov 2026 over that build, read from the game's hotfix data and cross-checked with Blizzard's notes or Wowhead's tooltips; those are not in the client's files.",
+   "license": "CC BY 4.0, credit talentsforever.com"
+  },
+  "timesaver": "page states: Trees from the game client, checked 3 December 2026 (date as printed on page)",
+  "gamingcy": "data v2026-11-13, beta build 1.60.1, credits talentsforever.com export (not independent)"
+ },
+ "row_points_rule": "row N unlocks after 5*(N-1) points spent in that tree; 7 rows; row 7 (capstone) needs 30 points, so the capstone is the 31st point. Talent with prereq requires the prereq at full (max) rank. 51 points total (levels 10-60). Confirmed by gamingcy calculator code (PER_ROW=5, gate=(row-1)*5, prereq must be maxed) and timesaver text (each row unlocks after 5 more points; milestones at 11/16/21/31 points).",
+ "confidence_legend": {
+  "verified": "row, column, max_rank and prereq identical in talentsforever export and timesaver calculator data (both state they read the WoW Forever game client, so they may not be fully independent)",
+  "conflicting": "sources disagree on structure, or talent only in a superseded snapshot",
+  "single_source": "only one source had the talent",
+  "unknown": "not confirmable"
+ },
+ "counts": {
+  "verified": 54,
+  "conflicting": 0,
+  "single_source": 0,
+  "unknown": 0
+ },
+ "trees": {
+  "Assassination": [
+   {
+    "name": "Improved Gouge",
+    "row": 1,
+    "points_required": 0,
+    "column": 1,
+    "max_rank": 3,
+    "prereq": null,
+    "prereq_max_rank": null,
+    "effect": "R1: Increases the duration of your Gouge ability by 0.5 sec. || R3: Increases the duration of your Gouge ability by 1.5 sec.",
+    "effect_ranks": [
+     "Increases the duration of your Gouge ability by 0.5 sec.",
+     "Increases the duration of your Gouge ability by 1 sec.",
+     "Increases the duration of your Gouge ability by 1.5 sec."
+    ],
+    "active_ability": false,
+    "cost": null,
+    "classic_status": "changed",
+    "hotfix_applied": null,
+    "confidence": "verified",
+    "source": [
+     "https://talentsforever.com/export/rogue.json",
+     "https://timesaver.gg/tools/wow-forever/talent-calculator/rogue"
+    ],
+    "conflicts": [],
+    "notes": []
+   },
+   {
+    "name": "Remorseless Attacks",
+    "row": 1,
+    "points_required": 0,
+    "column": 2,
+    "max_rank": 2,
+    "prereq": null,
+    "prereq_max_rank": null,
+    "effect": "R1: After killing a non-trivial enemy, gives you a 20% increased critical strike chance on your next Sinister Strike, Backstab, Ambush, Mutilate, or Ghostly Strike. Lasts 20 sec. || R2: After killing a non-trivial enemy, gives you a 40% increased critical strike chance on your next Sinister Strike, Backstab, Ambush, Mutilate, or Ghostly Strike. Lasts 20 sec.",
+    "effect_ranks": [
+     "After killing a non-trivial enemy, gives you a 20% increased critical strike chance on your next Sinister Strike, Backstab, Ambush, Mutilate, or Ghostly Strike. Lasts 20 sec.",
+     "After killing a non-trivial enemy, gives you a 40% increased critical strike chance on your next Sinister Strike, Backstab, Ambush, Mutilate, or Ghostly Strike. Lasts 20 sec."
+    ],
+    "active_ability": false,
+    "cost": null,
+    "classic_status": "changed",
+    "hotfix_applied": null,
+    "confidence": "verified",
+    "source": [
+     "https://talentsforever.com/export/rogue.json",
+     "https://timesaver.gg/tools/wow-forever/talent-calculator/rogue"
+    ],
+    "conflicts": [],
+    "notes": []
+   },
+   {
+    "name": "Malice",
+    "row": 1,
+    "points_required": 0,
+    "column": 3,
+    "max_rank": 5,
+    "prereq": null,
+    "prereq_max_rank": null,
+    "effect": "R1: Increases your critical strike chance with all attacks and Poisons by 1%. || R5: Increases your critical strike chance with all attacks and Poisons by 5%.",
+    "effect_ranks": [
+     "Increases your critical strike chance with all attacks and Poisons by 1%.",
+     "Increases your critical strike chance with all attacks and Poisons by 2%.",
+     "Increases your critical strike chance with all attacks and Poisons by 3%.",
+     "Increases your critical strike chance with all attacks and Poisons by 4%.",
+     "Increases your critical strike chance with all attacks and Poisons by 5%."
+    ],
+    "active_ability": false,
+    "cost": null,
+    "classic_status": "changed",
+    "hotfix_applied": null,
+    "confidence": "verified",
+    "source": [
+     "https://talentsforever.com/export/rogue.json",
+     "https://timesaver.gg/tools/wow-forever/talent-calculator/rogue"
+    ],
+    "conflicts": [],
+    "notes": []
+   },
+   {
+    "name": "Ruthlessness",
+    "row": 2,
+    "points_required": 5,
+    "column": 1,
+    "max_rank": 3,
+    "prereq": null,
+    "prereq_max_rank": null,
+    "effect": "R1: Gives your finishing moves a 20% chance to add a Combo Point to your target. || R3: Gives your finishing moves a 60% chance to add a Combo Point to your target.",
+    "effect_ranks": [
+     "Gives your finishing moves a 20% chance to add a Combo Point to your target.",
+     "Gives your finishing moves a 40% chance to add a Combo Point to your target.",
+     "Gives your finishing moves a 60% chance to add a Combo Point to your target."
+    ],
+    "active_ability": false,
+    "cost": null,
+    "classic_status": "same",
+    "hotfix_applied": null,
+    "confidence": "verified",
+    "source": [
+     "https://talentsforever.com/export/rogue.json",
+     "https://timesaver.gg/tools/wow-forever/talent-calculator/rogue"
+    ],
+    "conflicts": [],
+    "notes": []
+   },
+   {
+    "name": "Improved Expose Armor",
+    "row": 2,
+    "points_required": 5,
+    "column": 2,
+    "max_rank": 2,
+    "prereq": null,
+    "prereq_max_rank": null,
+    "effect": "R1: Reduces the Energy cost of your Expose Armor ability by 5, and refunds 1 Combo Point when cast with 5 Combo Points. || R2: Reduces the Energy cost of your Expose Armor ability by 10, and refunds 2 Combo Points when cast with 5 Combo Points.",
+    "effect_ranks": [
+     "Reduces the Energy cost of your Expose Armor ability by 5, and refunds 1 Combo Point when cast with 5 Combo Points.",
+     "Reduces the Energy cost of your Expose Armor ability by 10, and refunds 2 Combo Points when cast with 5 Combo Points."
+    ],
+    "active_ability": false,
+    "cost": null,
+    "classic_status": "changed",
+    "hotfix_applied": "2026-11-03",
+    "confidence": "verified",
+    "source": [
+     "https://talentsforever.com/export/rogue.json",
+     "https://timesaver.gg/tools/wow-forever/talent-calculator/rogue"
+    ],
+    "conflicts": [],
+    "notes": []
+   },
+   {
+    "name": "Improved Slice and Dice",
+    "row": 2,
+    "points_required": 5,
+    "column": 4,
+    "max_rank": 3,
+    "prereq": null,
+    "prereq_max_rank": null,
+    "effect": "R1: Increases the duration of your Slice and Dice ability by 15%. || R3: Increases the duration of your Slice and Dice ability by 45%.",
+    "effect_ranks": [
+     "Increases the duration of your Slice and Dice ability by 15%.",
+     "Increases the duration of your Slice and Dice ability by 30%.",
+     "Increases the duration of your Slice and Dice ability by 45%."
+    ],
+    "active_ability": false,
+    "cost": null,
+    "classic_status": "same",
+    "hotfix_applied": null,
+    "confidence": "verified",
+    "source": [
+     "https://talentsforever.com/export/rogue.json",
+     "https://timesaver.gg/tools/wow-forever/talent-calculator/rogue"
+    ],
+    "conflicts": [],
+    "notes": []
+   },
+   {
+    "name": "Vigor",
+    "row": 3,
+    "points_required": 10,
+    "column": 1,
+    "max_rank": 2,
+    "prereq": null,
+    "prereq_max_rank": null,
+    "effect": "R1: Increases your maximum Energy by 5. || R2: Increases your maximum Energy by 10.",
+    "effect_ranks": [
+     "Increases your maximum Energy by 5.",
+     "Increases your maximum Energy by 10."
+    ],
+    "active_ability": false,
+    "cost": null,
+    "classic_status": "changed",
+    "hotfix_applied": "2026-11-03",
+    "confidence": "verified",
+    "source": [
+     "https://talentsforever.com/export/rogue.json",
+     "https://timesaver.gg/tools/wow-forever/talent-calculator/rogue"
+    ],
+    "conflicts": [],
+    "notes": []
+   },
+   {
+    "name": "Blood Splatter",
+    "row": 3,
+    "points_required": 10,
+    "column": 2,
+    "max_rank": 1,
+    "prereq": null,
+    "prereq_max_rank": null,
+    "effect": "R1: Increases the duration of your Rupture ability by 6 sec and your Garrote ability by 9 sec.",
+    "effect_ranks": [
+     "Increases the duration of your Rupture ability by 6 sec and your Garrote ability by 9 sec."
+    ],
+    "active_ability": false,
+    "cost": null,
+    "classic_status": "new",
+    "hotfix_applied": "2026-11-03",
+    "confidence": "verified",
+    "source": [
+     "https://talentsforever.com/export/rogue.json",
+     "https://timesaver.gg/tools/wow-forever/talent-calculator/rogue"
+    ],
+    "conflicts": [],
+    "notes": []
+   },
+   {
+    "name": "Lethality",
+    "row": 3,
+    "points_required": 10,
+    "column": 3,
+    "max_rank": 2,
+    "prereq": "Malice",
+    "prereq_max_rank": 5,
+    "effect": "R1: Increases the critical strike damage bonus of your Sinister Strike, Gouge, Backstab, Mutilate, Ghostly Strike, and Hemorrhage abilities by 10%. || R2: Increases the critical strike damage bonus of your Sinister Strike, Gouge, Backstab, Mutilate, Ghostly Strike, and Hemorrhage abilities by 20%.",
+    "effect_ranks": [
+     "Increases the critical strike damage bonus of your Sinister Strike, Gouge, Backstab, Mutilate, Ghostly Strike, and Hemorrhage abilities by 10%.",
+     "Increases the critical strike damage bonus of your Sinister Strike, Gouge, Backstab, Mutilate, Ghostly Strike, and Hemorrhage abilities by 20%."
+    ],
+    "active_ability": false,
+    "cost": null,
+    "classic_status": "changed",
+    "hotfix_applied": "2026-11-03",
+    "confidence": "verified",
+    "source": [
+     "https://talentsforever.com/export/rogue.json",
+     "https://timesaver.gg/tools/wow-forever/talent-calculator/rogue"
+    ],
+    "conflicts": [],
+    "notes": []
+   },
+   {
+    "name": "Vile Poisons",
+    "row": 4,
+    "points_required": 15,
+    "column": 1,
+    "max_rank": 5,
+    "prereq": null,
+    "prereq_max_rank": null,
+    "effect": "R1: Increases the damage dealt by your poisons by 4% and gives your poisons an additional 8% chance to resist dispel effects. || R5: Increases the damage dealt by your poisons by 20% and gives your poisons an additional 40% chance to resist dispel effects.",
+    "effect_ranks": [
+     "Increases the damage dealt by your poisons by 4% and gives your poisons an additional 8% chance to resist dispel effects.",
+     "Increases the damage dealt by your poisons by 8% and gives your poisons an additional 16% chance to resist dispel effects.",
+     "Increases the damage dealt by your poisons by 12% and gives your poisons an additional 24% chance to resist dispel effects.",
+     "Increases the damage dealt by your poisons by 16% and gives your poisons an additional 32% chance to resist dispel effects.",
+     "Increases the damage dealt by your poisons by 20% and gives your poisons an additional 40% chance to resist dispel effects."
+    ],
+    "active_ability": false,
+    "cost": null,
+    "classic_status": "moved",
+    "hotfix_applied": null,
+    "confidence": "verified",
+    "source": [
+     "https://talentsforever.com/export/rogue.json",
+     "https://timesaver.gg/tools/wow-forever/talent-calculator/rogue"
+    ],
+    "conflicts": [],
+    "notes": []
+   },
+   {
+    "name": "Cold Blood",
+    "row": 4,
+    "points_required": 15,
+    "column": 2,
+    "max_rank": 1,
+    "prereq": null,
+    "prereq_max_rank": null,
+    "effect": "R1: When activated, increases the critical strike chance of your next Sinister Strike, Backstab, Ambush, Eviscerate, or Mutilate by 100%.",
+    "effect_ranks": [
+     "When activated, increases the critical strike chance of your next Sinister Strike, Backstab, Ambush, Eviscerate, or Mutilate by 100%."
+    ],
+    "active_ability": true,
+    "cost": "Instant | 3 min cooldown",
+    "classic_status": "changed",
+    "hotfix_applied": null,
+    "confidence": "verified",
+    "source": [
+     "https://talentsforever.com/export/rogue.json",
+     "https://timesaver.gg/tools/wow-forever/talent-calculator/rogue"
+    ],
+    "conflicts": [],
+    "notes": []
+   },
+   {
+    "name": "Improved Poisons",
+    "row": 4,
+    "points_required": 15,
+    "column": 3,
+    "max_rank": 5,
+    "prereq": null,
+    "prereq_max_rank": null,
+    "effect": "R1: Increases the chance to apply Poisons to your target by 2%, and gives Poison applications a 10% chance to not consume a charge. || R5: Increases the chance to apply Poisons to your target by 10%, and gives Poison applications a 50% chance to not consume a charge.",
+    "effect_ranks": [
+     "Increases the chance to apply Poisons to your target by 2%, and gives Poison applications a 10% chance to not consume a charge.",
+     "Increases the chance to apply Poisons to your target by 4%, and gives Poison applications a 20% chance to not consume a charge.",
+     "Increases the chance to apply Poisons to your target by 6%, and gives Poison applications a 30% chance to not consume a charge.",
+     "Increases the chance to apply Poisons to your target by 8%, and gives Poison applications a 40% chance to not consume a charge.",
+     "Increases the chance to apply Poisons to your target by 10%, and gives Poison applications a 50% chance to not consume a charge."
+    ],
+    "active_ability": false,
+    "cost": null,
+    "classic_status": "changed",
+    "hotfix_applied": null,
+    "confidence": "verified",
+    "source": [
+     "https://talentsforever.com/export/rogue.json",
+     "https://timesaver.gg/tools/wow-forever/talent-calculator/rogue"
+    ],
+    "conflicts": [],
+    "notes": []
+   },
+   {
+    "name": "Relentless Strikes",
+    "row": 5,
+    "points_required": 20,
+    "column": 1,
+    "max_rank": 5,
+    "prereq": null,
+    "prereq_max_rank": null,
+    "effect": "R1: Your finishing moves have a 4% chance per Combo Point to restore 25 Energy. || R5: Your finishing moves have a 20% chance per Combo Point to restore 25 Energy.",
+    "effect_ranks": [
+     "Your finishing moves have a 4% chance per Combo Point to restore 25 Energy.",
+     "Your finishing moves have a 8% chance per Combo Point to restore 25 Energy.",
+     "Your finishing moves have a 12% chance per Combo Point to restore 25 Energy.",
+     "Your finishing moves have a 16% chance per Combo Point to restore 25 Energy.",
+     "Your finishing moves have a 20% chance per Combo Point to restore 25 Energy."
+    ],
+    "active_ability": false,
+    "cost": null,
+    "classic_status": "changed",
+    "hotfix_applied": "2026-11-03",
+    "confidence": "verified",
+    "source": [
+     "https://talentsforever.com/export/rogue.json",
+     "https://timesaver.gg/tools/wow-forever/talent-calculator/rogue"
+    ],
+    "conflicts": [],
+    "notes": []
+   },
+   {
+    "name": "Venom",
+    "row": 5,
+    "points_required": 20,
+    "column": 2,
+    "max_rank": 1,
+    "prereq": null,
+    "prereq_max_rank": null,
+    "effect": "R1: Causes your Shank ability to increase your Poison damage by 30% and your chance to apply Poisons by 20% for 6 sec.",
+    "effect_ranks": [
+     "Causes your Shank ability to increase your Poison damage by 30% and your chance to apply Poisons by 20% for 6 sec."
+    ],
+    "active_ability": false,
+    "cost": null,
+    "classic_status": "new",
+    "hotfix_applied": "2026-11-03",
+    "confidence": "verified",
+    "source": [
+     "https://talentsforever.com/export/rogue.json",
+     "https://timesaver.gg/tools/wow-forever/talent-calculator/rogue"
+    ],
+    "conflicts": [],
+    "notes": []
+   },
+   {
+    "name": "Improved Kidney Shot",
+    "row": 5,
+    "points_required": 20,
+    "column": 3,
+    "max_rank": 2,
+    "prereq": null,
+    "prereq_max_rank": null,
+    "effect": "R1: Enemies Stunned by your Kidney Shot ability take 5% increased damage from your poisons and attacks. || R2: Enemies Stunned by your Kidney Shot ability take 10% increased damage from your poisons and attacks.",
+    "effect_ranks": [
+     "Enemies Stunned by your Kidney Shot ability take 5% increased damage from your poisons and attacks.",
+     "Enemies Stunned by your Kidney Shot ability take 10% increased damage from your poisons and attacks."
+    ],
+    "active_ability": false,
+    "cost": null,
+    "classic_status": "changed",
+    "hotfix_applied": null,
+    "confidence": "verified",
+    "source": [
+     "https://talentsforever.com/export/rogue.json",
+     "https://timesaver.gg/tools/wow-forever/talent-calculator/rogue"
+    ],
+    "conflicts": [],
+    "notes": []
+   },
+   {
+    "name": "Seal Fate",
+    "row": 6,
+    "points_required": 25,
+    "column": 3,
+    "max_rank": 3,
+    "prereq": null,
+    "prereq_max_rank": null,
+    "effect": "R1: Your critical strikes from abilities that add Combo Points have a 33% chance to add an additional Combo Point. || R3: Your critical strikes from abilities that add Combo Points have a 100% chance to add an additional Combo Point.",
+    "effect_ranks": [
+     "Your critical strikes from abilities that add Combo Points have a 33% chance to add an additional Combo Point.",
+     "Your critical strikes from abilities that add Combo Points have a 66% chance to add an additional Combo Point.",
+     "Your critical strikes from abilities that add Combo Points have a 100% chance to add an additional Combo Point."
+    ],
+    "active_ability": false,
+    "cost": null,
+    "classic_status": "changed",
+    "hotfix_applied": "2026-11-03",
+    "confidence": "verified",
+    "source": [
+     "https://talentsforever.com/export/rogue.json",
+     "https://timesaver.gg/tools/wow-forever/talent-calculator/rogue"
+    ],
+    "conflicts": [],
+    "notes": []
+   },
+   {
+    "name": "Mutilate",
+    "row": 7,
+    "points_required": 30,
+    "column": 2,
+    "max_rank": 1,
+    "prereq": "Venom",
+    "prereq_max_rank": 1,
+    "effect": "R1: Instantly attacks with both weapons for 90% weapon damage plus an additional 36 with each weapon. Damage increased by 20% against Poisoned targets. Awards 2 Combo Points.",
+    "effect_ranks": [
+     "Instantly attacks with both weapons for 90% weapon damage plus an additional 36 with each weapon. Damage increased by 20% against Poisoned targets. Awards 2 Combo Points."
+    ],
+    "active_ability": true,
+    "cost": "60 Energy | Melee Range | Instant | Requires Daggers",
+    "classic_status": "new",
+    "hotfix_applied": "2026-11-03",
+    "confidence": "verified",
+    "source": [
+     "https://talentsforever.com/export/rogue.json",
+     "https://timesaver.gg/tools/wow-forever/talent-calculator/rogue"
+    ],
+    "conflicts": [
+     {
+      "source": "https://timesaver.gg/tools/wow-forever/talent-calculator/rogue",
+      "field": "effect_text",
+      "note": "tooltip wording/number differs; structure agrees",
+      "differing_ranks": [
+       1
+      ],
+      "text": "not reproduced: no known redistribution license (local copy only)"
+     }
+    ],
+    "notes": []
+   }
+  ],
+  "Combat": [
+   {
+    "name": "Coup de Grace",
+    "row": 1,
+    "points_required": 0,
+    "column": 1,
+    "max_rank": 3,
+    "prereq": null,
+    "prereq_max_rank": null,
+    "effect": "R1: Increases the damage done by your Eviscerate ability by 7%, and the damage and storage rate of your Death Mark ability by 7%. || R3: Increases the damage done by your Eviscerate ability by 20%, and the damage and storage rate of your Death Mark ability by 20%.",
+    "effect_ranks": [
+     "Increases the damage done by your Eviscerate ability by 7%, and the damage and storage rate of your Death Mark ability by 7%.",
+     "Increases the damage done by your Eviscerate ability by 13%, and the damage and storage rate of your Death Mark ability by 13%.",
+     "Increases the damage done by your Eviscerate ability by 20%, and the damage and storage rate of your Death Mark ability by 20%."
+    ],
+    "active_ability": false,
+    "cost": null,
+    "classic_status": "changed",
+    "hotfix_applied": "2026-11-03",
+    "confidence": "verified",
+    "source": [
+     "https://talentsforever.com/export/rogue.json",
+     "https://timesaver.gg/tools/wow-forever/talent-calculator/rogue"
+    ],
+    "conflicts": [],
+    "notes": []
+   },
+   {
+    "name": "Efficient Strikes",
+    "row": 1,
+    "points_required": 0,
+    "column": 2,
+    "max_rank": 2,
+    "prereq": null,
+    "prereq_max_rank": null,
+    "effect": "R1: Reduces the Energy cost of your Sinister Strike and Hemorrhage abilities by 3. || R2: Reduces the Energy cost of your Sinister Strike and Hemorrhage abilities by 5.",
+    "effect_ranks": [
+     "Reduces the Energy cost of your Sinister Strike and Hemorrhage abilities by 3.",
+     "Reduces the Energy cost of your Sinister Strike and Hemorrhage abilities by 5."
+    ],
+    "active_ability": false,
+    "cost": null,
+    "classic_status": "changed",
+    "hotfix_applied": "2026-11-03",
+    "confidence": "verified",
+    "source": [
+     "https://talentsforever.com/export/rogue.json",
+     "https://timesaver.gg/tools/wow-forever/talent-calculator/rogue"
+    ],
+    "conflicts": [],
+    "notes": []
+   },
+   {
+    "name": "Lightning Reflexes",
+    "row": 1,
+    "points_required": 0,
+    "column": 3,
+    "max_rank": 5,
+    "prereq": null,
+    "prereq_max_rank": null,
+    "effect": "R1: Increases your Dodge chance by 1%. || R5: Increases your Dodge chance by 5%.",
+    "effect_ranks": [
+     "Increases your Dodge chance by 1%.",
+     "Increases your Dodge chance by 2%.",
+     "Increases your Dodge chance by 3%.",
+     "Increases your Dodge chance by 4%.",
+     "Increases your Dodge chance by 5%."
+    ],
+    "active_ability": false,
+    "cost": null,
+    "classic_status": "same",
+    "hotfix_applied": null,
+    "confidence": "verified",
+    "source": [
+     "https://talentsforever.com/export/rogue.json",
+     "https://timesaver.gg/tools/wow-forever/talent-calculator/rogue"
+    ],
+    "conflicts": [],
+    "notes": []
+   },
+   {
+    "name": "Puncturing Wounds",
+    "row": 2,
+    "points_required": 5,
+    "column": 1,
+    "max_rank": 3,
+    "prereq": null,
+    "prereq_max_rank": null,
+    "effect": "R1: Increases the critical strike chance of your Backstab by 10% and your Mutilate by 5%, and gives Backstab a 15% chance to add an additional Combo Point. || R3: Increases the critical strike chance of your Backstab by 30% and your Mutilate by 15%, and gives Backstab a 45% chance to add an additional Combo Point.",
+    "effect_ranks": [
+     "Increases the critical strike chance of your Backstab by 10% and your Mutilate by 5%, and gives Backstab a 15% chance to add an additional Combo Point.",
+     "Increases the critical strike chance of your Backstab by 20% and your Mutilate by 10%, and gives Backstab a 30% chance to add an additional Combo Point.",
+     "Increases the critical strike chance of your Backstab by 30% and your Mutilate by 15%, and gives Backstab a 45% chance to add an additional Combo Point."
+    ],
+    "active_ability": false,
+    "cost": null,
+    "classic_status": "new",
+    "hotfix_applied": null,
+    "confidence": "verified",
+    "source": [
+     "https://talentsforever.com/export/rogue.json",
+     "https://timesaver.gg/tools/wow-forever/talent-calculator/rogue"
+    ],
+    "conflicts": [],
+    "notes": []
+   },
+   {
+    "name": "Deflection",
+    "row": 2,
+    "points_required": 5,
+    "column": 2,
+    "max_rank": 3,
+    "prereq": null,
+    "prereq_max_rank": null,
+    "effect": "R1: Increases your Parry chance by 2%. || R3: Increases your Parry chance by 6%.",
+    "effect_ranks": [
+     "Increases your Parry chance by 2%.",
+     "Increases your Parry chance by 4%.",
+     "Increases your Parry chance by 6%."
+    ],
+    "active_ability": false,
+    "cost": null,
+    "classic_status": "changed",
+    "hotfix_applied": null,
+    "confidence": "verified",
+    "source": [
+     "https://talentsforever.com/export/rogue.json",
+     "https://timesaver.gg/tools/wow-forever/talent-calculator/rogue"
+    ],
+    "conflicts": [],
+    "notes": []
+   },
+   {
+    "name": "Precision",
+    "row": 2,
+    "points_required": 5,
+    "column": 3,
+    "max_rank": 3,
+    "prereq": null,
+    "prereq_max_rank": null,
+    "effect": "R1: Improves your chance to hit by 1%. || R3: Improves your chance to hit by 3%.",
+    "effect_ranks": [
+     "Improves your chance to hit by 1%.",
+     "Improves your chance to hit by 2%.",
+     "Improves your chance to hit by 3%."
+    ],
+    "active_ability": false,
+    "cost": null,
+    "classic_status": "changed",
+    "hotfix_applied": null,
+    "confidence": "verified",
+    "source": [
+     "https://talentsforever.com/export/rogue.json",
+     "https://timesaver.gg/tools/wow-forever/talent-calculator/rogue"
+    ],
+    "conflicts": [],
+    "notes": []
+   },
+   {
+    "name": "Improved Sprint",
+    "row": 2,
+    "points_required": 5,
+    "column": 4,
+    "max_rank": 2,
+    "prereq": null,
+    "prereq_max_rank": null,
+    "effect": "R1: Gives a 50% chance to remove all movement impairing effects when you activate your Sprint ability. || R2: Gives a 100% chance to remove all movement impairing effects when you activate your Sprint ability.",
+    "effect_ranks": [
+     "Gives a 50% chance to remove all movement impairing effects when you activate your Sprint ability.",
+     "Gives a 100% chance to remove all movement impairing effects when you activate your Sprint ability."
+    ],
+    "active_ability": false,
+    "cost": null,
+    "classic_status": "moved",
+    "hotfix_applied": "2026-11-03",
+    "confidence": "verified",
+    "source": [
+     "https://talentsforever.com/export/rogue.json",
+     "https://timesaver.gg/tools/wow-forever/talent-calculator/rogue"
+    ],
+    "conflicts": [],
+    "notes": []
+   },
+   {
+    "name": "Endurance",
+    "row": 3,
+    "points_required": 10,
+    "column": 1,
+    "max_rank": 2,
+    "prereq": null,
+    "prereq_max_rank": null,
+    "effect": "R1: Reduces the cooldown of your Sprint and Evasion abilities by 30%. || R2: Reduces the cooldown of your Sprint and Evasion abilities by 60%.",
+    "effect_ranks": [
+     "Reduces the cooldown of your Sprint and Evasion abilities by 30%.",
+     "Reduces the cooldown of your Sprint and Evasion abilities by 60%."
+    ],
+    "active_ability": false,
+    "cost": null,
+    "classic_status": "changed",
+    "hotfix_applied": null,
+    "confidence": "verified",
+    "source": [
+     "https://talentsforever.com/export/rogue.json",
+     "https://timesaver.gg/tools/wow-forever/talent-calculator/rogue"
+    ],
+    "conflicts": [],
+    "notes": []
+   },
+   {
+    "name": "Riposte",
+    "row": 3,
+    "points_required": 10,
+    "column": 2,
+    "max_rank": 1,
+    "prereq": "Deflection",
+    "prereq_max_rank": 3,
+    "effect": "R1: A strike that becomes active after parrying an opponent's attack. This attack deals 150% weapon damage and disarms the target for 6 sec.",
+    "effect_ranks": [
+     "A strike that becomes active after parrying an opponent's attack. This attack deals 150% weapon damage and disarms the target for 6 sec."
+    ],
+    "active_ability": true,
+    "cost": "10 Energy | Melee Range | Instant | 6 sec cooldown",
+    "classic_status": "same",
+    "hotfix_applied": null,
+    "confidence": "verified",
+    "source": [
+     "https://talentsforever.com/export/rogue.json",
+     "https://timesaver.gg/tools/wow-forever/talent-calculator/rogue"
+    ],
+    "conflicts": [],
+    "notes": []
+   },
+   {
+    "name": "Composure",
+    "row": 3,
+    "points_required": 10,
+    "column": 4,
+    "max_rank": 2,
+    "prereq": null,
+    "prereq_max_rank": null,
+    "effect": "R1: Increases the Energy cost reduction of your Poised ability by 5. || R2: Increases the Energy cost reduction of your Poised ability by 10.",
+    "effect_ranks": [
+     "Increases the Energy cost reduction of your Poised ability by 5.",
+     "Increases the Energy cost reduction of your Poised ability by 10."
+    ],
+    "active_ability": false,
+    "cost": null,
+    "classic_status": "new",
+    "hotfix_applied": "2026-11-03",
+    "confidence": "verified",
+    "source": [
+     "https://talentsforever.com/export/rogue.json",
+     "https://timesaver.gg/tools/wow-forever/talent-calculator/rogue"
+    ],
+    "conflicts": [],
+    "notes": []
+   },
+   {
+    "name": "Improved Kick",
+    "row": 4,
+    "points_required": 15,
+    "column": 1,
+    "max_rank": 2,
+    "prereq": null,
+    "prereq_max_rank": null,
+    "effect": "R1: Gives your Kick ability a 50% chance to Silence the target for 2 sec. || R2: Gives your Kick ability a 100% chance to Silence the target for 2 sec.",
+    "effect_ranks": [
+     "Gives your Kick ability a 50% chance to Silence the target for 2 sec.",
+     "Gives your Kick ability a 100% chance to Silence the target for 2 sec."
+    ],
+    "active_ability": false,
+    "cost": null,
+    "classic_status": "same",
+    "hotfix_applied": null,
+    "confidence": "verified",
+    "source": [
+     "https://talentsforever.com/export/rogue.json",
+     "https://timesaver.gg/tools/wow-forever/talent-calculator/rogue"
+    ],
+    "conflicts": [],
+    "notes": []
+   },
+   {
+    "name": "Flawless Execution",
+    "row": 4,
+    "points_required": 15,
+    "column": 2,
+    "max_rank": 1,
+    "prereq": null,
+    "prereq_max_rank": null,
+    "effect": "R1: Reduces the Energy cost of your Eviscerate ability by 15.",
+    "effect_ranks": [
+     "Reduces the Energy cost of your Eviscerate ability by 15."
+    ],
+    "active_ability": false,
+    "cost": null,
+    "classic_status": "new",
+    "hotfix_applied": "2026-11-03",
+    "confidence": "verified",
+    "source": [
+     "https://talentsforever.com/export/rogue.json",
+     "https://timesaver.gg/tools/wow-forever/talent-calculator/rogue"
+    ],
+    "conflicts": [],
+    "notes": []
+   },
+   {
+    "name": "Weapon Expertise",
+    "row": 4,
+    "points_required": 15,
+    "column": 3,
+    "max_rank": 2,
+    "prereq": "Precision",
+    "prereq_max_rank": 3,
+    "effect": "R1: Reduces the chance for your attacks to be Dodged or Parried by 1%. || R2: Reduces the chance for your attacks to be Dodged or Parried by 2%.",
+    "effect_ranks": [
+     "Reduces the chance for your attacks to be Dodged or Parried by 1%.",
+     "Reduces the chance for your attacks to be Dodged or Parried by 2%."
+    ],
+    "active_ability": false,
+    "cost": null,
+    "classic_status": "changed",
+    "hotfix_applied": "2026-11-03",
+    "confidence": "verified",
+    "source": [
+     "https://talentsforever.com/export/rogue.json",
+     "https://timesaver.gg/tools/wow-forever/talent-calculator/rogue"
+    ],
+    "conflicts": [],
+    "notes": []
+   },
+   {
+    "name": "Aggression",
+    "row": 4,
+    "points_required": 15,
+    "column": 4,
+    "max_rank": 3,
+    "prereq": null,
+    "prereq_max_rank": null,
+    "effect": "R1: Increases the damage of your Sinister Strike and Eviscerate abilities by 5%. || R3: Increases the damage of your Sinister Strike and Eviscerate abilities by 15%.",
+    "effect_ranks": [
+     "Increases the damage of your Sinister Strike and Eviscerate abilities by 5%.",
+     "Increases the damage of your Sinister Strike and Eviscerate abilities by 10%.",
+     "Increases the damage of your Sinister Strike and Eviscerate abilities by 15%."
+    ],
+    "active_ability": false,
+    "cost": null,
+    "classic_status": "changed",
+    "hotfix_applied": "2026-11-03",
+    "confidence": "verified",
+    "source": [
+     "https://talentsforever.com/export/rogue.json",
+     "https://timesaver.gg/tools/wow-forever/talent-calculator/rogue"
+    ],
+    "conflicts": [],
+    "notes": []
+   },
+   {
+    "name": "Dual Wield Specialization",
+    "row": 5,
+    "points_required": 20,
+    "column": 1,
+    "max_rank": 2,
+    "prereq": null,
+    "prereq_max_rank": null,
+    "effect": "R1: Increases the damage done by your off-hand weapon by 25%. || R2: Increases the damage done by your off-hand weapon by 50%.",
+    "effect_ranks": [
+     "Increases the damage done by your off-hand weapon by 25%.",
+     "Increases the damage done by your off-hand weapon by 50%."
+    ],
+    "active_ability": false,
+    "cost": null,
+    "classic_status": "changed",
+    "hotfix_applied": "2026-11-03",
+    "confidence": "verified",
+    "source": [
+     "https://talentsforever.com/export/rogue.json",
+     "https://timesaver.gg/tools/wow-forever/talent-calculator/rogue"
+    ],
+    "conflicts": [],
+    "notes": []
+   },
+   {
+    "name": "Blade Flurry",
+    "row": 5,
+    "points_required": 20,
+    "column": 2,
+    "max_rank": 1,
+    "prereq": null,
+    "prereq_max_rank": null,
+    "effect": "R1: Increases your melee attack speed by 20% and your melee attacks strike an additional nearby opponent. Lasts 15 sec.",
+    "effect_ranks": [
+     "Increases your melee attack speed by 20% and your melee attacks strike an additional nearby opponent. Lasts 15 sec."
+    ],
+    "active_ability": true,
+    "cost": "25 Energy | Instant | 2 min cooldown",
+    "classic_status": "changed",
+    "hotfix_applied": null,
+    "confidence": "verified",
+    "source": [
+     "https://talentsforever.com/export/rogue.json",
+     "https://timesaver.gg/tools/wow-forever/talent-calculator/rogue"
+    ],
+    "conflicts": [],
+    "notes": []
+   },
+   {
+    "name": "Hack and Slash",
+    "row": 5,
+    "points_required": 20,
+    "column": 3,
+    "max_rank": 5,
+    "prereq": null,
+    "prereq_max_rank": null,
+    "effect": "R1: Gives your melee weapon attacks a benefit depending on the weapon. Axe/Sword: Your successful melee attacks have a 1% chance to trigger an extra attack on the target. Dagger/Fist: Increases your critical strike chance by 1%. Mace: Your attacks ignore 3% of your target's armor. || R5: Gives your melee weapon attacks a benefit depending on the weapon. Axe/Sword: Your successful melee attacks have a 5% chance to trigger an extra attack on the target. Dagger/Fist: Increases your critical strike chance by 5%. Mace: Your attacks ignore 15% of your target's armor.",
+    "effect_ranks": [
+     "Gives your melee weapon attacks a benefit depending on the weapon. Axe/Sword: Your successful melee attacks have a 1% chance to trigger an extra attack on the target. Dagger/Fist: Increases your critical strike chance by 1%. Mace: Your attacks ignore 3% of your target's armor.",
+     "Gives your melee weapon attacks a benefit depending on the weapon. Axe/Sword: Your successful melee attacks have a 2% chance to trigger an extra attack on the target. Dagger/Fist: Increases your critical strike chance by 2%. Mace: Your attacks ignore 6% of your target's armor.",
+     "Gives your melee weapon attacks a benefit depending on the weapon. Axe/Sword: Your successful melee attacks have a 3% chance to trigger an extra attack on the target. Dagger/Fist: Increases your critical strike chance by 3%. Mace: Your attacks ignore 9% of your target's armor.",
+     "Gives your melee weapon attacks a benefit depending on the weapon. Axe/Sword: Your successful melee attacks have a 4% chance to trigger an extra attack on the target. Dagger/Fist: Increases your critical strike chance by 4%. Mace: Your attacks ignore 12% of your target's armor.",
+     "Gives your melee weapon attacks a benefit depending on the weapon. Axe/Sword: Your successful melee attacks have a 5% chance to trigger an extra attack on the target. Dagger/Fist: Increases your critical strike chance by 5%. Mace: Your attacks ignore 15% of your target's armor."
+    ],
+    "active_ability": false,
+    "cost": null,
+    "classic_status": "changed",
+    "hotfix_applied": null,
+    "confidence": "verified",
+    "source": [
+     "https://talentsforever.com/export/rogue.json",
+     "https://timesaver.gg/tools/wow-forever/talent-calculator/rogue"
+    ],
+    "conflicts": [],
+    "notes": []
+   },
+   {
+    "name": "Flash of Steel",
+    "row": 6,
+    "points_required": 25,
+    "column": 3,
+    "max_rank": 5,
+    "prereq": null,
+    "prereq_max_rank": null,
+    "effect": "R1: Increases the Energy generated by your Shank ability by 3 and reduces its cooldown by 0.4 sec. || R5: Increases the Energy generated by your Shank ability by 15 and reduces its cooldown by 2.0 sec.",
+    "effect_ranks": [
+     "Increases the Energy generated by your Shank ability by 3 and reduces its cooldown by 0.4 sec.",
+     "Increases the Energy generated by your Shank ability by 6 and reduces its cooldown by 0.8 sec.",
+     "Increases the Energy generated by your Shank ability by 9 and reduces its cooldown by 1.2 sec.",
+     "Increases the Energy generated by your Shank ability by 12 and reduces its cooldown by 1.6 sec.",
+     "Increases the Energy generated by your Shank ability by 15 and reduces its cooldown by 2.0 sec."
+    ],
+    "active_ability": false,
+    "cost": null,
+    "classic_status": "new",
+    "hotfix_applied": "2026-11-03",
+    "confidence": "verified",
+    "source": [
+     "https://talentsforever.com/export/rogue.json",
+     "https://timesaver.gg/tools/wow-forever/talent-calculator/rogue"
+    ],
+    "conflicts": [],
+    "notes": []
+   },
+   {
+    "name": "Adrenaline Rush",
+    "row": 7,
+    "points_required": 30,
+    "column": 2,
+    "max_rank": 1,
+    "prereq": "Blade Flurry",
+    "prereq_max_rank": 1,
+    "effect": "R1: Increases your Energy regeneration rate by 100% for 15 sec.",
+    "effect_ranks": [
+     "Increases your Energy regeneration rate by 100% for 15 sec."
+    ],
+    "active_ability": true,
+    "cost": "Instant | 5 min cooldown",
+    "classic_status": "changed",
+    "hotfix_applied": "2026-11-03",
+    "confidence": "verified",
+    "source": [
+     "https://talentsforever.com/export/rogue.json",
+     "https://timesaver.gg/tools/wow-forever/talent-calculator/rogue"
+    ],
+    "conflicts": [],
+    "notes": []
+   }
+  ],
+  "Subtlety": [
+   {
+    "name": "Setup",
+    "row": 1,
+    "points_required": 0,
+    "column": 1,
+    "max_rank": 3,
+    "prereq": null,
+    "prereq_max_rank": null,
+    "effect": "R1: Gives you a 15% chance to add a Combo Point to your target after Dodging their attack or fully resisting one of their spells. || R3: Gives you a 45% chance to add a Combo Point to your target after Dodging their attack or fully resisting one of their spells.",
+    "effect_ranks": [
+     "Gives you a 15% chance to add a Combo Point to your target after Dodging their attack or fully resisting one of their spells.",
+     "Gives you a 30% chance to add a Combo Point to your target after Dodging their attack or fully resisting one of their spells.",
+     "Gives you a 45% chance to add a Combo Point to your target after Dodging their attack or fully resisting one of their spells."
+    ],
+    "active_ability": false,
+    "cost": null,
+    "classic_status": "moved",
+    "hotfix_applied": "2026-11-03",
+    "confidence": "verified",
+    "source": [
+     "https://talentsforever.com/export/rogue.json",
+     "https://timesaver.gg/tools/wow-forever/talent-calculator/rogue"
+    ],
+    "conflicts": [],
+    "notes": []
+   },
+   {
+    "name": "Master of Deception",
+    "row": 1,
+    "points_required": 0,
+    "column": 2,
+    "max_rank": 3,
+    "prereq": null,
+    "prereq_max_rank": null,
+    "effect": "R1: Reduces the chance enemies have to detect you while in Stealth mode as if you were 1 level higher. || R3: Reduces the chance enemies have to detect you while in Stealth mode as if you were 3 levels higher.",
+    "effect_ranks": [
+     "Reduces the chance enemies have to detect you while in Stealth mode as if you were 1 level higher.",
+     "Reduces the chance enemies have to detect you while in Stealth mode as if you were 2 levels higher.",
+     "Reduces the chance enemies have to detect you while in Stealth mode as if you were 3 levels higher."
+    ],
+    "active_ability": false,
+    "cost": null,
+    "classic_status": "changed",
+    "hotfix_applied": null,
+    "confidence": "verified",
+    "source": [
+     "https://talentsforever.com/export/rogue.json",
+     "https://timesaver.gg/tools/wow-forever/talent-calculator/rogue"
+    ],
+    "conflicts": [
+     {
+      "source": "https://timesaver.gg/tools/wow-forever/talent-calculator/rogue",
+      "field": "effect_text",
+      "note": "tooltip wording/number differs; structure agrees",
+      "differing_ranks": [
+       1
+      ],
+      "text": "not reproduced: no known redistribution license (local copy only)"
+     }
+    ],
+    "notes": []
+   },
+   {
+    "name": "Opportunity",
+    "row": 1,
+    "points_required": 0,
+    "column": 3,
+    "max_rank": 5,
+    "prereq": null,
+    "prereq_max_rank": null,
+    "effect": "R1: Increases the damage dealt by your Backstab, Garrote, Ambush, and Mutilate abilities by 4%. || R5: Increases the damage dealt by your Backstab, Garrote, Ambush, and Mutilate abilities by 20%.",
+    "effect_ranks": [
+     "Increases the damage dealt by your Backstab, Garrote, Ambush, and Mutilate abilities by 4%.",
+     "Increases the damage dealt by your Backstab, Garrote, Ambush, and Mutilate abilities by 8%.",
+     "Increases the damage dealt by your Backstab, Garrote, Ambush, and Mutilate abilities by 12%.",
+     "Increases the damage dealt by your Backstab, Garrote, Ambush, and Mutilate abilities by 16%.",
+     "Increases the damage dealt by your Backstab, Garrote, Ambush, and Mutilate abilities by 20%."
+    ],
+    "active_ability": false,
+    "cost": null,
+    "classic_status": "changed",
+    "hotfix_applied": "2026-11-03",
+    "confidence": "verified",
+    "source": [
+     "https://talentsforever.com/export/rogue.json",
+     "https://timesaver.gg/tools/wow-forever/talent-calculator/rogue"
+    ],
+    "conflicts": [],
+    "notes": []
+   },
+   {
+    "name": "Dirty Deeds",
+    "row": 2,
+    "points_required": 5,
+    "column": 1,
+    "max_rank": 2,
+    "prereq": null,
+    "prereq_max_rank": null,
+    "effect": "R1: Reduces the Energy cost of your Cheap Shot and Garrote abilities by 10, and your Garrote ability no longer requires you to be behind your target. || R2: Reduces the Energy cost of your Cheap Shot and Garrote abilities by 20, and your Garrote ability no longer requires you to be behind your target.",
+    "effect_ranks": [
+     "Reduces the Energy cost of your Cheap Shot and Garrote abilities by 10, and your Garrote ability no longer requires you to be behind your target.",
+     "Reduces the Energy cost of your Cheap Shot and Garrote abilities by 20, and your Garrote ability no longer requires you to be behind your target."
+    ],
+    "active_ability": false,
+    "cost": null,
+    "classic_status": "changed",
+    "hotfix_applied": "2026-11-03",
+    "confidence": "verified",
+    "source": [
+     "https://talentsforever.com/export/rogue.json",
+     "https://timesaver.gg/tools/wow-forever/talent-calculator/rogue"
+    ],
+    "conflicts": [],
+    "notes": []
+   },
+   {
+    "name": "Camouflage",
+    "row": 2,
+    "points_required": 5,
+    "column": 2,
+    "max_rank": 3,
+    "prereq": null,
+    "prereq_max_rank": null,
+    "effect": "R1: Reduces your speed penalty from your Stealth ability by 5% and reduces its cooldown by 2 sec. || R3: Reduces your speed penalty from your Stealth ability by 15% and reduces its cooldown by 6 sec.",
+    "effect_ranks": [
+     "Reduces your speed penalty from your Stealth ability by 5% and reduces its cooldown by 2 sec.",
+     "Reduces your speed penalty from your Stealth ability by 10% and reduces its cooldown by 4 sec.",
+     "Reduces your speed penalty from your Stealth ability by 15% and reduces its cooldown by 6 sec."
+    ],
+    "active_ability": false,
+    "cost": null,
+    "classic_status": "changed",
+    "hotfix_applied": "2026-11-03",
+    "confidence": "verified",
+    "source": [
+     "https://talentsforever.com/export/rogue.json",
+     "https://timesaver.gg/tools/wow-forever/talent-calculator/rogue"
+    ],
+    "conflicts": [],
+    "notes": []
+   },
+   {
+    "name": "Improved Ambush",
+    "row": 2,
+    "points_required": 5,
+    "column": 3,
+    "max_rank": 3,
+    "prereq": null,
+    "prereq_max_rank": null,
+    "effect": "R1: Increases the critical strike chance of your Ambush ability by 15%. || R3: Increases the critical strike chance of your Ambush ability by 45%.",
+    "effect_ranks": [
+     "Increases the critical strike chance of your Ambush ability by 15%.",
+     "Increases the critical strike chance of your Ambush ability by 30%.",
+     "Increases the critical strike chance of your Ambush ability by 45%."
+    ],
+    "active_ability": false,
+    "cost": null,
+    "classic_status": "moved",
+    "hotfix_applied": "2026-11-03",
+    "confidence": "verified",
+    "source": [
+     "https://talentsforever.com/export/rogue.json",
+     "https://timesaver.gg/tools/wow-forever/talent-calculator/rogue"
+    ],
+    "conflicts": [],
+    "notes": []
+   },
+   {
+    "name": "Dirty Tricks",
+    "row": 2,
+    "points_required": 5,
+    "column": 4,
+    "max_rank": 2,
+    "prereq": null,
+    "prereq_max_rank": null,
+    "effect": "R1: Reduces the Energy cost of your Sap and Blind abilities by 25%. || R2: Reduces the Energy cost of your Sap and Blind abilities by 50%.",
+    "effect_ranks": [
+     "Reduces the Energy cost of your Sap and Blind abilities by 25%.",
+     "Reduces the Energy cost of your Sap and Blind abilities by 50%."
+    ],
+    "active_ability": false,
+    "cost": null,
+    "classic_status": "new",
+    "hotfix_applied": "2026-11-03",
+    "confidence": "verified",
+    "source": [
+     "https://talentsforever.com/export/rogue.json",
+     "https://timesaver.gg/tools/wow-forever/talent-calculator/rogue"
+    ],
+    "conflicts": [],
+    "notes": []
+   },
+   {
+    "name": "Initiative",
+    "row": 3,
+    "points_required": 10,
+    "column": 1,
+    "max_rank": 3,
+    "prereq": null,
+    "prereq_max_rank": null,
+    "effect": "R1: Gives you a 33% chance to add an additional combo point to your target when using your Ambush, Garrote, or Cheap Shot ability. || R3: Gives you a 100% chance to add an additional combo point to your target when using your Ambush, Garrote, or Cheap Shot ability.",
+    "effect_ranks": [
+     "Gives you a 33% chance to add an additional combo point to your target when using your Ambush, Garrote, or Cheap Shot ability.",
+     "Gives you a 67% chance to add an additional combo point to your target when using your Ambush, Garrote, or Cheap Shot ability.",
+     "Gives you a 100% chance to add an additional combo point to your target when using your Ambush, Garrote, or Cheap Shot ability."
+    ],
+    "active_ability": false,
+    "cost": null,
+    "classic_status": "changed",
+    "hotfix_applied": null,
+    "confidence": "verified",
+    "source": [
+     "https://talentsforever.com/export/rogue.json",
+     "https://timesaver.gg/tools/wow-forever/talent-calculator/rogue"
+    ],
+    "conflicts": [],
+    "notes": []
+   },
+   {
+    "name": "Premeditation",
+    "row": 3,
+    "points_required": 10,
+    "column": 2,
+    "max_rank": 1,
+    "prereq": null,
+    "prereq_max_rank": null,
+    "effect": "R1: Adds 2 Combo Points to your target. You must add to or use those combo points within 20 sec or the combo points are lost.",
+    "effect_ranks": [
+     "Adds 2 Combo Points to your target. You must add to or use those combo points within 20 sec or the combo points are lost."
+    ],
+    "active_ability": true,
+    "cost": "20 yd range | Instant | 2 min cooldown",
+    "classic_status": "changed",
+    "hotfix_applied": "2026-11-03",
+    "confidence": "verified",
+    "source": [
+     "https://talentsforever.com/export/rogue.json",
+     "https://timesaver.gg/tools/wow-forever/talent-calculator/rogue"
+    ],
+    "conflicts": [],
+    "notes": []
+   },
+   {
+    "name": "Serrated Blades",
+    "row": 3,
+    "points_required": 10,
+    "column": 3,
+    "max_rank": 3,
+    "prereq": null,
+    "prereq_max_rank": null,
+    "effect": "R1: Causes your attacks to ignore 3% of your target's Armor and increases the damage dealt by your Rupture ability by 10%. || R3: Causes your attacks to ignore 9% of your target's Armor and increases the damage dealt by your Rupture ability by 30%.",
+    "effect_ranks": [
+     "Causes your attacks to ignore 3% of your target's Armor and increases the damage dealt by your Rupture ability by 10%.",
+     "Causes your attacks to ignore 6% of your target's Armor and increases the damage dealt by your Rupture ability by 20%.",
+     "Causes your attacks to ignore 9% of your target's Armor and increases the damage dealt by your Rupture ability by 30%."
+    ],
+    "active_ability": false,
+    "cost": null,
+    "classic_status": "changed",
+    "hotfix_applied": "2026-11-03",
+    "confidence": "verified",
+    "source": [
+     "https://talentsforever.com/export/rogue.json",
+     "https://timesaver.gg/tools/wow-forever/talent-calculator/rogue"
+    ],
+    "conflicts": [],
+    "notes": []
+   },
+   {
+    "name": "Elusiveness",
+    "row": 4,
+    "points_required": 15,
+    "column": 1,
+    "max_rank": 2,
+    "prereq": null,
+    "prereq_max_rank": null,
+    "effect": "R1: Reduces the cooldown of your Vanish and Blind abilities by 45 sec. || R2: Reduces the cooldown of your Vanish and Blind abilities by 90 sec.",
+    "effect_ranks": [
+     "Reduces the cooldown of your Vanish and Blind abilities by 45 sec.",
+     "Reduces the cooldown of your Vanish and Blind abilities by 90 sec."
+    ],
+    "active_ability": false,
+    "cost": null,
+    "classic_status": "moved",
+    "hotfix_applied": "2026-11-03",
+    "confidence": "verified",
+    "source": [
+     "https://talentsforever.com/export/rogue.json",
+     "https://timesaver.gg/tools/wow-forever/talent-calculator/rogue"
+    ],
+    "conflicts": [],
+    "notes": []
+   },
+   {
+    "name": "Ghostly Strike",
+    "row": 4,
+    "points_required": 15,
+    "column": 2,
+    "max_rank": 1,
+    "prereq": null,
+    "prereq_max_rank": null,
+    "effect": "R1: A strike that deals 125% (180% if a Dagger is equipped in your Main Hand) weapon damage, increases your chance to dodge by 15% for 7 sec, and causes your next Ambush or Garrote cast within 7 sec to not require Stealth. Awards 1 combo point.",
+    "effect_ranks": [
+     "A strike that deals 125% (180% if a Dagger is equipped in your Main Hand) weapon damage, increases your chance to dodge by 15% for 7 sec, and causes your next Ambush or Garrote cast within 7 sec to not require Stealth. Awards 1 combo point."
+    ],
+    "active_ability": true,
+    "cost": "40 Energy | Melee Range | Instant | 20 sec cooldown",
+    "classic_status": "changed",
+    "hotfix_applied": "2026-11-03",
+    "confidence": "verified",
+    "source": [
+     "https://talentsforever.com/export/rogue.json",
+     "https://timesaver.gg/tools/wow-forever/talent-calculator/rogue"
+    ],
+    "conflicts": [],
+    "notes": []
+   },
+   {
+    "name": "Quick Getaway",
+    "row": 4,
+    "points_required": 15,
+    "column": 4,
+    "max_rank": 2,
+    "prereq": "Dirty Tricks",
+    "prereq_max_rank": 2,
+    "effect": "R1: Increases the maximum number of targets you may have Sapped by 1, and increases your movement speed by 15% for 3 sec after Sapping a target. || R2: Increases the maximum number of targets you may have Sapped by 1, and increases your movement speed by 30% for 3 sec after Sapping a target.",
+    "effect_ranks": [
+     "Increases the maximum number of targets you may have Sapped by 1, and increases your movement speed by 15% for 3 sec after Sapping a target.",
+     "Increases the maximum number of targets you may have Sapped by 1, and increases your movement speed by 30% for 3 sec after Sapping a target."
+    ],
+    "active_ability": false,
+    "cost": null,
+    "classic_status": "new",
+    "hotfix_applied": "2026-11-03",
+    "confidence": "verified",
+    "source": [
+     "https://talentsforever.com/export/rogue.json",
+     "https://timesaver.gg/tools/wow-forever/talent-calculator/rogue"
+    ],
+    "conflicts": [],
+    "notes": []
+   },
+   {
+    "name": "Heightened Senses",
+    "row": 5,
+    "points_required": 20,
+    "column": 1,
+    "max_rank": 2,
+    "prereq": null,
+    "prereq_max_rank": null,
+    "effect": "R1: Increases your Stealth detection as if you were 1 level higher and reduces your chance to be hit by spells and ranged attacks by 2%. || R2: Increases your Stealth detection as if you were 3 levels higher and reduces your chance to be hit by spells and ranged attacks by 4%.",
+    "effect_ranks": [
+     "Increases your Stealth detection as if you were 1 level higher and reduces your chance to be hit by spells and ranged attacks by 2%.",
+     "Increases your Stealth detection as if you were 3 levels higher and reduces your chance to be hit by spells and ranged attacks by 4%."
+    ],
+    "active_ability": false,
+    "cost": null,
+    "classic_status": "changed",
+    "hotfix_applied": "2026-11-03",
+    "confidence": "verified",
+    "source": [
+     "https://talentsforever.com/export/rogue.json",
+     "https://timesaver.gg/tools/wow-forever/talent-calculator/rogue"
+    ],
+    "conflicts": [
+     {
+      "source": "https://timesaver.gg/tools/wow-forever/talent-calculator/rogue",
+      "field": "effect_text",
+      "note": "tooltip wording/number differs; structure agrees",
+      "differing_ranks": [
+       1
+      ],
+      "text": "not reproduced: no known redistribution license (local copy only)"
+     }
+    ],
+    "notes": []
+   },
+   {
+    "name": "Preparation",
+    "row": 5,
+    "points_required": 20,
+    "column": 2,
+    "max_rank": 1,
+    "prereq": null,
+    "prereq_max_rank": null,
+    "effect": "R1: When activated, this ability immediately finishes the cooldown on your other Rogue abilities.",
+    "effect_ranks": [
+     "When activated, this ability immediately finishes the cooldown on your other Rogue abilities."
+    ],
+    "active_ability": true,
+    "cost": "Instant | 10 min cooldown",
+    "classic_status": "same",
+    "hotfix_applied": null,
+    "confidence": "verified",
+    "source": [
+     "https://talentsforever.com/export/rogue.json",
+     "https://timesaver.gg/tools/wow-forever/talent-calculator/rogue"
+    ],
+    "conflicts": [],
+    "notes": []
+   },
+   {
+    "name": "Hemorrhage",
+    "row": 5,
+    "points_required": 20,
+    "column": 3,
+    "max_rank": 1,
+    "prereq": "Serrated Blades",
+    "prereq_max_rank": 3,
+    "effect": "R1: An instant strike that deals 100% weapon damage (145% if a Dagger is equipped) and causes the target to take 15% increased Rupture and Garrote damage from the Rogue. Lasts 15 sec. Awards 1 Combo Point.",
+    "effect_ranks": [
+     "An instant strike that deals 100% weapon damage (145% if a Dagger is equipped) and causes the target to take 15% increased Rupture and Garrote damage from the Rogue. Lasts 15 sec. Awards 1 Combo Point."
+    ],
+    "active_ability": true,
+    "cost": "35 Energy | Melee Range | Instant",
+    "classic_status": "changed",
+    "hotfix_applied": "2026-11-03",
+    "confidence": "verified",
+    "source": [
+     "https://talentsforever.com/export/rogue.json",
+     "https://timesaver.gg/tools/wow-forever/talent-calculator/rogue"
+    ],
+    "conflicts": [],
+    "notes": []
+   },
+   {
+    "name": "Boot Knife",
+    "row": 6,
+    "points_required": 25,
+    "column": 3,
+    "max_rank": 5,
+    "prereq": null,
+    "prereq_max_rank": null,
+    "effect": "R1: Grants your Shank ability a 20% chance to add 2 Combo Points to the target. || R5: Grants your Shank ability a 100% chance to add 2 Combo Points to the target.",
+    "effect_ranks": [
+     "Grants your Shank ability a 20% chance to add 2 Combo Points to the target.",
+     "Grants your Shank ability a 40% chance to add 2 Combo Points to the target.",
+     "Grants your Shank ability a 60% chance to add 2 Combo Points to the target.",
+     "Grants your Shank ability a 80% chance to add 2 Combo Points to the target.",
+     "Grants your Shank ability a 100% chance to add 2 Combo Points to the target."
+    ],
+    "active_ability": false,
+    "cost": null,
+    "classic_status": "new",
+    "hotfix_applied": "2026-11-03",
+    "confidence": "verified",
+    "source": [
+     "https://talentsforever.com/export/rogue.json",
+     "https://timesaver.gg/tools/wow-forever/talent-calculator/rogue"
+    ],
+    "conflicts": [],
+    "notes": []
+   },
+   {
+    "name": "Death Mark",
+    "row": 7,
+    "points_required": 30,
+    "column": 2,
+    "max_rank": 1,
+    "prereq": "Preparation",
+    "prereq_max_rank": 1,
+    "effect": "R1: Finishing move that marks the target, storing a portion of the damage dealt by your attacks per Combo Point. Garrote and Rupture damage is stored at twice the rate. After 6 sec, the stored damage is dealt, up to a maximum increased by Attack Power and Critical Strike chance: 1 point : 12% stored, 165 damage cap 2 points: 24% stored, 267 damage cap 3 points: 36% stored, 369 damage cap 4 points: 48% stored, 471 damage cap 5 points: 60% stored, 573 damage cap",
+    "effect_ranks": [
+     "Finishing move that marks the target, storing a portion of the damage dealt by your attacks per Combo Point. Garrote and Rupture damage is stored at twice the rate. After 6 sec, the stored damage is dealt, up to a maximum increased by Attack Power and Critical Strike chance: 1 point : 12% stored, 165 damage cap 2 points: 24% stored, 267 damage cap 3 points: 36% stored, 369 damage cap 4 points: 48% stored, 471 damage cap 5 points: 60% stored, 573 damage cap"
+    ],
+    "active_ability": true,
+    "cost": "25 Energy | 1 to 5 Combo Points | 20 yd range | Instant | 10 sec cooldown",
+    "classic_status": "new",
+    "hotfix_applied": "2026-11-03",
+    "confidence": "verified",
+    "source": [
+     "https://talentsforever.com/export/rogue.json",
+     "https://timesaver.gg/tools/wow-forever/talent-calculator/rogue"
+    ],
+    "conflicts": [
+     {
+      "source": "https://timesaver.gg/tools/wow-forever/talent-calculator/rogue",
+      "field": "effect_text",
+      "note": "tooltip wording/number differs; structure agrees",
+      "differing_ranks": [
+       1
+      ],
+      "text": "not reproduced: no known redistribution license (local copy only)"
+     }
+    ],
+    "notes": []
+   }
+  ]
+ }
+}

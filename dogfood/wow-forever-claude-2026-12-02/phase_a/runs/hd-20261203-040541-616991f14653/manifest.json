@@ -1,0 +1,204 @@
+{
+  "schema": "howldream.run/v1",
+  "run_id": "hd-20261203-040541-616991f14653",
+  "experiment_id": "d71a8aa8d9b1ae6aeec63907e130bcf1d21b66d9b587a0524c5b27d09bbca90a",
+  "version": "0.4.5",
+  "git_commit": "95ce731a6e21ee11203027c2967a8ac20e03f88e",
+  "implementation_hash": "f0f12ac82e5c44f4ec24d2c46aa73e9761cad9b1111b618202014d6bd2b69b49",
+  "mode": "dream",
+  "started_at": "2026-12-03T04:05:41.541919+00:00",
+  "provider": {
+    "kind": "command",
+    "model": "claude-opus-5-5",
+    "base_url": null,
+    "allow_remote": true,
+    "allow_local_inference": false,
+    "forbid_local_inference": true,
+    "timeout_seconds": 600,
+    "max_tokens": 4096
+  },
+  "capabilities": {
+    "supports_seed": false,
+    "supports_temperature": false,
+    "supports_top_p": false,
+    "supports_logprobs": false,
+    "supports_tool_calls": false,
+    "supports_structured_output": false,
+    "supports_token_usage": false,
+    "supports_local_instrumentation": false
+  },
+  "authority": "NONE",
+  "parent_run": null,
+  "status": "PARTIAL",
+  "errors": [
+    {
+      "candidate_id": "hd-20261203-040541-616991f14653/candidates/0/2",
+      "code": "PROVIDER_FAILURE",
+      "failure": {
+        "category": "RATE_LIMIT",
+        "recovery": "RETRYABLE",
+        "retryable": true,
+        "exit_code": 1,
+        "sanitized_message": "rate limit reached",
+        "provider": "claude",
+        "model": null
+      },
+      "execution": {
+        "requested_provider": "command",
+        "selected_provider": "command",
+        "actual_provider": "claude",
+        "adapter": "claude-json",
+        "model": null,
+        "requested_model": "claude-opus-5-5",
+        "deterministic": false,
+        "mocked": false,
+        "inference_occurred": null,
+        "remote": true,
+        "remote_observation": "OPERATOR_DECLARED",
+        "fallback_reason": null,
+        "elapsed_seconds": 1.1813063218723983,
+        "usage": {
+          "output_tokens_details": {
+            "thinking_tokens": 0
+          },
+          "input_tokens": 0,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0,
+          "output_tokens": 0,
+          "server_tool_use": {
+            "web_search_requests": 0,
+            "web_fetch_requests": 0
+          },
+          "cache_creation": {
+            "ephemeral_1h_input_tokens": 0,
+            "ephemeral_5m_input_tokens": 0
+          }
+        },
+        "cost": 0,
+        "request_id": "bd3223df-ac59-473b-82a9-2430392b7e86",
+        "raw_output_received": true,
+        "parse_status": "FAILED",
+        "repair_attempted": false,
+        "sampling": null
+      }
+    },
+    {
+      "candidate_id": "hd-20261203-040541-616991f14653/candidates/0/3",
+      "code": "PROVIDER_FAILURE",
+      "failure": {
+        "category": "RATE_LIMIT",
+        "recovery": "RETRYABLE",
+        "retryable": true,
+        "exit_code": 1,
+        "sanitized_message": "rate limit reached",
+        "provider": "claude",
+        "model": null
+      },
+      "execution": {
+        "requested_provider": "command",
+        "selected_provider": "command",
+        "actual_provider": "claude",
+        "adapter": "claude-json",
+        "model": null,
+        "requested_model": "claude-opus-5-5",
+        "deterministic": false,
+        "mocked": false,
+        "inference_occurred": null,
+        "remote": true,
+        "remote_observation": "OPERATOR_DECLARED",
+        "fallback_reason": null,
+        "elapsed_seconds": 1.1906291579362005,
+        "usage": {
+          "output_tokens_details": {
+            "thinking_tokens": 0
+          },
+          "input_tokens": 0,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0,
+          "output_tokens": 0,
+          "server_tool_use": {
+            "web_search_requests": 0,
+            "web_fetch_requests": 0
+          },
+          "cache_creation": {
+            "ephemeral_1h_input_tokens": 0,
+            "ephemeral_5m_input_tokens": 0
+          }
+        },
+        "cost": 0,
+        "request_id": "b78b80ba-32e7-4b8c-afe6-faa90750da27",
+        "raw_output_received": true,
+        "parse_status": "FAILED",
+        "repair_attempted": false,
+        "sampling": null
+      }
+    }
+  ],
+  "template_version": "line_experiment/v2",
+  "template_hash": "8096777d16cf15dcd68f34f709eeb4f81e1b983ba58fdda00c8008f2aa7add7b",
+  "source_hashes": {
+    "objective_context": "f53ccce1c3653808a4cea7fd6c8fe96235c6eebe9b2f5aebf019988e0aac93e0"
+  },
+  "replay": "CONFIGURATION_REPLAY_NOT_GUARANTEED",
+  "replay_available": true,
+  "warnings": [
+    "Verification is scoped to supplied evidence; generated text has no authority.",
+    "EXPERIMENT_CONTROL_NOT_APPLIED: inspect sampling requested/supported/applied; condition differences are confounded"
+  ],
+  "call_count": 6,
+  "analysis": {
+    "version": "0.4.5",
+    "implementation_hash": "f0f12ac82e5c44f4ec24d2c46aa73e9761cad9b1111b618202014d6bd2b69b49",
+    "analyzed_at": "2026-12-03T04:11:24.432801+00:00",
+    "git_commit": "95ce731a6e21ee11203027c2967a8ac20e03f88e"
+  },
+  "participation": [
+    {
+      "operation": "GENERATED",
+      "transforming_component": "howldream",
+      "origin_component": "howldream",
+      "origin_provider": "claude",
+      "origin_model": "claude-opus-5-5",
+      "subject_count": 2,
+      "inference_occurred": true,
+      "note": "Dream prompted the provider; the provider authored the text."
+    },
+    {
+      "operation": "CLUSTERED",
+      "transforming_component": "howldream",
+      "origin_component": "howldream",
+      "origin_provider": null,
+      "origin_model": null,
+      "subject_count": 10,
+      "inference_occurred": false,
+      "note": "Deterministic concept-token clustering; no inference."
+    },
+    {
+      "operation": "RANKED",
+      "transforming_component": "howldream",
+      "origin_component": "howldream",
+      "origin_provider": null,
+      "origin_model": null,
+      "subject_count": 2,
+      "inference_occurred": false,
+      "note": "Advisory heuristic ranking; no execution authority."
+    }
+  ],
+  "observed_models": [
+    "claude-opus-5-5"
+  ],
+  "completed_at": "2026-12-03T04:11:24.604274+00:00",
+  "file_hashes": {
+    "baseline.jsonl": "515f61dc23f0a7db6ab946add44abf72573dc2251288304e102a665c80049bc9",
+    "candidates.jsonl": "215846e100f3a1c875b2d975ebc34828a377ffae5e84a4f9b58d124107981c5c",
+    "claims.jsonl": "b4e11cb94dd7771c7b3f8a4d4d8239a2d24f24f398b8431dc6f98ee92be97530",
+    "discovery.json": "85e73fbfa75a241dc77d131e01d05cf40fe90d080d8607998382349db6559c87",
+    "experiment.json": "99122e79971effdf5ed430361d1fa745c81dd7fdbff13c30d6bb442602fd746b",
+    "handoff.json": "98b01f95ca003d4f0fbfdd41ff1ce272f89b3470354fd006633479f89a79c2ff",
+    "metrics.json": "c68ec507c7e97a65695b988093c74703585bd2d94351a6ee7c70312b22d286ce",
+    "report.md": "03bc4e252d4cee6f163c04516000963306ff86617bb8eeb34494f3345397ae7f",
+    "scores.json": "b96883fadb9cdc22a901749e9f5f39089e958defa202c5fb33129c88f85fca3c",
+    "verification.jsonl": "772acc29fbce253aa12dd85bc3304e10b8592bfbaee6906745cf402ecf9703c5",
+    "exploration_envelope.json": "1dbdaa4a810a9f94ab87319cee4e40ce2ce7fc99359f894dfd26bcd971e57d11"
+  }
+}

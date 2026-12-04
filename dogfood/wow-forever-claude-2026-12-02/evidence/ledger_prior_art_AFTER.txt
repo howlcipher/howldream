@@ -1,0 +1,8 @@
+LedgerPriorArt vs curator on 65 Claude Phase A dream units, 78 historical concepts
+ledger recipe: concept = race + class + defining_interaction
+  genuine_new_discovery        flagged as prior art:   1 / 13
+  independent_rediscovery      flagged as prior art:  17 / 28
+  meaningful_variant           flagged as prior art:  11 / 23
+  substantial_evolution        flagged as prior art:   1 / 1
+  matches pointing at a concept of a DIFFERENT class: 2
+  matches naming a curator-related historical concept: 23

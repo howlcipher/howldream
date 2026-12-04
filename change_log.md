@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+Claude Opus WoW Forever dogfood (`dogfood/wow-forever-claude-2026-12-02/`): native Claude
+Opus 5.5 dreaming through the existing `claude-json` command adapter; 26 structurally
+checked builds generated from one canonical JSON; cumulative discovery catalog; dogfood
+findings HDC-OBS-01..14 with the fixes below and backlog items #8–#14 in `issues.md`.
+
 - **`LedgerPriorArt` reports the closest known concept (`prior_art.py`):** an entry now
   matches only when the idea shares at least two of its concept tokens covering half of it
   (or names a one-token entry such as a tool), and the entry sharing the most tokens wins

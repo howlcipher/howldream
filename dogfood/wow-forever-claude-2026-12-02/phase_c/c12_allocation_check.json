@@ -1,0 +1,290 @@
+[
+ {
+  "unit_id": "hd-20261203-153441-8d2e83495b66/baseline/0/0/idea/0",
+  "name": "Weakened Soul Armorer",
+  "class": "Priest",
+  "condition": "baseline",
+  "points": 51,
+  "errors": []
+ },
+ {
+  "unit_id": "hd-20261203-153441-8d2e83495b66/baseline/0/0/idea/1",
+  "name": "Choke Warden",
+  "class": "Priest",
+  "condition": "baseline",
+  "points": 51,
+  "errors": []
+ },
+ {
+  "unit_id": "hd-20261203-153441-8d2e83495b66/baseline/0/0/idea/2",
+  "name": "Redemption Clock",
+  "class": "Priest",
+  "condition": "baseline",
+  "points": 51,
+  "errors": []
+ },
+ {
+  "unit_id": "hd-20261203-153441-8d2e83495b66/baseline/0/0/idea/3",
+  "name": "Calm Corridor",
+  "class": "Priest",
+  "condition": "baseline",
+  "points": 51,
+  "errors": []
+ },
+ {
+  "unit_id": "hd-20261203-153441-8d2e83495b66/baseline/0/0/idea/4",
+  "name": "Infusion Lance",
+  "class": "Priest",
+  "condition": "baseline",
+  "points": 51,
+  "errors": []
+ },
+ {
+  "unit_id": "hd-20261203-153441-8d2e83495b66/candidates/0/0/idea/0",
+  "name": "Bastion Chorus",
+  "class": "Priest",
+  "condition": "dream",
+  "points": 51,
+  "errors": []
+ },
+ {
+  "unit_id": "hd-20261203-153441-8d2e83495b66/candidates/0/0/idea/1",
+  "name": "Overture Broker",
+  "class": "Priest",
+  "condition": "dream",
+  "points": 51,
+  "errors": []
+ },
+ {
+  "unit_id": "hd-20261203-153441-8d2e83495b66/candidates/0/0/idea/2",
+  "name": "Perimeter Hex",
+  "class": "Priest",
+  "condition": "dream",
+  "points": 51,
+  "errors": []
+ },
+ {
+  "unit_id": "hd-20261203-153441-8d2e83495b66/candidates/0/0/idea/3",
+  "name": "Fearproof Arbiter",
+  "class": "Priest",
+  "condition": "dream",
+  "points": 51,
+  "errors": []
+ },
+ {
+  "unit_id": "hd-20261203-153441-8d2e83495b66/candidates/0/0/idea/4",
+  "name": "Grave Lantern Sexton",
+  "class": "Priest",
+  "condition": "dream",
+  "points": 51,
+  "errors": []
+ },
+ {
+  "unit_id": "hd-20261203-153441-8d2e83495b66/candidates/0/1/idea/0",
+  "name": "Flinch Ledger",
+  "class": "Priest",
+  "condition": "dream",
+  "points": 51,
+  "errors": []
+ },
+ {
+  "unit_id": "hd-20261203-153441-8d2e83495b66/candidates/0/1/idea/1",
+  "name": "Mending Detonator",
+  "class": "Priest",
+  "condition": "dream",
+  "points": 51,
+  "errors": []
+ },
+ {
+  "unit_id": "hd-20261203-153441-8d2e83495b66/candidates/0/1/idea/2",
+  "name": "Kennel Chaplain",
+  "class": "Priest",
+  "condition": "dream",
+  "points": 51,
+  "errors": []
+ },
+ {
+  "unit_id": "hd-20261203-153441-8d2e83495b66/candidates/0/1/idea/3",
+  "name": "Quarantine Chaplain",
+  "class": "Priest",
+  "condition": "dream",
+  "points": 51,
+  "errors": []
+ },
+ {
+  "unit_id": "hd-20261203-153441-8d2e83495b66/candidates/0/2/idea/0",
+  "name": "Blackout Bell",
+  "class": "Priest",
+  "condition": "dream",
+  "points": 51,
+  "errors": []
+ },
+ {
+  "unit_id": "hd-20261203-153441-8d2e83495b66/candidates/0/2/idea/1",
+  "name": "Soulclock Warden",
+  "class": "Priest",
+  "condition": "dream",
+  "points": 51,
+  "errors": []
+ },
+ {
+  "unit_id": "hd-20261203-153441-8d2e83495b66/candidates/0/2/idea/2",
+  "name": "Ossuary Ledger",
+  "class": "Priest",
+  "condition": "dream",
+  "points": 51,
+  "errors": []
+ },
+ {
+  "unit_id": "hd-20261203-153441-8d2e83495b66/candidates/0/2/idea/3",
+  "name": "Belfry Overwatch",
+  "class": "Priest",
+  "condition": "dream",
+  "points": 51,
+  "errors": []
+ },
+ {
+  "unit_id": "hd-20261203-153441-8d2e83495b66/candidates/0/2/idea/4",
+  "name": "Ironvow Reliquary",
+  "class": "Priest",
+  "condition": "dream",
+  "points": 51,
+  "errors": []
+ },
+ {
+  "unit_id": "hd-20261203-153441-b0c533034ee9/baseline/0/0/idea/0",
+  "name": "\"Funnel Warden\" | Human Warlock (Howl Ha",
+  "class": "Warlock",
+  "condition": "baseline",
+  "points": 51,
+  "errors": []
+ },
+ {
+  "unit_id": "hd-20261203-153441-b0c533034ee9/baseline/0/0/idea/1",
+  "name": "\"Harvest Chain\" | Human Warlock | Afflic",
+  "class": "Warlock",
+  "condition": "baseline",
+  "points": 51,
+  "errors": []
+ },
+ {
+  "unit_id": "hd-20261203-153441-b0c533034ee9/baseline/0/0/idea/2",
+  "name": "\"Pale Warden\" | Human Warlock | Afflicti",
+  "class": "Warlock",
+  "condition": "baseline",
+  "points": 51,
+  "errors": []
+ },
+ {
+  "unit_id": "hd-20261203-153441-b0c533034ee9/baseline/0/0/idea/3",
+  "name": "\"Brand Shepherd\" | Human Warlock | Affli",
+  "class": "Warlock",
+  "condition": "baseline",
+  "points": 51,
+  "errors": []
+ },
+ {
+  "unit_id": "hd-20261203-153441-b0c533034ee9/baseline/0/0/idea/4",
+  "name": "\"Severance Leech\" | Human Warlock | Affl",
+  "class": "Warlock",
+  "condition": "baseline",
+  "points": 51,
+  "errors": []
+ },
+ {
+  "unit_id": "hd-20261203-153441-b0c533034ee9/candidates/0/0/idea/0",
+  "name": "Lantern Bearer | Human Warlock (Howl Haz",
+  "class": "Warlock",
+  "condition": "dream",
+  "points": 51,
+  "errors": []
+ },
+ {
+  "unit_id": "hd-20261203-153441-b0c533034ee9/candidates/0/0/idea/1",
+  "name": "Harvest Tempo | Human Warlock | Afflicti",
+  "class": "Warlock",
+  "condition": "dream",
+  "points": 51,
+  "errors": []
+ },
+ {
+  "unit_id": "hd-20261203-153441-b0c533034ee9/candidates/0/0/idea/2",
+  "name": "Brand Warden | Human Warlock | Afflictio",
+  "class": "Warlock",
+  "condition": "dream",
+  "points": 51,
+  "errors": []
+ },
+ {
+  "unit_id": "hd-20261203-153441-b0c533034ee9/candidates/0/0/idea/3",
+  "name": "Velvet Leash | Human Warlock | Afflictio",
+  "class": "Warlock",
+  "condition": "dream",
+  "points": 51,
+  "errors": []
+ },
+ {
+  "unit_id": "hd-20261203-153441-b0c533034ee9/candidates/0/1/idea/0",
+  "name": "Fracture Ledger",
+  "class": "Warlock",
+  "condition": "dream",
+  "points": 51,
+  "errors": []
+ },
+ {
+  "unit_id": "hd-20261203-153441-b0c533034ee9/candidates/0/1/idea/1",
+  "name": "Waylight Shepherd",
+  "class": "Warlock",
+  "condition": "dream",
+  "points": 51,
+  "errors": []
+ },
+ {
+  "unit_id": "hd-20261203-153441-b0c533034ee9/candidates/0/1/idea/2",
+  "name": "Kilrogg Picket",
+  "class": "Warlock",
+  "condition": "dream",
+  "points": 51,
+  "errors": []
+ },
+ {
+  "unit_id": "hd-20261203-153441-b0c533034ee9/candidates/0/1/idea/3",
+  "name": "Cinder Bastion",
+  "class": "Warlock",
+  "condition": "dream",
+  "points": 51,
+  "errors": []
+ },
+ {
+  "unit_id": "hd-20261203-153441-b0c533034ee9/candidates/0/2/idea/0",
+  "name": "\"Critline Mortgage\" | Human Warlock (How",
+  "class": "Warlock",
+  "condition": "dream",
+  "points": 51,
+  "errors": []
+ },
+ {
+  "unit_id": "hd-20261203-153441-b0c533034ee9/candidates/0/2/idea/1",
+  "name": "\"Funnel Relay Warden\" | Human Warlock (H",
+  "class": "Warlock",
+  "condition": "dream",
+  "points": 51,
+  "errors": []
+ },
+ {
+  "unit_id": "hd-20261203-153441-b0c533034ee9/candidates/0/2/idea/2",
+  "name": "\"Thrall Hijack\" | Human Warlock (Howl Ha",
+  "class": "Warlock",
+  "condition": "dream",
+  "points": 51,
+  "errors": []
+ },
+ {
+  "unit_id": "hd-20261203-153441-b0c533034ee9/candidates/0/2/idea/3",
+  "name": "\"Ember Turnstile\" | Human Warlock (Howl ",
+  "class": "Warlock",
+  "condition": "dream",
+  "points": 51,
+  "errors": []
+ }
+]

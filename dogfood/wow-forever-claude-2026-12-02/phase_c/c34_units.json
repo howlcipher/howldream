@@ -1,0 +1,166 @@
+{
+ "units": [
+  {
+   "unit_id": "hd-20261203-155010-742ba00d1238/baseline/0/0/idea/0",
+   "run_id": "hd-20261203-155010-742ba00d1238",
+   "request": "exp-wow-forever-claude-c3_dwarf_shaman",
+   "condition": "baseline",
+   "model": "claude-opus-5-5",
+   "text": "\"Lowbie Shepherd\" \u2014 Dwarf Shaman \u2014 Restoration 43 / Enhancement 8 / Elemental 0 \u2014 allocation: Improved Healing Wave 5/5, Tidal Focus 5/5, Mindfulness 3/3, Natural Grace 3/3, Healing Focus 3/3, Ancestral Healing 3/3, Tidal Mastery 5/5, Restorative Totems 5/5, Mana Tide Totem 1/1, Healing Way 3/3, Nature's Swiftness 1/1, Purification 5/5, Riptide 1/1, Ancestral Knowledge 5/5, Thundering Strikes 3/5 \u2014 core loop: carry an under-leveled five-player party through dungeons, keep Riptide on the lowbie tank and land Chain Heal on that tank first, use healing crits from Tidal Mastery and Thundering Strikes to apply Ancestral Healing armor to whoever is being hit, and use Natural Grace so the 60's heals do not pull aggro from a tank that cannot hold threat \u2014 resource engine: Mindfulness regen while casting, Restorative Totems Mana Spring, and Mana Tide on emergencies, with no Water Shield crit battery and no consumable-cadence plan \u2014 racial: Stoneform self-cleanses poison and disease so the healer's global cooldowns go to the party, and Find Treasure adds value on exploration detours between runs \u2014 professions: Blacksmithing (portable repair for the whole lowbie party mid-dungeon) and Enchanting (ring enchants usable only by the enchanter), with First Aid secondary curatives handed to lowbies who have no cleanse \u2014 weapons: one-hand mace plus shield \u2014 environment: five-player dungeons carrying a lowbie party, and group questing \u2014 challenges the assumption that a level-60 carry needs to be a tank or DPS rather than a threat-suppressed armor-buffing healer \u2014 closest explored family: Campfire Quartermaster; it differs because that family was built on Earth Shield (which does not exist) plus consumable sustain, while this one's core is Mindfulness casting regen, Natural Grace threat suppression and Ancestral Healing armor on an under-leveled tank.",
+   "name": "\"Lowbie Shepherd\" \u2014 Dwarf Shaman \u2014 Restoration 43 / Enhancement 8 / Elemental 0 \u2014 allocation: Improved Healing Wave 5/5, Tidal Focus 5/5, Mindfulness 3/3, Natural Grace 3/3, Healing Focus 3/3, Ancestral Healing 3/3, Tidal Mastery 5/5, Restorative Totems 5/5, Mana Tide Totem 1/1, Healing Way 3/3, Nature's Swiftness 1/1, Purification 5/5, Riptide 1/1, Ancestral Knowledge 5/5, Thundering Strikes 3/5 \u2014 core loop: carry an under-leveled five-player party through dungeons, keep Riptide on the lowbie tank and land Chain Heal on that tank first, use healing crits from Tidal Mastery and Thundering Strikes to apply Ancestral Healing armor to whoever is being hit, and use Natural Grace so the 60's heals do not pull aggro from a tank that cannot hold threat \u2014 resource engine: Mindfulness regen while casting, Restorative Totems Mana Spring, and Mana Tide on emergencies, with no Water Shield crit battery and no consumable-cadence plan \u2014 racial: Stoneform self-cleanses poison and disease so the healer's global cooldowns go to the party, and Find Treasure adds value on exploration detours between runs \u2014 professions: Blacksmithing (portable repair for the whole lowbie party mid-dungeon) and Enchanting (ring enchants usable only by the enchanter), with First Aid secondary curatives handed to lowbies who have no cleanse \u2014 weapons: one-hand mace plus shield \u2014 environment: five-player dungeons carrying a lowbie party, and group questing \u2014 challenges the assumption that a level-60 carry needs to be a tank or DPS rather than a threat-suppressed armor-buffing healer \u2014 closest explored family: Campfire Quartermaster; it differs because that family was built on Earth Shield (which does not exist) plus consumable sustain, while this one's core is Mindfulness casting regen, Natural Grace threat suppression and Ancestral Healing armor on an under-leveled tank",
+   "race": "Dwarf",
+   "class": "Shaman",
+   "split": {
+    "Elemental": 0,
+    "Enhancement": 8,
+    "Restoration": 43
+   },
+   "defining_talents": [],
+   "structural_flags": []
+  },
+  {
+   "unit_id": "hd-20261203-155010-742ba00d1238/baseline/0/0/idea/1",
+   "run_id": "hd-20261203-155010-742ba00d1238",
+   "request": "exp-wow-forever-claude-c3_dwarf_shaman",
+   "condition": "baseline",
+   "model": "claude-opus-5-5",
+   "text": "\"Parry-Reset Stormcaller\" \u2014 Dwarf Shaman \u2014 Enhancement 31 / Elemental 20 / Restoration 0 \u2014 allocation: Thundering Strikes 5/5, Mental Dexterity 3/3, Guardian Totems 2/2, Anticipation 3/3, Elemental Weapons 3/3, Shamanistic Focus 1/1, Stormstrike 1/1, Flurry 5/5, Toughness 2/5, Spirit Weapons 1/1, Improved Stormstrike 2/2, Mental Quickness 2/2, Rage of the Farseer 1/1, Convection 5/5, Concussion 5/5, Reverberation 5/5, Call of Flame 1/3, Elemental Focus 1/1, Elemental Warding 3/3 \u2014 core loop: fight melee with a two-hander, open with Stormstrike, spend its 20% Nature amplification on Earth Shock (with Concussion), and let Anticipation dodges plus Spirit Weapons parries reset Stormstrike so that being attacked restarts the Stormstrike\u2192Earth Shock cycle; Flame Shock covers the gaps between Earth Shocks \u2014 resource engine: Improved Stormstrike's 50% casting regen window, Shamanistic Focus plus Convection discounting shocks, and Elemental Focus clearcasting, with no Maelstrom Weapon taken at all \u2014 racial: Stoneform's 10% physical damage reduction keeps you alive while fishing for avoidance resets, and Artisan's Precision keeps Stormstrike and shocks landing \u2014 professions: Leatherworking (temporary bracer kits, crafter-applied) and Skinning (supplies the kits) \u2014 weapons: two-hander with Windfury Weapon, or Rockbiter when holding aggro on an elite \u2014 environment: solo elites, solo questing and world PvP 1v1 against melee classes \u2014 challenges the assumption that Enhancement's spell payload must run through Maelstrom Weapon and Lightning Bolt \u2014 closest explored family: Thunderhammer Thane and Ironhorn Stormcleaver (two-hander Stormstrike); it differs because Maelstrom Weapon is absent, Earth Shock is the payload, and the Stormstrike cadence is driven by incoming attacks via Improved Stormstrike resets rather than by a fixed cooldown.",
+   "name": "\"Parry-Reset Stormcaller\" \u2014 Dwarf Shaman \u2014 Enhancement 31 / Elemental 20 / Restoration 0 \u2014 allocation: Thundering Strikes 5/5, Mental Dexterity 3/3, Guardian Totems 2/2, Anticipation 3/3, Elemental Weapons 3/3, Shamanistic Focus 1/1, Stormstrike 1/1, Flurry 5/5, Toughness 2/5, Spirit Weapons 1/1, Improved Stormstrike 2/2, Mental Quickness 2/2, Rage of the Farseer 1/1, Convection 5/5, Concussion 5/5, Reverberation 5/5, Call of Flame 1/3, Elemental Focus 1/1, Elemental Warding 3/3 \u2014 core loop: fight melee with a two-hander, open with Stormstrike, spend its 20% Nature amplification on Earth Shock (with Concussion), and let Anticipation dodges plus Spirit Weapons parries reset Stormstrike so that being attacked restarts the Stormstrike\u2192Earth Shock cycle; Flame Shock covers the gaps between Earth Shocks \u2014 resource engine: Improved Stormstrike's 50% casting regen window, Shamanistic Focus plus Convection discounting shocks, and Elemental Focus clearcasting, with no Maelstrom Weapon taken at all \u2014 racial: Stoneform's 10% physical damage reduction keeps you alive while fishing for avoidance resets, and Artisan's Precision keeps Stormstrike and shocks landing \u2014 professions: Leatherworking (temporary bracer kits, crafter-applied) and Skinning (supplies the kits) \u2014 weapons: two-hander with Windfury Weapon, or Rockbiter when holding aggro on an elite \u2014 environment: solo elites, solo questing and world PvP 1v1 against melee classes \u2014 challenges the assumption that Enhancement's spell payload must run through Maelstrom Weapon and Lightning Bolt \u2014 closest explored family: Thunderhammer Thane and Ironhorn Stormcleaver (two-hander Stormstrike); it differs because Maelstrom Weapon is absent, Earth Shock is the payload, and the Stormstrike cadence is driven by incoming attacks via Improved Stormstrike resets rather than by a fixed cooldown",
+   "race": "Dwarf",
+   "class": "Shaman",
+   "split": {
+    "Elemental": 20,
+    "Enhancement": 31,
+    "Restoration": 0
+   },
+   "defining_talents": [],
+   "structural_flags": []
+  },
+  {
+   "unit_id": "hd-20261203-155010-742ba00d1238/baseline/0/0/idea/2",
+   "run_id": "hd-20261203-155010-742ba00d1238",
+   "request": "exp-wow-forever-claude-c3_dwarf_shaman",
+   "condition": "baseline",
+   "model": "claude-opus-5-5",
+   "text": "\"Overload Healer-Hunter\" \u2014 Dwarf Shaman \u2014 Elemental 32 / Enhancement 19 / Restoration 0 \u2014 allocation: Convection 5/5, Concussion 5/5, Elemental Alacrity 3/3, Reverberation 3/5, Elemental Focus 1/1, Eye of the Storm 3/3, Call of Thunder 1/1, Lightning Overload 3/3, Elemental Reach 2/2, Elemental Fury 5/5, Lightning Mastery 1/1, Thundering Strikes 5/5, Ancestral Knowledge 5/5, Guardian Totems 2/2, Shamanistic Focus 1/1, Anticipation 3/3, Toughness 3/5 \u2014 core loop: in battlegrounds and world PvP, pick the enemy healer as the only target, open from the extra Elemental Reach distance, Purge their defensive buffs, Earth Shock the heal cast, then spend the Lightning Mastery window on uncapped Chain Lightning and faster Lightning Bolts while Eye of the Storm protects casts from the guards who peel onto you \u2014 resource engine: the Lightning Mastery cooldown defines kill windows, and outside them mana goes to Purge and shocks discounted by Convection, Shamanistic Focus and Elemental Focus; there is no Water Shield crit refund \u2014 racial: Stoneform answers rogue or warrior peels on the hunter, and Artisan's Precision reduces resisted interrupts \u2014 professions: Engineering (engineer-only tinkers for closing on or pinning a fleeing healer) and Enchanting (self-only ring enchants) \u2014 weapons: one-hand plus shield, or one-hand plus caster off-hand \u2014 environment: battlegrounds and world PvP, with healer-hunting as the objective \u2014 challenges the assumption that Elemental damage is a sustained crit-and-mana loop rather than target-selective burst windows \u2014 closest explored family: Storm Battery / Stormglass Conduit (Lightning Mastery and Overload) and Silencer's Bulwark (Purge and interrupt); it differs because the engine is the Lightning Mastery cooldown window plus Eye of the Storm pushback protection aimed at a single objective target, and it uses neither the Water Shield battery nor Grounding-led denial.",
+   "name": "\"Overload Healer-Hunter\" \u2014 Dwarf Shaman \u2014 Elemental 32 / Enhancement 19 / Restoration 0 \u2014 allocation: Convection 5/5, Concussion 5/5, Elemental Alacrity 3/3, Reverberation 3/5, Elemental Focus 1/1, Eye of the Storm 3/3, Call of Thunder 1/1, Lightning Overload 3/3, Elemental Reach 2/2, Elemental Fury 5/5, Lightning Mastery 1/1, Thundering Strikes 5/5, Ancestral Knowledge 5/5, Guardian Totems 2/2, Shamanistic Focus 1/1, Anticipation 3/3, Toughness 3/5 \u2014 core loop: in battlegrounds and world PvP, pick the enemy healer as the only target, open from the extra Elemental Reach distance, Purge their defensive buffs, Earth Shock the heal cast, then spend the Lightning Mastery window on uncapped Chain Lightning and faster Lightning Bolts while Eye of the Storm protects casts from the guards who peel onto you \u2014 resource engine: the Lightning Mastery cooldown defines kill windows, and outside them mana goes to Purge and shocks discounted by Convection, Shamanistic Focus and Elemental Focus; there is no Water Shield crit refund \u2014 racial: Stoneform answers rogue or warrior peels on the hunter, and Artisan's Precision reduces resisted interrupts \u2014 professions: Engineering (engineer-only tinkers for closing on or pinning a fleeing healer) and Enchanting (self-only ring enchants) \u2014 weapons: one-hand plus shield, or one-hand plus caster off-hand \u2014 environment: battlegrounds and world PvP, with healer-hunting as the objective \u2014 challenges the assumption that Elemental damage is a sustained crit-and-mana loop rather than target-selective burst windows \u2014 closest explored family: Storm Battery / Stormglass Conduit (Lightning Mastery and Overload) and Silencer's Bulwark (Purge and interrupt); it differs because the engine is the Lightning Mastery cooldown window plus Eye of the Storm pushback protection aimed at a single objective target, and it uses neither the Water Shield battery nor Grounding-led denial",
+   "race": "Dwarf",
+   "class": "Shaman",
+   "split": {
+    "Elemental": 32,
+    "Enhancement": 19,
+    "Restoration": 0
+   },
+   "defining_talents": [],
+   "structural_flags": []
+  },
+  {
+   "unit_id": "hd-20261203-155010-742ba00d1238/baseline/0/0/idea/3",
+   "run_id": "hd-20261203-155010-742ba00d1238",
+   "request": "exp-wow-forever-claude-c3_dwarf_shaman",
+   "condition": "baseline",
+   "model": "claude-opus-5-5",
+   "text": "\"Kiln Warden\" \u2014 Dwarf Shaman \u2014 Elemental 22 / Enhancement 22 / Restoration 7 \u2014 allocation: Convection 5/5, Concussion 2/5, Call of Flame 3/3, Reverberation 3/5, Elemental Focus 1/1, Elemental Warding 3/3, Trial by Fire 2/2, Earthbound 1/1, Elemental Reach 2/2, Earth's Grasp 2/2, Thundering Strikes 5/5, Ancestral Knowledge 3/5, Guardian Totems 2/2, Anticipation 3/3, Toughness 5/5, Improved Ghost Wolf 2/2, Tidal Focus 5/5, Improved Reincarnation 2/2 \u2014 core loop: stand on a battleground node, cast Earthbind when attackers arrive so Earthbound roots everyone inside the Earth's Grasp-enlarged radius, then punish the rooted group with Fire Nova (shorter cooldown and more damage from Trial by Fire, plus Call of Flame) and a Magma Totem extended by Trial by Fire, and Ghost Wolf to the next node when the attack breaks \u2014 resource engine: a cadence governed by Earthbind and Fire Nova cooldowns, with Elemental Focus clearcasting and Tidal Focus covering the self-heals \u2014 racial: Stoneform's physical reduction while rooted melee still hits you, and Improved Reincarnation's 4% max health plus revive covers a lost node fight \u2014 professions: Leatherworking (speed saddles to reach contested nodes first) and Tailoring (cloak embroidery) \u2014 weapons: one-hand plus shield \u2014 environment: battleground node defense and world PvP chokepoints \u2014 challenges the assumption that Shaman node defense requires repositioning totems rather than a fixed talent-driven root-then-burst trap \u2014 closest explored family: Ember Shepherd (fire-totem damage) and Totem Cartographer / Gearbreak Tinker (Earthbind lockdown); it differs because the root comes from the Earthbound talent rather than gadgets or Projection, and the payoff is Fire Nova cooldown cycling in PvP rather than solo-elite totem DoTs.",
+   "name": "\"Kiln Warden\" \u2014 Dwarf Shaman \u2014 Elemental 22 / Enhancement 22 / Restoration 7 \u2014 allocation: Convection 5/5, Concussion 2/5, Call of Flame 3/3, Reverberation 3/5, Elemental Focus 1/1, Elemental Warding 3/3, Trial by Fire 2/2, Earthbound 1/1, Elemental Reach 2/2, Earth's Grasp 2/2, Thundering Strikes 5/5, Ancestral Knowledge 3/5, Guardian Totems 2/2, Anticipation 3/3, Toughness 5/5, Improved Ghost Wolf 2/2, Tidal Focus 5/5, Improved Reincarnation 2/2 \u2014 core loop: stand on a battleground node, cast Earthbind when attackers arrive so Earthbound roots everyone inside the Earth's Grasp-enlarged radius, then punish the rooted group with Fire Nova (shorter cooldown and more damage from Trial by Fire, plus Call of Flame) and a Magma Totem extended by Trial by Fire, and Ghost Wolf to the next node when the attack breaks \u2014 resource engine: a cadence governed by Earthbind and Fire Nova cooldowns, with Elemental Focus clearcasting and Tidal Focus covering the self-heals \u2014 racial: Stoneform's physical reduction while rooted melee still hits you, and Improved Reincarnation's 4% max health plus revive covers a lost node fight \u2014 professions: Leatherworking (speed saddles to reach contested nodes first) and Tailoring (cloak embroidery) \u2014 weapons: one-hand plus shield \u2014 environment: battleground node defense and world PvP chokepoints \u2014 challenges the assumption that Shaman node defense requires repositioning totems rather than a fixed talent-driven root-then-burst trap \u2014 closest explored family: Ember Shepherd (fire-totem damage) and Totem Cartographer / Gearbreak Tinker (Earthbind lockdown); it differs because the root comes from the Earthbound talent rather than gadgets or Projection, and the payoff is Fire Nova cooldown cycling in PvP rather than solo-elite totem DoTs",
+   "race": "Dwarf",
+   "class": "Shaman",
+   "split": {
+    "Elemental": 22,
+    "Enhancement": 22,
+    "Restoration": 7
+   },
+   "defining_talents": [],
+   "structural_flags": []
+  },
+  {
+   "unit_id": "hd-20261203-155010-3d882776ae94/baseline/0/0/idea/0",
+   "run_id": "hd-20261203-155010-3d882776ae94",
+   "request": "exp-wow-forever-claude-c4_rogue_mage",
+   "condition": "baseline",
+   "model": "claude-opus-5-5",
+   "text": "Build \"Perpetual Tally\" | Dwarf | Rogue | Assassination 27 = Malice 5/5, Remorseless Attacks 2/2, Ruthlessness 3/3, Improved Slice and Dice 3/3, Improved Expose Armor 2/2, Vigor 2/2, Lethality 2/2, Cold Blood 1/1, Relentless Strikes 5/5, Improved Kidney Shot 2/2; Combat 24 = Coup de Grace 3/3, Efficient Strikes 2/2, Lightning Reflexes 3/5, Precision 3/3, Improved Sprint 2/2, Endurance 2/2, Flawless Execution 1/1, Aggression 3/3, Weapon Expertise 2/2, Improved Kick 2/2, Dual Wield Specialization 1/2; Subtlety 0 | core loop: build to 5 combo points with cheapened Sinister Strike, then chain finishers instead of rebuilding between them: Slice and Dice (extended) -> Expose Armor at 5 CP (cheaper, refunds 2 CP) -> Eviscerate (Coup de Grace, Aggression, Flawless Execution) or Kidney Shot (target takes more damage), with Ruthlessness adding a combo point and Relentless Strikes restoring energy after each finisher; on a kill, Remorseless Attacks primes the next Sinister Strike and Cold Blood is saved for a guaranteed-crit Eviscerate on the next pull | resource engine: finishers refund both energy and combo points, so the finisher is the generator | racial: Artisan's Precision stacks with Precision and Weapon Expertise so the chain is not broken by misses, Stoneform cleanses bleeds and poisons in battlegrounds, Find Treasure gives route goals between chain-pulls | professions: Blacksmithing (belt buckles and portable repair for long solo routes) + Mining (feeds Blacksmithing, field nodes) | weapons: one-hand sword main-hand plus any one-hand off-hand, no weapon-type talent dependence so accessible drops work | environment: solo questing chain-pulls, solo elites, battlegrounds | challenges the assumption that finishers are terminal resource dumps | closest explored family: Expansive Mind + Vigor + Eureka! Energy-Compression Finisher Burst (and Debuff-Architect's Expose Armor use); differs because it uses no racial burst window, no Shank, and no pooled-energy dump: Expose Armor is a combo-point-refunding pivot and Relentless Strikes/Ruthlessness make finishers self-sustaining across a whole fight",
+   "name": "Perpetual Tally",
+   "race": "Dwarf",
+   "class": "Rogue",
+   "split": {
+    "Assassination": 27,
+    "Combat": 24,
+    "Subtlety": 0
+   },
+   "defining_talents": [],
+   "structural_flags": []
+  },
+  {
+   "unit_id": "hd-20261203-155010-3d882776ae94/baseline/0/0/idea/1",
+   "run_id": "hd-20261203-155010-3d882776ae94",
+   "request": "exp-wow-forever-claude-c4_rogue_mage",
+   "condition": "baseline",
+   "model": "claude-opus-5-5",
+   "text": "Build \"Gouge-Pivot Backstabber\" | Gnome | Rogue | Combat 27 = Coup de Grace 3/3, Lightning Reflexes 2/5, Puncturing Wounds 3/3, Precision 3/3, Improved Sprint 2/2, Endurance 2/2, Weapon Expertise 2/2, Improved Kick 2/2, Flawless Execution 1/1, Hack and Slash 5/5, Dual Wield Specialization 2/2; Assassination 15 = Improved Gouge 3/3, Malice 5/5, Improved Slice and Dice 3/3, Vigor 2/2, Lethality 2/2; Subtlety 9 = Opportunity 5/5, Dirty Deeds 2/2, Improved Ambush 2/3 | core loop: open with Ambush (Improved Ambush, Opportunity) or a frontal Garrote (Dirty Deeds), Gouge (lengthened, Lethality-boosted crits), step behind the incapacitated target, Backstab (Puncturing Wounds crit and bonus combo point, Opportunity damage), finish with Eviscerate or Slice and Dice, re-Gouge when Gouge is ready; Improved Kick silences casters, and Improved Sprint plus Endurance give a disengage that clears snares | resource engine: positional combo-point surplus from Backstab's bonus point rather than refunds or racial windows | racial: Escape Artist breaks roots that would stop the reposition behind the target; Eureka! is an optional discount on Backstab/Eviscerate, not the engine | professions: Leatherworking (temporary bracer kits) + Skinning (feeds Leatherworking during solo routes) | weapons: dagger main-hand and dagger off-hand (Hack and Slash dagger crit, Backstab) | environment: solo elites without a tank, five-player dungeons behind the boss, world PvP against casters | challenges the assumption that Backstab needs a tank holding the target's facing | closest explored family: Escape-Artist Gadget Kiter / Bleed-Poison Skirmisher; differs because Gouge is a repositioning tool feeding a positional builder, not a kiting chain, and it uses neither gadgets, Shank, nor bleeds",
+   "name": "Gouge-Pivot Backstabber",
+   "race": "Gnome",
+   "class": "Rogue",
+   "split": {
+    "Assassination": 15,
+    "Combat": 27,
+    "Subtlety": 9
+   },
+   "defining_talents": [],
+   "structural_flags": []
+  },
+  {
+   "unit_id": "hd-20261203-155010-3d882776ae94/baseline/0/0/idea/2",
+   "run_id": "hd-20261203-155010-3d882776ae94",
+   "request": "exp-wow-forever-claude-c4_rogue_mage",
+   "condition": "baseline",
+   "model": "claude-opus-5-5",
+   "text": "Build \"Ward-Wall Spellbreaker\" | Gnome | Mage | Arcane 30 = Arcane Resilience 3/3, Improved Channeling 3/5, Magic Absorption 2/2, Arcane Subtlety 2/2, Arcane Concentration 5/5, Arcane Geometry 2/2, Improved Counterspell 2/2, Arcane Shielding 2/2, Arcane Meditation 3/3, Presence of Mind 1/1, Arcane Mind 5/5; Frost 21 = Frost Warding 2/2, Precision 3/3, Frostbite 3/3, Improved Frost Nova 2/2, Permafrost 3/3, Ice Shards 1/5, Frost Channeling 3/3, Ice Block 1/1, Arctic Reach 2/2, Cold Snap 1/1; Fire 0 | core loop: read the enemy caster's school, pre-cast Frost Ward (Frost Warding negate and absorb) or Mage Armor (Arcane Shielding resist boost), Counterspell the healer for a silence, Presence of Mind into instant Polymorph on a second caster, then Ice Block and Cold Snap to reset defenses when focused | resource engine: resisted enemy spells restore mana through Magic Absorption, Arcane Meditation keeps regen running while casting, Arcane Concentration clearcasts fund offense | racial: Expansive Mind enlarges total mana so the percent-of-total refund grows; Escape Artist clears enemy roots before Counterspell range is lost | professions: Alchemy (Mixology extends self-made elixirs and protection potions) + Herbalism (feeds Alchemy) | weapons: staff or one-hand plus off-hand prioritising Intellect, wand for finishing | environment: battlegrounds, world PvP vs casters, five-player dungeon caster packs on Counterspell duty | challenges the assumption that a mage's defense against casters is pure range and avoidance | closest explored family: Mana-Shield Gadgeteer Fire Duelist; differs because damage is not routed through Mana Shield: resisted and warded enemy spells become mana income and casts are denied via Counterspell and Polymorph, with no Engineering or Fire burst",
+   "name": "Ward-Wall Spellbreaker",
+   "race": "Gnome",
+   "class": "Mage",
+   "split": {
+    "Arcane": 30,
+    "Fire": 0,
+    "Frost": 21
+   },
+   "defining_talents": [],
+   "structural_flags": []
+  },
+  {
+   "unit_id": "hd-20261203-155010-3d882776ae94/baseline/0/0/idea/3",
+   "run_id": "hd-20261203-155010-3d882776ae94",
+   "request": "exp-wow-forever-claude-c4_rogue_mage",
+   "condition": "baseline",
+   "model": "claude-opus-5-5",
+   "text": "Build \"Reservoir Wrathcaller\" | Gnome | Mage | Arcane 31 = Improved Channeling 5/5, Arcane Concentration 5/5, Missile Barrage 2/2, Arcane Subtlety 1/2, Arcane Blast 1/1, Arcane Impact 3/3, Arcane Wrath 1/1, Arcane Meditation 3/3, Presence of Mind 1/1, Arcane Mind 5/5, Arcane Instability 3/3, Arcane Power 1/1; Fire 10 = Accelerant 5/5, Incineration 5/5; Frost 10 = Precision 3/3, Frost Warding 2/2, Improved Frost Nova 2/2, Permafrost 3/3 | core loop: cast two or three Arcane Blasts (Incineration crit) to bank Intellect-scaled spell damage, cash it in with Accelerant-shortened Arcane Wrath and any free Missile Barrage Arcane Missiles, then let stacks expire before cost spirals; Presence of Mind and Arcane Power open elite pulls; between pulls, Slow Fall off ledges and Blink to route, Evocation to refill | resource engine: maximum mana is treated as a damage stat (Arcane Wrath gains spell damage from max mana) while current mana is spent, with clearcasts and free Missile Barrage casts as relief | racial: Expansive Mind raises the maximum mana that Arcane Wrath scales from; Eureka! discounts and amplifies Blast and Wrath as non-periodic spells | professions: Tailoring (cloak embroidery, Cloth Scavenging) + Herbalism (Slow Fall reaches ledge and cliff nodes) | weapons: staff, accessible high-Intellect drops | environment: exploration, solo questing, solo elites, five-player dungeons | challenges the assumption that maximum mana is only sustain | closest explored family: Capacitor Arcanist (Arcane Blast stacks in a Eureka! window, shed via Frost); differs because the payoff is Arcane Wrath's max-mana scaling and Missile Barrage, Fire talents serve cast time and crit, and the cycle is not tied to the racial window",
+   "name": "Reservoir Wrathcaller",
+   "race": "Gnome",
+   "class": "Mage",
+   "split": {
+    "Arcane": 31,
+    "Fire": 10,
+    "Frost": 10
+   },
+   "defining_talents": [],
+   "structural_flags": []
+  },
+  {
+   "unit_id": "hd-20261203-155010-3d882776ae94/baseline/0/0/idea/4",
+   "run_id": "hd-20261203-155010-3d882776ae94",
+   "request": "exp-wow-forever-claude-c4_rogue_mage",
+   "condition": "baseline",
+   "model": "claude-opus-5-5",
+   "text": "Build \"Rime Bulwark\" | Gnome | Mage | Frost 31 = Frost Warding 2/2, Precision 3/3, Frostbite 3/3, Improved Frost Nova 2/2, Permafrost 3/3, Ice Shards 1/5, Frost Channeling 3/3, Improved Blizzard 1/3, Ice Block 1/1, Arctic Reach 2/2, Cold Snap 1/1, Improved Cone of Cold 3/3, Winter's Chill 5/5, Ice Barrier 1/1; Arcane 20 = Arcane Resilience 3/3, Improved Channeling 2/5, Arcane Concentration 5/5, Missile Barrage 2/2, Arcane Subtlety 2/2, Arcane Geometry 1/2, Arcane Meditation 3/3, Improved Counterspell 2/2; Fire 0 | core loop: raise Ice Barrier (absorb, no casting-time loss, Frost damage bonus), stand point-blank, stack Winter's Chill with Frostbolts, Frost Nova, then detonate with Improved Cone of Cold; Cold Snap refreshes Ice Barrier, Nova and Cone for a second cycle, Ice Block is the last resort, Polymorph and Counterspell handle extra casters | resource engine: absorb-shield cycling replaces health and drink downtime, Frost Channeling and Arcane Meditation stretch mana, Arcane Resilience turns Intellect into armor | racial: Escape Artist clears roots in melee range; Engineering Specialization adds gadgets as non-mana backup | professions: Engineering (tinkers and gadgets) + Mining (feeds Engineering) | weapons: one-hand plus off-hand or staff, wand | environment: solo elites, five-player dungeon pulls, world PvP vs melee | challenges the assumption that a Frost mage must kite at range | closest explored family: Coldflame Shatterblade and Mana-Shield Gadgeteer; differs because it uses no imbued weapon, no Shatter or Ice Lance, and no Mana Shield: the payoff is Winter's Chill-stacked Cone of Cold and the defense is Ice Barrier/Cold Snap cycling",
+   "name": "Rime Bulwark",
+   "race": "Gnome",
+   "class": "Mage",
+   "split": {
+    "Arcane": 20,
+    "Fire": 0,
+    "Frost": 31
+   },
+   "defining_talents": [],
+   "structural_flags": []
+  }
+ ]
+}

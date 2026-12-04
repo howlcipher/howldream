@@ -1,0 +1,2603 @@
+{
+ "stream": "shaman",
+ "agent_model": "claude-opus-5-5",
+ "builds": [
+  {
+   "id": "C1-SHA-001",
+   "name": "Reel-Line Kiln",
+   "race": "Dwarf",
+   "class": "Shaman",
+   "archetype": "totem-reel pack controller with remote Fire Nova detonation",
+   "environments": [
+    "solo questing",
+    "sustained grinding",
+    "five-player dungeons",
+    "world PvP"
+   ],
+   "objective": "Use the Fire totem as a remote bomb you detonate with Fire Nova from up to 36 yd, and Totemic Call as the reel that pulls the whole kit (bomb, Earthbind, Stoneclaw, Healing Stream) back to your feet every 30 sec.",
+   "novelty": {
+    "classification": "substantial_evolution",
+    "related_ids": [
+     "H1-SHA-005",
+     "H1-SHA-003",
+     "CA-SHA-TOTEM-RELOCATION",
+     "CA-SHA-FIRE-TOTEM-SOLO",
+     "CA-SHA-GADGET-LOCKDOWN"
+    ],
+    "rationale": "Phase D cross-model synthesis: Hydrogen's Totemic Trap-Lure Quartermaster (H1-SHA-005, totems projected onto snared targets) reversed into a legal engine where the target is brought to the totems, combined with Claude's Reel-Line Shepherd and Kiln Circle.",
+    "assessment": "H1-SHA-005 and H1-SHA-003 need Totemic Projection to fling totems outward, which no longer exists. This build uses two Forever-specific facts the catalog never touched: Fire Nova is now a spell that blasts everything within 10 yd of your Fire totem at 30 yd range (a remote detonator, not a totem), and Totemic Call teleports every active totem to you on a 30 sec cooldown. No Engineering decoys; the trap is the totem set itself, and Earthbound's root fires on a fresh Earthbind cast at the arrival point."
+   },
+   "generated_by": {
+    "summary": "Claude Opus 5.5 via native HowlDream (Phase A blind + Phase C directed) + Claude Opus 5.5 synthesis agent",
+    "dream_units": [
+     "hd-20261203-205522-c65cf4cd40e9/candidates/0/2/idea/0",
+     "hd-20261203-205522-c65cf4cd40e9/candidates/0/1/idea/1",
+     "hd-20261203-040541-162b7709f672/candidates/0/1/idea/1",
+     "hd-20261203-040541-162b7709f672/candidates/0/0/idea/1",
+     "hd-20261203-040541-162b7709f672/candidates/0/1/idea/0"
+    ],
+    "models": [
+     "claude-opus-5-5"
+    ],
+    "synthesis_agent": "Claude Opus 5.5 synthesis dreamer (shaman stream)"
+   },
+   "why_claude_chose_it": "Several Phase A ideas died with Totemic Projection. Reading the client notes again, Fire Nova is no longer a totem: it is an instant spell, 30 yd range, 10 sec cooldown, that explodes around wherever your Fire totem stands. That makes any Searing or Magma Totem a mine you can set off from range. Totemic Call then reverses the old Projection: it cannot send totems out, but it brings them all back to you. Put together, the shaman sets a kill spot, pulls or lures a pack into it, detonates from range, then reels the whole kit to a new spot in one cast. Elemental Reach adds 6 yd to Fire Nova, Trial by Fire takes 4 sec off its cooldown and extends Magma by 20 sec, Call of Flame adds 15% to fire totems and Fire Nova, Earthbound turns each fresh Earthbind into a 5 sec root, and Earth's Grasp makes Stoneclaw sturdier and Earthbind wider. Totemic Focus discounts both summoning and moving totems. The assumption challenged is that losing Projection killed totem terrain control; it only reversed its direction.",
+   "talents": {
+    "split": {
+     "Elemental": 22,
+     "Enhancement": 9,
+     "Restoration": 20
+    },
+    "status": "complete_rank_verified",
+    "status_note": "talent_check.py: OK",
+    "talents": [
+     {
+      "name": "Convection",
+      "tree": "Elemental",
+      "row": 1,
+      "rank": 5,
+      "max_rank": 5,
+      "points_required": 0,
+      "role": "required",
+      "note": "cheaper Flame/Frost/Earth Shock while the totems do the work"
+     },
+     {
+      "name": "Concussion",
+      "tree": "Elemental",
+      "row": 1,
+      "rank": 1,
+      "max_rank": 5,
+      "points_required": 0,
+      "role": "filler",
+      "note": "gate point toward row 3"
+     },
+     {
+      "name": "Call of Flame",
+      "tree": "Elemental",
+      "row": 2,
+      "rank": 3,
+      "max_rank": 3,
+      "points_required": 5,
+      "role": "required",
+      "note": "+15% Fire totem and Fire Nova damage, +9 sec Flame Shock"
+     },
+     {
+      "name": "Reverberation",
+      "tree": "Elemental",
+      "row": 2,
+      "rank": 2,
+      "max_rank": 5,
+      "points_required": 5,
+      "role": "supporting",
+      "note": "shorter shock cooldowns for Frost Shock on leakers"
+     },
+     {
+      "name": "Elemental Focus",
+      "tree": "Elemental",
+      "row": 3,
+      "rank": 1,
+      "max_rank": 1,
+      "points_required": 10,
+      "role": "supporting",
+      "note": "clearcasting on Fire/Frost/Nature damage spells, Fire Nova included"
+     },
+     {
+      "name": "Elemental Warding",
+      "tree": "Elemental",
+      "row": 3,
+      "rank": 3,
+      "max_rank": 3,
+      "points_required": 10,
+      "role": "supporting",
+      "note": "-10% Fire/Frost/Nature damage taken from caster packs"
+     },
+     {
+      "name": "Trial by Fire",
+      "tree": "Elemental",
+      "row": 4,
+      "rank": 2,
+      "max_rank": 2,
+      "points_required": 15,
+      "role": "required",
+      "note": "Fire Nova -4 sec cooldown and +20%; Magma +20 sec"
+     },
+     {
+      "name": "Earthbound",
+      "tree": "Elemental",
+      "row": 4,
+      "rank": 1,
+      "max_rank": 1,
+      "points_required": 15,
+      "role": "required",
+      "note": "fresh Earthbind cast roots everything nearby for 5 sec"
+     },
+     {
+      "name": "Eye of the Storm",
+      "tree": "Elemental",
+      "row": 4,
+      "rank": 2,
+      "max_rank": 3,
+      "points_required": 15,
+      "role": "filler",
+      "note": "gate points to row 5; some bolt pushback protection"
+     },
+     {
+      "name": "Elemental Reach",
+      "tree": "Elemental",
+      "row": 5,
+      "rank": 2,
+      "max_rank": 2,
+      "points_required": 20,
+      "role": "required",
+      "note": "+6 yd on Fire Nova: detonate the mine from further out"
+     },
+     {
+      "name": "Earth's Grasp",
+      "tree": "Enhancement",
+      "row": 1,
+      "rank": 2,
+      "max_rank": 2,
+      "points_required": 0,
+      "role": "required",
+      "note": "+50% Stoneclaw health, +20% Earthbind radius"
+     },
+     {
+      "name": "Ancestral Knowledge",
+      "tree": "Enhancement",
+      "row": 1,
+      "rank": 5,
+      "max_rank": 5,
+      "points_required": 0,
+      "role": "supporting",
+      "note": "+10% Intellect for a longer kiting fight"
+     },
+     {
+      "name": "Guardian Totems",
+      "tree": "Enhancement",
+      "row": 2,
+      "rank": 2,
+      "max_rank": 2,
+      "points_required": 5,
+      "role": "supporting",
+      "note": "stronger Stoneskin; shorter Grounding cooldown in world PvP"
+     },
+     {
+      "name": "Tidal Focus",
+      "tree": "Restoration",
+      "row": 1,
+      "rank": 5,
+      "max_rank": 5,
+      "points_required": 0,
+      "role": "supporting",
+      "note": "cheaper self heals between reels"
+     },
+     {
+      "name": "Totemic Focus",
+      "tree": "Restoration",
+      "row": 2,
+      "rank": 5,
+      "max_rank": 5,
+      "points_required": 5,
+      "role": "required",
+      "note": "-25% cost on totems and spells that summon or move them (Totemic Call)"
+     },
+     {
+      "name": "Natural Grace",
+      "tree": "Restoration",
+      "row": 2,
+      "rank": 3,
+      "max_rank": 3,
+      "points_required": 5,
+      "role": "required",
+      "note": "-15% spell threat so Fire Nova does not pull the pack off Stoneclaw"
+     },
+     {
+      "name": "Mindfulness",
+      "tree": "Restoration",
+      "row": 2,
+      "rank": 2,
+      "max_rank": 3,
+      "points_required": 5,
+      "role": "supporting",
+      "note": "regen continues while casting"
+     },
+     {
+      "name": "Healing Focus",
+      "tree": "Restoration",
+      "row": 3,
+      "rank": 2,
+      "max_rank": 3,
+      "points_required": 10,
+      "role": "supporting",
+      "note": "self Healing Wave survives hits"
+     },
+     {
+      "name": "Restorative Totems",
+      "tree": "Restoration",
+      "row": 4,
+      "rank": 3,
+      "max_rank": 5,
+      "points_required": 15,
+      "role": "supporting",
+      "note": "Healing Stream +30% travels with the kit"
+     }
+    ],
+    "substitutions": [
+     "Swap Eye of the Storm for Elemental Alacrity 2 if you bolt more than you heal.",
+     "Drop Natural Grace for Healing Focus 3 if Stoneclaw turns out not to draw attacks in Forever."
+    ],
+    "leveling": [
+     {
+      "level": 20,
+      "milestone": "Call of the Elements and Totemic Recall; Totemic Focus being filled"
+     },
+     {
+      "level": 22,
+      "milestone": "Totemic Call learned: the reel turns on"
+     },
+     {
+      "level": 30,
+      "milestone": "Earthbound once 15 Elemental points are spent: every fresh Earthbind at the arrival point roots for 5 sec"
+     },
+     {
+      "level": 32,
+      "milestone": "Fire Nova rank 3 and Trial by Fire: detonation every 6 sec"
+     },
+     {
+      "level": 40,
+      "milestone": "Elemental Reach 2/2: detonate from about 36 yd"
+     }
+    ]
+   },
+   "engine": {
+    "loop": "Set a kill spot: Searing or Magma, Healing Stream, Earthbind not yet cast. Walk out, drop Stoneclaw at the pack edge (if it still draws attacks) or pull with Flame Shock. Run back past the kill spot; Fire Nova from range as they cross the Fire totem (blast within 10 yd of it). If the fight drifts, cast Totemic Call: the whole kit lands at your feet, then cast a fresh Earthbind so Earthbound roots everything for 5 sec, and Fire Nova again (6 sec cooldown). Frost Shock leakers. End with Totemic Recall for the 25% refund.",
+    "resource": "Totem mana discounted 25% by Totemic Focus, including Totemic Call. Pace is set by Totemic Call (30 sec), Fire Nova (6 sec) and the short totem timers (Magma 40 sec with Trial by Fire, Stoneclaw 15, Earthbind 45), not by mana.",
+    "reinforcement": "Elemental Reach lets you detonate from outside melee; Natural Grace keeps your fire threat under Stoneclaw's; Earth's Grasp widens Earthbind so the root catches the whole pack; Stoneform covers the moment a pack reaches you; Elemental Warding shaves caster mobs' spells.",
+    "limits": "[Unknown] whether Stoneclaw draws attacks in Forever and whether mobs fighting a totem follow it after Totemic Call or reset. [Unknown] Earthbind's cooldown. Totemic Call moves all totems, so you cannot leave one behind and reel another. Fire Nova needs a living Fire totem in place. Indoor dungeon pulls leave little room to set a separate kill spot."
+   },
+   "advantage": "[Interpretation] Turns totems into terrain again without Projection: the kill zone moves with you every 30 sec at a discount, and Fire Nova lets you damage a pack that never reaches you. Compared with conventional Elemental, damage is AoE and position-driven, and the shaman spends GCDs on control instead of Lightning Bolt.",
+   "tradeoffs": "No Lightning Overload, Elemental Fury or Call of Thunder, so single-target damage on an elite is weak. Fire totems have short timers, so the kit must be re-dropped often. If Stoneclaw no longer taunts, the lure half collapses into a plain Fire Nova and Earthbind kiting build; that version is still playable but limited.",
+   "effectiveness": {
+    "solo_leveling": {
+     "rating": "Strong potential",
+     "reason": "pack pulls into a prepared spot; mana discounts on totems"
+    },
+    "solo_elites": {
+     "rating": "Limited potential",
+     "reason": "weak single-target damage; only Flame Shock and Fire Nova"
+    },
+    "sustained_grinding": {
+     "rating": "Strong potential",
+     "reason": "reusable kill spot, Totemic Recall refund, cheap Totemic Call"
+    },
+    "dungeons": {
+     "rating": "Moderate potential",
+     "reason": "trash pack root and AoE; healer must accept AoE threat risk"
+    },
+    "healing": {
+     "rating": "Limited potential",
+     "reason": "self Healing Wave and Healing Stream only"
+    },
+    "tanking": {
+     "rating": "Not applicable",
+     "reason": "no tank talents"
+    },
+    "world_pvp": {
+     "rating": "Moderate potential",
+     "reason": "Earthbound root plus remote Fire Nova on a chasing ganker; Grounding shortened"
+    },
+    "battlegrounds": {
+     "rating": "Situational potential",
+     "reason": "node defense where you choose the ground"
+    },
+    "exploration": {
+     "rating": "Limited potential",
+     "reason": "nothing specific"
+    },
+    "resource_efficiency": {
+     "rating": "Strong potential",
+     "reason": "Totemic Focus covers summon and move; Elemental Focus; Recall refund"
+    },
+    "survivability": {
+     "rating": "Moderate potential",
+     "reason": "root and Stoneform buy time, low armor"
+    },
+    "equipment_accessibility": {
+     "rating": "Strong potential",
+     "reason": "any Intellect/spell gear works"
+    }
+   },
+   "confidence": {
+    "documented": "high: Fire Nova range and totem-centred blast, Totemic Call 30 sec teleport, totem timers and all talents come from the export",
+    "structural": "high: talent_check passes",
+    "speculative": "medium: Stoneclaw threat and mob following after Totemic Call are unverified"
+   },
+   "professions": [
+    {
+     "name": "Engineering",
+     "primary": true,
+     "kind": "profession_exclusive",
+     "benefit": "Engineer-only nets and grenades are a second root/stun when Earthbind is on cooldown; which devices exist in Forever is [Unknown]."
+    },
+    {
+     "name": "Mining",
+     "primary": true,
+     "kind": "economic",
+     "benefit": "Feeds Engineering; Find Treasure is unrelated."
+    }
+   ],
+   "equipment": {
+    "weapons": "Staff or one-hand plus shield; Flametongue as the imbue.",
+    "stats": "Intellect, spell damage, Stamina.",
+    "essential": "Nothing rare.",
+    "optional": "Spell damage to raise Fire Nova and totem output.",
+    "consumables": "Normal mana potions.",
+    "affordable": "Quest caster mail or cloth.",
+    "aspirational": "Spell damage dungeon blues."
+   },
+   "blind_spot": {
+    "conventional": "Elemental Lightning Bolt caster or 2H Enhancement.",
+    "different": "Damage and control are delivered through where the totems stand; Totemic Call repositions the whole kit to you.",
+    "advantage_where": "Open terrain with packs; world PvP chases; pulls you can set up in advance.",
+    "conventional_better_where": "Single elites, tight indoor pulls, burst fights.",
+    "similar_exists": "H1-SHA-005 used Projection for the same goal in the other direction. No Forever guide checked.",
+    "why_overlooked": "Fire Nova changed from a totem to a totem-centred spell and Projection was renamed and reversed in the 2 Nov notes; older plans assume the old rules."
+   },
+   "recommendation": "Turns on at 22 with Totemic Call and becomes distinct at 24 with Earthbound. Worth playing if a test at level 22 shows mobs follow a called Stoneclaw or at least that Earthbind roots on each new cast.",
+   "open_questions": [
+    "Does Stoneclaw Totem still draw attacks, and do those mobs follow it after Totemic Call?",
+    "Does Totemic Call keep remaining totem duration?",
+    "What is Earthbind's cooldown in Forever?",
+    "Does Fire Nova's 30 yd range check against the target, the totem or you?"
+   ],
+   "hidden_gem": {
+    "interaction": "Fire Nova now detonates around your Fire totem at 30 yd (36 with Elemental Reach), and Totemic Call reels the totem kit to you every 30 sec.",
+    "why": "Together they replace the lost Projection: a remote mine plus a cheap re-anchor, with Earthbound rooting on every fresh Earthbind at the arrival point.",
+    "where_it_loses": "Single-target elites, cramped indoor pulls, and anywhere mobs reset when their totem target teleports.",
+    "how_to_try": "At 22+, drop Searing and Earthbind, pull a pack with Flame Shock, kite them across the Searing Totem and cast Fire Nova from range; then move 20 yd and cast Totemic Call, fresh Earthbind, Fire Nova."
+   },
+   "active_character": "Howl Stray",
+   "sources": [
+    "research/talents_shaman.json (talentsforever.com export, client 1.60.1.70755 plus 3 Nov hotfixes, CC BY 4.0; cross-checked with timesaver.gg)",
+    "research/raw/talentsforever/export_shaman.json class_abilities and racials (Totemic Call 30 sec cooldown teleports totems to you; totem timers; Fire Nova is a spell centred on your Fire totem; Ghost Wolf; Dwarf racials)",
+    "research/FOREVER_TALENT_RESEARCH.md (Water Shield as talent, Totemic Call level 22, Totemic Recall level 20 with 25% refund, no dual wield)",
+    "Community: no search performed (account near rate limit)."
+   ]
+  },
+  {
+   "id": "C1-SHA-002",
+   "name": "Ember Shepherd",
+   "race": "Dwarf",
+   "class": "Shaman",
+   "archetype": "fire-totem attrition self-healer for solo elites",
+   "environments": [
+    "solo elites",
+    "solo questing",
+    "sustained grinding"
+   ],
+   "objective": "Let fire totems, Flame Shock and Fire Nova around a totem at your feet carry the damage while almost every cast goes into Riptide and Healing Wave, outlasting elites instead of out-damaging them.",
+   "novelty": {
+    "classification": "genuine_new_discovery",
+    "related_ids": [
+     "CA-SHA-FIRE-TOTEM-SOLO",
+     "CA-SHA-RESTO-RIPTIDE",
+     "H1-SHA-004"
+    ],
+    "rationale": "Offensive healing by delegation: the healer spec's damage comes from totems and a long DoT, not from weaving Lightning Bolt.",
+    "assessment": "Conventional Resto (CA-SHA-RESTO-RIPTIDE) weaves Lightning Bolt in lulls; H1-SHA-004 is a frontline group healer built on Earth Shield and Projection. Here damage is delegated to Searing/Magma (Call of Flame), a 21+ sec Flame Shock and Fire Nova at your own feet, and Totemic Call keeps the damage and Healing Stream on top of you when the elite drags the fight."
+   },
+   "generated_by": {
+    "summary": "Claude Opus 5.5 via native HowlDream (Phase A blind + Phase C directed) + Claude Opus 5.5 synthesis agent",
+    "dream_units": [
+     "hd-20261203-040541-162b7709f672/candidates/0/1/idea/1",
+     "hd-20261203-205522-c65cf4cd40e9/candidates/0/1/idea/1"
+    ],
+    "models": [
+     "claude-opus-5-5"
+    ],
+    "synthesis_agent": "Claude Opus 5.5 synthesis dreamer (shaman stream)"
+   },
+   "why_claude_chose_it": "Phase A's Ember Shepherd was rated genuinely new: an elite fight is won by staying alive longer, and a shaman's fire totems do damage without the shaman casting. Forever adds two pieces: Fire Nova blasts around your Fire totem, so a totem at your feet turns into a 6 sec cooldown AoE around you (Trial by Fire), and Call of Flame adds 9 sec to Flame Shock. Restoration supplies Riptide (445 over 15 sec, instant), Healing Way and Restorative Totems (+50% Healing Stream). Totemic Call means the damage and healing totems come with you if the elite knocks you around or you step out of a patrol. The challenged assumption is that a healer spec needs to cast damage to solo.",
+   "talents": {
+    "split": {
+     "Elemental": 20,
+     "Enhancement": 0,
+     "Restoration": 31
+    },
+    "status": "complete_rank_verified",
+    "status_note": "talent_check.py: OK",
+    "talents": [
+     {
+      "name": "Improved Healing Wave",
+      "tree": "Restoration",
+      "row": 1,
+      "rank": 5,
+      "max_rank": 5,
+      "points_required": 0,
+      "role": "required",
+      "note": "Healing Wave cast time -0.5 sec"
+     },
+     {
+      "name": "Tidal Focus",
+      "tree": "Restoration",
+      "row": 1,
+      "rank": 5,
+      "max_rank": 5,
+      "points_required": 0,
+      "role": "required",
+      "note": "-5% heal cost"
+     },
+     {
+      "name": "Totemic Focus",
+      "tree": "Restoration",
+      "row": 2,
+      "rank": 5,
+      "max_rank": 5,
+      "points_required": 5,
+      "role": "required",
+      "note": "cheap re-drops of short fire totems and Totemic Call"
+     },
+     {
+      "name": "Mindfulness",
+      "tree": "Restoration",
+      "row": 2,
+      "rank": 2,
+      "max_rank": 3,
+      "points_required": 5,
+      "role": "supporting",
+      "note": "regen continues while casting long heals"
+     },
+     {
+      "name": "Healing Focus",
+      "tree": "Restoration",
+      "row": 3,
+      "rank": 3,
+      "max_rank": 3,
+      "points_required": 10,
+      "role": "required",
+      "note": "heals keep casting while the elite hits you"
+     },
+     {
+      "name": "Restorative Totems",
+      "tree": "Restoration",
+      "row": 4,
+      "rank": 5,
+      "max_rank": 5,
+      "points_required": 15,
+      "role": "required",
+      "note": "Healing Stream +50%, Mana Spring +25%"
+     },
+     {
+      "name": "Healing Way",
+      "tree": "Restoration",
+      "row": 5,
+      "rank": 3,
+      "max_rank": 3,
+      "points_required": 20,
+      "role": "required",
+      "note": "+25% Healing Wave; Riptide prerequisite"
+     },
+     {
+      "name": "Nature's Swiftness",
+      "tree": "Restoration",
+      "row": 5,
+      "rank": 1,
+      "max_rank": 1,
+      "points_required": 20,
+      "role": "supporting",
+      "note": "instant Healing Wave when a crit spike lands"
+     },
+     {
+      "name": "Purification",
+      "tree": "Restoration",
+      "row": 6,
+      "rank": 1,
+      "max_rank": 5,
+      "points_required": 25,
+      "role": "filler",
+      "note": "gate point to row 7"
+     },
+     {
+      "name": "Riptide",
+      "tree": "Restoration",
+      "row": 7,
+      "rank": 1,
+      "max_rank": 1,
+      "points_required": 30,
+      "role": "required",
+      "note": "instant HoT, 12 sec cooldown"
+     },
+     {
+      "name": "Convection",
+      "tree": "Elemental",
+      "row": 1,
+      "rank": 5,
+      "max_rank": 5,
+      "points_required": 0,
+      "role": "supporting",
+      "note": "cheaper Flame Shock"
+     },
+     {
+      "name": "Concussion",
+      "tree": "Elemental",
+      "row": 1,
+      "rank": 1,
+      "max_rank": 5,
+      "points_required": 0,
+      "role": "filler",
+      "note": "gate point"
+     },
+     {
+      "name": "Call of Flame",
+      "tree": "Elemental",
+      "row": 2,
+      "rank": 3,
+      "max_rank": 3,
+      "points_required": 5,
+      "role": "required",
+      "note": "+15% fire totems and Fire Nova, +9 sec Flame Shock"
+     },
+     {
+      "name": "Reverberation",
+      "tree": "Elemental",
+      "row": 2,
+      "rank": 2,
+      "max_rank": 5,
+      "points_required": 5,
+      "role": "supporting",
+      "note": "Flame Shock back sooner"
+     },
+     {
+      "name": "Elemental Focus",
+      "tree": "Elemental",
+      "row": 3,
+      "rank": 1,
+      "max_rank": 1,
+      "points_required": 10,
+      "role": "supporting",
+      "note": "free damage spells"
+     },
+     {
+      "name": "Elemental Warding",
+      "tree": "Elemental",
+      "row": 3,
+      "rank": 3,
+      "max_rank": 3,
+      "points_required": 10,
+      "role": "supporting",
+      "note": "-10% Fire/Frost/Nature from caster elites"
+     },
+     {
+      "name": "Trial by Fire",
+      "tree": "Elemental",
+      "row": 4,
+      "rank": 2,
+      "max_rank": 2,
+      "points_required": 15,
+      "role": "required",
+      "note": "Fire Nova every 6 sec, Magma +20 sec"
+     },
+     {
+      "name": "Earthbound",
+      "tree": "Elemental",
+      "row": 4,
+      "rank": 1,
+      "max_rank": 1,
+      "points_required": 15,
+      "role": "supporting",
+      "note": "5 sec root when a fight must reset"
+     },
+     {
+      "name": "Eye of the Storm",
+      "tree": "Elemental",
+      "row": 4,
+      "rank": 2,
+      "max_rank": 3,
+      "points_required": 15,
+      "role": "filler",
+      "note": "gate points"
+     }
+    ],
+    "substitutions": [
+     "Eye of the Storm 2 and Earthbound can go to Elemental Alacrity 3 if you prefer finishing with Lightning Bolt."
+    ],
+    "leveling": [
+     {
+      "level": 22,
+      "milestone": "Totemic Call: Searing and Healing Stream follow you"
+     },
+     {
+      "level": 30,
+      "milestone": "Restorative Totems 5/5 and Call of Flame 3/3"
+     },
+     {
+      "level": 40,
+      "milestone": "Riptide (31 Restoration) completes the self-heal kit"
+     }
+    ]
+   },
+   "engine": {
+    "loop": "Searing (or Magma on packs) + Healing Stream + Stoneskin at your feet -> Flame Shock -> Fire Nova every 6 sec since the Fire totem is beside you and the elite -> Riptide -> Healing Wave as needed; Totemic Call if the elite moves you away from the kit.",
+    "resource": "Mana goes mostly to heals; Totemic Focus and Restorative Totems' Mana Spring keep totem upkeep low.",
+    "reinforcement": "Healing Focus keeps heals casting under melee; Elemental Warding against caster elites; Stoneform for physical burst and poisons.",
+    "limits": "Damage is low and depends on short fire totem timers; very hard-hitting elites can outpace heals. [Unknown] whether elites target the totem first."
+   },
+   "advantage": "[Interpretation] Sustain on long elite fights where conventional Enhancement must stop and drink: nearly every GCD is a heal, while damage comes from totems, a long Flame Shock and Fire Nova around the totem at your feet.",
+   "tradeoffs": "Slow kills. Weak in groups except as a healer with unusual AoE. Interesting but likely limited to elites and grinding.",
+   "effectiveness": {
+    "solo_leveling": {
+     "rating": "Moderate potential",
+     "reason": "safe but slow"
+    },
+    "solo_elites": {
+     "rating": "Strong potential",
+     "reason": "outlasts rather than outdamages"
+    },
+    "sustained_grinding": {
+     "rating": "Moderate potential",
+     "reason": "low downtime, slow kills"
+    },
+    "dungeons": {
+     "rating": "Moderate potential",
+     "reason": "can heal; Fire Nova adds trash AoE"
+    },
+    "healing": {
+     "rating": "Strong potential",
+     "reason": "31 Restoration with Riptide"
+    },
+    "tanking": {
+     "rating": "Not applicable",
+     "reason": "none"
+    },
+    "world_pvp": {
+     "rating": "Limited potential",
+     "reason": "low pressure"
+    },
+    "battlegrounds": {
+     "rating": "Limited potential",
+     "reason": "healer without group tools beyond Riptide"
+    },
+    "exploration": {
+     "rating": "Moderate potential",
+     "reason": "survives hostile areas"
+    },
+    "resource_efficiency": {
+     "rating": "Strong potential",
+     "reason": "cheap totems and heals"
+    },
+    "survivability": {
+     "rating": "Strong potential",
+     "reason": "self-healing and Stoneform"
+    },
+    "equipment_accessibility": {
+     "rating": "Strong potential",
+     "reason": "healing gear is common"
+    }
+   },
+   "confidence": {
+    "documented": "high: talent text and Fire Nova notes",
+    "structural": "high: talent_check passes",
+    "speculative": "medium: real elite damage versus totem output is untested"
+   },
+   "professions": [
+    {
+     "name": "Alchemy",
+     "primary": true,
+     "kind": "profession_exclusive",
+     "benefit": "Philosopher's Stone and Mixology for long elite sessions; exclusivity in Forever is [Unknown]."
+    },
+    {
+     "name": "Herbalism",
+     "primary": true,
+     "kind": "economic",
+     "benefit": "Feeds Alchemy."
+    }
+   ],
+   "equipment": {
+    "weapons": "One-hand plus shield (armor while you tank the elite yourself).",
+    "stats": "Intellect, healing, Stamina, armor.",
+    "essential": "A shield.",
+    "optional": "Spell damage pieces for totem output if they scale [Unknown].",
+    "consumables": "Normal mana potions.",
+    "affordable": "Quest mail and shields.",
+    "aspirational": "Healing dungeon blues."
+   },
+   "blind_spot": {
+    "conventional": "Enhancement or Elemental to kill elites fast.",
+    "different": "Totems do the damage and the shaman heals.",
+    "advantage_where": "Long elite fights, group quests done alone.",
+    "conventional_better_where": "Anything time-limited.",
+    "similar_exists": "Not in catalog; no search.",
+    "why_overlooked": "Fire totems are seen as filler, not a main damage source."
+   },
+   "recommendation": "Worth trying at 40 once Riptide arrives; before that it is a slow Resto leveler.",
+   "open_questions": [
+    "Do Searing/Magma totem attacks scale with spell damage?",
+    "Do elites attack totems at your feet first?"
+   ],
+   "active_character": "Howl Stray",
+   "sources": [
+    "research/talents_shaman.json (talentsforever.com export, client 1.60.1.70755 plus 3 Nov hotfixes, CC BY 4.0; cross-checked with timesaver.gg)",
+    "research/raw/talentsforever/export_shaman.json class_abilities and racials (Totemic Call 30 sec cooldown teleports totems to you; totem timers; Fire Nova is a spell centred on your Fire totem; Ghost Wolf; Dwarf racials)",
+    "research/FOREVER_TALENT_RESEARCH.md (Water Shield as talent, Totemic Call level 22, Totemic Recall level 20 with 25% refund, no dual wield)",
+    "Community: no search performed (account near rate limit)."
+   ]
+  },
+  {
+   "id": "C1-SHA-003",
+   "name": "Parry-Current Auditor",
+   "race": "Dwarf",
+   "class": "Shaman",
+   "archetype": "battleground healer-hunter whose Stormstrike is reset by the bodyguards",
+   "environments": [
+    "battlegrounds",
+    "world PvP"
+   ],
+   "objective": "Dive enemy healers and turn their bodyguards' melee swings into Stormstrike resets, each one arming an amplified Earth Shock, while Purge and Grounding deny the healer's tools.",
+   "novelty": {
+    "classification": "genuine_new_discovery",
+    "related_ids": [
+     "CA-SHA-PURGE-DENIAL",
+     "CA-SHA-ENH-2H-STORMSTRIKE",
+     "H1-ROG-017"
+    ],
+    "rationale": "Improved Stormstrike resets Stormstrike's 8 sec cooldown on every dodge or parry at 2/2; the enemy peel becomes your shock supply.",
+    "assessment": "Merges Phase A Silencer's Bulwark and Hex Auditor (buff and cast denial) with Phase C Parry-Reset Healer Hunter. CA-SHA-ENH-2H-STORMSTRIKE uses Stormstrike for damage plus Maelstrom; nothing in the catalog uses the Forever-specific dodge/parry reset as a denial engine. H1-ROG-017 is a rogue interrupt idea only."
+   },
+   "generated_by": {
+    "summary": "Claude Opus 5.5 via native HowlDream (Phase A blind + Phase C directed) + Claude Opus 5.5 synthesis agent",
+    "dream_units": [
+     "hd-20261203-205522-c65cf4cd40e9/candidates/0/0/idea/0",
+     "hd-20261203-040541-162b7709f672/candidates/0/1/idea/2",
+     "hd-20261203-040541-162b7709f672/candidates/0/2/idea/2"
+    ],
+    "models": [
+     "claude-opus-5-5"
+    ],
+    "synthesis_agent": "Claude Opus 5.5 synthesis dreamer (shaman stream)"
+   },
+   "why_claude_chose_it": "Improved Stormstrike 2/2 is unusual: 100% chance to reset Stormstrike on each dodge or parry, and Stormstrike (8 sec cooldown) boosts the next Earth Shock by 20%. Anticipation adds 6% dodge and Spirit Weapons gives a parry chance, so a shaman sitting on a healer while warriors and rogues peel has more Stormstrikes, not fewer. Reverberation and Convection keep shocks cheap and frequent, Earthbound roots a fleeing healer, Guardian Totems shortens Grounding. The assumption challenged is that peel protects a healer: here it fuels the attacker.",
+   "talents": {
+    "split": {
+     "Elemental": 20,
+     "Enhancement": 25,
+     "Restoration": 6
+    },
+    "status": "complete_rank_verified",
+    "status_note": "talent_check.py: OK",
+    "talents": [
+     {
+      "name": "Thundering Strikes",
+      "tree": "Enhancement",
+      "row": 1,
+      "rank": 5,
+      "max_rank": 5,
+      "points_required": 0,
+      "role": "required",
+      "note": "+5% crit with spells and attacks"
+     },
+     {
+      "name": "Mental Dexterity",
+      "tree": "Enhancement",
+      "row": 2,
+      "rank": 3,
+      "max_rank": 3,
+      "points_required": 5,
+      "role": "supporting",
+      "note": "Attack Power from Intellect: one gear set"
+     },
+     {
+      "name": "Guardian Totems",
+      "tree": "Enhancement",
+      "row": 2,
+      "rank": 2,
+      "max_rank": 2,
+      "points_required": 5,
+      "role": "required",
+      "note": "Grounding cooldown -2 sec"
+     },
+     {
+      "name": "Anticipation",
+      "tree": "Enhancement",
+      "row": 3,
+      "rank": 3,
+      "max_rank": 3,
+      "points_required": 10,
+      "role": "required",
+      "note": "+6% dodge: more resets"
+     },
+     {
+      "name": "Shamanistic Focus",
+      "tree": "Enhancement",
+      "row": 3,
+      "rank": 1,
+      "max_rank": 1,
+      "points_required": 10,
+      "role": "required",
+      "note": "-45% shock cost"
+     },
+     {
+      "name": "Elemental Weapons",
+      "tree": "Enhancement",
+      "row": 3,
+      "rank": 3,
+      "max_rank": 3,
+      "points_required": 10,
+      "role": "supporting",
+      "note": "imbue damage"
+     },
+     {
+      "name": "Stormstrike",
+      "tree": "Enhancement",
+      "row": 4,
+      "rank": 1,
+      "max_rank": 1,
+      "points_required": 15,
+      "role": "required",
+      "note": "8 sec cooldown strike; next Earth Shock +20%"
+     },
+     {
+      "name": "Toughness",
+      "tree": "Enhancement",
+      "row": 4,
+      "rank": 4,
+      "max_rank": 5,
+      "points_required": 15,
+      "role": "supporting",
+      "note": "Stamina while focused"
+     },
+     {
+      "name": "Spirit Weapons",
+      "tree": "Enhancement",
+      "row": 5,
+      "rank": 1,
+      "max_rank": 1,
+      "points_required": 20,
+      "role": "required",
+      "note": "parry chance: more resets"
+     },
+     {
+      "name": "Improved Stormstrike",
+      "tree": "Enhancement",
+      "row": 5,
+      "rank": 2,
+      "max_rank": 2,
+      "points_required": 20,
+      "role": "required",
+      "note": "100% reset on dodge or parry; casting regen window"
+     },
+     {
+      "name": "Convection",
+      "tree": "Elemental",
+      "row": 1,
+      "rank": 5,
+      "max_rank": 5,
+      "points_required": 0,
+      "role": "required",
+      "note": "cheaper shocks"
+     },
+     {
+      "name": "Concussion",
+      "tree": "Elemental",
+      "row": 1,
+      "rank": 5,
+      "max_rank": 5,
+      "points_required": 0,
+      "role": "supporting",
+      "note": "+5% Earth Shock"
+     },
+     {
+      "name": "Reverberation",
+      "tree": "Elemental",
+      "row": 2,
+      "rank": 5,
+      "max_rank": 5,
+      "points_required": 5,
+      "role": "required",
+      "note": "shock cooldown -1 sec"
+     },
+     {
+      "name": "Elemental Warding",
+      "tree": "Elemental",
+      "row": 3,
+      "rank": 3,
+      "max_rank": 3,
+      "points_required": 10,
+      "role": "supporting",
+      "note": "-10% from caster peel"
+     },
+     {
+      "name": "Elemental Focus",
+      "tree": "Elemental",
+      "row": 3,
+      "rank": 1,
+      "max_rank": 1,
+      "points_required": 10,
+      "role": "supporting",
+      "note": "free shock"
+     },
+     {
+      "name": "Earthbound",
+      "tree": "Elemental",
+      "row": 4,
+      "rank": 1,
+      "max_rank": 1,
+      "points_required": 15,
+      "role": "required",
+      "note": "root the healer as they run"
+     },
+     {
+      "name": "Tidal Focus",
+      "tree": "Restoration",
+      "row": 1,
+      "rank": 5,
+      "max_rank": 5,
+      "points_required": 0,
+      "role": "supporting",
+      "note": "+5% hit claimed by text (scope [Unknown]); cheaper heals"
+     },
+     {
+      "name": "Totemic Focus",
+      "tree": "Restoration",
+      "row": 2,
+      "rank": 1,
+      "max_rank": 5,
+      "points_required": 5,
+      "role": "filler",
+      "note": "last point"
+     }
+    ],
+    "substitutions": [
+     "Toughness 4 can become Improved Ghost Wolf 2 + Toughness 2 for faster catch-up between targets."
+    ],
+    "leveling": [
+     {
+      "level": 24,
+      "milestone": "Stormstrike (15 Enhancement points)"
+     },
+     {
+      "level": 29,
+      "milestone": "Improved Stormstrike 2/2 and Spirit Weapons: resets turn on"
+     },
+     {
+      "level": 45,
+      "milestone": "Reverberation 5/5 and Earthbound complete the denial kit"
+     }
+    ]
+   },
+   "engine": {
+    "loop": "Grounding down -> close on the enemy healer (Frost Shock if they run) -> Purge their shield or HoT -> Stormstrike -> Earth Shock their cast (20% boosted) -> each dodge or parry against the peelers resets Stormstrike -> repeat; fresh Earthbind for a 5 sec root if they break away.",
+    "resource": "The scarce resource is Stormstrike availability, refilled by enemy melee. Mana: Shamanistic Focus and Convection cut shock cost, Improved Stormstrike gives 50% casting regen for 15 sec after each Stormstrike.",
+    "reinforcement": "Stoneform answers rogue poisons and bleeds while you stay on target; Artisan's Precision helps strikes and shocks land.",
+    "limits": "Against an unguarded healer it is just a normal Stormstrike rotation. [Unknown] whether Earth Shock interrupts in Forever, and whether Spirit Weapons parry works with a two-hander. Ranged peel does not reset anything."
+   },
+   "advantage": "[Interpretation] More shock pressure exactly when the enemy commits more melee to stopping you; conventional Enhancement gets weaker under peel.",
+   "tradeoffs": "Little solo PvE identity beyond a standard melee shaman. Healing is emergency only. Earth Shock interrupt is an assumption.",
+   "effectiveness": {
+    "solo_leveling": {
+     "rating": "Moderate potential",
+     "reason": "standard Stormstrike melee"
+    },
+    "solo_elites": {
+     "rating": "Moderate potential",
+     "reason": "resets on dodge help in long melee fights"
+    },
+    "sustained_grinding": {
+     "rating": "Moderate potential",
+     "reason": "casting regen window"
+    },
+    "dungeons": {
+     "rating": "Situational potential",
+     "reason": "interrupts and Purge on casters"
+    },
+    "healing": {
+     "rating": "Limited potential",
+     "reason": "emergency only"
+    },
+    "tanking": {
+     "rating": "Not applicable",
+     "reason": "none"
+    },
+    "world_pvp": {
+     "rating": "Strong potential",
+     "reason": "beats melee-guarded casters"
+    },
+    "battlegrounds": {
+     "rating": "Strong potential",
+     "reason": "healer denial is valuable in objectives"
+    },
+    "exploration": {
+     "rating": "Limited potential",
+     "reason": "nothing specific"
+    },
+    "resource_efficiency": {
+     "rating": "Moderate potential",
+     "reason": "cheap shocks, regen window"
+    },
+    "survivability": {
+     "rating": "Moderate potential",
+     "reason": "dodge, parry, Stoneform"
+    },
+    "equipment_accessibility": {
+     "rating": "Strong potential",
+     "reason": "Intellect converts to Attack Power"
+    }
+   },
+   "confidence": {
+    "documented": "high: Improved Stormstrike, Stormstrike cooldown and talents from client text",
+    "structural": "high: talent_check passes",
+    "speculative": "medium: interrupt behavior and real dodge/parry frequency untested"
+   },
+   "professions": [
+    {
+     "name": "Engineering",
+     "primary": true,
+     "kind": "profession_exclusive",
+     "benefit": "Engineer-only nets to keep a healer from escaping; Forever devices are [Unknown]."
+    },
+    {
+     "name": "Mining",
+     "primary": true,
+     "kind": "economic",
+     "benefit": "Feeds Engineering."
+    }
+   ],
+   "equipment": {
+    "weapons": "Two-hander with Windfury or Rockbiter (Rockbiter raises threat, irrelevant in PvP).",
+    "stats": "Intellect, Stamina, hit, Agility for dodge.",
+    "essential": "A two-hander.",
+    "optional": "Dodge gear.",
+    "consumables": "Normal.",
+    "affordable": "Quest two-handers.",
+    "aspirational": "Dungeon two-handers."
+   },
+   "blind_spot": {
+    "conventional": "Maelstrom bolt Enhancement.",
+    "different": "The engine is the opponent's melee.",
+    "advantage_where": "Guarded healers in battlegrounds.",
+    "conventional_better_where": "PvE and unguarded targets.",
+    "similar_exists": "No search.",
+    "why_overlooked": "The reset is a Forever-specific talent change."
+   },
+   "recommendation": "Turns on at 29; worth playing if Earth Shock interrupts. Test in the first battleground at 30.",
+   "open_questions": [
+    "Does Earth Shock interrupt in Forever?",
+    "Does Spirit Weapons parry with a two-hander?",
+    "Is there a hidden internal cooldown on the reset?"
+   ],
+   "hidden_gem": {
+    "interaction": "Improved Stormstrike 2/2 resets Stormstrike on every dodge or parry, and Stormstrike boosts the next Earth Shock by 20%.",
+    "why": "Peelers who melee you give more shocks; Anticipation and Spirit Weapons raise the reset rate.",
+    "where_it_loses": "Against ranged peel or unguarded casters.",
+    "how_to_try": "Duel a warrior friend at 30 and count Stormstrikes per minute versus a dummy."
+   },
+   "active_character": "Howl Stray",
+   "sources": [
+    "research/talents_shaman.json (talentsforever.com export, client 1.60.1.70755 plus 3 Nov hotfixes, CC BY 4.0; cross-checked with timesaver.gg)",
+    "research/raw/talentsforever/export_shaman.json class_abilities and racials (Totemic Call 30 sec cooldown teleports totems to you; totem timers; Fire Nova is a spell centred on your Fire totem; Ghost Wolf; Dwarf racials)",
+    "research/FOREVER_TALENT_RESEARCH.md (Water Shield as talent, Totemic Call level 22, Totemic Recall level 20 with 25% refund, no dual wield)",
+    "Community: no search performed (account near rate limit)."
+   ]
+  },
+  {
+   "id": "C1-SHA-004",
+   "name": "Unflinching Thunderwell",
+   "race": "Dwarf",
+   "class": "Shaman",
+   "archetype": "stationary caster who stands in melee with Lightning Shield",
+   "environments": [
+    "solo elites",
+    "solo questing",
+    "world PvP"
+   ],
+   "objective": "Hard-cast Lightning Bolt and Healing Wave inside an elite's melee range, with pushback protection on both and Lightning Shield orbs punishing every hit.",
+   "novelty": {
+    "classification": "substantial_evolution",
+    "related_ids": [
+     "H1-SHA-002",
+     "H2P-SHA-001",
+     "CA-SHA-SHIELD-STRUCK-MANA"
+    ],
+    "rationale": "Being hit is converted into damage by Lightning Shield, not into mana by Water Shield, and the shaman is a caster, not a Rockbiter tank.",
+    "assessment": "H1-SHA-002 and H2P-SHA-001 turn incoming hits into mana through Water Shield, with Rockbiter or Maelstrom melee as the damage. Water Shield's own text says only one Elemental Shield can be active, so this build gives the battery up on purpose and keeps Lightning Shield: hits become damage, and the shaman is a caster who refuses to kite, not a melee tank. Merges Phase C Unflinching Thunderwell with the orb half of Thornwire Fence and Thunderhide Mentor (their Stormstrike-reset half lives in C1-SHA-003)."
+   },
+   "generated_by": {
+    "summary": "Claude Opus 5.5 via native HowlDream (Phase A blind + Phase C directed) + Claude Opus 5.5 synthesis agent",
+    "dream_units": [
+     "hd-20261203-205522-c65cf4cd40e9/candidates/0/0/idea/2",
+     "hd-20261203-205522-c65cf4cd40e9/candidates/0/2/idea/1",
+     "hd-20261203-205522-c65cf4cd40e9/candidates/0/1/idea/3"
+    ],
+    "models": [
+     "claude-opus-5-5"
+    ],
+    "synthesis_agent": "Claude Opus 5.5 synthesis dreamer (shaman stream)"
+   },
+   "why_claude_chose_it": "Every caster guide says kite. Forever gives a shaman two separate 70% pushback guards: Eye of the Storm 3/3 for Lightning Bolt and Chain Lightning, and Healing Focus 3/3 for heals. Add Shamanistic Focus (-45% Lightning Shield cost), Improved Lightning Shield (+15% orb damage), a shield for armor, Stoneskin with Guardian Totems, and Stoneform's 10% physical reduction, and a caster can stand inside an elite's swing range and keep casting at full length. Elemental Alacrity shortens Lightning Bolt to 2 sec. Mindfulness keeps regen running through continuous casting. The assumption challenged is that a caster must kite or be peeled; this is the user's melee/caster interaction from the caster side, useful in caves, ships and indoor quest spots where kiting is impossible.",
+   "talents": {
+    "split": {
+     "Elemental": 21,
+     "Enhancement": 15,
+     "Restoration": 15
+    },
+    "status": "complete_rank_verified",
+    "status_note": "talent_check.py: OK",
+    "talents": [
+     {
+      "name": "Convection",
+      "tree": "Elemental",
+      "row": 1,
+      "rank": 5,
+      "max_rank": 5,
+      "points_required": 0,
+      "role": "required",
+      "note": "cheaper bolts"
+     },
+     {
+      "name": "Concussion",
+      "tree": "Elemental",
+      "row": 1,
+      "rank": 5,
+      "max_rank": 5,
+      "points_required": 0,
+      "role": "required",
+      "note": "+5% bolt damage"
+     },
+     {
+      "name": "Elemental Alacrity",
+      "tree": "Elemental",
+      "row": 2,
+      "rank": 3,
+      "max_rank": 3,
+      "points_required": 5,
+      "role": "required",
+      "note": "-0.5 sec bolt cast"
+     },
+     {
+      "name": "Elemental Warding",
+      "tree": "Elemental",
+      "row": 3,
+      "rank": 3,
+      "max_rank": 3,
+      "points_required": 10,
+      "role": "supporting",
+      "note": "-10% elemental damage"
+     },
+     {
+      "name": "Elemental Focus",
+      "tree": "Elemental",
+      "row": 3,
+      "rank": 1,
+      "max_rank": 1,
+      "points_required": 10,
+      "role": "supporting",
+      "note": "free casts"
+     },
+     {
+      "name": "Eye of the Storm",
+      "tree": "Elemental",
+      "row": 4,
+      "rank": 3,
+      "max_rank": 3,
+      "points_required": 15,
+      "role": "required",
+      "note": "70% no pushback on bolts"
+     },
+     {
+      "name": "Call of Thunder",
+      "tree": "Elemental",
+      "row": 5,
+      "rank": 1,
+      "max_rank": 1,
+      "points_required": 20,
+      "role": "supporting",
+      "note": "+5% bolt crit"
+     },
+     {
+      "name": "Thundering Strikes",
+      "tree": "Enhancement",
+      "row": 1,
+      "rank": 5,
+      "max_rank": 5,
+      "points_required": 0,
+      "role": "supporting",
+      "note": "+5% crit"
+     },
+     {
+      "name": "Ancestral Knowledge",
+      "tree": "Enhancement",
+      "row": 1,
+      "rank": 1,
+      "max_rank": 5,
+      "points_required": 0,
+      "role": "filler",
+      "note": "gate point"
+     },
+     {
+      "name": "Improved Lightning Shield",
+      "tree": "Enhancement",
+      "row": 2,
+      "rank": 3,
+      "max_rank": 3,
+      "points_required": 5,
+      "role": "required",
+      "note": "+15% orb damage"
+     },
+     {
+      "name": "Guardian Totems",
+      "tree": "Enhancement",
+      "row": 2,
+      "rank": 2,
+      "max_rank": 2,
+      "points_required": 5,
+      "role": "supporting",
+      "note": "stronger Stoneskin"
+     },
+     {
+      "name": "Shamanistic Focus",
+      "tree": "Enhancement",
+      "row": 3,
+      "rank": 1,
+      "max_rank": 1,
+      "points_required": 10,
+      "role": "required",
+      "note": "-45% Lightning Shield cost"
+     },
+     {
+      "name": "Anticipation",
+      "tree": "Enhancement",
+      "row": 3,
+      "rank": 3,
+      "max_rank": 3,
+      "points_required": 10,
+      "role": "supporting",
+      "note": "dodge"
+     },
+     {
+      "name": "Tidal Focus",
+      "tree": "Restoration",
+      "row": 1,
+      "rank": 5,
+      "max_rank": 5,
+      "points_required": 0,
+      "role": "supporting",
+      "note": "cheaper heals"
+     },
+     {
+      "name": "Improved Healing Wave",
+      "tree": "Restoration",
+      "row": 1,
+      "rank": 4,
+      "max_rank": 5,
+      "points_required": 0,
+      "role": "supporting",
+      "note": "faster Healing Wave"
+     },
+     {
+      "name": "Mindfulness",
+      "tree": "Restoration",
+      "row": 2,
+      "rank": 3,
+      "max_rank": 3,
+      "points_required": 5,
+      "role": "required",
+      "note": "regen while casting continuously"
+     },
+     {
+      "name": "Healing Focus",
+      "tree": "Restoration",
+      "row": 3,
+      "rank": 3,
+      "max_rank": 3,
+      "points_required": 10,
+      "role": "required",
+      "note": "70% no pushback on heals"
+     }
+    ],
+    "substitutions": [
+     "Lightning Overload is not reachable at 21 Elemental with this layout; a 26/10/15 version can add it at the cost of Lightning Shield talents."
+    ],
+    "leveling": [
+     {
+      "level": 20,
+      "milestone": "Eye of the Storm in reach (15 Elemental)"
+     },
+     {
+      "level": 30,
+      "milestone": "Healing Focus and Shamanistic Focus"
+     }
+    ]
+   },
+   "engine": {
+    "loop": "Lightning Shield, Stoneskin and Searing down before the pull -> Flame Shock to pull -> let the elite reach you -> hard-cast Lightning Bolt (2 sec) back to back while orbs discharge on its hits -> Healing Wave at about half health -> refresh Lightning Shield when orbs run out -> Stoneform on the elite's burst or a poison/bleed.",
+    "resource": "Mana from Mindfulness (50% regen while casting) plus Convection on bolts and Shamanistic Focus on shield refreshes; Elemental Focus clearcasts. No Water Shield battery: that is the price of the orbs.",
+    "reinforcement": "Two independent pushback guards cover both halves of the rotation; Anticipation and the shield reduce how often orbs are spent; Elemental Warding cuts damage from caster elites; Artisan's Precision and Tidal Focus's hit text help bolts land.",
+    "limits": "[Unknown] Lightning Shield orb count, damage and whether orbs fire on blocked hits. Mana runs out faster than in a Water Shield build. Very hard-hitting elites still win a straight trade; Stoneform is a 3 min cooldown. Interesting but likely limited to mid-difficulty elites and cramped spaces."
+   },
+   "advantage": "[Interpretation] In cramped spaces (caves, ships, indoor quest rooms) where a kiting caster has nowhere to go, it keeps full-length casts and adds passive orb damage. It also beats melee gankers who expect a caster to panic.",
+   "tradeoffs": "Lower sustained mana than the Water Shield battery builds; lower damage than 31+ Elemental (no Lightning Overload or Elemental Fury). No group role. Interesting but likely limited.",
+   "effectiveness": {
+    "solo_leveling": {
+     "rating": "Moderate potential",
+     "reason": "steady caster"
+    },
+    "solo_elites": {
+     "rating": "Moderate potential",
+     "reason": "stand-and-cast with pushback guards; limited by mana"
+    },
+    "sustained_grinding": {
+     "rating": "Moderate potential",
+     "reason": "no battery"
+    },
+    "dungeons": {
+     "rating": "Limited potential",
+     "reason": "not a tank, not a full healer"
+    },
+    "healing": {
+     "rating": "Limited potential",
+     "reason": "self only"
+    },
+    "tanking": {
+     "rating": "Not applicable",
+     "reason": "none"
+    },
+    "world_pvp": {
+     "rating": "Moderate potential",
+     "reason": "survives melee gankers"
+    },
+    "battlegrounds": {
+     "rating": "Limited potential",
+     "reason": "no group tool"
+    },
+    "exploration": {
+     "rating": "Moderate potential",
+     "reason": "survives in caves"
+    },
+    "resource_efficiency": {
+     "rating": "Moderate potential",
+     "reason": "Mindfulness"
+    },
+    "survivability": {
+     "rating": "Moderate potential",
+     "reason": "shield, Stoneform"
+    },
+    "equipment_accessibility": {
+     "rating": "Strong potential",
+     "reason": "caster mail"
+    }
+   },
+   "confidence": {
+    "documented": "high: talents and Water Shield exclusivity text",
+    "structural": "high: talent_check passes",
+    "speculative": "medium: orb behavior unverified"
+   },
+   "professions": [
+    {
+     "name": "Blacksmithing",
+     "primary": true,
+     "kind": "crafting_convenience",
+     "benefit": "Crafted mail and shields at your level; any portable repair or belt-buckle socket in Forever is [Unknown]."
+    },
+    {
+     "name": "Mining",
+     "primary": true,
+     "kind": "economic",
+     "benefit": "Feeds Blacksmithing and sells well."
+    }
+   ],
+   "equipment": {
+    "weapons": "One-hand mace with Flametongue plus shield.",
+    "stats": "Intellect, spell damage, Stamina; armor from the shield.",
+    "essential": "Any shield.",
+    "optional": "Spell damage gear for orbs and bolts if orbs scale [Unknown].",
+    "consumables": "Normal mana potions.",
+    "affordable": "Quest mail and shields.",
+    "aspirational": "Spell damage dungeon blues."
+   },
+   "blind_spot": {
+    "conventional": "Kiting Elemental with Frost Shock and range.",
+    "different": "Chooses melee range and relies on pushback immunity plus reactive orbs.",
+    "advantage_where": "Caves, indoor quests, ganks by melee classes.",
+    "conventional_better_where": "Open ground and mana-heavy long sessions.",
+    "similar_exists": "Shield caster ideas exist in the catalog only as Water Shield mana builds. No search performed.",
+    "why_overlooked": "Eye of the Storm and Healing Focus are seen as filler, not as a role."
+   },
+   "recommendation": "Becomes itself at about 30 once Eye of the Storm, Healing Focus and Shamanistic Focus are all in. Worth playing if Lightning Shield orbs hold up in a test against a melee elite.",
+   "open_questions": [
+    "How many Lightning Shield orbs are there, and do they fire on blocked or dodged hits?",
+    "Does Lightning Shield orb damage scale with spell damage?"
+   ],
+   "active_character": "Howl Stray",
+   "sources": [
+    "research/talents_shaman.json (talentsforever.com export, client 1.60.1.70755 plus 3 Nov hotfixes, CC BY 4.0; cross-checked with timesaver.gg)",
+    "research/raw/talentsforever/export_shaman.json class_abilities and racials (Totemic Call 30 sec cooldown teleports totems to you; totem timers; Fire Nova is a spell centred on your Fire totem; Ghost Wolf; Dwarf racials)",
+    "research/FOREVER_TALENT_RESEARCH.md (Water Shield as talent, Totemic Call level 22, Totemic Recall level 20 with 25% refund, no dual wield)",
+    "Community: no search performed (account near rate limit)."
+   ]
+  },
+  {
+   "id": "C1-SHA-005",
+   "name": "Single-Ledger Field Medic",
+   "race": "Dwarf",
+   "class": "Shaman",
+   "archetype": "melee-weaving dungeon healer on one Intellect stat",
+   "environments": [
+    "five-player dungeons",
+    "solo questing",
+    "battlegrounds"
+   ],
+   "objective": "Heal a five-player dungeon from melee range, with Intellect feeding mana, Attack Power and healing at once, and Stormstrike opening a 15 sec casting-regen window.",
+   "novelty": {
+    "classification": "substantial_evolution",
+    "related_ids": [
+     "H1-SHA-002",
+     "CA-SHA-ENH-2H-STORMSTRIKE",
+     "CA-SHA-RESTO-RIPTIDE"
+    ],
+    "rationale": "Replaces H1-SHA-002's now-invalid Maelstrom heals with Improved Stormstrike's regen window and a single-stat gear ledger.",
+    "assessment": "H1-SHA-002's combat medic spent Maelstrom on instant heals, which Forever disallows (Maelstrom Weapon is Lightning Bolt only). Here the melee half pays the healer half in mana through Improved Stormstrike's 15 sec casting-regen window, and one stat (Intellect) feeds pool, Attack Power and healing. Merges Phase C Single-Ledger Farseer, Lodestone Savant and Stormtap Field Medic. Unlike CA-SHA-ENH-2H-STORMSTRIKE it has no Windfury/Maelstrom focus, and unlike CA-SHA-RESTO-RIPTIDE it does not stand back."
+   },
+   "generated_by": {
+    "summary": "Claude Opus 5.5 via native HowlDream (Phase A blind + Phase C directed) + Claude Opus 5.5 synthesis agent",
+    "dream_units": [
+     "hd-20261203-205522-c65cf4cd40e9/candidates/0/2/idea/2",
+     "hd-20261203-205522-c65cf4cd40e9/candidates/0/1/idea/0",
+     "hd-20261203-205522-c65cf4cd40e9/candidates/0/0/idea/4"
+    ],
+    "models": [
+     "claude-opus-5-5"
+    ],
+    "synthesis_agent": "Claude Opus 5.5 synthesis dreamer (shaman stream)"
+   },
+   "why_claude_chose_it": "The user wants healing and dungeons but not conventional Enhancement. Mental Dexterity gives Attack Power equal to 100% of Intellect, Mental Quickness gives spell damage and healing up to 30% of Intellect, and Ancestral Knowledge raises Intellect by 10%. So a healer's gear is also a melee set, which matters for accessible equipment. Improved Stormstrike 2/2 grants 50% mana regen while casting for 15 sec on every Stormstrike, on top of Mindfulness. The healer hits the tank's target to open a regen window, then heals inside it. The assumption challenged is that a melee shaman's mana loop must run through Maelstrom or Water Shield.",
+   "talents": {
+    "split": {
+     "Elemental": 0,
+     "Enhancement": 25,
+     "Restoration": 26
+    },
+    "status": "complete_rank_verified",
+    "status_note": "talent_check.py: OK",
+    "talents": [
+     {
+      "name": "Ancestral Knowledge",
+      "tree": "Enhancement",
+      "row": 1,
+      "rank": 5,
+      "max_rank": 5,
+      "points_required": 0,
+      "role": "required",
+      "note": "+10% Intellect"
+     },
+     {
+      "name": "Thundering Strikes",
+      "tree": "Enhancement",
+      "row": 1,
+      "rank": 5,
+      "max_rank": 5,
+      "points_required": 0,
+      "role": "supporting",
+      "note": "+5% crit: heal crits feed Ancestral Healing [Unknown scope]"
+     },
+     {
+      "name": "Mental Dexterity",
+      "tree": "Enhancement",
+      "row": 2,
+      "rank": 3,
+      "max_rank": 3,
+      "points_required": 5,
+      "role": "required",
+      "note": "Attack Power = Intellect"
+     },
+     {
+      "name": "Guardian Totems",
+      "tree": "Enhancement",
+      "row": 2,
+      "rank": 2,
+      "max_rank": 2,
+      "points_required": 5,
+      "role": "supporting",
+      "note": "stronger Stoneskin"
+     },
+     {
+      "name": "Elemental Weapons",
+      "tree": "Enhancement",
+      "row": 3,
+      "rank": 2,
+      "max_rank": 3,
+      "points_required": 10,
+      "role": "filler",
+      "note": "imbue damage"
+     },
+     {
+      "name": "Shamanistic Focus",
+      "tree": "Enhancement",
+      "row": 3,
+      "rank": 1,
+      "max_rank": 1,
+      "points_required": 10,
+      "role": "supporting",
+      "note": "cheap shocks"
+     },
+     {
+      "name": "Stormstrike",
+      "tree": "Enhancement",
+      "row": 4,
+      "rank": 1,
+      "max_rank": 1,
+      "points_required": 15,
+      "role": "required",
+      "note": "opens the regen window"
+     },
+     {
+      "name": "Toughness",
+      "tree": "Enhancement",
+      "row": 4,
+      "rank": 2,
+      "max_rank": 5,
+      "points_required": 15,
+      "role": "filler",
+      "note": "gate points"
+     },
+     {
+      "name": "Mental Quickness",
+      "tree": "Enhancement",
+      "row": 5,
+      "rank": 2,
+      "max_rank": 2,
+      "points_required": 20,
+      "role": "required",
+      "note": "healing from Intellect"
+     },
+     {
+      "name": "Improved Stormstrike",
+      "tree": "Enhancement",
+      "row": 5,
+      "rank": 2,
+      "max_rank": 2,
+      "points_required": 20,
+      "role": "required",
+      "note": "50% casting regen for 15 sec"
+     },
+     {
+      "name": "Improved Healing Wave",
+      "tree": "Restoration",
+      "row": 1,
+      "rank": 5,
+      "max_rank": 5,
+      "points_required": 0,
+      "role": "required",
+      "note": "faster Healing Wave"
+     },
+     {
+      "name": "Tidal Focus",
+      "tree": "Restoration",
+      "row": 1,
+      "rank": 5,
+      "max_rank": 5,
+      "points_required": 0,
+      "role": "required",
+      "note": "cheaper heals"
+     },
+     {
+      "name": "Mindfulness",
+      "tree": "Restoration",
+      "row": 2,
+      "rank": 3,
+      "max_rank": 3,
+      "points_required": 5,
+      "role": "required",
+      "note": "50% regen while casting"
+     },
+     {
+      "name": "Healing Focus",
+      "tree": "Restoration",
+      "row": 3,
+      "rank": 3,
+      "max_rank": 3,
+      "points_required": 10,
+      "role": "supporting",
+      "note": "heal through melee hits"
+     },
+     {
+      "name": "Ancestral Healing",
+      "tree": "Restoration",
+      "row": 3,
+      "rank": 3,
+      "max_rank": 3,
+      "points_required": 10,
+      "role": "supporting",
+      "note": "+25% armor on crit-healed tank"
+     },
+     {
+      "name": "Tidal Mastery",
+      "tree": "Restoration",
+      "row": 4,
+      "rank": 3,
+      "max_rank": 5,
+      "points_required": 15,
+      "role": "supporting",
+      "note": "+3% heal crit"
+     },
+     {
+      "name": "Healing Way",
+      "tree": "Restoration",
+      "row": 5,
+      "rank": 3,
+      "max_rank": 3,
+      "points_required": 20,
+      "role": "required",
+      "note": "+25% Healing Wave"
+     },
+     {
+      "name": "Nature's Swiftness",
+      "tree": "Restoration",
+      "row": 5,
+      "rank": 1,
+      "max_rank": 1,
+      "points_required": 20,
+      "role": "required",
+      "note": "emergency instant heal"
+     }
+    ],
+    "substitutions": [],
+    "leveling": [
+     {
+      "level": 30,
+      "milestone": "Stormstrike once 15 Enhancement points are spent"
+     },
+     {
+      "level": 34,
+      "milestone": "Improved Stormstrike and Mental Quickness"
+     }
+    ]
+   },
+   "engine": {
+    "loop": "Pull: Stormstrike the tank's target (8 sec cooldown) -> 15 sec window of extra casting regen -> Healing Wave or Chain Heal on the tank; heal crits put +25% armor on the tank (Ancestral Healing) -> step back in and Stormstrike to reopen. Emergencies: Nature's Swiftness Healing Wave. Solo: Stormstrike plus shocks with Healing Wave between fights.",
+    "resource": "Intellect-sized mana pool; Mindfulness and Improved Stormstrike stack [Unknown] for regen while casting; Tidal Focus on heals.",
+    "reinforcement": "Artisan's Precision helps Stormstrike land; Stoneform self-cleanses so no heal is spent on yourself; Healing Focus protects heals when adds hit you in melee.",
+    "limits": "[Unknown] whether Improved Stormstrike regen stacks with Mindfulness. No Riptide or Purification, so raw healing is lower than deep Restoration. Melee positioning costs reaction time on spikes; hard dungeons may punish it."
+   },
+   "advantage": "[Interpretation] One gear set does both jobs and mana comes from hitting instead of drinking, so it levels well and can heal normal five-player dungeons without a separate set.",
+   "tradeoffs": "Weaker raw healing than a 31+ Restoration healer; weaker damage than full Enhancement. It is a generalist that is good in normal dungeons and on the way to 60, not an endgame specialist.",
+   "effectiveness": {
+    "solo_leveling": {
+     "rating": "Strong potential",
+     "reason": "melee with heals"
+    },
+    "solo_elites": {
+     "rating": "Moderate potential",
+     "reason": "self heals"
+    },
+    "sustained_grinding": {
+     "rating": "Strong potential",
+     "reason": "regen from Stormstrike"
+    },
+    "dungeons": {
+     "rating": "Moderate potential",
+     "reason": "healer for normal dungeons"
+    },
+    "healing": {
+     "rating": "Moderate potential",
+     "reason": "no Riptide"
+    },
+    "tanking": {
+     "rating": "Not applicable",
+     "reason": "none"
+    },
+    "world_pvp": {
+     "rating": "Moderate potential",
+     "reason": "hybrid"
+    },
+    "battlegrounds": {
+     "rating": "Moderate potential",
+     "reason": "hybrid"
+    },
+    "exploration": {
+     "rating": "Limited potential",
+     "reason": "nothing specific"
+    },
+    "resource_efficiency": {
+     "rating": "Strong potential",
+     "reason": "regen window"
+    },
+    "survivability": {
+     "rating": "Moderate potential",
+     "reason": "self heals"
+    },
+    "equipment_accessibility": {
+     "rating": "Exceptional potential",
+     "reason": "Intellect gear is everywhere"
+    }
+   },
+   "confidence": {
+    "documented": "high: talent text",
+    "structural": "high: talent_check passes",
+    "speculative": "medium: regen stacking untested"
+   },
+   "professions": [
+    {
+     "name": "Tailoring",
+     "primary": true,
+     "kind": "crafting_convenience",
+     "benefit": "Intellect cloth pieces for yourself; embroidery exclusivity is [Unknown]."
+    },
+    {
+     "name": "Enchanting",
+     "primary": true,
+     "kind": "profession_exclusive",
+     "benefit": "Ring enchants on your own rings; enchanter-only in Forever is [Unknown]."
+    }
+   ],
+   "equipment": {
+    "weapons": "Intellect staff or two-handed mace with Rockbiter or Flametongue.",
+    "stats": "Intellect first; Stamina; hit.",
+    "essential": "Any Intellect two-hander.",
+    "optional": "Healing gear doubles as melee gear.",
+    "consumables": "Normal mana potions.",
+    "affordable": "Quest and vendor caster staves.",
+    "aspirational": "Dungeon caster staves."
+   },
+   "blind_spot": {
+    "conventional": "Strength/Agility Enhancement or standing-back Restoration.",
+    "different": "One stat and one gear set; melee is the mana source for heals.",
+    "advantage_where": "Leveling and normal dungeons, battlegrounds as a hybrid.",
+    "conventional_better_where": "Hard dungeons that need maximal healing.",
+    "similar_exists": "Forever Enhancement players may already gear Intellect for Mental Dexterity [Unknown]; the melee-healer use is less likely to be common. No search performed.",
+    "why_overlooked": "Healers rarely think of melee as a mana tap."
+   },
+   "recommendation": "Turns on at about 34 with Improved Stormstrike and Mental Quickness. Worth playing if a normal dungeon run shows the regen window covers the healing cost.",
+   "open_questions": [
+    "Do Mental Dexterity and Mental Quickness both read total Intellect, including Ancestral Knowledge?",
+    "Does Improved Stormstrike's regen stack with Mindfulness?",
+    "Does Thundering Strikes' 'all spells' crit apply to heals?"
+   ],
+   "active_character": "Howl Stray",
+   "sources": [
+    "research/talents_shaman.json (talentsforever.com export, client 1.60.1.70755 plus 3 Nov hotfixes, CC BY 4.0; cross-checked with timesaver.gg)",
+    "research/raw/talentsforever/export_shaman.json class_abilities and racials (Totemic Call 30 sec cooldown teleports totems to you; totem timers; Fire Nova is a spell centred on your Fire totem; Ghost Wolf; Dwarf racials)",
+    "research/FOREVER_TALENT_RESEARCH.md (Water Shield as talent, Totemic Call level 22, Totemic Recall level 20 with 25% refund, no dual wield)",
+    "Community: no search performed (account near rate limit)."
+   ]
+  },
+  {
+   "id": "C1-SHA-006",
+   "name": "Ankh Courier",
+   "race": "Dwarf",
+   "class": "Shaman",
+   "archetype": "world PvP escort and objective runner with Reincarnation as a scheduled commitment",
+   "environments": [
+    "world PvP",
+    "battlegrounds",
+    "exploration"
+   ],
+   "objective": "Run objectives and protect lowbies in Ghost Wolf, carry a pocket defense of totems via Totemic Call, and commit harder only when Reincarnation is ready.",
+   "novelty": {
+    "classification": "genuine_new_discovery",
+    "related_ids": [
+     "CA-SHA-REINCARNATION",
+     "CA-SHA-GHOSTWOLF-CARRIER",
+     "H1-HUN-005"
+    ],
+    "rationale": "Merges Ankh Gambit, Wolfline Courier and Ridgeline Overwatch.",
+    "assessment": "Merges Phase A Ankh Gambit (Reincarnation as a scheduled resource, curator-rated genuinely new) and Wolfline Courier (Ghost Wolf objective runner) with Phase C Ridgeline Overwatch (lowbie escort on a PvP realm). Wolfline's 'project totems backwards' is replaced by the legal opposite: totems dropped along the route are reeled to you with Totemic Call when you are caught. No historical build uses Reincarnation timing, indoor Ghost Wolf or escort play; H1-HUN-005 is a hunter carrier idea."
+   },
+   "generated_by": {
+    "summary": "Claude Opus 5.5 via native HowlDream (Phase A blind + Phase C directed) + Claude Opus 5.5 synthesis agent",
+    "dream_units": [
+     "hd-20261203-040541-162b7709f672/candidates/0/2/idea/4",
+     "hd-20261203-040541-162b7709f672/candidates/0/2/idea/1",
+     "hd-20261203-205522-c65cf4cd40e9/candidates/0/2/idea/3"
+    ],
+    "models": [
+     "claude-opus-5-5"
+    ],
+    "synthesis_agent": "Claude Opus 5.5 synthesis dreamer (shaman stream)"
+   },
+   "why_claude_chose_it": "Howl Stray is on a US PvP realm. Improved Reincarnation 2/2 cuts 20 min from Reincarnation's cooldown, adds 4% health and 20% more health and mana on revival, which makes a death a planned event: commit to a defense or a flag run when it is ready, play evasive when it is not. Improved Ghost Wolf 2/2 makes Ghost Wolf instant and usable indoors, so the shaman can intercept or escape inside buildings and caves. Totemic Call gives a pocket defense: Grounding (shorter with Guardian Totems), Earthbind (wider with Earth's Grasp) and Stoneskin dropped where you stood come back to your feet in one cast if they are still alive. 31 Restoration gives Riptide and Nature's Swiftness for others. The assumption challenged is that world PvP value is kills.",
+   "talents": {
+    "split": {
+     "Elemental": 0,
+     "Enhancement": 20,
+     "Restoration": 31
+    },
+    "status": "complete_rank_verified",
+    "status_note": "talent_check.py: OK",
+    "talents": [
+     {
+      "name": "Improved Healing Wave",
+      "tree": "Restoration",
+      "row": 1,
+      "rank": 5,
+      "max_rank": 5,
+      "points_required": 0,
+      "role": "supporting",
+      "note": "faster heals"
+     },
+     {
+      "name": "Tidal Focus",
+      "tree": "Restoration",
+      "row": 1,
+      "rank": 5,
+      "max_rank": 5,
+      "points_required": 0,
+      "role": "supporting",
+      "note": "cheaper heals"
+     },
+     {
+      "name": "Improved Reincarnation",
+      "tree": "Restoration",
+      "row": 2,
+      "rank": 2,
+      "max_rank": 2,
+      "points_required": 5,
+      "role": "required",
+      "note": "shorter cooldown, more health"
+     },
+     {
+      "name": "Totemic Focus",
+      "tree": "Restoration",
+      "row": 2,
+      "rank": 4,
+      "max_rank": 5,
+      "points_required": 5,
+      "role": "supporting",
+      "note": "cheaper totems and Totemic Call"
+     },
+     {
+      "name": "Healing Focus",
+      "tree": "Restoration",
+      "row": 3,
+      "rank": 3,
+      "max_rank": 3,
+      "points_required": 10,
+      "role": "supporting",
+      "note": "heal while hit"
+     },
+     {
+      "name": "Tidal Mastery",
+      "tree": "Restoration",
+      "row": 4,
+      "rank": 3,
+      "max_rank": 5,
+      "points_required": 15,
+      "role": "supporting",
+      "note": "heal crit"
+     },
+     {
+      "name": "Healing Way",
+      "tree": "Restoration",
+      "row": 5,
+      "rank": 3,
+      "max_rank": 3,
+      "points_required": 20,
+      "role": "required",
+      "note": "Riptide prerequisite"
+     },
+     {
+      "name": "Nature's Swiftness",
+      "tree": "Restoration",
+      "row": 5,
+      "rank": 1,
+      "max_rank": 1,
+      "points_required": 20,
+      "role": "required",
+      "note": "instant heal"
+     },
+     {
+      "name": "Purification",
+      "tree": "Restoration",
+      "row": 6,
+      "rank": 4,
+      "max_rank": 5,
+      "points_required": 25,
+      "role": "supporting",
+      "note": "heal power"
+     },
+     {
+      "name": "Riptide",
+      "tree": "Restoration",
+      "row": 7,
+      "rank": 1,
+      "max_rank": 1,
+      "points_required": 30,
+      "role": "required",
+      "note": "instant HoT"
+     },
+     {
+      "name": "Earth's Grasp",
+      "tree": "Enhancement",
+      "row": 1,
+      "rank": 2,
+      "max_rank": 2,
+      "points_required": 0,
+      "role": "required",
+      "note": "wider Earthbind"
+     },
+     {
+      "name": "Thundering Strikes",
+      "tree": "Enhancement",
+      "row": 1,
+      "rank": 5,
+      "max_rank": 5,
+      "points_required": 0,
+      "role": "supporting",
+      "note": "crit"
+     },
+     {
+      "name": "Ancestral Knowledge",
+      "tree": "Enhancement",
+      "row": 1,
+      "rank": 1,
+      "max_rank": 5,
+      "points_required": 0,
+      "role": "filler",
+      "note": "gate point"
+     },
+     {
+      "name": "Guardian Totems",
+      "tree": "Enhancement",
+      "row": 2,
+      "rank": 2,
+      "max_rank": 2,
+      "points_required": 5,
+      "role": "required",
+      "note": "shorter Grounding cooldown"
+     },
+     {
+      "name": "Anticipation",
+      "tree": "Enhancement",
+      "row": 3,
+      "rank": 3,
+      "max_rank": 3,
+      "points_required": 10,
+      "role": "supporting",
+      "note": "dodge"
+     },
+     {
+      "name": "Shamanistic Focus",
+      "tree": "Enhancement",
+      "row": 3,
+      "rank": 1,
+      "max_rank": 1,
+      "points_required": 10,
+      "role": "supporting",
+      "note": "cheap shocks"
+     },
+     {
+      "name": "Elemental Weapons",
+      "tree": "Enhancement",
+      "row": 3,
+      "rank": 1,
+      "max_rank": 3,
+      "points_required": 10,
+      "role": "filler",
+      "note": "gate point"
+     },
+     {
+      "name": "Improved Ghost Wolf",
+      "tree": "Enhancement",
+      "row": 4,
+      "rank": 2,
+      "max_rank": 2,
+      "points_required": 15,
+      "role": "required",
+      "note": "instant indoor Ghost Wolf"
+     },
+     {
+      "name": "Toughness",
+      "tree": "Enhancement",
+      "row": 4,
+      "rank": 3,
+      "max_rank": 5,
+      "points_required": 15,
+      "role": "supporting",
+      "note": "Stamina"
+     }
+    ],
+    "substitutions": [],
+    "leveling": [
+     {
+      "level": 22,
+      "milestone": "Totemic Call"
+     },
+     {
+      "level": 40,
+      "milestone": "Riptide"
+     }
+    ]
+   },
+   "engine": {
+    "loop": "Escort: scout with Far Sight (in the spellbook; whether it reveals players is [Unknown]) -> drop Grounding/Tremor/Earthbind/Stoneskin at the lowbies' work spot -> Riptide the exposed player, Healing Wave between -> on a gank: instant Ghost Wolf to intercept, Totemic Call to bring the defense to the fight, fresh Earthbind, Nature's Swiftness Healing Wave. Flag or node: run in Ghost Wolf, drop Earthbind behind, Totemic Call the set to you at the next choke. Commit fully when Reincarnation is up; otherwise disengage.",
+    "resource": "Reincarnation's cooldown is the risk budget; Nature's Swiftness (3 min) is the one-shot save; Totemic Focus keeps totem and Call mana low.",
+    "reinforcement": "Stoneform answers rogue openers and poisons; Improved Reincarnation's 4% health is always on; Riptide is instant and castable while moving.",
+    "limits": "[Unknown] Reincarnation's base cooldown in Forever and whether it needs an Ankh reagent. Damage is low; it protects rather than kills. Totemic Call only helps if totems survive."
+   },
+   "advantage": "[Interpretation] Better at keeping third parties alive and objectives moving than a damage spec, and more mobile than a standard healer because Ghost Wolf works indoors and is instant.",
+   "tradeoffs": "Low damage, slow solo leveling. The Reincarnation framing is a habit, not a power gain: its value depends on the player choosing to commit when the timer is ready.",
+   "effectiveness": {
+    "solo_leveling": {
+     "rating": "Limited potential",
+     "reason": "slow"
+    },
+    "solo_elites": {
+     "rating": "Limited potential",
+     "reason": "low damage"
+    },
+    "sustained_grinding": {
+     "rating": "Limited potential",
+     "reason": "slow"
+    },
+    "dungeons": {
+     "rating": "Moderate potential",
+     "reason": "Resto healer"
+    },
+    "healing": {
+     "rating": "Moderate potential",
+     "reason": "31 Resto"
+    },
+    "tanking": {
+     "rating": "Not applicable",
+     "reason": "none"
+    },
+    "world_pvp": {
+     "rating": "Strong potential",
+     "reason": "escort"
+    },
+    "battlegrounds": {
+     "rating": "Strong potential",
+     "reason": "flag runner"
+    },
+    "exploration": {
+     "rating": "Strong potential",
+     "reason": "Ghost Wolf indoors"
+    },
+    "resource_efficiency": {
+     "rating": "Moderate potential",
+     "reason": "cheap heals"
+    },
+    "survivability": {
+     "rating": "Strong potential",
+     "reason": "Reincarnation and Riptide"
+    },
+    "equipment_accessibility": {
+     "rating": "Strong potential",
+     "reason": "healing gear"
+    }
+   },
+   "confidence": {
+    "documented": "high: talents",
+    "structural": "high: talent_check passes",
+    "speculative": "medium"
+   },
+   "professions": [
+    {
+     "name": "Engineering",
+     "primary": true,
+     "kind": "profession_exclusive",
+     "benefit": "Engineer-only nets and devices for one more stop on a chaser; Forever devices are [Unknown]."
+    },
+    {
+     "name": "Mining",
+     "primary": true,
+     "kind": "economic",
+     "benefit": "Feeds Engineering; Find Treasure fits exploration."
+    }
+   ],
+   "equipment": {
+    "weapons": "One-hand mace plus shield.",
+    "stats": "Intellect, healing, Stamina.",
+    "essential": "Shield.",
+    "optional": "Stamina for surviving the opener.",
+    "consumables": "Normal; Stoneform covers poisons.",
+    "affordable": "Quest mail and healing gear.",
+    "aspirational": "Healing dungeon blues."
+   },
+   "blind_spot": {
+    "conventional": "Restoration healer that stays with the group, or Enhancement ganker.",
+    "different": "Protection of others through movement and a portable totem defense, with death timing planned.",
+    "advantage_where": "Contested quest zones, flag runs, node defense.",
+    "conventional_better_where": "Dungeons and any fight that needs damage.",
+    "similar_exists": "Not in the catalog. No search performed.",
+    "why_overlooked": "Reincarnation is treated as insurance rather than a schedule, and Totemic Call is new."
+   },
+   "recommendation": "Usable from 22 (Totemic Call) as a habit; becomes distinct at 40 with Riptide and Nature's Swiftness. Worth playing if world PvP on the realm is active in leveling zones.",
+   "open_questions": [
+    "What is Reincarnation's base cooldown and reagent in Forever?",
+    "Does Far Sight exist and show players?",
+    "Does Totemic Call move totems that are out of line of sight?"
+   ],
+   "active_character": "Howl Stray",
+   "sources": [
+    "research/talents_shaman.json (talentsforever.com export, client 1.60.1.70755 plus 3 Nov hotfixes, CC BY 4.0; cross-checked with timesaver.gg)",
+    "research/raw/talentsforever/export_shaman.json class_abilities and racials (Totemic Call 30 sec cooldown teleports totems to you; totem timers; Fire Nova is a spell centred on your Fire totem; Ghost Wolf; Dwarf racials)",
+    "research/FOREVER_TALENT_RESEARCH.md (Water Shield as talent, Totemic Call level 22, Totemic Recall level 20 with 25% refund, no dual wield)",
+    "Community: no search performed (account near rate limit)."
+   ]
+  },
+  {
+   "id": "C1-SHA-007",
+   "name": "Totem Caravan Warden",
+   "race": "Dwarf",
+   "class": "Shaman",
+   "archetype": "totem-first dungeon healer whose camp follows the party",
+   "environments": [
+    "five-player dungeons",
+    "solo questing"
+   ],
+   "objective": "Heal dungeons mostly through 5-minute totems moved pull to pull with Totemic Call, with Mana Tide and Riptide as the active layer.",
+   "novelty": {
+    "classification": "meaningful_variant",
+    "related_ids": [
+     "CA-SHA-RESTO-RIPTIDE",
+     "H1-SHA-004"
+    ],
+    "rationale": "A Restoration healer whose main healing is a 5-minute totem camp that moves with the party through Totemic Call, plus crit-to-armor on the tank.",
+    "assessment": "Conventional Resto (CA-SHA-RESTO-RIPTIDE) re-drops totems each pull and leans on Chain Heal. H1-SHA-004 projected defensive totems onto allies, now impossible. Here Healing Stream (+50% with Restorative Totems) and Mana Spring stay up 5 min and Totemic Call teleports the camp to the healer after each move, so totem upkeep becomes one discounted cast instead of four. Merges Phase C Totem-Caravan Shepherd (escort camp) and Ironclad Second (heal crits as armor uptime). Honest label: a meaningful variant of Restoration, not a new engine."
+   },
+   "generated_by": {
+    "summary": "Claude Opus 5.5 via native HowlDream (Phase A blind + Phase C directed) + Claude Opus 5.5 synthesis agent",
+    "dream_units": [
+     "hd-20261203-205522-c65cf4cd40e9/candidates/0/0/idea/1",
+     "hd-20261203-205522-c65cf4cd40e9/candidates/0/1/idea/2"
+    ],
+    "models": [
+     "claude-opus-5-5"
+    ],
+    "synthesis_agent": "Claude Opus 5.5 synthesis dreamer (shaman stream)"
+   },
+   "why_claude_chose_it": "The user asked about dungeon healing, emergency group support and Totemic Call. Forever's lasting totems last 5 min, Healing Stream and Mana Spring 1 min [Documented, client notes]; Totemic Call (30 sec cooldown) brings all of them to you. With Totemic Focus discounting 'spells that summon or move' totems, the camp follows the party for one cheap cast per pull. Mana Tide (88 mana every 3 sec for 12 sec to the group) is the emergency for everyone. Ancestral Healing puts +25% armor on a crit-healed tank. Earth's Grasp makes Stoneclaw a sturdier decoy when a lowbie or the healer gets aggro.",
+   "talents": {
+    "split": {
+     "Elemental": 0,
+     "Enhancement": 16,
+     "Restoration": 35
+    },
+    "status": "complete_rank_verified",
+    "status_note": "talent_check.py: OK",
+    "talents": [
+     {
+      "name": "Improved Healing Wave",
+      "tree": "Restoration",
+      "row": 1,
+      "rank": 5,
+      "max_rank": 5,
+      "points_required": 0,
+      "role": "supporting",
+      "note": "faster heals"
+     },
+     {
+      "name": "Tidal Focus",
+      "tree": "Restoration",
+      "row": 1,
+      "rank": 5,
+      "max_rank": 5,
+      "points_required": 0,
+      "role": "required",
+      "note": "cheaper heals"
+     },
+     {
+      "name": "Totemic Focus",
+      "tree": "Restoration",
+      "row": 2,
+      "rank": 5,
+      "max_rank": 5,
+      "points_required": 5,
+      "role": "required",
+      "note": "cheaper totems and Call"
+     },
+     {
+      "name": "Mindfulness",
+      "tree": "Restoration",
+      "row": 2,
+      "rank": 3,
+      "max_rank": 3,
+      "points_required": 5,
+      "role": "required",
+      "note": "regen"
+     },
+     {
+      "name": "Healing Focus",
+      "tree": "Restoration",
+      "row": 3,
+      "rank": 2,
+      "max_rank": 3,
+      "points_required": 10,
+      "role": "supporting",
+      "note": "heal while hit"
+     },
+     {
+      "name": "Ancestral Healing",
+      "tree": "Restoration",
+      "row": 3,
+      "rank": 3,
+      "max_rank": 3,
+      "points_required": 10,
+      "role": "required",
+      "note": "armor on crit"
+     },
+     {
+      "name": "Restorative Totems",
+      "tree": "Restoration",
+      "row": 4,
+      "rank": 5,
+      "max_rank": 5,
+      "points_required": 15,
+      "role": "required",
+      "note": "Healing Stream +50%"
+     },
+     {
+      "name": "Mana Tide Totem",
+      "tree": "Restoration",
+      "row": 4,
+      "rank": 1,
+      "max_rank": 1,
+      "points_required": 15,
+      "role": "required",
+      "note": "group mana"
+     },
+     {
+      "name": "Healing Way",
+      "tree": "Restoration",
+      "row": 5,
+      "rank": 3,
+      "max_rank": 3,
+      "points_required": 20,
+      "role": "required",
+      "note": "Riptide prerequisite"
+     },
+     {
+      "name": "Purification",
+      "tree": "Restoration",
+      "row": 6,
+      "rank": 1,
+      "max_rank": 5,
+      "points_required": 25,
+      "role": "filler",
+      "note": "gate point"
+     },
+     {
+      "name": "Riptide",
+      "tree": "Restoration",
+      "row": 7,
+      "rank": 1,
+      "max_rank": 1,
+      "points_required": 30,
+      "role": "required",
+      "note": "instant HoT"
+     },
+     {
+      "name": "Nature's Swiftness",
+      "tree": "Restoration",
+      "row": 5,
+      "rank": 1,
+      "max_rank": 1,
+      "points_required": 20,
+      "role": "required",
+      "note": "emergency"
+     },
+     {
+      "name": "Earth's Grasp",
+      "tree": "Enhancement",
+      "row": 1,
+      "rank": 2,
+      "max_rank": 2,
+      "points_required": 0,
+      "role": "supporting",
+      "note": "Stoneclaw decoy"
+     },
+     {
+      "name": "Ancestral Knowledge",
+      "tree": "Enhancement",
+      "row": 1,
+      "rank": 5,
+      "max_rank": 5,
+      "points_required": 0,
+      "role": "supporting",
+      "note": "Intellect"
+     },
+     {
+      "name": "Thundering Strikes",
+      "tree": "Enhancement",
+      "row": 1,
+      "rank": 3,
+      "max_rank": 5,
+      "points_required": 0,
+      "role": "supporting",
+      "note": "heal crit [Unknown scope]"
+     },
+     {
+      "name": "Guardian Totems",
+      "tree": "Enhancement",
+      "row": 2,
+      "rank": 2,
+      "max_rank": 2,
+      "points_required": 5,
+      "role": "required",
+      "note": "Stoneskin"
+     },
+     {
+      "name": "Anticipation",
+      "tree": "Enhancement",
+      "row": 3,
+      "rank": 3,
+      "max_rank": 3,
+      "points_required": 10,
+      "role": "filler",
+      "note": "dodge"
+     },
+     {
+      "name": "Shamanistic Focus",
+      "tree": "Enhancement",
+      "row": 3,
+      "rank": 1,
+      "max_rank": 1,
+      "points_required": 10,
+      "role": "filler",
+      "note": "cheap shocks"
+     }
+    ],
+    "substitutions": [],
+    "leveling": [
+     {
+      "level": 22,
+      "milestone": "Totemic Call"
+     },
+     {
+      "level": 40,
+      "milestone": "Riptide"
+     }
+    ]
+   },
+   "engine": {
+    "loop": "Before the first pull: Call of the Spirits (four totems in one 3 sec cast). Each pull: Riptide on the tank, Healing Wave/Chain Heal; heal crits add armor. After the pull, move up and cast Totemic Call instead of re-dropping. Re-drop Healing Stream and Mana Spring each minute. Mana Tide on the hardest pull; Stoneclaw as a decoy; Nature's Swiftness for an emergency.",
+    "resource": "Mana Spring (+25%) and Mana Tide; totem upkeep cut by Totemic Focus and Totemic Call.",
+    "reinforcement": "Stoneform self-cleanse; Healing Focus when adds hit the healer; Guardian Totems for Stoneskin on melee packs.",
+    "limits": "[Unknown] whether Totemic Call keeps remaining duration. Healing Stream and Mana Spring are only 1 min, so the camp still needs recasts. Conventional at heart: its gain is fewer GCDs on upkeep, not a new healing source."
+   },
+   "advantage": "[Interpretation] Fewer GCDs spent on totems in long dungeons, so more on heals; Mana Tide and crit armor add emergency group support.",
+   "tradeoffs": "Little solo power. It is closer to standard Restoration than the other builds; included because the user asked for dungeon healing with Totemic Call.",
+   "effectiveness": {
+    "solo_leveling": {
+     "rating": "Limited potential",
+     "reason": "slow"
+    },
+    "solo_elites": {
+     "rating": "Limited potential",
+     "reason": "slow"
+    },
+    "sustained_grinding": {
+     "rating": "Limited potential",
+     "reason": "slow"
+    },
+    "dungeons": {
+     "rating": "Strong potential",
+     "reason": "healer"
+    },
+    "healing": {
+     "rating": "Strong potential",
+     "reason": "Resto"
+    },
+    "tanking": {
+     "rating": "Not applicable",
+     "reason": "none"
+    },
+    "world_pvp": {
+     "rating": "Limited potential",
+     "reason": "none"
+    },
+    "battlegrounds": {
+     "rating": "Moderate potential",
+     "reason": "healer"
+    },
+    "exploration": {
+     "rating": "Limited potential",
+     "reason": "none"
+    },
+    "resource_efficiency": {
+     "rating": "Strong potential",
+     "reason": "Mana Tide"
+    },
+    "survivability": {
+     "rating": "Moderate potential",
+     "reason": "heals"
+    },
+    "equipment_accessibility": {
+     "rating": "Strong potential",
+     "reason": "healing gear"
+    }
+   },
+   "confidence": {
+    "documented": "high",
+    "structural": "high: talent_check passes",
+    "speculative": "medium"
+   },
+   "professions": [
+    {
+     "name": "Alchemy",
+     "primary": true,
+     "kind": "profession_exclusive",
+     "benefit": "Philosopher's Stone (alchemist-only by analogy; Forever [Unknown]) and Mixology for longer elixirs."
+    },
+    {
+     "name": "Herbalism",
+     "primary": true,
+     "kind": "economic",
+     "benefit": "Feeds Alchemy."
+    }
+   ],
+   "equipment": {
+    "weapons": "One-hand mace plus shield.",
+    "stats": "Intellect, healing, Stamina.",
+    "essential": "Nothing rare.",
+    "optional": "Healing crit gear for Ancestral Healing armor.",
+    "consumables": "Normal mana potions.",
+    "affordable": "Quest and dungeon healing gear.",
+    "aspirational": "Healing dungeon blues."
+   },
+   "blind_spot": {
+    "conventional": "Standard Restoration that re-drops totems every pull.",
+    "different": "Camp is moved, not rebuilt.",
+    "advantage_where": "Long linear dungeons and escorts of lowbies.",
+    "conventional_better_where": "Short fights where totems are rarely needed.",
+    "similar_exists": "Not in the catalog. No search performed.",
+    "why_overlooked": "Totemic Call is a renamed and reversed spell from 2 Nov."
+   },
+   "recommendation": "Starts at 22 with Totemic Call; full at 40 with Riptide and Mana Tide. Worth playing as Howl Stray's dungeon healer.",
+   "open_questions": [
+    "Does Totemic Call keep remaining duration?",
+    "Does Mana Tide restore the caster's own mana?",
+    "Does Thundering Strikes' crit apply to heals?"
+   ],
+   "active_character": "Howl Stray",
+   "sources": [
+    "research/talents_shaman.json (talentsforever.com export, client 1.60.1.70755 plus 3 Nov hotfixes, CC BY 4.0; cross-checked with timesaver.gg)",
+    "research/raw/talentsforever/export_shaman.json class_abilities and racials (Totemic Call 30 sec cooldown teleports totems to you; totem timers; Fire Nova is a spell centred on your Fire totem; Ghost Wolf; Dwarf racials)",
+    "research/FOREVER_TALENT_RESEARCH.md (Water Shield as talent, Totemic Call level 22, Totemic Recall level 20 with 25% refund, no dual wield)",
+    "Community: no search performed (account near rate limit)."
+   ]
+  }
+ ],
+ "convergence": [
+  {
+   "dream_unit_ids": [
+    "hd-20261203-040541-162b7709f672/baseline/0/0/idea/1",
+    "hd-20261203-040541-162b7709f672/baseline/0/1/idea/1",
+    "hd-20261203-040541-162b7709f672/candidates/0/0/idea/0"
+   ],
+   "historical_ids": [
+    "H2P-SHA-002",
+    "H2P-SHA-001"
+   ],
+   "note": "Stormglass Conduit, Storm Battery and Static Tide are the Water Shield crit battery (spell crits pop globes for 2% max mana). Static Tide's heal-funding twist is a meaningful variant, but the engine is H2P-SHA-002. Not published."
+  },
+  {
+   "dream_unit_ids": [
+    "hd-20261203-040541-162b7709f672/baseline/0/0/idea/3",
+    "hd-20261203-040541-162b7709f672/baseline/0/1/idea/4",
+    "hd-20261203-040541-162b7709f672/candidates/0/0/idea/2",
+    "hd-20261203-040541-162b7709f672/candidates/0/0/idea/3"
+   ],
+   "historical_ids": [
+    "H1-SHA-002"
+   ],
+   "note": "Bedrock Bulwark, Stonewall Penitent, Undertow Brawler and Bedrock Warden are the Rockbiter 1H+shield mana-when-struck off-tank. Not published; C1-SHA-004 keeps the 'being hit is fuel' idea with Lightning Shield damage instead."
+  },
+  {
+   "dream_unit_ids": [
+    "hd-20261203-040541-162b7709f672/baseline/0/1/idea/3",
+    "hd-20261203-040541-162b7709f672/candidates/0/0/idea/4"
+   ],
+   "historical_ids": [
+    "H1-SHA-001",
+    "H2P-SHA-001"
+   ],
+   "note": "Thunderhammer Thane and Thunderhead Conduit are the Elemental Devastation spell-crit to melee-crit weave. Not published."
+  },
+  {
+   "dream_unit_ids": [
+    "hd-20261203-040541-162b7709f672/candidates/0/1/idea/4",
+    "hd-20261203-040541-162b7709f672/candidates/0/2/idea/3"
+   ],
+   "historical_ids": [
+    "H1-PAL-003",
+    "H1-PRI-006"
+   ],
+   "note": "Campfire Quartermaster and Philter Circuit apply the consumable-cadence healer to Shaman. Not published."
+  },
+  {
+   "dream_unit_ids": [
+    "hd-20261203-040541-162b7709f672/baseline/0/0/idea/0",
+    "hd-20261203-040541-162b7709f672/baseline/0/1/idea/0",
+    "hd-20261203-040541-162b7709f672/baseline/0/0/idea/2",
+    "hd-20261203-040541-162b7709f672/candidates/0/2/idea/0",
+    "hd-20261203-205522-c65cf4cd40e9/baseline/0/0/idea/0"
+   ],
+   "historical_ids": [],
+   "note": "Tidecaller Warden/Bulwark, Riptide Relay Warden, Ironhorn Stormcleaver and Beastmark Stalker are conventional Riptide Resto or 2H Stormstrike Enhancement, which the user wants alternatives to. Not published."
+  }
+ ],
+ "fragments": [
+  {
+   "source": "hd-20261203-040541-162b7709f672/baseline/0/0/idea/4",
+   "idea": "Totem Cartographer: relocate placed totems onto chokes at range.",
+   "structural_reason": "Totemic Projection no longer exists; Totemic Call only teleports totems to the shaman. Earth Shield does not exist.",
+   "legal_alternative": "C1-SHA-001"
+  },
+  {
+   "source": "hd-20261203-040541-162b7709f672/baseline/0/1/idea/2",
+   "idea": "Ley-Line Warden: projection-based totem relocation with Recall refunds.",
+   "structural_reason": "Same Projection dependency; several named talents do not exist.",
+   "legal_alternative": "C1-SHA-001"
+  },
+  {
+   "source": "hd-20261203-040541-162b7709f672/candidates/0/0/idea/1",
+   "idea": "Ley Surveyor: projection relocation economy for node control.",
+   "structural_reason": "Projection gone; Earth Shield nonexistent.",
+   "legal_alternative": "C1-SHA-001"
+  },
+  {
+   "source": "hd-20261203-040541-162b7709f672/candidates/0/1/idea/0",
+   "idea": "Gearbreak Tinker: Earthbind plus Engineering nets and grenades as a lockdown zone.",
+   "structural_reason": "Nature's Guidance and Shield Specialization are not Forever talents; the totem part needs no Projection, and its lockdown role is absorbed by Earthbound plus remote Fire Nova.",
+   "legal_alternative": "C1-SHA-001"
+  },
+  {
+   "source": "hd-20261203-040541-162b7709f672/candidates/0/2/idea/1",
+   "idea": "Wolfline Courier: project totems backwards while fleeing.",
+   "structural_reason": "Totems cannot be projected; they can be dropped at your feet and later reeled to you with Totemic Call. Earth Shield and Shield Specialization do not exist.",
+   "legal_alternative": "C1-SHA-006"
+  },
+  {
+   "source": "hd-20261203-040541-162b7709f672/candidates/0/0/idea/2",
+   "idea": "Undertow Brawler: spend Maelstrom stacks on instant self-heals.",
+   "structural_reason": "Maelstrom Weapon affects Lightning Bolt only.",
+   "legal_alternative": "C1-SHA-005"
+  },
+  {
+   "source": "hd-20261203-040541-162b7709f672/candidates/0/1/idea/3",
+   "idea": "Glacial Wayfarer: Frostbrand 2H slow-kite melee with Earth's Grasp Earthbind and Ghost Wolf.",
+   "structural_reason": "Legal, but a meaningful variant of the H1-SHA-003 kiter without a distinct engine; not published.",
+   "legal_alternative": "none"
+  },
+  {
+   "source": "hd-20261203-205522-c65cf4cd40e9/candidates/0/0/idea/3",
+   "idea": "Root-Pulse Node Anchor: time fresh Earthbind casts as a root pulse on a node, Riptide as a triage tag.",
+   "structural_reason": "Legal; folded in. The recast-timed Earthbound root is part of C1-SHA-001 and C1-SHA-006. Earthbind's cooldown is [Unknown].",
+   "legal_alternative": "C1-SHA-001"
+  },
+  {
+   "source": "hd-20261203-040541-162b7709f672/candidates/0/1/idea/2",
+   "idea": "Silencer's Bulwark with Elemental Mastery and Shield Specialization.",
+   "structural_reason": "Neither talent exists in Forever; the denial engine survives through Reverberation, Purge, Grounding and Improved Stormstrike resets.",
+   "legal_alternative": "C1-SHA-003"
+  },
+  {
+   "source": "Earth Shield (several Phase A units)",
+   "idea": "Earth Shield on the tank or self.",
+   "structural_reason": "Earth Shield does not exist for Forever Shaman.",
+   "legal_alternative": "none"
+  }
+ ],
+ "active_character_notes": "Howl Stray (Dwarf Shaman, US PvP realm). Top recommendation: C1-SHA-001 Reel-Line Kiln. It is the most mechanically new, plays nothing like conventional Enhancement, uses the reworked Totemic Call and the new totem-centred Fire Nova, and works for solo questing, grinding and world PvP; its one risky assumption (mobs following a called Stoneclaw) can be tested at level 22, and the Earthbound plus remote Fire Nova half works even if that fails. For dungeons and healing, pair it with a second spec: C1-SHA-005 Single-Ledger Field Medic if Howl Stray wants one gear set for leveling and healing, or C1-SHA-007 for a straighter dungeon healer. For battlegrounds, C1-SHA-003 is the strongest PvP idea if Earth Shock interrupts in Forever. Historical options judged fairly: H1-SHA-001, H1-SHA-003, H1-SHA-004 and H1-SHA-005 all depend on Totemic Projection (and H1-SHA-004 on Earth Shield) and are broken as written. H1-SHA-002's Maelstrom heals are invalid, but its Rockbiter shield plus Water Shield core is still legal and remains the best off-tank option. H2P-SHA-002's Water Shield crit battery is legal minus Projection and is the best conventional-adjacent Elemental/Restoration choice; several Claude dreams rediscovered it independently, which suggests it is robust."
+}

@@ -1,0 +1,35 @@
+{
+  "schema_version": "howl.exploration/v1",
+  "request_id": "wow-forever-claude-a2_night_elf_priest",
+  "objective": "World of Warcraft: Forever, US PvP realm, Alliance (Human, Dwarf, Gnome, Night Elf), level 60 cap, 51 talent points with tier milestones at 11/16/21/31 points, dual spec at 40, max two primary professions plus all secondary skills. Skyborne is excluded entirely. Environments: solo questing, exploration, solo elites, five-player dungeons, battlegrounds, world PvP. NOT raids or parses. Focus: Night Elf Priest (character Howl Cipher). Investigate offensive Discipline, Holy damage, Penance, Power in Light, Litany of Light, Starshards, Shadow/Arcane interaction, Shadowform, wand combat, resource efficiency, defensive casting, Shadowmeld, Elune's Light, healing while keeping real offense, battleground support, dungeon healing that does not make solo play slow, unusual professions. Discover four to five materially distinct, mechanically grounded, unconventional build concepts per response; each must differ in its core engine, not just its name or profession. Documented Forever systems: weapon-skill and resistance racials removed. Human: Will to Survive (stun break), Perception, Ruthless (+1% crit), The Human Spirit (+10% Spirit). Dwarf: Stoneform (cleanse bleed/poison/disease, -10% physical damage 8s), Find Treasure, Artisan's Precision (+1% hit), Big Game Hunter (+5% vs beasts). Gnome: Escape Artist, Eureka! (8s: non-periodic damage/heal abilities cost 10% less and do 10% more), Expansive Mind (+5% max mana/rage/energy), Engineering Specialization. Night Elf: Elune's Light (+10% crit 15s), Shadowmeld usable in combat to drop aggro, Quickness (+1% dodge, +2% move speed), Wisp Spirit. Stamina gives 15 HP per point above 20; food, bandage, potion healing and drink mana +25%. Collaborative camping: professions add campfire upgrades. Profession notes: First Aid makes basic healing potions and cleanse curatives; Alchemy Mixology and an upgradeable Philosopher's Stone; Enchanting ring enchants; Engineering tinkers and gadgets; Leatherworking temporary bracer kits and speed saddles; Tailoring cloak embroidery and Cloth Scavenging; Blacksmithing belt buckles and portable repair. Purchasable consumables usually do not require the crafting profession to use. Priest (any Alliance race): Fear Ward and Devouring Plague baseline at 20, Divine Spirit baseline at 30, Shadow Word: Death baseline at 32, buffed Fade, Prayer of Healing hits party and pets. Night Elf priests keep Starshards (Arcane channel/DoT) and Elune's Grace. Discipline: Penance (channeled multi-hit heal or damage), Power in Light (Smite and Penance +10% damage vs targets with Holy Fire or Shadow Word: Pain), Twin Disciplines (instant spell damage and healing), Silent Resolve, Soul Warding, Divine Aegis. Holy: Litany of Light (healing spell refunds 5/10% base mana if the previous heal was a different spell), Holy Binding, Binding Heal, Prayer of Mending, Searing Light (Holy Nova synergy), Spirit of Redemption. Shadow: Shadowform (-50% Shadow spell mana cost, 200% crit damage including DoTs, allows non-healing utility), Dark Inspiration (Mind Blast and full Mind Flay grant party Spirit), Early Demise, Improved Mind Flay, Devouring Contagion, Shadow Focus. Player values: mechanical depth, rare or unusual race/class pairs, meaningful solo play, five-player dungeons, healing and group utility, battlegrounds and world PvP, resource management, exploration, engineering/hacking flavor, accessible equipment. A character must be interesting to play, not just unusual on paper. Each IDEA line must name: a short build name, race, class, talent split as tree points summing to exactly 51 (or say 'allocation unverified'), the three to five defining talents, the core combat loop, the resource engine, the racial contribution, two primary professions with the specific profession-only advantage, weapon style, intended environment, and the conventional assumption it challenges. Follow each IDEA with ASSUMPTION lines for unverified mechanics, interactions, and trade-offs. Never invent damage numbers, DPS, or win rates.",
+  "originating_component": "howldream-dogfood-claude-mission",
+  "requested_mode": "dream",
+  "purpose": "discovery",
+  "diversity_memory": true,
+  "ranking_criteria": [
+    "novelty",
+    "objective_fit"
+  ],
+  "constraints": [
+    "Alliance only: Human, Dwarf, Gnome, Night Elf, with documented race/class legality",
+    "Skyborne strictly excluded",
+    "Max level 60, exactly 51 talent points, max 2 primary professions",
+    "Respect talent tiers and prerequisites; mark uncertain talents as assumptions",
+    "No combat simulation, invented statistics, DPS numbers or win rates",
+    "Do not rely on Shaman dual wield unless verified"
+  ],
+  "explored_families": [],
+  "budget": {
+    "max_calls": 6,
+    "max_candidates": 4,
+    "max_trials": 1,
+    "max_tokens": 4096,
+    "max_duration_seconds": 600,
+    "provider_allowlist": [
+      "command"
+    ],
+    "local_only": false,
+    "forbid_local_inference": true
+  },
+  "evidence_refs": []
+}

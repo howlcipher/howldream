@@ -1,0 +1,3 @@
+Run dirs hd-20261203-035407-6d6cc5cc3959 (a1 warlock) and hd-20261203-035513-bb48accddddc (a3 shaman) left empty after SIGINT at 23:05 EST.
+Both first calls took 600s (= command timeout cap) at --effort max; progress lines show call 2 starting exactly 10:00 after call 1.
+Pre-fix engine persisted nothing: no manifest, no error record of the timeouts.

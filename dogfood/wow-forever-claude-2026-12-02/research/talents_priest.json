@@ -1,0 +1,1437 @@
+{
+ "class": "Priest",
+ "source_urls": [
+  "https://talentsforever.com/export/priest.json",
+  "https://talentsforever.com/",
+  "https://timesaver.gg/tools/wow-forever/talent-calculator/priest",
+  "https://gamingcy.com/blog/assets/tools/wow-forever-talents.json",
+  "https://gamingcy.com/blog/wow-forever-talent-calculator"
+ ],
+ "retrieved": "2026-12-02",
+ "source_versions": {
+  "talentsforever": {
+   "generated": "2026-11-27",
+   "talents_source": "Talent trees and every rank's text from the WoW Forever client, build 1.60.1.70755. The Priest trees carry the server's hotfixes of 17 to 18 Nov 2026 over that build, read from the game's hotfix data and cross-checked with Blizzard's notes or Wowhead's tooltips; those are not in the client's files.",
+   "license": "CC BY 4.0, credit talentsforever.com"
+  },
+  "timesaver": "page states: Trees from the game client, checked 3 December 2026 (date as printed on page)",
+  "gamingcy": "data v2026-11-13, beta build 1.60.1, credits talentsforever.com export (not independent)"
+ },
+ "row_points_rule": "row N unlocks after 5*(N-1) points spent in that tree; 7 rows; row 7 (capstone) needs 30 points, so the capstone is the 31st point. Talent with prereq requires the prereq at full (max) rank. 51 points total (levels 10-60). Confirmed by gamingcy calculator code (PER_ROW=5, gate=(row-1)*5, prereq must be maxed) and timesaver text (each row unlocks after 5 more points; milestones at 11/16/21/31 points).",
+ "confidence_legend": {
+  "verified": "row, column, max_rank and prereq identical in talentsforever export and timesaver calculator data (both state they read the WoW Forever game client, so they may not be fully independent)",
+  "conflicting": "sources disagree on structure, or talent only in a superseded snapshot",
+  "single_source": "only one source had the talent",
+  "unknown": "not confirmable"
+ },
+ "counts": {
+  "verified": 52,
+  "conflicting": 0,
+  "single_source": 0,
+  "unknown": 0
+ },
+ "trees": {
+  "Discipline": [
+   {
+    "name": "Power in Light",
+    "row": 1,
+    "points_required": 0,
+    "column": 1,
+    "max_rank": 5,
+    "prereq": null,
+    "prereq_max_rank": null,
+    "effect": "R1: Your Smite and Penance spells deal 2% increased damage to targets afflicted with your Holy Fire or Shadow Word: Pain. || R5: Your Smite and Penance spells deal 10% increased damage to targets afflicted with your Holy Fire or Shadow Word: Pain.",
+    "effect_ranks": [
+     "Your Smite and Penance spells deal 2% increased damage to targets afflicted with your Holy Fire or Shadow Word: Pain.",
+     "Your Smite and Penance spells deal 4% increased damage to targets afflicted with your Holy Fire or Shadow Word: Pain.",
+     "Your Smite and Penance spells deal 6% increased damage to targets afflicted with your Holy Fire or Shadow Word: Pain.",
+     "Your Smite and Penance spells deal 8% increased damage to targets afflicted with your Holy Fire or Shadow Word: Pain.",
+     "Your Smite and Penance spells deal 10% increased damage to targets afflicted with your Holy Fire or Shadow Word: Pain."
+    ],
+    "active_ability": false,
+    "cost": null,
+    "classic_status": "new",
+    "hotfix_applied": null,
+    "confidence": "verified",
+    "source": [
+     "https://talentsforever.com/export/priest.json",
+     "https://timesaver.gg/tools/wow-forever/talent-calculator/priest"
+    ],
+    "conflicts": [],
+    "notes": []
+   },
+   {
+    "name": "Wand Specialization",
+    "row": 1,
+    "points_required": 0,
+    "column": 2,
+    "max_rank": 2,
+    "prereq": null,
+    "prereq_max_rank": null,
+    "effect": "R1: Increases your damage with Wands by 13%. || R2: Increases your damage with Wands by 25%.",
+    "effect_ranks": [
+     "Increases your damage with Wands by 13%.",
+     "Increases your damage with Wands by 25%."
+    ],
+    "active_ability": false,
+    "cost": null,
+    "classic_status": "changed",
+    "hotfix_applied": null,
+    "confidence": "verified",
+    "source": [
+     "https://talentsforever.com/export/priest.json",
+     "https://timesaver.gg/tools/wow-forever/talent-calculator/priest"
+    ],
+    "conflicts": [],
+    "notes": []
+   },
+   {
+    "name": "Twin Disciplines",
+    "row": 1,
+    "points_required": 0,
+    "column": 3,
+    "max_rank": 5,
+    "prereq": null,
+    "prereq_max_rank": null,
+    "effect": "R1: Increases the damage and healing of your instant cast spells by 1%. || R5: Increases the damage and healing of your instant cast spells by 5%.",
+    "effect_ranks": [
+     "Increases the damage and healing of your instant cast spells by 1%.",
+     "Increases the damage and healing of your instant cast spells by 2%.",
+     "Increases the damage and healing of your instant cast spells by 3%.",
+     "Increases the damage and healing of your instant cast spells by 4%.",
+     "Increases the damage and healing of your instant cast spells by 5%."
+    ],
+    "active_ability": false,
+    "cost": null,
+    "classic_status": "new",
+    "hotfix_applied": null,
+    "confidence": "verified",
+    "source": [
+     "https://talentsforever.com/export/priest.json",
+     "https://timesaver.gg/tools/wow-forever/talent-calculator/priest"
+    ],
+    "conflicts": [],
+    "notes": []
+   },
+   {
+    "name": "Silent Resolve",
+    "row": 2,
+    "points_required": 5,
+    "column": 1,
+    "max_rank": 3,
+    "prereq": null,
+    "prereq_max_rank": null,
+    "effect": "R1: Reduces the threat generated by your spells by 10% and reduces the duration of Stun, Fear, and Silence effects inflicted on you by 5%. || R3: Reduces the threat generated by your spells by 30% and reduces the duration of Stun, Fear, and Silence effects inflicted on you by 15%.",
+    "effect_ranks": [
+     "Reduces the threat generated by your spells by 10% and reduces the duration of Stun, Fear, and Silence effects inflicted on you by 5%.",
+     "Reduces the threat generated by your spells by 20% and reduces the duration of Stun, Fear, and Silence effects inflicted on you by 10%.",
+     "Reduces the threat generated by your spells by 30% and reduces the duration of Stun, Fear, and Silence effects inflicted on you by 15%."
+    ],
+    "active_ability": false,
+    "cost": null,
+    "classic_status": "changed",
+    "hotfix_applied": null,
+    "confidence": "verified",
+    "source": [
+     "https://talentsforever.com/export/priest.json",
+     "https://timesaver.gg/tools/wow-forever/talent-calculator/priest"
+    ],
+    "conflicts": [],
+    "notes": []
+   },
+   {
+    "name": "Holy Precision",
+    "row": 2,
+    "points_required": 5,
+    "column": 2,
+    "max_rank": 3,
+    "prereq": null,
+    "prereq_max_rank": null,
+    "effect": "R1: Improves your chance to hit with Holy spells by 6%. || R3: Improves your chance to hit with Holy spells by 18%.",
+    "effect_ranks": [
+     "Improves your chance to hit with Holy spells by 6%.",
+     "Improves your chance to hit with Holy spells by 12%.",
+     "Improves your chance to hit with Holy spells by 18%."
+    ],
+    "active_ability": false,
+    "cost": null,
+    "classic_status": "new",
+    "hotfix_applied": null,
+    "confidence": "verified",
+    "source": [
+     "https://talentsforever.com/export/priest.json",
+     "https://timesaver.gg/tools/wow-forever/talent-calculator/priest"
+    ],
+    "conflicts": [],
+    "notes": []
+   },
+   {
+    "name": "Mental Strength",
+    "row": 2,
+    "points_required": 5,
+    "column": 3,
+    "max_rank": 5,
+    "prereq": null,
+    "prereq_max_rank": null,
+    "effect": "R1: Increases your total Intellect by 2%. || R5: Increases your total Intellect by 10%.",
+    "effect_ranks": [
+     "Increases your total Intellect by 2%.",
+     "Increases your total Intellect by 4%.",
+     "Increases your total Intellect by 6%.",
+     "Increases your total Intellect by 8%.",
+     "Increases your total Intellect by 10%."
+    ],
+    "active_ability": false,
+    "cost": null,
+    "classic_status": "changed",
+    "hotfix_applied": null,
+    "confidence": "verified",
+    "source": [
+     "https://talentsforever.com/export/priest.json",
+     "https://timesaver.gg/tools/wow-forever/talent-calculator/priest"
+    ],
+    "conflicts": [],
+    "notes": []
+   },
+   {
+    "name": "Martyrdom",
+    "row": 2,
+    "points_required": 5,
+    "column": 4,
+    "max_rank": 2,
+    "prereq": null,
+    "prereq_max_rank": null,
+    "effect": "R1: Gives you a 50% chance to gain Focused Casting for 6 sec after being the victim of a melee or ranged critical strike. The Focused Casting effect prevents you from losing casting time when taking damage and increases your resistance to Interrupt effects by 20%. || R2: Gives you a 100% chance to gain Focused Casting for 6 sec after being the victim of a melee or ranged critical strike. The Focused Casting effect prevents you from losing casting time when taking damage and increases your resistance to Interrupt effects by 20%.",
+    "effect_ranks": [
+     "Gives you a 50% chance to gain Focused Casting for 6 sec after being the victim of a melee or ranged critical strike. The Focused Casting effect prevents you from losing casting time when taking damage and increases your resistance to Interrupt effects by 20%.",
+     "Gives you a 100% chance to gain Focused Casting for 6 sec after being the victim of a melee or ranged critical strike. The Focused Casting effect prevents you from losing casting time when taking damage and increases your resistance to Interrupt effects by 20%."
+    ],
+    "active_ability": false,
+    "cost": null,
+    "classic_status": "changed",
+    "hotfix_applied": null,
+    "confidence": "verified",
+    "source": [
+     "https://talentsforever.com/export/priest.json",
+     "https://timesaver.gg/tools/wow-forever/talent-calculator/priest"
+    ],
+    "conflicts": [],
+    "notes": []
+   },
+   {
+    "name": "Mental Agility",
+    "row": 3,
+    "points_required": 10,
+    "column": 1,
+    "max_rank": 3,
+    "prereq": null,
+    "prereq_max_rank": null,
+    "effect": "R1: Reduces the mana cost of your Smite, Holy Fire, and instant cast spells by 3%. || R3: Reduces the mana cost of your Smite, Holy Fire, and instant cast spells by 10%.",
+    "effect_ranks": [
+     "Reduces the mana cost of your Smite, Holy Fire, and instant cast spells by 3%.",
+     "Reduces the mana cost of your Smite, Holy Fire, and instant cast spells by 7%.",
+     "Reduces the mana cost of your Smite, Holy Fire, and instant cast spells by 10%."
+    ],
+    "active_ability": false,
+    "cost": null,
+    "classic_status": "changed",
+    "hotfix_applied": null,
+    "confidence": "verified",
+    "source": [
+     "https://talentsforever.com/export/priest.json",
+     "https://timesaver.gg/tools/wow-forever/talent-calculator/priest"
+    ],
+    "conflicts": [],
+    "notes": []
+   },
+   {
+    "name": "Inner Focus",
+    "row": 3,
+    "points_required": 10,
+    "column": 2,
+    "max_rank": 1,
+    "prereq": null,
+    "prereq_max_rank": null,
+    "effect": "R1: When activated, reduces the Mana cost of your next spell by 100% and increases its critical effect chance by 25% if it is a non-periodic spell and capable of a critical effect.",
+    "effect_ranks": [
+     "When activated, reduces the Mana cost of your next spell by 100% and increases its critical effect chance by 25% if it is a non-periodic spell and capable of a critical effect."
+    ],
+    "active_ability": true,
+    "cost": "Instant | 3 min cooldown",
+    "classic_status": "changed",
+    "hotfix_applied": null,
+    "confidence": "verified",
+    "source": [
+     "https://talentsforever.com/export/priest.json",
+     "https://timesaver.gg/tools/wow-forever/talent-calculator/priest"
+    ],
+    "conflicts": [],
+    "notes": []
+   },
+   {
+    "name": "Improved Power Word: Shield",
+    "row": 3,
+    "points_required": 10,
+    "column": 3,
+    "max_rank": 3,
+    "prereq": null,
+    "prereq_max_rank": null,
+    "effect": "R1: Increases the damage absorbed by your Power Word: Shield by 7%. || R3: Increases the damage absorbed by your Power Word: Shield by 20%.",
+    "effect_ranks": [
+     "Increases the damage absorbed by your Power Word: Shield by 7%.",
+     "Increases the damage absorbed by your Power Word: Shield by 14%.",
+     "Increases the damage absorbed by your Power Word: Shield by 20%."
+    ],
+    "active_ability": false,
+    "cost": null,
+    "classic_status": "changed",
+    "hotfix_applied": null,
+    "confidence": "verified",
+    "source": [
+     "https://talentsforever.com/export/priest.json",
+     "https://timesaver.gg/tools/wow-forever/talent-calculator/priest"
+    ],
+    "conflicts": [],
+    "notes": []
+   },
+   {
+    "name": "Meditation",
+    "row": 3,
+    "points_required": 10,
+    "column": 4,
+    "max_rank": 3,
+    "prereq": null,
+    "prereq_max_rank": null,
+    "effect": "R1: Allows 17% of your Mana regeneration to continue while casting. || R3: Allows 50% of your Mana regeneration to continue while casting.",
+    "effect_ranks": [
+     "Allows 17% of your Mana regeneration to continue while casting.",
+     "Allows 33% of your Mana regeneration to continue while casting.",
+     "Allows 50% of your Mana regeneration to continue while casting."
+    ],
+    "active_ability": false,
+    "cost": null,
+    "classic_status": "changed",
+    "hotfix_applied": null,
+    "confidence": "verified",
+    "source": [
+     "https://talentsforever.com/export/priest.json",
+     "https://timesaver.gg/tools/wow-forever/talent-calculator/priest"
+    ],
+    "conflicts": [],
+    "notes": []
+   },
+   {
+    "name": "Improved Inner Fire",
+    "row": 4,
+    "points_required": 15,
+    "column": 1,
+    "max_rank": 3,
+    "prereq": null,
+    "prereq_max_rank": null,
+    "effect": "R1: Increases the Armor bonus of your Inner Fire spell by 15% and increases its total charges by 4. || R3: Increases the Armor bonus of your Inner Fire spell by 45% and increases its total charges by 12.",
+    "effect_ranks": [
+     "Increases the Armor bonus of your Inner Fire spell by 15% and increases its total charges by 4.",
+     "Increases the Armor bonus of your Inner Fire spell by 30% and increases its total charges by 8.",
+     "Increases the Armor bonus of your Inner Fire spell by 45% and increases its total charges by 12."
+    ],
+    "active_ability": false,
+    "cost": null,
+    "classic_status": "changed",
+    "hotfix_applied": null,
+    "confidence": "verified",
+    "source": [
+     "https://talentsforever.com/export/priest.json",
+     "https://timesaver.gg/tools/wow-forever/talent-calculator/priest"
+    ],
+    "conflicts": [],
+    "notes": []
+   },
+   {
+    "name": "Improved Mana Burn",
+    "row": 4,
+    "points_required": 15,
+    "column": 2,
+    "max_rank": 2,
+    "prereq": null,
+    "prereq_max_rank": null,
+    "effect": "R1: Reduces the casting time of your Mana Burn spell by 0.5 sec. || R2: Reduces the casting time of your Mana Burn spell by 1.0 sec.",
+    "effect_ranks": [
+     "Reduces the casting time of your Mana Burn spell by 0.5 sec.",
+     "Reduces the casting time of your Mana Burn spell by 1.0 sec."
+    ],
+    "active_ability": false,
+    "cost": null,
+    "classic_status": "changed",
+    "hotfix_applied": null,
+    "confidence": "verified",
+    "source": [
+     "https://talentsforever.com/export/priest.json",
+     "https://timesaver.gg/tools/wow-forever/talent-calculator/priest"
+    ],
+    "conflicts": [],
+    "notes": []
+   },
+   {
+    "name": "Soul Warding",
+    "row": 4,
+    "points_required": 15,
+    "column": 3,
+    "max_rank": 1,
+    "prereq": "Improved Power Word: Shield",
+    "prereq_max_rank": 3,
+    "effect": "R1: Reduces the cooldown on your Power Word: Shield spell by 4 sec and reduces its mana cost by 15%.",
+    "effect_ranks": [
+     "Reduces the cooldown on your Power Word: Shield spell by 4 sec and reduces its mana cost by 15%."
+    ],
+    "active_ability": false,
+    "cost": null,
+    "classic_status": "new",
+    "hotfix_applied": null,
+    "confidence": "verified",
+    "source": [
+     "https://talentsforever.com/export/priest.json",
+     "https://timesaver.gg/tools/wow-forever/talent-calculator/priest"
+    ],
+    "conflicts": [],
+    "notes": []
+   },
+   {
+    "name": "Penance",
+    "row": 5,
+    "points_required": 20,
+    "column": 2,
+    "max_rank": 1,
+    "prereq": null,
+    "prereq_max_rank": null,
+    "effect": "R1: Launches a volley of holy light at the target, causing 44 Holy damage to an enemy, or 133 healing to an ally, instantly and every 1 sec for 2 sec.",
+    "effect_ranks": [
+     "Launches a volley of holy light at the target, causing 44 Holy damage to an enemy, or 133 healing to an ally, instantly and every 1 sec for 2 sec."
+    ],
+    "active_ability": true,
+    "cost": "150 Mana | Enemy: 36 yd range | Friendly: 40 yd range | Channeled | 12 sec cooldown",
+    "classic_status": "new",
+    "hotfix_applied": null,
+    "confidence": "verified",
+    "source": [
+     "https://talentsforever.com/export/priest.json",
+     "https://timesaver.gg/tools/wow-forever/talent-calculator/priest"
+    ],
+    "conflicts": [
+     {
+      "source": "https://timesaver.gg/tools/wow-forever/talent-calculator/priest",
+      "field": "effect_text",
+      "note": "tooltip wording/number differs; structure agrees",
+      "differing_ranks": [
+       1
+      ],
+      "text": "not reproduced: no known redistribution license (local copy only)"
+     }
+    ],
+    "notes": []
+   },
+   {
+    "name": "Renewed Hope",
+    "row": 5,
+    "points_required": 20,
+    "column": 3,
+    "max_rank": 5,
+    "prereq": "Soul Warding",
+    "prereq_max_rank": 1,
+    "effect": "R1: Your heals from Flash Heal, Lesser Heal, Heal, Greater Heal, and Penance gain 2% increased critical strike chance when cast on targets with Weakened Soul, and reduce the remaining duration of Weakened Soul on their target by 1 sec. || R5: Your heals from Flash Heal, Lesser Heal, Heal, Greater Heal, and Penance gain 10% increased critical strike chance when cast on targets with Weakened Soul, and reduce the remaining duration of Weakened Soul on their target by 5 sec.",
+    "effect_ranks": [
+     "Your heals from Flash Heal, Lesser Heal, Heal, Greater Heal, and Penance gain 2% increased critical strike chance when cast on targets with Weakened Soul, and reduce the remaining duration of Weakened Soul on their target by 1 sec.",
+     "Your heals from Flash Heal, Lesser Heal, Heal, Greater Heal, and Penance gain 4% increased critical strike chance when cast on targets with Weakened Soul, and reduce the remaining duration of Weakened Soul on their target by 2 sec.",
+     "Your heals from Flash Heal, Lesser Heal, Heal, Greater Heal, and Penance gain 6% increased critical strike chance when cast on targets with Weakened Soul, and reduce the remaining duration of Weakened Soul on their target by 3 sec.",
+     "Your heals from Flash Heal, Lesser Heal, Heal, Greater Heal, and Penance gain 8% increased critical strike chance when cast on targets with Weakened Soul, and reduce the remaining duration of Weakened Soul on their target by 4 sec.",
+     "Your heals from Flash Heal, Lesser Heal, Heal, Greater Heal, and Penance gain 10% increased critical strike chance when cast on targets with Weakened Soul, and reduce the remaining duration of Weakened Soul on their target by 5 sec."
+    ],
+    "active_ability": false,
+    "cost": null,
+    "classic_status": "new",
+    "hotfix_applied": null,
+    "confidence": "verified",
+    "source": [
+     "https://talentsforever.com/export/priest.json",
+     "https://timesaver.gg/tools/wow-forever/talent-calculator/priest"
+    ],
+    "conflicts": [],
+    "notes": []
+   },
+   {
+    "name": "Divine Aegis",
+    "row": 6,
+    "points_required": 25,
+    "column": 3,
+    "max_rank": 3,
+    "prereq": null,
+    "prereq_max_rank": null,
+    "effect": "R1: Your non-periodic critical heals create a protective shield on the target, absorbing 5% of the amount healed. Shields up to 1,200 damage and lasts 12 sec. || R3: Your non-periodic critical heals create a protective shield on the target, absorbing 15% of the amount healed. Shields up to 1,200 damage and lasts 12 sec.",
+    "effect_ranks": [
+     "Your non-periodic critical heals create a protective shield on the target, absorbing 5% of the amount healed. Shields up to 1,200 damage and lasts 12 sec.",
+     "Your non-periodic critical heals create a protective shield on the target, absorbing 10% of the amount healed. Shields up to 1,200 damage and lasts 12 sec.",
+     "Your non-periodic critical heals create a protective shield on the target, absorbing 15% of the amount healed. Shields up to 1,200 damage and lasts 12 sec."
+    ],
+    "active_ability": false,
+    "cost": null,
+    "classic_status": "new",
+    "hotfix_applied": null,
+    "confidence": "verified",
+    "source": [
+     "https://talentsforever.com/export/priest.json",
+     "https://timesaver.gg/tools/wow-forever/talent-calculator/priest"
+    ],
+    "conflicts": [
+     {
+      "source": "https://timesaver.gg/tools/wow-forever/talent-calculator/priest",
+      "field": "effect_text",
+      "note": "tooltip wording/number differs; structure agrees",
+      "differing_ranks": [
+       1,
+       2,
+       3
+      ],
+      "text": "not reproduced: no known redistribution license (local copy only)"
+     }
+    ],
+    "notes": []
+   },
+   {
+    "name": "Power Infusion",
+    "row": 7,
+    "points_required": 30,
+    "column": 2,
+    "max_rank": 1,
+    "prereq": "Penance",
+    "prereq_max_rank": 1,
+    "effect": "R1: Infuses the target with power, increasing their spell damage and healing done by 20% for 15 sec.",
+    "effect_ranks": [
+     "Infuses the target with power, increasing their spell damage and healing done by 20% for 15 sec."
+    ],
+    "active_ability": true,
+    "cost": "20% of base mana | 30 yd range | Instant | 3 min cooldown",
+    "classic_status": "changed",
+    "hotfix_applied": null,
+    "confidence": "verified",
+    "source": [
+     "https://talentsforever.com/export/priest.json",
+     "https://timesaver.gg/tools/wow-forever/talent-calculator/priest"
+    ],
+    "conflicts": [],
+    "notes": []
+   }
+  ],
+  "Holy": [
+   {
+    "name": "Twilight Focus",
+    "row": 1,
+    "points_required": 0,
+    "column": 1,
+    "max_rank": 3,
+    "prereq": null,
+    "prereq_max_rank": null,
+    "effect": "R1: Gives your spells a 23% chance to not lose casting time when you take damage. || R3: Gives your spells a 70% chance to not lose casting time when you take damage.",
+    "effect_ranks": [
+     "Gives your spells a 23% chance to not lose casting time when you take damage.",
+     "Gives your spells a 47% chance to not lose casting time when you take damage.",
+     "Gives your spells a 70% chance to not lose casting time when you take damage."
+    ],
+    "active_ability": false,
+    "cost": null,
+    "classic_status": "changed",
+    "hotfix_applied": null,
+    "confidence": "verified",
+    "source": [
+     "https://talentsforever.com/export/priest.json",
+     "https://timesaver.gg/tools/wow-forever/talent-calculator/priest"
+    ],
+    "conflicts": [],
+    "notes": []
+   },
+   {
+    "name": "Improved Renew",
+    "row": 1,
+    "points_required": 0,
+    "column": 2,
+    "max_rank": 3,
+    "prereq": null,
+    "prereq_max_rank": null,
+    "effect": "R1: Increases the amount healed by your Renew spell by 5%. || R3: Increases the amount healed by your Renew spell by 15%.",
+    "effect_ranks": [
+     "Increases the amount healed by your Renew spell by 5%.",
+     "Increases the amount healed by your Renew spell by 10%.",
+     "Increases the amount healed by your Renew spell by 15%."
+    ],
+    "active_ability": false,
+    "cost": null,
+    "classic_status": "same",
+    "hotfix_applied": null,
+    "confidence": "verified",
+    "source": [
+     "https://talentsforever.com/export/priest.json",
+     "https://timesaver.gg/tools/wow-forever/talent-calculator/priest"
+    ],
+    "conflicts": [],
+    "notes": []
+   },
+   {
+    "name": "Holy Specialization",
+    "row": 1,
+    "points_required": 0,
+    "column": 3,
+    "max_rank": 5,
+    "prereq": null,
+    "prereq_max_rank": null,
+    "effect": "R1: Increases the critical effect chance of your Holy spells by 1%. || R5: Increases the critical effect chance of your Holy spells by 5%.",
+    "effect_ranks": [
+     "Increases the critical effect chance of your Holy spells by 1%.",
+     "Increases the critical effect chance of your Holy spells by 2%.",
+     "Increases the critical effect chance of your Holy spells by 3%.",
+     "Increases the critical effect chance of your Holy spells by 4%.",
+     "Increases the critical effect chance of your Holy spells by 5%."
+    ],
+    "active_ability": false,
+    "cost": null,
+    "classic_status": "same",
+    "hotfix_applied": null,
+    "confidence": "verified",
+    "source": [
+     "https://talentsforever.com/export/priest.json",
+     "https://timesaver.gg/tools/wow-forever/talent-calculator/priest"
+    ],
+    "conflicts": [],
+    "notes": []
+   },
+   {
+    "name": "Spell Warding",
+    "row": 2,
+    "points_required": 5,
+    "column": 2,
+    "max_rank": 5,
+    "prereq": null,
+    "prereq_max_rank": null,
+    "effect": "R1: Reduces all spell damage taken by 2%. || R5: Reduces all spell damage taken by 10%.",
+    "effect_ranks": [
+     "Reduces all spell damage taken by 2%.",
+     "Reduces all spell damage taken by 4%.",
+     "Reduces all spell damage taken by 6%.",
+     "Reduces all spell damage taken by 8%.",
+     "Reduces all spell damage taken by 10%."
+    ],
+    "active_ability": false,
+    "cost": null,
+    "classic_status": "same",
+    "hotfix_applied": null,
+    "confidence": "verified",
+    "source": [
+     "https://talentsforever.com/export/priest.json",
+     "https://timesaver.gg/tools/wow-forever/talent-calculator/priest"
+    ],
+    "conflicts": [],
+    "notes": []
+   },
+   {
+    "name": "Divine Fury",
+    "row": 2,
+    "points_required": 5,
+    "column": 3,
+    "max_rank": 5,
+    "prereq": null,
+    "prereq_max_rank": null,
+    "effect": "R1: Reduces the casting time of your Smite, Holy Fire, Heal, and Greater Heal spells by 0.1 sec. || R5: Reduces the casting time of your Smite, Holy Fire, Heal, and Greater Heal spells by 0.5 sec.",
+    "effect_ranks": [
+     "Reduces the casting time of your Smite, Holy Fire, Heal, and Greater Heal spells by 0.1 sec.",
+     "Reduces the casting time of your Smite, Holy Fire, Heal, and Greater Heal spells by 0.2 sec.",
+     "Reduces the casting time of your Smite, Holy Fire, Heal, and Greater Heal spells by 0.3 sec.",
+     "Reduces the casting time of your Smite, Holy Fire, Heal, and Greater Heal spells by 0.4 sec.",
+     "Reduces the casting time of your Smite, Holy Fire, Heal, and Greater Heal spells by 0.5 sec."
+    ],
+    "active_ability": false,
+    "cost": null,
+    "classic_status": "same",
+    "hotfix_applied": null,
+    "confidence": "verified",
+    "source": [
+     "https://talentsforever.com/export/priest.json",
+     "https://timesaver.gg/tools/wow-forever/talent-calculator/priest"
+    ],
+    "conflicts": [],
+    "notes": []
+   },
+   {
+    "name": "Holy Nova",
+    "row": 3,
+    "points_required": 10,
+    "column": 1,
+    "max_rank": 1,
+    "prereq": null,
+    "prereq_max_rank": null,
+    "effect": "R1: Causes an explosion of holy light around the caster, causing 26 to 30 Holy damage to all enemy targets within 10 yards and healing all party members within 10 yards for 49 to 57. These effects cause no threat.",
+    "effect_ranks": [
+     "Causes an explosion of holy light around the caster, causing 26 to 30 Holy damage to all enemy targets within 10 yards and healing all party members within 10 yards for 49 to 57. These effects cause no threat."
+    ],
+    "active_ability": true,
+    "cost": "185 Mana | Instant",
+    "classic_status": "changed",
+    "hotfix_applied": null,
+    "confidence": "verified",
+    "source": [
+     "https://talentsforever.com/export/priest.json",
+     "https://timesaver.gg/tools/wow-forever/talent-calculator/priest"
+    ],
+    "conflicts": [
+     {
+      "source": "https://timesaver.gg/tools/wow-forever/talent-calculator/priest",
+      "field": "effect_text",
+      "note": "tooltip wording/number differs; structure agrees",
+      "differing_ranks": [
+       1
+      ],
+      "text": "not reproduced: no known redistribution license (local copy only)"
+     }
+    ],
+    "notes": []
+   },
+   {
+    "name": "Blessed Recovery",
+    "row": 3,
+    "points_required": 10,
+    "column": 2,
+    "max_rank": 3,
+    "prereq": null,
+    "prereq_max_rank": null,
+    "effect": "R1: After being struck by a melee or ranged critical hit, or suffering more than 30% of your maximum Health from a single attack, heal 8% of the damage taken over 6 sec. Refreshing this effect carries over any remaining healing. || R3: After being struck by a melee or ranged critical hit, or suffering more than 30% of your maximum Health from a single attack, heal 25% of the damage taken over 6 sec. Refreshing this effect carries over any remaining healing.",
+    "effect_ranks": [
+     "After being struck by a melee or ranged critical hit, or suffering more than 30% of your maximum Health from a single attack, heal 8% of the damage taken over 6 sec. Refreshing this effect carries over any remaining healing.",
+     "After being struck by a melee or ranged critical hit, or suffering more than 30% of your maximum Health from a single attack, heal 17% of the damage taken over 6 sec. Refreshing this effect carries over any remaining healing.",
+     "After being struck by a melee or ranged critical hit, or suffering more than 30% of your maximum Health from a single attack, heal 25% of the damage taken over 6 sec. Refreshing this effect carries over any remaining healing."
+    ],
+    "active_ability": false,
+    "cost": null,
+    "classic_status": "changed",
+    "hotfix_applied": null,
+    "confidence": "verified",
+    "source": [
+     "https://talentsforever.com/export/priest.json",
+     "https://timesaver.gg/tools/wow-forever/talent-calculator/priest"
+    ],
+    "conflicts": [],
+    "notes": []
+   },
+   {
+    "name": "Inspiration",
+    "row": 3,
+    "points_required": 10,
+    "column": 4,
+    "max_rank": 3,
+    "prereq": null,
+    "prereq_max_rank": null,
+    "effect": "R1: Your non-periodic critical heals increase your target's Armor by 8% for 15 sec. || R3: Your non-periodic critical heals increase your target's Armor by 25% for 15 sec.",
+    "effect_ranks": [
+     "Your non-periodic critical heals increase your target's Armor by 8% for 15 sec.",
+     "Your non-periodic critical heals increase your target's Armor by 17% for 15 sec.",
+     "Your non-periodic critical heals increase your target's Armor by 25% for 15 sec."
+    ],
+    "active_ability": false,
+    "cost": null,
+    "classic_status": "changed",
+    "hotfix_applied": null,
+    "confidence": "verified",
+    "source": [
+     "https://talentsforever.com/export/priest.json",
+     "https://timesaver.gg/tools/wow-forever/talent-calculator/priest"
+    ],
+    "conflicts": [],
+    "notes": []
+   },
+   {
+    "name": "Holy Reach",
+    "row": 4,
+    "points_required": 15,
+    "column": 1,
+    "max_rank": 2,
+    "prereq": null,
+    "prereq_max_rank": null,
+    "effect": "R1: Increases the range of your Smite and Holy Fire spells and the radius of your Prayer of Healing and Holy Nova spells by 10%. || R2: Increases the range of your Smite and Holy Fire spells and the radius of your Prayer of Healing and Holy Nova spells by 20%.",
+    "effect_ranks": [
+     "Increases the range of your Smite and Holy Fire spells and the radius of your Prayer of Healing and Holy Nova spells by 10%.",
+     "Increases the range of your Smite and Holy Fire spells and the radius of your Prayer of Healing and Holy Nova spells by 20%."
+    ],
+    "active_ability": false,
+    "cost": null,
+    "classic_status": "same",
+    "hotfix_applied": null,
+    "confidence": "verified",
+    "source": [
+     "https://talentsforever.com/export/priest.json",
+     "https://timesaver.gg/tools/wow-forever/talent-calculator/priest"
+    ],
+    "conflicts": [],
+    "notes": []
+   },
+   {
+    "name": "Improved Healing",
+    "row": 4,
+    "points_required": 15,
+    "column": 2,
+    "max_rank": 3,
+    "prereq": null,
+    "prereq_max_rank": null,
+    "effect": "R1: Reduces the Mana cost of your Lesser Heal, Heal, Greater Heal, Penance, and Prayer of Mending spells by 5%. || R3: Reduces the Mana cost of your Lesser Heal, Heal, Greater Heal, Penance, and Prayer of Mending spells by 15%.",
+    "effect_ranks": [
+     "Reduces the Mana cost of your Lesser Heal, Heal, Greater Heal, Penance, and Prayer of Mending spells by 5%.",
+     "Reduces the Mana cost of your Lesser Heal, Heal, Greater Heal, Penance, and Prayer of Mending spells by 10%.",
+     "Reduces the Mana cost of your Lesser Heal, Heal, Greater Heal, Penance, and Prayer of Mending spells by 15%."
+    ],
+    "active_ability": false,
+    "cost": null,
+    "classic_status": "changed",
+    "hotfix_applied": null,
+    "confidence": "verified",
+    "source": [
+     "https://talentsforever.com/export/priest.json",
+     "https://timesaver.gg/tools/wow-forever/talent-calculator/priest"
+    ],
+    "conflicts": [],
+    "notes": []
+   },
+   {
+    "name": "Searing Light",
+    "row": 4,
+    "points_required": 15,
+    "column": 3,
+    "max_rank": 2,
+    "prereq": "Divine Fury",
+    "prereq_max_rank": 5,
+    "effect": "R1: Increases your Holy damage done by 2%, and gives a 5% chance each time your Holy Fire spell deals periodic damage for your next Holy Nova to cost no Mana. || R2: Increases your Holy damage done by 5%, and gives a 10% chance each time your Holy Fire spell deals periodic damage for your next Holy Nova to cost no Mana.",
+    "effect_ranks": [
+     "Increases your Holy damage done by 2%, and gives a 5% chance each time your Holy Fire spell deals periodic damage for your next Holy Nova to cost no Mana.",
+     "Increases your Holy damage done by 5%, and gives a 10% chance each time your Holy Fire spell deals periodic damage for your next Holy Nova to cost no Mana."
+    ],
+    "active_ability": false,
+    "cost": null,
+    "classic_status": "changed",
+    "hotfix_applied": null,
+    "confidence": "verified",
+    "source": [
+     "https://talentsforever.com/export/priest.json",
+     "https://timesaver.gg/tools/wow-forever/talent-calculator/priest"
+    ],
+    "conflicts": [],
+    "notes": []
+   },
+   {
+    "name": "Holy Binding",
+    "row": 4,
+    "points_required": 15,
+    "column": 4,
+    "max_rank": 1,
+    "prereq": null,
+    "prereq_max_rank": null,
+    "effect": "R1: Each time you heal a target other than yourself with Flash Heal, you are healed for 50% as much. This healing generates no threat.",
+    "effect_ranks": [
+     "Each time you heal a target other than yourself with Flash Heal, you are healed for 50% as much. This healing generates no threat."
+    ],
+    "active_ability": false,
+    "cost": null,
+    "classic_status": "new",
+    "hotfix_applied": null,
+    "confidence": "verified",
+    "source": [
+     "https://talentsforever.com/export/priest.json",
+     "https://timesaver.gg/tools/wow-forever/talent-calculator/priest"
+    ],
+    "conflicts": [],
+    "notes": []
+   },
+   {
+    "name": "Litany of Light",
+    "row": 5,
+    "points_required": 20,
+    "column": 1,
+    "max_rank": 2,
+    "prereq": null,
+    "prereq_max_rank": null,
+    "effect": "R1: When you cast a healing spell, gain Mana equal to 5% of the base cost of the spell if your previous heal was a different spell. || R2: When you cast a healing spell, gain Mana equal to 10% of the base cost of the spell if your previous heal was a different spell.",
+    "effect_ranks": [
+     "When you cast a healing spell, gain Mana equal to 5% of the base cost of the spell if your previous heal was a different spell.",
+     "When you cast a healing spell, gain Mana equal to 10% of the base cost of the spell if your previous heal was a different spell."
+    ],
+    "active_ability": false,
+    "cost": null,
+    "classic_status": "new",
+    "hotfix_applied": null,
+    "confidence": "verified",
+    "source": [
+     "https://talentsforever.com/export/priest.json",
+     "https://timesaver.gg/tools/wow-forever/talent-calculator/priest"
+    ],
+    "conflicts": [],
+    "notes": []
+   },
+   {
+    "name": "Spirit of Redemption",
+    "row": 5,
+    "points_required": 20,
+    "column": 2,
+    "max_rank": 1,
+    "prereq": null,
+    "prereq_max_rank": null,
+    "effect": "R1: Upon death, the priest becomes the Spirit of Redemption for 15 sec. The Spirit of Redemption cannot move, attack, be attacked or targeted by any spells or effects. While in this form the priest can cast any healing spell free of cost. When the effect ends, the priest dies.",
+    "effect_ranks": [
+     "Upon death, the priest becomes the Spirit of Redemption for 15 sec. The Spirit of Redemption cannot move, attack, be attacked or targeted by any spells or effects. While in this form the priest can cast any healing spell free of cost. When the effect ends, the priest dies."
+    ],
+    "active_ability": false,
+    "cost": null,
+    "classic_status": "changed",
+    "hotfix_applied": null,
+    "confidence": "verified",
+    "source": [
+     "https://talentsforever.com/export/priest.json",
+     "https://timesaver.gg/tools/wow-forever/talent-calculator/priest"
+    ],
+    "conflicts": [],
+    "notes": []
+   },
+   {
+    "name": "Spiritual Guidance",
+    "row": 5,
+    "points_required": 20,
+    "column": 3,
+    "max_rank": 5,
+    "prereq": null,
+    "prereq_max_rank": null,
+    "effect": "R1: Increases your spell healing by up to 5% of your total Spirit and your spell damage by up to 1% of your total Spirit. || R5: Increases your spell healing by up to 25% of your total Spirit and your spell damage by up to 8% of your total Spirit.",
+    "effect_ranks": [
+     "Increases your spell healing by up to 5% of your total Spirit and your spell damage by up to 1% of your total Spirit.",
+     "Increases your spell healing by up to 10% of your total Spirit and your spell damage by up to 3% of your total Spirit.",
+     "Increases your spell healing by up to 15% of your total Spirit and your spell damage by up to 5% of your total Spirit.",
+     "Increases your spell healing by up to 20% of your total Spirit and your spell damage by up to 6% of your total Spirit.",
+     "Increases your spell healing by up to 25% of your total Spirit and your spell damage by up to 8% of your total Spirit."
+    ],
+    "active_ability": false,
+    "cost": null,
+    "classic_status": "changed",
+    "hotfix_applied": null,
+    "confidence": "verified",
+    "source": [
+     "https://talentsforever.com/export/priest.json",
+     "https://timesaver.gg/tools/wow-forever/talent-calculator/priest"
+    ],
+    "conflicts": [],
+    "notes": []
+   },
+   {
+    "name": "Spiritual Healing",
+    "row": 6,
+    "points_required": 25,
+    "column": 3,
+    "max_rank": 3,
+    "prereq": null,
+    "prereq_max_rank": null,
+    "effect": "R1: Increases the amount healed by your spells by 3%. || R3: Increases the amount healed by your spells by 10%.",
+    "effect_ranks": [
+     "Increases the amount healed by your spells by 3%.",
+     "Increases the amount healed by your spells by 7%.",
+     "Increases the amount healed by your spells by 10%."
+    ],
+    "active_ability": false,
+    "cost": null,
+    "classic_status": "changed",
+    "hotfix_applied": null,
+    "confidence": "verified",
+    "source": [
+     "https://talentsforever.com/export/priest.json",
+     "https://timesaver.gg/tools/wow-forever/talent-calculator/priest"
+    ],
+    "conflicts": [],
+    "notes": []
+   },
+   {
+    "name": "Prayer of Mending",
+    "row": 7,
+    "points_required": 30,
+    "column": 2,
+    "max_rank": 1,
+    "prereq": "Spirit of Redemption",
+    "prereq_max_rank": 1,
+    "effect": "R1: Places a spell on the target that heals them for 172 the next time they take damage or receive non-periodic healing. When the heal occurs, Prayer of Mending jumps to a party or raid member within 20 yards. Jumps up to 5 times and lasts 30 sec after each jump. This spell can only be placed on one target at a time per caster.",
+    "effect_ranks": [
+     "Places a spell on the target that heals them for 172 the next time they take damage or receive non-periodic healing. When the heal occurs, Prayer of Mending jumps to a party or raid member within 20 yards. Jumps up to 5 times and lasts 30 sec after each jump. This spell can only be placed on one target at a time per caster."
+    ],
+    "active_ability": true,
+    "cost": "210 Mana | 40 yd range | Instant | 10 sec cooldown",
+    "classic_status": "new",
+    "hotfix_applied": null,
+    "confidence": "verified",
+    "source": [
+     "https://talentsforever.com/export/priest.json",
+     "https://timesaver.gg/tools/wow-forever/talent-calculator/priest"
+    ],
+    "conflicts": [
+     {
+      "source": "https://timesaver.gg/tools/wow-forever/talent-calculator/priest",
+      "field": "effect_text",
+      "note": "tooltip wording/number differs; structure agrees",
+      "differing_ranks": [
+       1
+      ],
+      "text": "not reproduced: no known redistribution license (local copy only)"
+     }
+    ],
+    "notes": []
+   }
+  ],
+  "Shadow": [
+   {
+    "name": "Shadow Focus",
+    "row": 1,
+    "points_required": 0,
+    "column": 1,
+    "max_rank": 5,
+    "prereq": null,
+    "prereq_max_rank": null,
+    "effect": "R1: Improves your chance to hit with Shadow spells by 1%. || R5: Improves your chance to hit with Shadow spells by 5%.",
+    "effect_ranks": [
+     "Improves your chance to hit with Shadow spells by 1%.",
+     "Improves your chance to hit with Shadow spells by 2%.",
+     "Improves your chance to hit with Shadow spells by 3%.",
+     "Improves your chance to hit with Shadow spells by 4%.",
+     "Improves your chance to hit with Shadow spells by 5%."
+    ],
+    "active_ability": false,
+    "cost": null,
+    "classic_status": "changed",
+    "hotfix_applied": null,
+    "confidence": "verified",
+    "source": [
+     "https://talentsforever.com/export/priest.json",
+     "https://timesaver.gg/tools/wow-forever/talent-calculator/priest"
+    ],
+    "conflicts": [],
+    "notes": []
+   },
+   {
+    "name": "Blackout",
+    "row": 1,
+    "points_required": 0,
+    "column": 2,
+    "max_rank": 5,
+    "prereq": null,
+    "prereq_max_rank": null,
+    "effect": "R1: Gives your Shadow damage spells a 2% chance to stun the target for 3 sec. || R5: Gives your Shadow damage spells a 10% chance to stun the target for 3 sec.",
+    "effect_ranks": [
+     "Gives your Shadow damage spells a 2% chance to stun the target for 3 sec.",
+     "Gives your Shadow damage spells a 4% chance to stun the target for 3 sec.",
+     "Gives your Shadow damage spells a 6% chance to stun the target for 3 sec.",
+     "Gives your Shadow damage spells a 8% chance to stun the target for 3 sec.",
+     "Gives your Shadow damage spells a 10% chance to stun the target for 3 sec."
+    ],
+    "active_ability": false,
+    "cost": null,
+    "classic_status": "moved",
+    "hotfix_applied": null,
+    "confidence": "verified",
+    "source": [
+     "https://talentsforever.com/export/priest.json",
+     "https://timesaver.gg/tools/wow-forever/talent-calculator/priest"
+    ],
+    "conflicts": [],
+    "notes": []
+   },
+   {
+    "name": "Spirit Tap",
+    "row": 1,
+    "points_required": 0,
+    "column": 3,
+    "max_rank": 5,
+    "prereq": null,
+    "prereq_max_rank": null,
+    "effect": "R1: Gives you a 20% chance to increase your Spirit by 100% for 15 sec after killing a non-trivial target or when an enemy afflicted by your Vampiric Embrace dies. For the duration, 50% of your Mana regeneration will continue while casting. || R5: Gives you a 100% chance to increase your Spirit by 100% for 15 sec after killing a non-trivial target or when an enemy afflicted by your Vampiric Embrace dies. For the duration, 50% of your Mana regeneration will continue while casting.",
+    "effect_ranks": [
+     "Gives you a 20% chance to increase your Spirit by 100% for 15 sec after killing a non-trivial target or when an enemy afflicted by your Vampiric Embrace dies. For the duration, 50% of your Mana regeneration will continue while casting.",
+     "Gives you a 40% chance to increase your Spirit by 100% for 15 sec after killing a non-trivial target or when an enemy afflicted by your Vampiric Embrace dies. For the duration, 50% of your Mana regeneration will continue while casting.",
+     "Gives you a 60% chance to increase your Spirit by 100% for 15 sec after killing a non-trivial target or when an enemy afflicted by your Vampiric Embrace dies. For the duration, 50% of your Mana regeneration will continue while casting.",
+     "Gives you a 80% chance to increase your Spirit by 100% for 15 sec after killing a non-trivial target or when an enemy afflicted by your Vampiric Embrace dies. For the duration, 50% of your Mana regeneration will continue while casting.",
+     "Gives you a 100% chance to increase your Spirit by 100% for 15 sec after killing a non-trivial target or when an enemy afflicted by your Vampiric Embrace dies. For the duration, 50% of your Mana regeneration will continue while casting."
+    ],
+    "active_ability": false,
+    "cost": null,
+    "classic_status": "changed",
+    "hotfix_applied": null,
+    "confidence": "verified",
+    "source": [
+     "https://talentsforever.com/export/priest.json",
+     "https://timesaver.gg/tools/wow-forever/talent-calculator/priest"
+    ],
+    "conflicts": [],
+    "notes": []
+   },
+   {
+    "name": "Improved Mind Blast",
+    "row": 2,
+    "points_required": 5,
+    "column": 1,
+    "max_rank": 5,
+    "prereq": null,
+    "prereq_max_rank": null,
+    "effect": "R1: Reduces the cooldown of your Mind Blast spell by 0.5 sec. || R5: Reduces the cooldown of your Mind Blast spell by 2.5 sec.",
+    "effect_ranks": [
+     "Reduces the cooldown of your Mind Blast spell by 0.5 sec.",
+     "Reduces the cooldown of your Mind Blast spell by 1 sec.",
+     "Reduces the cooldown of your Mind Blast spell by 1.5 sec.",
+     "Reduces the cooldown of your Mind Blast spell by 2 sec.",
+     "Reduces the cooldown of your Mind Blast spell by 2.5 sec."
+    ],
+    "active_ability": false,
+    "cost": null,
+    "classic_status": "moved",
+    "hotfix_applied": null,
+    "confidence": "verified",
+    "source": [
+     "https://talentsforever.com/export/priest.json",
+     "https://timesaver.gg/tools/wow-forever/talent-calculator/priest"
+    ],
+    "conflicts": [],
+    "notes": []
+   },
+   {
+    "name": "Improved Shadow Word: Pain",
+    "row": 2,
+    "points_required": 5,
+    "column": 3,
+    "max_rank": 2,
+    "prereq": null,
+    "prereq_max_rank": null,
+    "effect": "R1: Increases the duration of your Shadow Word: Pain spell by 3 sec. || R2: Increases the duration of your Shadow Word: Pain spell by 6 sec.",
+    "effect_ranks": [
+     "Increases the duration of your Shadow Word: Pain spell by 3 sec.",
+     "Increases the duration of your Shadow Word: Pain spell by 6 sec."
+    ],
+    "active_ability": false,
+    "cost": null,
+    "classic_status": "moved",
+    "hotfix_applied": null,
+    "confidence": "verified",
+    "source": [
+     "https://talentsforever.com/export/priest.json",
+     "https://timesaver.gg/tools/wow-forever/talent-calculator/priest"
+    ],
+    "conflicts": [],
+    "notes": []
+   },
+   {
+    "name": "Shadow Reach",
+    "row": 2,
+    "points_required": 5,
+    "column": 4,
+    "max_rank": 2,
+    "prereq": null,
+    "prereq_max_rank": null,
+    "effect": "R1: Increases the range of your offensive Shadow spells by 10%. || R2: Increases the range of your offensive Shadow spells by 20%.",
+    "effect_ranks": [
+     "Increases the range of your offensive Shadow spells by 10%.",
+     "Increases the range of your offensive Shadow spells by 20%."
+    ],
+    "active_ability": false,
+    "cost": null,
+    "classic_status": "changed",
+    "hotfix_applied": null,
+    "confidence": "verified",
+    "source": [
+     "https://talentsforever.com/export/priest.json",
+     "https://timesaver.gg/tools/wow-forever/talent-calculator/priest"
+    ],
+    "conflicts": [],
+    "notes": []
+   },
+   {
+    "name": "Improved Psychic Scream",
+    "row": 3,
+    "points_required": 10,
+    "column": 2,
+    "max_rank": 2,
+    "prereq": "Blackout",
+    "prereq_max_rank": 5,
+    "effect": "R1: Reduces the cooldown of your Psychic Scream spell by 2 sec. || R2: Reduces the cooldown of your Psychic Scream spell by 4 sec.",
+    "effect_ranks": [
+     "Reduces the cooldown of your Psychic Scream spell by 2 sec.",
+     "Reduces the cooldown of your Psychic Scream spell by 4 sec."
+    ],
+    "active_ability": false,
+    "cost": null,
+    "classic_status": "changed",
+    "hotfix_applied": null,
+    "confidence": "verified",
+    "source": [
+     "https://talentsforever.com/export/priest.json",
+     "https://timesaver.gg/tools/wow-forever/talent-calculator/priest"
+    ],
+    "conflicts": [],
+    "notes": []
+   },
+   {
+    "name": "Mind Flay",
+    "row": 3,
+    "points_required": 10,
+    "column": 3,
+    "max_rank": 1,
+    "prereq": null,
+    "prereq_max_rank": null,
+    "effect": "R1: Assault the target's mind with Shadow energy, causing 63 Shadow damage over 3 sec and slowing their movement speed by 50%.",
+    "effect_ranks": [
+     "Assault the target's mind with Shadow energy, causing 63 Shadow damage over 3 sec and slowing their movement speed by 50%."
+    ],
+    "active_ability": true,
+    "cost": "45 Mana | 20 yd range | Channeled",
+    "classic_status": "changed",
+    "hotfix_applied": null,
+    "confidence": "verified",
+    "source": [
+     "https://talentsforever.com/export/priest.json",
+     "https://timesaver.gg/tools/wow-forever/talent-calculator/priest"
+    ],
+    "conflicts": [],
+    "notes": []
+   },
+   {
+    "name": "Improved Mind Flay",
+    "row": 3,
+    "points_required": 10,
+    "column": 4,
+    "max_rank": 2,
+    "prereq": "Mind Flay",
+    "prereq_max_rank": 1,
+    "effect": "R1: Each instance of damage of Mind Flay deals 10% more damage than its previous instance of damage. || R2: Each instance of damage of Mind Flay deals 20% more damage than its previous instance of damage.",
+    "effect_ranks": [
+     "Each instance of damage of Mind Flay deals 10% more damage than its previous instance of damage.",
+     "Each instance of damage of Mind Flay deals 20% more damage than its previous instance of damage."
+    ],
+    "active_ability": false,
+    "cost": null,
+    "classic_status": "new",
+    "hotfix_applied": null,
+    "confidence": "verified",
+    "source": [
+     "https://talentsforever.com/export/priest.json",
+     "https://timesaver.gg/tools/wow-forever/talent-calculator/priest"
+    ],
+    "conflicts": [],
+    "notes": []
+   },
+   {
+    "name": "Dark Inspiration",
+    "row": 4,
+    "points_required": 15,
+    "column": 1,
+    "max_rank": 5,
+    "prereq": null,
+    "prereq_max_rank": null,
+    "effect": "R1: Your Mind Blast and fully channeled Mind Flay causes Dark Inspiration, increasing yours and your party's Spirit by 3% for 10 sec. || R5: Your Mind Blast and fully channeled Mind Flay causes Dark Inspiration, increasing yours and your party's Spirit by 15% for 10 sec.",
+    "effect_ranks": [
+     "Your Mind Blast and fully channeled Mind Flay causes Dark Inspiration, increasing yours and your party's Spirit by 3% for 10 sec.",
+     "Your Mind Blast and fully channeled Mind Flay causes Dark Inspiration, increasing yours and your party's Spirit by 6% for 10 sec.",
+     "Your Mind Blast and fully channeled Mind Flay causes Dark Inspiration, increasing yours and your party's Spirit by 9% for 10 sec.",
+     "Your Mind Blast and fully channeled Mind Flay causes Dark Inspiration, increasing yours and your party's Spirit by 12% for 10 sec.",
+     "Your Mind Blast and fully channeled Mind Flay causes Dark Inspiration, increasing yours and your party's Spirit by 15% for 10 sec."
+    ],
+    "active_ability": false,
+    "cost": null,
+    "classic_status": "new",
+    "hotfix_applied": null,
+    "confidence": "verified",
+    "source": [
+     "https://talentsforever.com/export/priest.json",
+     "https://timesaver.gg/tools/wow-forever/talent-calculator/priest"
+    ],
+    "conflicts": [],
+    "notes": []
+   },
+   {
+    "name": "Vampiric Embrace",
+    "row": 4,
+    "points_required": 15,
+    "column": 2,
+    "max_rank": 1,
+    "prereq": null,
+    "prereq_max_rank": null,
+    "effect": "R1: Afflicts your target with Shadow energy that causes all party members to be healed for 10% of any Shadow spell damage you deal for 30 sec. You receive 100% increased healing on yourself from this effect.",
+    "effect_ranks": [
+     "Afflicts your target with Shadow energy that causes all party members to be healed for 10% of any Shadow spell damage you deal for 30 sec. You receive 100% increased healing on yourself from this effect."
+    ],
+    "active_ability": true,
+    "cost": "40 Mana | 30 yd range | Instant | 30 sec cooldown",
+    "classic_status": "changed",
+    "hotfix_applied": "2026-11-18",
+    "confidence": "verified",
+    "source": [
+     "https://talentsforever.com/export/priest.json",
+     "https://timesaver.gg/tools/wow-forever/talent-calculator/priest"
+    ],
+    "conflicts": [
+     {
+      "source": "https://timesaver.gg/tools/wow-forever/talent-calculator/priest",
+      "field": "effect_text",
+      "note": "tooltip wording/number differs; structure agrees",
+      "differing_ranks": [
+       1
+      ],
+      "text": "not reproduced: no known redistribution license (local copy only)"
+     }
+    ],
+    "notes": []
+   },
+   {
+    "name": "Shadow Weaving",
+    "row": 4,
+    "points_required": 15,
+    "column": 3,
+    "max_rank": 3,
+    "prereq": null,
+    "prereq_max_rank": null,
+    "effect": "R1: Your Shadow damage spells have a 33% chance to increase the Shadow damage the target takes from you by 2% for 15 sec, stacking up to 5 times. || R3: Your Shadow damage spells have a 100% chance to increase the Shadow damage the target takes from you by 2% for 15 sec, stacking up to 5 times.",
+    "effect_ranks": [
+     "Your Shadow damage spells have a 33% chance to increase the Shadow damage the target takes from you by 2% for 15 sec, stacking up to 5 times.",
+     "Your Shadow damage spells have a 67% chance to increase the Shadow damage the target takes from you by 2% for 15 sec, stacking up to 5 times.",
+     "Your Shadow damage spells have a 100% chance to increase the Shadow damage the target takes from you by 2% for 15 sec, stacking up to 5 times."
+    ],
+    "active_ability": false,
+    "cost": null,
+    "classic_status": "changed",
+    "hotfix_applied": null,
+    "confidence": "verified",
+    "source": [
+     "https://talentsforever.com/export/priest.json",
+     "https://timesaver.gg/tools/wow-forever/talent-calculator/priest"
+    ],
+    "conflicts": [],
+    "notes": []
+   },
+   {
+    "name": "Silence",
+    "row": 5,
+    "points_required": 20,
+    "column": 1,
+    "max_rank": 1,
+    "prereq": null,
+    "prereq_max_rank": null,
+    "effect": "R1: Silences the target, preventing them from casting spells for 5 sec and interrupting their spellcasts for 3 sec.",
+    "effect_ranks": [
+     "Silences the target, preventing them from casting spells for 5 sec and interrupting their spellcasts for 3 sec."
+    ],
+    "active_ability": true,
+    "cost": "225 Mana | 20 yd range | Instant | 45 sec cooldown",
+    "classic_status": "changed",
+    "hotfix_applied": null,
+    "confidence": "verified",
+    "source": [
+     "https://talentsforever.com/export/priest.json",
+     "https://timesaver.gg/tools/wow-forever/talent-calculator/priest"
+    ],
+    "conflicts": [],
+    "notes": []
+   },
+   {
+    "name": "Devouring Contagion",
+    "row": 5,
+    "points_required": 20,
+    "column": 3,
+    "max_rank": 2,
+    "prereq": null,
+    "prereq_max_rank": null,
+    "effect": "R1: Reduces the mana cost of your Devouring Plague by 25%. Targets that die while Devouring Plague is active spreads it, jumping to 2 nearby enemies within 5 yds for the remaining duration. || R2: Reduces the mana cost of your Devouring Plague by 50%. Targets that die while Devouring Plague is active spreads it, jumping to 2 nearby enemies within 10 yds for the remaining duration.",
+    "effect_ranks": [
+     "Reduces the mana cost of your Devouring Plague by 25%. Targets that die while Devouring Plague is active spreads it, jumping to 2 nearby enemies within 5 yds for the remaining duration.",
+     "Reduces the mana cost of your Devouring Plague by 50%. Targets that die while Devouring Plague is active spreads it, jumping to 2 nearby enemies within 10 yds for the remaining duration."
+    ],
+    "active_ability": false,
+    "cost": null,
+    "classic_status": "new",
+    "hotfix_applied": null,
+    "confidence": "verified",
+    "source": [
+     "https://talentsforever.com/export/priest.json",
+     "https://timesaver.gg/tools/wow-forever/talent-calculator/priest"
+    ],
+    "conflicts": [],
+    "notes": []
+   },
+   {
+    "name": "Early Demise",
+    "row": 6,
+    "points_required": 25,
+    "column": 1,
+    "max_rank": 2,
+    "prereq": null,
+    "prereq_max_rank": null,
+    "effect": "R1: Increases Shadow Word: Death's critical strike chance on targets at or below 20% health by 15%. || R2: Increases Shadow Word: Death's critical strike chance on targets at or below 20% health by 30%.",
+    "effect_ranks": [
+     "Increases Shadow Word: Death's critical strike chance on targets at or below 20% health by 15%.",
+     "Increases Shadow Word: Death's critical strike chance on targets at or below 20% health by 30%."
+    ],
+    "active_ability": false,
+    "cost": null,
+    "classic_status": "new",
+    "hotfix_applied": null,
+    "confidence": "verified",
+    "source": [
+     "https://talentsforever.com/export/priest.json",
+     "https://timesaver.gg/tools/wow-forever/talent-calculator/priest"
+    ],
+    "conflicts": [],
+    "notes": []
+   },
+   {
+    "name": "Darkness",
+    "row": 6,
+    "points_required": 25,
+    "column": 3,
+    "max_rank": 5,
+    "prereq": null,
+    "prereq_max_rank": null,
+    "effect": "R1: Increases your Shadow damage done by 2%. || R5: Increases your Shadow damage done by 10%.",
+    "effect_ranks": [
+     "Increases your Shadow damage done by 2%.",
+     "Increases your Shadow damage done by 4%.",
+     "Increases your Shadow damage done by 6%.",
+     "Increases your Shadow damage done by 8%.",
+     "Increases your Shadow damage done by 10%."
+    ],
+    "active_ability": false,
+    "cost": null,
+    "classic_status": "changed",
+    "hotfix_applied": null,
+    "confidence": "verified",
+    "source": [
+     "https://talentsforever.com/export/priest.json",
+     "https://timesaver.gg/tools/wow-forever/talent-calculator/priest"
+    ],
+    "conflicts": [],
+    "notes": []
+   },
+   {
+    "name": "Shadowform",
+    "row": 7,
+    "points_required": 30,
+    "column": 2,
+    "max_rank": 1,
+    "prereq": "Vampiric Embrace",
+    "prereq_max_rank": 1,
+    "effect": "R1: Assume Shadowform, increasing your Shadow damage by 10%, reducing the Mana cost of all Shadow spells by 50%, increasing the critical strike damage bonus of your Shadow spells by 100%, and reducing Physical damage taken by you by 15%. However, you may not cast healing spells while in this form.",
+    "effect_ranks": [
+     "Assume Shadowform, increasing your Shadow damage by 10%, reducing the Mana cost of all Shadow spells by 50%, increasing the critical strike damage bonus of your Shadow spells by 100%, and reducing Physical damage taken by you by 15%. However, you may not cast healing spells while in this form."
+    ],
+    "active_ability": true,
+    "cost": "40% of base mana | Instant | 1.5 sec cooldown",
+    "classic_status": "changed",
+    "hotfix_applied": null,
+    "confidence": "verified",
+    "source": [
+     "https://talentsforever.com/export/priest.json",
+     "https://timesaver.gg/tools/wow-forever/talent-calculator/priest"
+    ],
+    "conflicts": [],
+    "notes": []
+   }
+  ]
+ }
+}

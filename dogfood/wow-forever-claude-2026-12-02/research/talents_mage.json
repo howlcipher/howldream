@@ -1,0 +1,1409 @@
+{
+ "class": "Mage",
+ "source_urls": [
+  "https://talentsforever.com/export/mage.json",
+  "https://talentsforever.com/",
+  "https://timesaver.gg/tools/wow-forever/talent-calculator/mage",
+  "https://gamingcy.com/blog/assets/tools/wow-forever-talents.json",
+  "https://gamingcy.com/blog/wow-forever-talent-calculator"
+ ],
+ "retrieved": "2026-12-02",
+ "source_versions": {
+  "talentsforever": {
+   "generated": "2026-11-27",
+   "talents_source": "Talent trees and every rank's text from the WoW Forever client, build 1.60.1.70755. Some Mage numbers follow Blizzard's development notes of 2 Nov 2026, ahead of any game data. The Mage trees carry the server's hotfixes of 3 Nov 2026 over that build, read from the game's hotfix data and cross-checked with Blizzard's notes or Wowhead's tooltips; those are not in the client's files.",
+   "license": "CC BY 4.0, credit talentsforever.com"
+  },
+  "timesaver": "page states: Trees from the game client, checked 3 December 2026 (date as printed on page)",
+  "gamingcy": "data v2026-11-13, beta build 1.60.1, credits talentsforever.com export (not independent)"
+ },
+ "row_points_rule": "row N unlocks after 5*(N-1) points spent in that tree; 7 rows; row 7 (capstone) needs 30 points, so the capstone is the 31st point. Talent with prereq requires the prereq at full (max) rank. 51 points total (levels 10-60). Confirmed by gamingcy calculator code (PER_ROW=5, gate=(row-1)*5, prereq must be maxed) and timesaver text (each row unlocks after 5 more points; milestones at 11/16/21/31 points).",
+ "confidence_legend": {
+  "verified": "row, column, max_rank and prereq identical in talentsforever export and timesaver calculator data (both state they read the WoW Forever game client, so they may not be fully independent)",
+  "conflicting": "sources disagree on structure, or talent only in a superseded snapshot",
+  "single_source": "only one source had the talent",
+  "unknown": "not confirmable"
+ },
+ "counts": {
+  "verified": 53,
+  "conflicting": 0,
+  "single_source": 0,
+  "unknown": 0
+ },
+ "trees": {
+  "Arcane": [
+   {
+    "name": "Wand Specialization",
+    "row": 1,
+    "points_required": 0,
+    "column": 1,
+    "max_rank": 2,
+    "prereq": null,
+    "prereq_max_rank": null,
+    "effect": "R1: Increases your damage with Wands by 13%. || R2: Increases your damage with Wands by 25%.",
+    "effect_ranks": [
+     "Increases your damage with Wands by 13%.",
+     "Increases your damage with Wands by 25%."
+    ],
+    "active_ability": false,
+    "cost": null,
+    "classic_status": "moved",
+    "hotfix_applied": null,
+    "confidence": "verified",
+    "source": [
+     "https://talentsforever.com/export/mage.json",
+     "https://timesaver.gg/tools/wow-forever/talent-calculator/mage"
+    ],
+    "conflicts": [],
+    "notes": []
+   },
+   {
+    "name": "Improved Channeling",
+    "row": 1,
+    "points_required": 0,
+    "column": 2,
+    "max_rank": 5,
+    "prereq": null,
+    "prereq_max_rank": null,
+    "effect": "R1: Gives your Arcane Missiles spell a 20% chance and your Arcane Blast and Arcane Wrath spells a 14% chance to not lose casting time when you take damage. || R5: Gives your Arcane Missiles spell a 100% chance and your Arcane Blast and Arcane Wrath spells a 70% chance to not lose casting time when you take damage.",
+    "effect_ranks": [
+     "Gives your Arcane Missiles spell a 20% chance and your Arcane Blast and Arcane Wrath spells a 14% chance to not lose casting time when you take damage.",
+     "Gives your Arcane Missiles spell a 40% chance and your Arcane Blast and Arcane Wrath spells a 28% chance to not lose casting time when you take damage.",
+     "Gives your Arcane Missiles spell a 60% chance and your Arcane Blast and Arcane Wrath spells a 42% chance to not lose casting time when you take damage.",
+     "Gives your Arcane Missiles spell a 80% chance and your Arcane Blast and Arcane Wrath spells a 56% chance to not lose casting time when you take damage.",
+     "Gives your Arcane Missiles spell a 100% chance and your Arcane Blast and Arcane Wrath spells a 70% chance to not lose casting time when you take damage."
+    ],
+    "active_ability": false,
+    "cost": null,
+    "classic_status": "changed",
+    "hotfix_applied": null,
+    "confidence": "verified",
+    "source": [
+     "https://talentsforever.com/export/mage.json",
+     "https://timesaver.gg/tools/wow-forever/talent-calculator/mage"
+    ],
+    "conflicts": [],
+    "notes": []
+   },
+   {
+    "name": "Arcane Resilience",
+    "row": 1,
+    "points_required": 0,
+    "column": 3,
+    "max_rank": 3,
+    "prereq": null,
+    "prereq_max_rank": null,
+    "effect": "R1: Increases your Armor by an amount equal to 25% of your Intellect. || R3: Increases your Armor by an amount equal to 75% of your Intellect.",
+    "effect_ranks": [
+     "Increases your Armor by an amount equal to 25% of your Intellect.",
+     "Increases your Armor by an amount equal to 50% of your Intellect.",
+     "Increases your Armor by an amount equal to 75% of your Intellect."
+    ],
+    "active_ability": false,
+    "cost": null,
+    "classic_status": "changed",
+    "hotfix_applied": null,
+    "confidence": "verified",
+    "source": [
+     "https://talentsforever.com/export/mage.json",
+     "https://timesaver.gg/tools/wow-forever/talent-calculator/mage"
+    ],
+    "conflicts": [],
+    "notes": []
+   },
+   {
+    "name": "Arcane Subtlety",
+    "row": 2,
+    "points_required": 5,
+    "column": 1,
+    "max_rank": 2,
+    "prereq": null,
+    "prereq_max_rank": null,
+    "effect": "R1: Reduces your target's resistance to all your spells by 8 and reduces the threat caused by your Arcane spells by 15%. || R2: Reduces your target's resistance to all your spells by 15 and reduces the threat caused by your Arcane spells by 30%.",
+    "effect_ranks": [
+     "Reduces your target's resistance to all your spells by 8 and reduces the threat caused by your Arcane spells by 15%.",
+     "Reduces your target's resistance to all your spells by 15 and reduces the threat caused by your Arcane spells by 30%."
+    ],
+    "active_ability": false,
+    "cost": null,
+    "classic_status": "changed",
+    "hotfix_applied": null,
+    "confidence": "verified",
+    "source": [
+     "https://talentsforever.com/export/mage.json",
+     "https://timesaver.gg/tools/wow-forever/talent-calculator/mage"
+    ],
+    "conflicts": [],
+    "notes": []
+   },
+   {
+    "name": "Magic Absorption",
+    "row": 2,
+    "points_required": 5,
+    "column": 2,
+    "max_rank": 2,
+    "prereq": null,
+    "prereq_max_rank": null,
+    "effect": "R1: Increases all your resistances by 5 and causes all spells you fully resist to restore 1% of your total mana. Cannot trigger more often than 1 time per sec. || R2: Increases all your resistances by 10 and causes all spells you fully resist to restore 2% of your total mana. Cannot trigger more often than 1 time per sec.",
+    "effect_ranks": [
+     "Increases all your resistances by 5 and causes all spells you fully resist to restore 1% of your total mana. Cannot trigger more often than 1 time per sec.",
+     "Increases all your resistances by 10 and causes all spells you fully resist to restore 2% of your total mana. Cannot trigger more often than 1 time per sec."
+    ],
+    "active_ability": false,
+    "cost": null,
+    "classic_status": "changed",
+    "hotfix_applied": null,
+    "confidence": "verified",
+    "source": [
+     "https://talentsforever.com/export/mage.json",
+     "https://timesaver.gg/tools/wow-forever/talent-calculator/mage"
+    ],
+    "conflicts": [],
+    "notes": []
+   },
+   {
+    "name": "Arcane Concentration",
+    "row": 2,
+    "points_required": 5,
+    "column": 3,
+    "max_rank": 5,
+    "prereq": null,
+    "prereq_max_rank": null,
+    "effect": "R1: Gives you a 2% chance of entering a Clearcasting state after any damage spell hits a target. The Clearcasting state reduces the mana cost of your next damage spell by 100%. || R5: Gives you a 10% chance of entering a Clearcasting state after any damage spell hits a target. The Clearcasting state reduces the mana cost of your next damage spell by 100%.",
+    "effect_ranks": [
+     "Gives you a 2% chance of entering a Clearcasting state after any damage spell hits a target. The Clearcasting state reduces the mana cost of your next damage spell by 100%.",
+     "Gives you a 4% chance of entering a Clearcasting state after any damage spell hits a target. The Clearcasting state reduces the mana cost of your next damage spell by 100%.",
+     "Gives you a 6% chance of entering a Clearcasting state after any damage spell hits a target. The Clearcasting state reduces the mana cost of your next damage spell by 100%.",
+     "Gives you a 8% chance of entering a Clearcasting state after any damage spell hits a target. The Clearcasting state reduces the mana cost of your next damage spell by 100%.",
+     "Gives you a 10% chance of entering a Clearcasting state after any damage spell hits a target. The Clearcasting state reduces the mana cost of your next damage spell by 100%."
+    ],
+    "active_ability": false,
+    "cost": null,
+    "classic_status": "same",
+    "hotfix_applied": null,
+    "confidence": "verified",
+    "source": [
+     "https://talentsforever.com/export/mage.json",
+     "https://timesaver.gg/tools/wow-forever/talent-calculator/mage"
+    ],
+    "conflicts": [],
+    "notes": []
+   },
+   {
+    "name": "Missile Barrage",
+    "row": 2,
+    "points_required": 5,
+    "column": 4,
+    "max_rank": 2,
+    "prereq": null,
+    "prereq_max_rank": null,
+    "effect": "R1: Gives your Arcane Blast spell a 20% chance, and your Arcane Wrath, Fireball, Frostbolt, and Frostfire Bolt spells a 10% chance to reduce the channeled duration of your next Arcane Missiles spell by 50%, reduce the Mana cost by 100%, and missiles fire every 0.5 sec. || R2: Gives your Arcane Blast spell a 40% chance, and your Arcane Wrath, Fireball, Frostbolt, and Frostfire Bolt spells a 20% chance to reduce the channeled duration of your next Arcane Missiles spell by 50%, reduce the Mana cost by 100%, and missiles fire every 0.5 sec.",
+    "effect_ranks": [
+     "Gives your Arcane Blast spell a 20% chance, and your Arcane Wrath, Fireball, Frostbolt, and Frostfire Bolt spells a 10% chance to reduce the channeled duration of your next Arcane Missiles spell by 50%, reduce the Mana cost by 100%, and missiles fire every 0.5 sec.",
+     "Gives your Arcane Blast spell a 40% chance, and your Arcane Wrath, Fireball, Frostbolt, and Frostfire Bolt spells a 20% chance to reduce the channeled duration of your next Arcane Missiles spell by 50%, reduce the Mana cost by 100%, and missiles fire every 0.5 sec."
+    ],
+    "active_ability": false,
+    "cost": null,
+    "classic_status": "new",
+    "hotfix_applied": "2026-11-03",
+    "confidence": "verified",
+    "source": [
+     "https://talentsforever.com/export/mage.json",
+     "https://timesaver.gg/tools/wow-forever/talent-calculator/mage"
+    ],
+    "conflicts": [],
+    "notes": []
+   },
+   {
+    "name": "Arcane Geometry",
+    "row": 3,
+    "points_required": 10,
+    "column": 1,
+    "max_rank": 2,
+    "prereq": null,
+    "prereq_max_rank": null,
+    "effect": "R1: Increases the range of your Arcane spells by 3 yards. || R2: Increases the range of your Arcane spells by 6 yards.",
+    "effect_ranks": [
+     "Increases the range of your Arcane spells by 3 yards.",
+     "Increases the range of your Arcane spells by 6 yards."
+    ],
+    "active_ability": false,
+    "cost": null,
+    "classic_status": "new",
+    "hotfix_applied": null,
+    "confidence": "verified",
+    "source": [
+     "https://talentsforever.com/export/mage.json",
+     "https://timesaver.gg/tools/wow-forever/talent-calculator/mage"
+    ],
+    "conflicts": [],
+    "notes": []
+   },
+   {
+    "name": "Arcane Impact",
+    "row": 3,
+    "points_required": 10,
+    "column": 2,
+    "max_rank": 3,
+    "prereq": null,
+    "prereq_max_rank": null,
+    "effect": "R1: Increases the critical strike chance of your Arcane spells by 2%. || R3: Increases the critical strike chance of your Arcane spells by 6%.",
+    "effect_ranks": [
+     "Increases the critical strike chance of your Arcane spells by 2%.",
+     "Increases the critical strike chance of your Arcane spells by 4%.",
+     "Increases the critical strike chance of your Arcane spells by 6%."
+    ],
+    "active_ability": false,
+    "cost": null,
+    "classic_status": "changed",
+    "hotfix_applied": null,
+    "confidence": "verified",
+    "source": [
+     "https://talentsforever.com/export/mage.json",
+     "https://timesaver.gg/tools/wow-forever/talent-calculator/mage"
+    ],
+    "conflicts": [],
+    "notes": []
+   },
+   {
+    "name": "Arcane Blast",
+    "row": 3,
+    "points_required": 10,
+    "column": 4,
+    "max_rank": 1,
+    "prereq": null,
+    "prereq_max_rank": null,
+    "effect": "R1: Blasts the target with energy, dealing 34 to 38 Arcane damage. Each time you cast Arcane Blast, you gain 12% of your Intellect as Spell Damage and the mana cost of Arcane Blast is increased by 100%. Effect stacks up to 4 times and lasts 18 sec from time of initial application.",
+    "effect_ranks": [
+     "Blasts the target with energy, dealing 34 to 38 Arcane damage. Each time you cast Arcane Blast, you gain 12% of your Intellect as Spell Damage and the mana cost of Arcane Blast is increased by 100%. Effect stacks up to 4 times and lasts 18 sec from time of initial application."
+    ],
+    "active_ability": true,
+    "cost": "15% of base mana | 30 yd range | 1.5 sec cast",
+    "classic_status": "new",
+    "hotfix_applied": null,
+    "confidence": "verified",
+    "source": [
+     "https://talentsforever.com/export/mage.json",
+     "https://timesaver.gg/tools/wow-forever/talent-calculator/mage"
+    ],
+    "conflicts": [],
+    "notes": []
+   },
+   {
+    "name": "Arcane Shielding",
+    "row": 4,
+    "points_required": 15,
+    "column": 1,
+    "max_rank": 2,
+    "prereq": null,
+    "prereq_max_rank": null,
+    "effect": "R1: Decreases the Mana lost per point of damage taken when your Mana Shield spell is active by 17% and increases the resistances granted by your Mage Armor spell by 25%. || R2: Decreases the Mana lost per point of damage taken when your Mana Shield spell is active by 33% and increases the resistances granted by your Mage Armor spell by 50%.",
+    "effect_ranks": [
+     "Decreases the Mana lost per point of damage taken when your Mana Shield spell is active by 17% and increases the resistances granted by your Mage Armor spell by 25%.",
+     "Decreases the Mana lost per point of damage taken when your Mana Shield spell is active by 33% and increases the resistances granted by your Mage Armor spell by 50%."
+    ],
+    "active_ability": false,
+    "cost": null,
+    "classic_status": "changed",
+    "hotfix_applied": null,
+    "confidence": "verified",
+    "source": [
+     "https://talentsforever.com/export/mage.json",
+     "https://timesaver.gg/tools/wow-forever/talent-calculator/mage"
+    ],
+    "conflicts": [],
+    "notes": []
+   },
+   {
+    "name": "Improved Counterspell",
+    "row": 4,
+    "points_required": 15,
+    "column": 2,
+    "max_rank": 2,
+    "prereq": null,
+    "prereq_max_rank": null,
+    "effect": "R1: Your Counterspell also Silences the target for 2 sec. || R2: Your Counterspell also Silences the target for 4 sec.",
+    "effect_ranks": [
+     "Your Counterspell also Silences the target for 2 sec.",
+     "Your Counterspell also Silences the target for 4 sec."
+    ],
+    "active_ability": false,
+    "cost": null,
+    "classic_status": "changed",
+    "hotfix_applied": null,
+    "confidence": "verified",
+    "source": [
+     "https://talentsforever.com/export/mage.json",
+     "https://timesaver.gg/tools/wow-forever/talent-calculator/mage"
+    ],
+    "conflicts": [],
+    "notes": []
+   },
+   {
+    "name": "Arcane Meditation",
+    "row": 4,
+    "points_required": 15,
+    "column": 3,
+    "max_rank": 3,
+    "prereq": "Arcane Concentration",
+    "prereq_max_rank": 5,
+    "effect": "R1: Allows 17% of your Mana regeneration to continue while casting. || R3: Allows 50% of your Mana regeneration to continue while casting.",
+    "effect_ranks": [
+     "Allows 17% of your Mana regeneration to continue while casting.",
+     "Allows 33% of your Mana regeneration to continue while casting.",
+     "Allows 50% of your Mana regeneration to continue while casting."
+    ],
+    "active_ability": false,
+    "cost": null,
+    "classic_status": "changed",
+    "hotfix_applied": null,
+    "confidence": "verified",
+    "source": [
+     "https://talentsforever.com/export/mage.json",
+     "https://timesaver.gg/tools/wow-forever/talent-calculator/mage"
+    ],
+    "conflicts": [],
+    "notes": []
+   },
+   {
+    "name": "Arcane Wrath",
+    "row": 4,
+    "points_required": 15,
+    "column": 4,
+    "max_rank": 1,
+    "prereq": "Arcane Blast",
+    "prereq_max_rank": 1,
+    "effect": "R1: Launches a projectile of pure Arcane energy at the enemy target, causing 122 to 146 Arcane damage. This spell gains additional Spell Damage equal to 5% of your maximum Mana.",
+    "effect_ranks": [
+     "Launches a projectile of pure Arcane energy at the enemy target, causing 122 to 146 Arcane damage. This spell gains additional Spell Damage equal to 5% of your maximum Mana."
+    ],
+    "active_ability": true,
+    "cost": "140 Mana | 30 yd range | 3.5 sec cast | 6 sec cooldown",
+    "classic_status": "new",
+    "hotfix_applied": null,
+    "confidence": "verified",
+    "source": [
+     "https://talentsforever.com/export/mage.json",
+     "https://timesaver.gg/tools/wow-forever/talent-calculator/mage"
+    ],
+    "conflicts": [],
+    "notes": []
+   },
+   {
+    "name": "Presence of Mind",
+    "row": 5,
+    "points_required": 20,
+    "column": 2,
+    "max_rank": 1,
+    "prereq": null,
+    "prereq_max_rank": null,
+    "effect": "R1: When activated, your next Mage spell with a casting time less than 10 sec becomes an instant cast spell.",
+    "effect_ranks": [
+     "When activated, your next Mage spell with a casting time less than 10 sec becomes an instant cast spell."
+    ],
+    "active_ability": true,
+    "cost": "Instant | 3 min cooldown",
+    "classic_status": "same",
+    "hotfix_applied": null,
+    "confidence": "verified",
+    "source": [
+     "https://talentsforever.com/export/mage.json",
+     "https://timesaver.gg/tools/wow-forever/talent-calculator/mage"
+    ],
+    "conflicts": [],
+    "notes": []
+   },
+   {
+    "name": "Arcane Mind",
+    "row": 5,
+    "points_required": 20,
+    "column": 3,
+    "max_rank": 5,
+    "prereq": null,
+    "prereq_max_rank": null,
+    "effect": "R1: Increases your Intellect by 2% and increases the critical strike damage bonus of your Arcane spells by 20%. || R5: Increases your Intellect by 10% and increases the critical strike damage bonus of your Arcane spells by 100%.",
+    "effect_ranks": [
+     "Increases your Intellect by 2% and increases the critical strike damage bonus of your Arcane spells by 20%.",
+     "Increases your Intellect by 4% and increases the critical strike damage bonus of your Arcane spells by 40%.",
+     "Increases your Intellect by 6% and increases the critical strike damage bonus of your Arcane spells by 60%.",
+     "Increases your Intellect by 8% and increases the critical strike damage bonus of your Arcane spells by 80%.",
+     "Increases your Intellect by 10% and increases the critical strike damage bonus of your Arcane spells by 100%."
+    ],
+    "active_ability": false,
+    "cost": null,
+    "classic_status": "changed",
+    "hotfix_applied": null,
+    "confidence": "verified",
+    "source": [
+     "https://talentsforever.com/export/mage.json",
+     "https://timesaver.gg/tools/wow-forever/talent-calculator/mage"
+    ],
+    "conflicts": [],
+    "notes": []
+   },
+   {
+    "name": "Arcane Instability",
+    "row": 6,
+    "points_required": 25,
+    "column": 3,
+    "max_rank": 3,
+    "prereq": null,
+    "prereq_max_rank": null,
+    "effect": "R1: Increases the damage done by your spells by 1% and your critical strike chance by 1%. || R3: Increases the damage done by your spells by 3% and your critical strike chance by 3%.",
+    "effect_ranks": [
+     "Increases the damage done by your spells by 1% and your critical strike chance by 1%.",
+     "Increases the damage done by your spells by 2% and your critical strike chance by 2%.",
+     "Increases the damage done by your spells by 3% and your critical strike chance by 3%."
+    ],
+    "active_ability": false,
+    "cost": null,
+    "classic_status": "changed",
+    "hotfix_applied": null,
+    "confidence": "verified",
+    "source": [
+     "https://talentsforever.com/export/mage.json",
+     "https://timesaver.gg/tools/wow-forever/talent-calculator/mage"
+    ],
+    "conflicts": [],
+    "notes": []
+   },
+   {
+    "name": "Arcane Power",
+    "row": 7,
+    "points_required": 30,
+    "column": 2,
+    "max_rank": 1,
+    "prereq": "Presence of Mind",
+    "prereq_max_rank": 1,
+    "effect": "R1: For the next 15 sec, your spells deal 30% more damage while costing 30% more mana to cast.",
+    "effect_ranks": [
+     "For the next 15 sec, your spells deal 30% more damage while costing 30% more mana to cast."
+    ],
+    "active_ability": true,
+    "cost": "Instant | 3 min cooldown",
+    "classic_status": "changed",
+    "hotfix_applied": null,
+    "confidence": "verified",
+    "source": [
+     "https://talentsforever.com/export/mage.json",
+     "https://timesaver.gg/tools/wow-forever/talent-calculator/mage"
+    ],
+    "conflicts": [],
+    "notes": []
+   }
+  ],
+  "Fire": [
+   {
+    "name": "Incineration",
+    "row": 1,
+    "points_required": 0,
+    "column": 2,
+    "max_rank": 5,
+    "prereq": null,
+    "prereq_max_rank": null,
+    "effect": "R1: Increases the critical strike chance of your Fire Blast, Ice Lance, Arcane Blast, and Scorch spells by 2%. || R5: Increases the critical strike chance of your Fire Blast, Ice Lance, Arcane Blast, and Scorch spells by 10%.",
+    "effect_ranks": [
+     "Increases the critical strike chance of your Fire Blast, Ice Lance, Arcane Blast, and Scorch spells by 2%.",
+     "Increases the critical strike chance of your Fire Blast, Ice Lance, Arcane Blast, and Scorch spells by 4%.",
+     "Increases the critical strike chance of your Fire Blast, Ice Lance, Arcane Blast, and Scorch spells by 6%.",
+     "Increases the critical strike chance of your Fire Blast, Ice Lance, Arcane Blast, and Scorch spells by 8%.",
+     "Increases the critical strike chance of your Fire Blast, Ice Lance, Arcane Blast, and Scorch spells by 10%."
+    ],
+    "active_ability": false,
+    "cost": null,
+    "classic_status": "changed",
+    "hotfix_applied": null,
+    "confidence": "verified",
+    "source": [
+     "https://talentsforever.com/export/mage.json",
+     "https://timesaver.gg/tools/wow-forever/talent-calculator/mage"
+    ],
+    "conflicts": [],
+    "notes": []
+   },
+   {
+    "name": "Accelerant",
+    "row": 1,
+    "points_required": 0,
+    "column": 3,
+    "max_rank": 5,
+    "prereq": null,
+    "prereq_max_rank": null,
+    "effect": "R1: Reduces the casting time of your Fireball, Frostfire Bolt, and Arcane Wrath spells by 0.1 sec. || R5: Reduces the casting time of your Fireball, Frostfire Bolt, and Arcane Wrath spells by 0.5 sec.",
+    "effect_ranks": [
+     "Reduces the casting time of your Fireball, Frostfire Bolt, and Arcane Wrath spells by 0.1 sec.",
+     "Reduces the casting time of your Fireball, Frostfire Bolt, and Arcane Wrath spells by 0.2 sec.",
+     "Reduces the casting time of your Fireball, Frostfire Bolt, and Arcane Wrath spells by 0.3 sec.",
+     "Reduces the casting time of your Fireball, Frostfire Bolt, and Arcane Wrath spells by 0.4 sec.",
+     "Reduces the casting time of your Fireball, Frostfire Bolt, and Arcane Wrath spells by 0.5 sec."
+    ],
+    "active_ability": false,
+    "cost": null,
+    "classic_status": "changed",
+    "hotfix_applied": null,
+    "confidence": "verified",
+    "source": [
+     "https://talentsforever.com/export/mage.json",
+     "https://timesaver.gg/tools/wow-forever/talent-calculator/mage"
+    ],
+    "conflicts": [],
+    "notes": []
+   },
+   {
+    "name": "Ignite",
+    "row": 2,
+    "points_required": 5,
+    "column": 1,
+    "max_rank": 5,
+    "prereq": null,
+    "prereq_max_rank": null,
+    "effect": "R1: Your critical strikes from Fire damage spells cause the target to burn for an additional 8% of your spell's damage over 4 sec. || R5: Your critical strikes from Fire damage spells cause the target to burn for an additional 40% of your spell's damage over 4 sec.",
+    "effect_ranks": [
+     "Your critical strikes from Fire damage spells cause the target to burn for an additional 8% of your spell's damage over 4 sec.",
+     "Your critical strikes from Fire damage spells cause the target to burn for an additional 16% of your spell's damage over 4 sec.",
+     "Your critical strikes from Fire damage spells cause the target to burn for an additional 24% of your spell's damage over 4 sec.",
+     "Your critical strikes from Fire damage spells cause the target to burn for an additional 32% of your spell's damage over 4 sec.",
+     "Your critical strikes from Fire damage spells cause the target to burn for an additional 40% of your spell's damage over 4 sec."
+    ],
+    "active_ability": false,
+    "cost": null,
+    "classic_status": "same",
+    "hotfix_applied": null,
+    "confidence": "verified",
+    "source": [
+     "https://talentsforever.com/export/mage.json",
+     "https://timesaver.gg/tools/wow-forever/talent-calculator/mage"
+    ],
+    "conflicts": [],
+    "notes": []
+   },
+   {
+    "name": "Flame Throwing",
+    "row": 2,
+    "points_required": 5,
+    "column": 2,
+    "max_rank": 2,
+    "prereq": null,
+    "prereq_max_rank": null,
+    "effect": "R1: Increases the range of your Fire spells by 3 yards. || R2: Increases the range of your Fire spells by 6 yards.",
+    "effect_ranks": [
+     "Increases the range of your Fire spells by 3 yards.",
+     "Increases the range of your Fire spells by 6 yards."
+    ],
+    "active_ability": false,
+    "cost": null,
+    "classic_status": "same",
+    "hotfix_applied": null,
+    "confidence": "verified",
+    "source": [
+     "https://talentsforever.com/export/mage.json",
+     "https://timesaver.gg/tools/wow-forever/talent-calculator/mage"
+    ],
+    "conflicts": [],
+    "notes": []
+   },
+   {
+    "name": "Impact",
+    "row": 2,
+    "points_required": 5,
+    "column": 3,
+    "max_rank": 3,
+    "prereq": null,
+    "prereq_max_rank": null,
+    "effect": "R1: Gives your Fire spells a 3% chance to stun the target for 2 sec. || R3: Gives your Fire spells a 10% chance to stun the target for 2 sec.",
+    "effect_ranks": [
+     "Gives your Fire spells a 3% chance to stun the target for 2 sec.",
+     "Gives your Fire spells a 7% chance to stun the target for 2 sec.",
+     "Gives your Fire spells a 10% chance to stun the target for 2 sec."
+    ],
+    "active_ability": false,
+    "cost": null,
+    "classic_status": "changed",
+    "hotfix_applied": null,
+    "confidence": "verified",
+    "source": [
+     "https://talentsforever.com/export/mage.json",
+     "https://timesaver.gg/tools/wow-forever/talent-calculator/mage"
+    ],
+    "conflicts": [],
+    "notes": []
+   },
+   {
+    "name": "Burning Soul",
+    "row": 3,
+    "points_required": 10,
+    "column": 1,
+    "max_rank": 3,
+    "prereq": null,
+    "prereq_max_rank": null,
+    "effect": "R1: Gives your Fire spells a 23% chance to not lose casting time when you take damage and reduces the threat caused by your Fire spells by 10%. || R3: Gives your Fire spells a 70% chance to not lose casting time when you take damage and reduces the threat caused by your Fire spells by 30%.",
+    "effect_ranks": [
+     "Gives your Fire spells a 23% chance to not lose casting time when you take damage and reduces the threat caused by your Fire spells by 10%.",
+     "Gives your Fire spells a 47% chance to not lose casting time when you take damage and reduces the threat caused by your Fire spells by 20%.",
+     "Gives your Fire spells a 70% chance to not lose casting time when you take damage and reduces the threat caused by your Fire spells by 30%."
+    ],
+    "active_ability": false,
+    "cost": null,
+    "classic_status": "changed",
+    "hotfix_applied": null,
+    "confidence": "verified",
+    "source": [
+     "https://talentsforever.com/export/mage.json",
+     "https://timesaver.gg/tools/wow-forever/talent-calculator/mage"
+    ],
+    "conflicts": [],
+    "notes": []
+   },
+   {
+    "name": "Improved Flamestrike",
+    "row": 3,
+    "points_required": 10,
+    "column": 2,
+    "max_rank": 3,
+    "prereq": null,
+    "prereq_max_rank": null,
+    "effect": "R1: Increases the critical strike chance of your Flamestrike spell by 5%. || R3: Increases the critical strike chance of your Flamestrike spell by 15%.",
+    "effect_ranks": [
+     "Increases the critical strike chance of your Flamestrike spell by 5%.",
+     "Increases the critical strike chance of your Flamestrike spell by 10%.",
+     "Increases the critical strike chance of your Flamestrike spell by 15%."
+    ],
+    "active_ability": false,
+    "cost": null,
+    "classic_status": "same",
+    "hotfix_applied": null,
+    "confidence": "verified",
+    "source": [
+     "https://talentsforever.com/export/mage.json",
+     "https://timesaver.gg/tools/wow-forever/talent-calculator/mage"
+    ],
+    "conflicts": [],
+    "notes": []
+   },
+   {
+    "name": "Pyroblast",
+    "row": 3,
+    "points_required": 10,
+    "column": 3,
+    "max_rank": 1,
+    "prereq": null,
+    "prereq_max_rank": null,
+    "effect": "R1: Hurls an immense fiery boulder that causes 101 to 131 Fire damage and an additional 44 Fire damage over 12 sec.",
+    "effect_ranks": [
+     "Hurls an immense fiery boulder that causes 101 to 131 Fire damage and an additional 44 Fire damage over 12 sec."
+    ],
+    "active_ability": true,
+    "cost": "125 Mana | 35 yd range | 6 sec cast",
+    "classic_status": "changed",
+    "hotfix_applied": null,
+    "confidence": "verified",
+    "source": [
+     "https://talentsforever.com/export/mage.json",
+     "https://timesaver.gg/tools/wow-forever/talent-calculator/mage"
+    ],
+    "conflicts": [],
+    "notes": []
+   },
+   {
+    "name": "Improved Fire Blast",
+    "row": 3,
+    "points_required": 10,
+    "column": 4,
+    "max_rank": 2,
+    "prereq": null,
+    "prereq_max_rank": null,
+    "effect": "R1: Reduces the cooldown of your Fire Blast spell by 1 sec and increases its range by 8 yards. || R2: Reduces the cooldown of your Fire Blast spell by 2 sec and increases its range by 15 yards.",
+    "effect_ranks": [
+     "Reduces the cooldown of your Fire Blast spell by 1 sec and increases its range by 8 yards.",
+     "Reduces the cooldown of your Fire Blast spell by 2 sec and increases its range by 15 yards."
+    ],
+    "active_ability": false,
+    "cost": null,
+    "classic_status": "changed",
+    "hotfix_applied": null,
+    "confidence": "verified",
+    "source": [
+     "https://talentsforever.com/export/mage.json",
+     "https://timesaver.gg/tools/wow-forever/talent-calculator/mage"
+    ],
+    "conflicts": [],
+    "notes": []
+   },
+   {
+    "name": "Improved Scorch",
+    "row": 4,
+    "points_required": 15,
+    "column": 1,
+    "max_rank": 3,
+    "prereq": null,
+    "prereq_max_rank": null,
+    "effect": "R1: Your Scorch spell has a 33% chance to cause your target to be vulnerable to Fire damage. This vulnerability increases all Fire damage you deal to your target by 3% and lasts 30 sec, stacking up to 5 times. || R3: Your Scorch spell has a 100% chance to cause your target to be vulnerable to Fire damage. This vulnerability increases all Fire damage you deal to your target by 3% and lasts 30 sec, stacking up to 5 times.",
+    "effect_ranks": [
+     "Your Scorch spell has a 33% chance to cause your target to be vulnerable to Fire damage. This vulnerability increases all Fire damage you deal to your target by 3% and lasts 30 sec, stacking up to 5 times.",
+     "Your Scorch spell has a 67% chance to cause your target to be vulnerable to Fire damage. This vulnerability increases all Fire damage you deal to your target by 3% and lasts 30 sec, stacking up to 5 times.",
+     "Your Scorch spell has a 100% chance to cause your target to be vulnerable to Fire damage. This vulnerability increases all Fire damage you deal to your target by 3% and lasts 30 sec, stacking up to 5 times."
+    ],
+    "active_ability": false,
+    "cost": null,
+    "classic_status": "changed",
+    "hotfix_applied": null,
+    "confidence": "verified",
+    "source": [
+     "https://talentsforever.com/export/mage.json",
+     "https://timesaver.gg/tools/wow-forever/talent-calculator/mage"
+    ],
+    "conflicts": [],
+    "notes": []
+   },
+   {
+    "name": "Improved Fire Ward",
+    "row": 4,
+    "points_required": 15,
+    "column": 2,
+    "max_rank": 2,
+    "prereq": null,
+    "prereq_max_rank": null,
+    "effect": "R1: Causes your Fire Ward to have a 10% chance to reflect Fire spells while active. || R2: Causes your Fire Ward to have a 20% chance to reflect Fire spells while active.",
+    "effect_ranks": [
+     "Causes your Fire Ward to have a 10% chance to reflect Fire spells while active.",
+     "Causes your Fire Ward to have a 20% chance to reflect Fire spells while active."
+    ],
+    "active_ability": false,
+    "cost": null,
+    "classic_status": "same",
+    "hotfix_applied": null,
+    "confidence": "verified",
+    "source": [
+     "https://talentsforever.com/export/mage.json",
+     "https://timesaver.gg/tools/wow-forever/talent-calculator/mage"
+    ],
+    "conflicts": [],
+    "notes": []
+   },
+   {
+    "name": "Heating Up",
+    "row": 4,
+    "points_required": 15,
+    "column": 3,
+    "max_rank": 1,
+    "prereq": "Pyroblast",
+    "prereq_max_rank": 1,
+    "effect": "R1: Non-periodic critical strikes with Fireball, Frostfire Bolt, Fire Blast, and Scorch reduce the cast time of your next Pyroblast cast within 20 sec by 25%, stacking up to 3 times. Fire Blast grants an additional stack every time it deals damage.",
+    "effect_ranks": [
+     "Non-periodic critical strikes with Fireball, Frostfire Bolt, Fire Blast, and Scorch reduce the cast time of your next Pyroblast cast within 20 sec by 25%, stacking up to 3 times. Fire Blast grants an additional stack every time it deals damage."
+    ],
+    "active_ability": false,
+    "cost": null,
+    "classic_status": "new",
+    "hotfix_applied": null,
+    "confidence": "verified",
+    "source": [
+     "https://talentsforever.com/export/mage.json",
+     "https://timesaver.gg/tools/wow-forever/talent-calculator/mage"
+    ],
+    "conflicts": [],
+    "notes": []
+   },
+   {
+    "name": "Master of Elements",
+    "row": 4,
+    "points_required": 15,
+    "column": 4,
+    "max_rank": 3,
+    "prereq": null,
+    "prereq_max_rank": null,
+    "effect": "R1: Your Fire and Frost critical strikes will refund 10% of their base mana cost. || R3: Your Fire and Frost critical strikes will refund 30% of their base mana cost.",
+    "effect_ranks": [
+     "Your Fire and Frost critical strikes will refund 10% of their base mana cost.",
+     "Your Fire and Frost critical strikes will refund 20% of their base mana cost.",
+     "Your Fire and Frost critical strikes will refund 30% of their base mana cost."
+    ],
+    "active_ability": false,
+    "cost": null,
+    "classic_status": "changed",
+    "hotfix_applied": null,
+    "confidence": "verified",
+    "source": [
+     "https://talentsforever.com/export/mage.json",
+     "https://timesaver.gg/tools/wow-forever/talent-calculator/mage"
+    ],
+    "conflicts": [],
+    "notes": []
+   },
+   {
+    "name": "Critical Mass",
+    "row": 5,
+    "points_required": 20,
+    "column": 2,
+    "max_rank": 3,
+    "prereq": null,
+    "prereq_max_rank": null,
+    "effect": "R1: Increases the critical strike chance of your Fire spells by 2%. || R3: Increases the critical strike chance of your Fire spells by 6%.",
+    "effect_ranks": [
+     "Increases the critical strike chance of your Fire spells by 2%.",
+     "Increases the critical strike chance of your Fire spells by 4%.",
+     "Increases the critical strike chance of your Fire spells by 6%."
+    ],
+    "active_ability": false,
+    "cost": null,
+    "classic_status": "same",
+    "hotfix_applied": null,
+    "confidence": "verified",
+    "source": [
+     "https://talentsforever.com/export/mage.json",
+     "https://timesaver.gg/tools/wow-forever/talent-calculator/mage"
+    ],
+    "conflicts": [],
+    "notes": []
+   },
+   {
+    "name": "Blast Wave",
+    "row": 5,
+    "points_required": 20,
+    "column": 3,
+    "max_rank": 1,
+    "prereq": null,
+    "prereq_max_rank": null,
+    "effect": "R1: A wave of flame radiates outward from the caster, damaging all enemies caught within the blast for 154 to 184 Fire damage, and Dazing them for 50% reduced movement speed for 6 sec.",
+    "effect_ranks": [
+     "A wave of flame radiates outward from the caster, damaging all enemies caught within the blast for 154 to 184 Fire damage, and Dazing them for 50% reduced movement speed for 6 sec."
+    ],
+    "active_ability": true,
+    "cost": "215 Mana | Instant | 45 sec cooldown",
+    "classic_status": "changed",
+    "hotfix_applied": null,
+    "confidence": "verified",
+    "source": [
+     "https://talentsforever.com/export/mage.json",
+     "https://timesaver.gg/tools/wow-forever/talent-calculator/mage"
+    ],
+    "conflicts": [],
+    "notes": []
+   },
+   {
+    "name": "Fire Power",
+    "row": 6,
+    "points_required": 25,
+    "column": 3,
+    "max_rank": 3,
+    "prereq": null,
+    "prereq_max_rank": null,
+    "effect": "R1: Increases the damage done by your Fire spells by 1% per your Fire effects on the target, up to a maximum increase of 4%. Effects which mix multiple schools of magic do not qualify. || R3: Increases the damage done by your Fire spells by 3% per your Fire effects on the target, up to a maximum increase of 12%. Effects which mix multiple schools of magic do not qualify.",
+    "effect_ranks": [
+     "Increases the damage done by your Fire spells by 1% per your Fire effects on the target, up to a maximum increase of 4%. Effects which mix multiple schools of magic do not qualify.",
+     "Increases the damage done by your Fire spells by 2% per your Fire effects on the target, up to a maximum increase of 8%. Effects which mix multiple schools of magic do not qualify.",
+     "Increases the damage done by your Fire spells by 3% per your Fire effects on the target, up to a maximum increase of 12%. Effects which mix multiple schools of magic do not qualify."
+    ],
+    "active_ability": false,
+    "cost": null,
+    "classic_status": "changed",
+    "hotfix_applied": null,
+    "confidence": "verified",
+    "source": [
+     "https://talentsforever.com/export/mage.json",
+     "https://timesaver.gg/tools/wow-forever/talent-calculator/mage"
+    ],
+    "conflicts": [],
+    "notes": []
+   },
+   {
+    "name": "Combustion",
+    "row": 7,
+    "points_required": 30,
+    "column": 2,
+    "max_rank": 1,
+    "prereq": "Critical Mass",
+    "prereq_max_rank": 3,
+    "effect": "R1: When activated, this spell causes each of your Fire damage spell hits to increase your critical strike chance with Fire damage spells by 10%. This effect lasts until you have caused 3 non-periodic critical strikes with Fire spells.",
+    "effect_ranks": [
+     "When activated, this spell causes each of your Fire damage spell hits to increase your critical strike chance with Fire damage spells by 10%. This effect lasts until you have caused 3 non-periodic critical strikes with Fire spells."
+    ],
+    "active_ability": true,
+    "cost": "Instant | 3 min cooldown",
+    "classic_status": "changed",
+    "hotfix_applied": null,
+    "confidence": "verified",
+    "source": [
+     "https://talentsforever.com/export/mage.json",
+     "https://timesaver.gg/tools/wow-forever/talent-calculator/mage"
+    ],
+    "conflicts": [],
+    "notes": []
+   }
+  ],
+  "Frost": [
+   {
+    "name": "Frost Warding",
+    "row": 1,
+    "points_required": 0,
+    "column": 1,
+    "max_rank": 2,
+    "prereq": null,
+    "prereq_max_rank": null,
+    "effect": "R1: Increases the Armor and resistances granted by your Frost Armor and Ice Armor spells by 15%, gives your Frost Ward a 10% chance to negate the warded damage spell, and increases the amount absorbed by your Ice Barrier and Frost Ward by 10%. || R2: Increases the Armor and resistances granted by your Frost Armor and Ice Armor spells by 30%, gives your Frost Ward a 20% chance to negate the warded damage spell, and increases the amount absorbed by your Ice Barrier and Frost Ward by 20%.",
+    "effect_ranks": [
+     "Increases the Armor and resistances granted by your Frost Armor and Ice Armor spells by 15%, gives your Frost Ward a 10% chance to negate the warded damage spell, and increases the amount absorbed by your Ice Barrier and Frost Ward by 10%.",
+     "Increases the Armor and resistances granted by your Frost Armor and Ice Armor spells by 30%, gives your Frost Ward a 20% chance to negate the warded damage spell, and increases the amount absorbed by your Ice Barrier and Frost Ward by 20%."
+    ],
+    "active_ability": false,
+    "cost": null,
+    "classic_status": "changed",
+    "hotfix_applied": null,
+    "confidence": "verified",
+    "source": [
+     "https://talentsforever.com/export/mage.json",
+     "https://timesaver.gg/tools/wow-forever/talent-calculator/mage"
+    ],
+    "conflicts": [],
+    "notes": []
+   },
+   {
+    "name": "Improved Frostbolt",
+    "row": 1,
+    "points_required": 0,
+    "column": 2,
+    "max_rank": 5,
+    "prereq": null,
+    "prereq_max_rank": null,
+    "effect": "R1: Reduces the casting time of your Frostbolt spell by 0.1 sec. || R5: Reduces the casting time of your Frostbolt spell by 0.5 sec.",
+    "effect_ranks": [
+     "Reduces the casting time of your Frostbolt spell by 0.1 sec.",
+     "Reduces the casting time of your Frostbolt spell by 0.2 sec.",
+     "Reduces the casting time of your Frostbolt spell by 0.3 sec.",
+     "Reduces the casting time of your Frostbolt spell by 0.4 sec.",
+     "Reduces the casting time of your Frostbolt spell by 0.5 sec."
+    ],
+    "active_ability": false,
+    "cost": null,
+    "classic_status": "same",
+    "hotfix_applied": "2026-11-03",
+    "confidence": "verified",
+    "source": [
+     "https://talentsforever.com/export/mage.json",
+     "https://timesaver.gg/tools/wow-forever/talent-calculator/mage"
+    ],
+    "conflicts": [],
+    "notes": []
+   },
+   {
+    "name": "Precision",
+    "row": 1,
+    "points_required": 0,
+    "column": 3,
+    "max_rank": 3,
+    "prereq": null,
+    "prereq_max_rank": null,
+    "effect": "R1: Improves your chance to hit with all spells by 2%. || R3: Improves your chance to hit with all spells by 6%.",
+    "effect_ranks": [
+     "Improves your chance to hit with all spells by 2%.",
+     "Improves your chance to hit with all spells by 4%.",
+     "Improves your chance to hit with all spells by 6%."
+    ],
+    "active_ability": false,
+    "cost": null,
+    "classic_status": "changed",
+    "hotfix_applied": null,
+    "confidence": "verified",
+    "source": [
+     "https://talentsforever.com/export/mage.json",
+     "https://timesaver.gg/tools/wow-forever/talent-calculator/mage"
+    ],
+    "conflicts": [],
+    "notes": []
+   },
+   {
+    "name": "Ice Shards",
+    "row": 2,
+    "points_required": 5,
+    "column": 1,
+    "max_rank": 5,
+    "prereq": null,
+    "prereq_max_rank": null,
+    "effect": "R1: Increases the critical strike damage bonus of your Frost spells by 20%. || R5: Increases the critical strike damage bonus of your Frost spells by 100%.",
+    "effect_ranks": [
+     "Increases the critical strike damage bonus of your Frost spells by 20%.",
+     "Increases the critical strike damage bonus of your Frost spells by 40%.",
+     "Increases the critical strike damage bonus of your Frost spells by 60%.",
+     "Increases the critical strike damage bonus of your Frost spells by 80%.",
+     "Increases the critical strike damage bonus of your Frost spells by 100%."
+    ],
+    "active_ability": false,
+    "cost": null,
+    "classic_status": "same",
+    "hotfix_applied": null,
+    "confidence": "verified",
+    "source": [
+     "https://talentsforever.com/export/mage.json",
+     "https://timesaver.gg/tools/wow-forever/talent-calculator/mage"
+    ],
+    "conflicts": [],
+    "notes": []
+   },
+   {
+    "name": "Frostbite",
+    "row": 2,
+    "points_required": 5,
+    "column": 2,
+    "max_rank": 3,
+    "prereq": null,
+    "prereq_max_rank": null,
+    "effect": "R1: Gives your Chill effects a 5% chance to Freeze the target for 5 sec. || R3: Gives your Chill effects a 15% chance to Freeze the target for 5 sec.",
+    "effect_ranks": [
+     "Gives your Chill effects a 5% chance to Freeze the target for 5 sec.",
+     "Gives your Chill effects a 10% chance to Freeze the target for 5 sec.",
+     "Gives your Chill effects a 15% chance to Freeze the target for 5 sec."
+    ],
+    "active_ability": false,
+    "cost": null,
+    "classic_status": "same",
+    "hotfix_applied": null,
+    "confidence": "verified",
+    "source": [
+     "https://talentsforever.com/export/mage.json",
+     "https://timesaver.gg/tools/wow-forever/talent-calculator/mage"
+    ],
+    "conflicts": [],
+    "notes": []
+   },
+   {
+    "name": "Improved Frost Nova",
+    "row": 2,
+    "points_required": 5,
+    "column": 3,
+    "max_rank": 2,
+    "prereq": null,
+    "prereq_max_rank": null,
+    "effect": "R1: Reduces the cooldown of your Frost Nova spell by 2 sec. || R2: Reduces the cooldown of your Frost Nova spell by 4 sec.",
+    "effect_ranks": [
+     "Reduces the cooldown of your Frost Nova spell by 2 sec.",
+     "Reduces the cooldown of your Frost Nova spell by 4 sec."
+    ],
+    "active_ability": false,
+    "cost": null,
+    "classic_status": "same",
+    "hotfix_applied": null,
+    "confidence": "verified",
+    "source": [
+     "https://talentsforever.com/export/mage.json",
+     "https://timesaver.gg/tools/wow-forever/talent-calculator/mage"
+    ],
+    "conflicts": [],
+    "notes": []
+   },
+   {
+    "name": "Permafrost",
+    "row": 2,
+    "points_required": 5,
+    "column": 4,
+    "max_rank": 3,
+    "prereq": null,
+    "prereq_max_rank": null,
+    "effect": "R1: Increases the duration of your Chill effects by 11% and reduces the target's speed by an additional 3%. || R3: Increases the duration of your Chill effects by 33% and reduces the target's speed by an additional 10%.",
+    "effect_ranks": [
+     "Increases the duration of your Chill effects by 11% and reduces the target's speed by an additional 3%.",
+     "Increases the duration of your Chill effects by 22% and reduces the target's speed by an additional 7%.",
+     "Increases the duration of your Chill effects by 33% and reduces the target's speed by an additional 10%."
+    ],
+    "active_ability": false,
+    "cost": null,
+    "classic_status": "changed",
+    "hotfix_applied": null,
+    "confidence": "verified",
+    "source": [
+     "https://talentsforever.com/export/mage.json",
+     "https://timesaver.gg/tools/wow-forever/talent-calculator/mage"
+    ],
+    "conflicts": [],
+    "notes": []
+   },
+   {
+    "name": "Frost Channeling",
+    "row": 3,
+    "points_required": 10,
+    "column": 1,
+    "max_rank": 3,
+    "prereq": null,
+    "prereq_max_rank": null,
+    "effect": "R1: Reduces the mana cost of your Frost spells by 5% and reduces the threat caused by your Frost spells by 10%. || R3: Reduces the mana cost of your Frost spells by 15% and reduces the threat caused by your Frost spells by 30%.",
+    "effect_ranks": [
+     "Reduces the mana cost of your Frost spells by 5% and reduces the threat caused by your Frost spells by 10%.",
+     "Reduces the mana cost of your Frost spells by 10% and reduces the threat caused by your Frost spells by 20%.",
+     "Reduces the mana cost of your Frost spells by 15% and reduces the threat caused by your Frost spells by 30%."
+    ],
+    "active_ability": false,
+    "cost": null,
+    "classic_status": "moved",
+    "hotfix_applied": null,
+    "confidence": "verified",
+    "source": [
+     "https://talentsforever.com/export/mage.json",
+     "https://timesaver.gg/tools/wow-forever/talent-calculator/mage"
+    ],
+    "conflicts": [],
+    "notes": []
+   },
+   {
+    "name": "Improved Blizzard",
+    "row": 3,
+    "points_required": 10,
+    "column": 2,
+    "max_rank": 3,
+    "prereq": null,
+    "prereq_max_rank": null,
+    "effect": "R1: Adds a Chill effect to your Blizzard spell. This effect lowers the target's movement speed by 15% for 1.5 sec. || R3: Adds a Chill effect to your Blizzard spell. This effect lowers the target's movement speed by 40% for 1.5 sec.",
+    "effect_ranks": [
+     "Adds a Chill effect to your Blizzard spell. This effect lowers the target's movement speed by 15% for 1.5 sec.",
+     "Adds a Chill effect to your Blizzard spell. This effect lowers the target's movement speed by 25% for 1.5 sec.",
+     "Adds a Chill effect to your Blizzard spell. This effect lowers the target's movement speed by 40% for 1.5 sec."
+    ],
+    "active_ability": false,
+    "cost": null,
+    "classic_status": "changed",
+    "hotfix_applied": null,
+    "confidence": "verified",
+    "source": [
+     "https://talentsforever.com/export/mage.json",
+     "https://timesaver.gg/tools/wow-forever/talent-calculator/mage"
+    ],
+    "conflicts": [],
+    "notes": []
+   },
+   {
+    "name": "Ice Lance",
+    "row": 3,
+    "points_required": 10,
+    "column": 3,
+    "max_rank": 1,
+    "prereq": null,
+    "prereq_max_rank": null,
+    "effect": "R1: Deals 28 to 32 Frost damage to an enemy target. Deals 300% increased damage to Frozen targets.",
+    "effect_ranks": [
+     "Deals 28 to 32 Frost damage to an enemy target. Deals 300% increased damage to Frozen targets."
+    ],
+    "active_ability": true,
+    "cost": "45 Mana | 30 yd range | Instant | 8 sec cooldown",
+    "classic_status": "new",
+    "hotfix_applied": null,
+    "confidence": "verified",
+    "source": [
+     "https://talentsforever.com/export/mage.json",
+     "https://timesaver.gg/tools/wow-forever/talent-calculator/mage"
+    ],
+    "conflicts": [],
+    "notes": []
+   },
+   {
+    "name": "Arctic Reach",
+    "row": 4,
+    "points_required": 15,
+    "column": 1,
+    "max_rank": 2,
+    "prereq": null,
+    "prereq_max_rank": null,
+    "effect": "R1: Increases the range of your Frostbolt, Ice Lance, and Blizzard spells and the radius of your Frost Nova and Cone of Cold spells by 10%. || R2: Increases the range of your Frostbolt, Ice Lance, and Blizzard spells and the radius of your Frost Nova and Cone of Cold spells by 20%.",
+    "effect_ranks": [
+     "Increases the range of your Frostbolt, Ice Lance, and Blizzard spells and the radius of your Frost Nova and Cone of Cold spells by 10%.",
+     "Increases the range of your Frostbolt, Ice Lance, and Blizzard spells and the radius of your Frost Nova and Cone of Cold spells by 20%."
+    ],
+    "active_ability": false,
+    "cost": null,
+    "classic_status": "changed",
+    "hotfix_applied": "2026-11-03",
+    "confidence": "verified",
+    "source": [
+     "https://talentsforever.com/export/mage.json",
+     "https://timesaver.gg/tools/wow-forever/talent-calculator/mage"
+    ],
+    "conflicts": [],
+    "notes": []
+   },
+   {
+    "name": "Ice Block",
+    "row": 4,
+    "points_required": 15,
+    "column": 2,
+    "max_rank": 1,
+    "prereq": null,
+    "prereq_max_rank": null,
+    "effect": "R1: You become encased in a block of ice, protecting you from all physical attacks and spells for 10 sec, but during that time you cannot attack, move, or cast spells.",
+    "effect_ranks": [
+     "You become encased in a block of ice, protecting you from all physical attacks and spells for 10 sec, but during that time you cannot attack, move, or cast spells."
+    ],
+    "active_ability": true,
+    "cost": "15 Mana | Instant | 5 min cooldown",
+    "classic_status": "moved",
+    "hotfix_applied": null,
+    "confidence": "verified",
+    "source": [
+     "https://talentsforever.com/export/mage.json",
+     "https://timesaver.gg/tools/wow-forever/talent-calculator/mage"
+    ],
+    "conflicts": [],
+    "notes": []
+   },
+   {
+    "name": "Shatter",
+    "row": 4,
+    "points_required": 15,
+    "column": 4,
+    "max_rank": 3,
+    "prereq": null,
+    "prereq_max_rank": null,
+    "effect": "R1: Increases the critical strike chance of all your spells against Frozen targets by 17%. || R3: Increases the critical strike chance of all your spells against Frozen targets by 50%.",
+    "effect_ranks": [
+     "Increases the critical strike chance of all your spells against Frozen targets by 17%.",
+     "Increases the critical strike chance of all your spells against Frozen targets by 33%.",
+     "Increases the critical strike chance of all your spells against Frozen targets by 50%."
+    ],
+    "active_ability": false,
+    "cost": null,
+    "classic_status": "changed",
+    "hotfix_applied": null,
+    "confidence": "verified",
+    "source": [
+     "https://talentsforever.com/export/mage.json",
+     "https://timesaver.gg/tools/wow-forever/talent-calculator/mage"
+    ],
+    "conflicts": [],
+    "notes": []
+   },
+   {
+    "name": "Improved Cone of Cold",
+    "row": 5,
+    "points_required": 20,
+    "column": 1,
+    "max_rank": 3,
+    "prereq": null,
+    "prereq_max_rank": null,
+    "effect": "R1: Increases the damage dealt by your Cone of Cold spell by 12%. || R3: Increases the damage dealt by your Cone of Cold spell by 35%.",
+    "effect_ranks": [
+     "Increases the damage dealt by your Cone of Cold spell by 12%.",
+     "Increases the damage dealt by your Cone of Cold spell by 23%.",
+     "Increases the damage dealt by your Cone of Cold spell by 35%."
+    ],
+    "active_ability": false,
+    "cost": null,
+    "classic_status": "changed",
+    "hotfix_applied": null,
+    "confidence": "verified",
+    "source": [
+     "https://talentsforever.com/export/mage.json",
+     "https://timesaver.gg/tools/wow-forever/talent-calculator/mage"
+    ],
+    "conflicts": [],
+    "notes": []
+   },
+   {
+    "name": "Cold Snap",
+    "row": 5,
+    "points_required": 20,
+    "column": 2,
+    "max_rank": 1,
+    "prereq": null,
+    "prereq_max_rank": null,
+    "effect": "R1: Finishes the remaining cooldown on all your other Frost spells.",
+    "effect_ranks": [
+     "Finishes the remaining cooldown on all your other Frost spells."
+    ],
+    "active_ability": true,
+    "cost": "Instant | 10 min cooldown",
+    "classic_status": "changed",
+    "hotfix_applied": null,
+    "confidence": "verified",
+    "source": [
+     "https://talentsforever.com/export/mage.json",
+     "https://timesaver.gg/tools/wow-forever/talent-calculator/mage"
+    ],
+    "conflicts": [],
+    "notes": []
+   },
+   {
+    "name": "Fingers of Frost",
+    "row": 5,
+    "points_required": 20,
+    "column": 3,
+    "max_rank": 2,
+    "prereq": "Ice Lance",
+    "prereq_max_rank": 1,
+    "effect": "R1: Gives your Chill effects a 15% chance to grant you the Fingers of Frost effect, which treats your next 1 spell cast as if the target were Frozen. Lasts 15 sec. || R2: Gives your Chill effects a 15% chance to grant you the Fingers of Frost effect, which treats your next 2 spells cast as if the target were Frozen. Lasts 15 sec.",
+    "effect_ranks": [
+     "Gives your Chill effects a 15% chance to grant you the Fingers of Frost effect, which treats your next 1 spell cast as if the target were Frozen. Lasts 15 sec.",
+     "Gives your Chill effects a 15% chance to grant you the Fingers of Frost effect, which treats your next 2 spells cast as if the target were Frozen. Lasts 15 sec."
+    ],
+    "active_ability": false,
+    "cost": null,
+    "classic_status": "new",
+    "hotfix_applied": null,
+    "confidence": "verified",
+    "source": [
+     "https://talentsforever.com/export/mage.json",
+     "https://timesaver.gg/tools/wow-forever/talent-calculator/mage"
+    ],
+    "conflicts": [],
+    "notes": []
+   },
+   {
+    "name": "Winter's Chill",
+    "row": 6,
+    "points_required": 25,
+    "column": 3,
+    "max_rank": 5,
+    "prereq": null,
+    "prereq_max_rank": null,
+    "effect": "R1: Gives your Frostbolt and Fingers of Frost empowered Ice Lance spells a 20% chance to apply Winter's Chill, increasing the target's damage taken from your next Cone of Cold by 20% and it gains an additional 7% of your spell damage, stacking up to 5 times. || R5: Gives your Frostbolt and Fingers of Frost empowered Ice Lance spells a 100% chance to apply Winter's Chill, increasing the target's damage taken from your next Cone of Cold by 20% and it gains an additional 7% of your spell damage, stacking up to 5 times.",
+    "effect_ranks": [
+     "Gives your Frostbolt and Fingers of Frost empowered Ice Lance spells a 20% chance to apply Winter's Chill, increasing the target's damage taken from your next Cone of Cold by 20% and it gains an additional 7% of your spell damage, stacking up to 5 times.",
+     "Gives your Frostbolt and Fingers of Frost empowered Ice Lance spells a 40% chance to apply Winter's Chill, increasing the target's damage taken from your next Cone of Cold by 20% and it gains an additional 7% of your spell damage, stacking up to 5 times.",
+     "Gives your Frostbolt and Fingers of Frost empowered Ice Lance spells a 60% chance to apply Winter's Chill, increasing the target's damage taken from your next Cone of Cold by 20% and it gains an additional 7% of your spell damage, stacking up to 5 times.",
+     "Gives your Frostbolt and Fingers of Frost empowered Ice Lance spells a 80% chance to apply Winter's Chill, increasing the target's damage taken from your next Cone of Cold by 20% and it gains an additional 7% of your spell damage, stacking up to 5 times.",
+     "Gives your Frostbolt and Fingers of Frost empowered Ice Lance spells a 100% chance to apply Winter's Chill, increasing the target's damage taken from your next Cone of Cold by 20% and it gains an additional 7% of your spell damage, stacking up to 5 times."
+    ],
+    "active_ability": false,
+    "cost": null,
+    "classic_status": "changed",
+    "hotfix_applied": "2026-11-03",
+    "confidence": "verified",
+    "source": [
+     "https://talentsforever.com/export/mage.json",
+     "https://timesaver.gg/tools/wow-forever/talent-calculator/mage"
+    ],
+    "conflicts": [],
+    "notes": []
+   },
+   {
+    "name": "Ice Barrier",
+    "row": 7,
+    "points_required": 30,
+    "column": 2,
+    "max_rank": 1,
+    "prereq": "Cold Snap",
+    "prereq_max_rank": 1,
+    "effect": "R1: Shield yourself, absorbing 447 damage and increasing your Frost damage by 15% for 1 min. While shielded, your Frost damage is increased by an additional 5% and you do not lose casting time when you take damage.",
+    "effect_ranks": [
+     "Shield yourself, absorbing 447 damage and increasing your Frost damage by 15% for 1 min. While shielded, your Frost damage is increased by an additional 5% and you do not lose casting time when you take damage."
+    ],
+    "active_ability": true,
+    "cost": "305 Mana | Instant | 30 sec cooldown",
+    "classic_status": "changed",
+    "hotfix_applied": null,
+    "confidence": "verified",
+    "source": [
+     "https://talentsforever.com/export/mage.json",
+     "https://timesaver.gg/tools/wow-forever/talent-calculator/mage"
+    ],
+    "conflicts": [
+     {
+      "source": "https://timesaver.gg/tools/wow-forever/talent-calculator/mage",
+      "field": "effect_text",
+      "note": "tooltip wording/number differs; structure agrees",
+      "differing_ranks": [
+       1
+      ],
+      "text": "not reproduced: no known redistribution license (local copy only)"
+     }
+    ],
+    "notes": []
+   }
+  ]
+ }
+}
