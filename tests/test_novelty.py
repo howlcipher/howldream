@@ -328,3 +328,16 @@ def test_duplicate_cycle_label_is_refused_before_anything_is_recorded(tmp_path):
 def test_request_rejects_blank_catalog_context():
     with pytest.raises(ValueError):
         ExplorationRequest(request_id="r", objective="o", catalog_context=["  "])
+
+
+def test_catalog_filter_limits_injection_to_matching_metadata(tmp_path):
+    catalog = _catalog(tmp_path, n=4)  # d1, d3 Warlock; d0, d2 Priest
+    assert [f.split(":")[0] for f in families(catalog, "wow", filters={"class": ["Warlock"]})] == [
+        "Idea 3",
+        "Idea 1",
+    ]
+    request = ExplorationRequest(request_id="r", objective="o")
+    injected = apply_policy(request, catalog, "gap-directed", "wow", None, {"class": ["Warlock"]})
+    assert injected["family_ids"] == ["d3", "d1"] and injected["filters"] == {"class": ["Warlock"]}
+    assert all("Does 0" not in c and "Does 2" not in c for c in request.catalog_context)
+    assert gaps(catalog, "wow", filters={"class": ["Nobody"]})["discoveries"] == 0

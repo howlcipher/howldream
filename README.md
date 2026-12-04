@@ -379,6 +379,10 @@ howldream catalog compare cat/ --run .howldream/runs/hd-... --scope-key class --
 howldream catalog cycles cat/          # new-idea share per cycle, diminishing-returns advice
 ```
 
+`--catalog-filter class=Warlock` (explore) or `--filter` (`catalog families`, `catalog gaps`)
+limits the catalog to discoveries whose metadata matches, so a focused exploration is steered
+by its own history rather than the most recent families of the whole domain.
+
 Novelty is feedback, not the goal: a falling share of new ideas suggests changing method,
 perspective or provider, and useful refinements remain valuable.
 

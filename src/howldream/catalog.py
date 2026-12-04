@@ -642,10 +642,12 @@ def add_cli(commands: Any) -> None:
     fam.add_argument("catalog", type=Path)
     fam.add_argument("--domain")
     fam.add_argument("--limit", type=int, default=80)
+    fam.add_argument("--filter", action="append", default=[], help="metadata key=v1,v2")
     gap = actions.add_parser("gaps", help="coverage of a declared space and open questions")
     gap.add_argument("catalog", type=Path)
     gap.add_argument("--domain")
     gap.add_argument("--dimension", action="append", default=[], help="key=v1,v2")
+    gap.add_argument("--filter", action="append", default=[], help="metadata key=v1,v2")
     cyc = actions.add_parser("cycles", help="novelty per recorded cycle and diminishing returns")
     cyc.add_argument("catalog", type=Path)
 
@@ -708,10 +710,14 @@ def run_cli(args: Any) -> tuple[Any, int]:
             from howldream import novelty
 
             if action == "families":
-                return novelty.families(catalog, args.domain, args.limit), 0
+                filters = novelty.parse_dimensions(args.filter)
+                return novelty.families(catalog, args.domain, args.limit, filters), 0
             if action == "gaps":
                 report = novelty.gaps(
-                    catalog, args.domain, novelty.parse_dimensions(args.dimension)
+                    catalog,
+                    args.domain,
+                    novelty.parse_dimensions(args.dimension),
+                    filters=novelty.parse_dimensions(args.filter),
                 )
                 return {**report, "directives": novelty.directives(report)}, 0
             cycles = catalog.cycles()

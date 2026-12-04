@@ -127,6 +127,12 @@ def build_parser() -> argparse.ArgumentParser:
     explore_parser.add_argument(
         "--dimension", action="append", default=[], help="declared space for gaps: key=v1,v2"
     )
+    explore_parser.add_argument(
+        "--catalog-filter",
+        action="append",
+        default=[],
+        help="only use catalog discoveries whose metadata matches: key=v1,v2",
+    )
     claim_audit = commands.add_parser("audit-report")
     claim_audit.add_argument("target", type=Path)
     claim_audit.add_argument("--validation", type=Path, required=True)
@@ -456,6 +462,7 @@ def main() -> int:
                     args.novelty_policy,
                     args.catalog_domain,
                     parse_dimensions(args.dimension),
+                    parse_dimensions(args.catalog_filter),
                 )
                 req.provenance = req.provenance.model_copy(update={"novelty": injected})
                 for warning in injected["warnings"]:

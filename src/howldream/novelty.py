@@ -30,19 +30,38 @@ NEW_LABELS = {"new_discovery"}
 FRESH_LABELS = {"new_discovery", "meaningful_variant", "substantial_evolution"}
 
 
-def _current(catalog: DiscoveryCatalog, domain: str | None) -> list[dict]:
+def _matches(metadata: dict, filters: dict[str, list[str]] | None) -> bool:
+    """Every filter key must be present with one of its values (list metadata: any element)."""
+    for key, allowed in (filters or {}).items():
+        value = metadata.get(key)
+        values = value if isinstance(value, list) else [value]
+        if not any(v is not None and str(v) in allowed for v in values):
+            return False
+    return True
+
+
+def _current(
+    catalog: DiscoveryCatalog, domain: str | None, filters: dict[str, list[str]] | None = None
+) -> list[dict]:
     rows = []
     for entry in catalog.state()["discoveries"].values():
         d = entry["revisions"][-1]["discovery"]
         if entry["status"] == "retired" or (domain and d["domain"] != domain):
             continue
+        if not _matches(d.get("metadata") or {}, filters):
+            continue
         rows.append({**d, "_seq": entry["revisions"][-1]["seq"]})
     return sorted(rows, key=lambda d: d["_seq"], reverse=True)
 
 
-def _summaries(catalog: DiscoveryCatalog, domain: str | None, limit: int) -> list[tuple[str, str]]:
+def _summaries(
+    catalog: DiscoveryCatalog,
+    domain: str | None,
+    limit: int,
+    filters: dict[str, list[str]] | None = None,
+) -> list[tuple[str, str]]:
     out: list[tuple[str, str]] = []
-    for d in _current(catalog, domain):
+    for d in _current(catalog, domain, filters):
         if len(out) >= max(0, min(limit, MAX_FAMILIES)):
             break
         title = " ".join(str(d.get("title", "")).split())
@@ -54,10 +73,13 @@ def _summaries(catalog: DiscoveryCatalog, domain: str | None, limit: int) -> lis
 
 
 def families(
-    catalog: DiscoveryCatalog, domain: str | None = None, limit: int = MAX_FAMILIES
+    catalog: DiscoveryCatalog,
+    domain: str | None = None,
+    limit: int = MAX_FAMILIES,
+    filters: dict[str, list[str]] | None = None,
 ) -> list[str]:
     """Compact, most recent first summaries of explored discoveries."""
-    return [text for _, text in _summaries(catalog, domain, limit)]
+    return [text for _, text in _summaries(catalog, domain, limit, filters)]
 
 
 def parse_dimensions(specs: list[str]) -> dict[str, list[str]]:
@@ -77,9 +99,10 @@ def gaps(
     domain: str | None = None,
     dimensions: dict[str, list[str]] | None = None,
     max_questions: int = 10,
+    filters: dict[str, list[str]] | None = None,
 ) -> dict[str, Any]:
     """Coverage of declared dimensions and unresolved questions; least covered first."""
-    rows = _current(catalog, domain)
+    rows = _current(catalog, domain, filters)
     coverage: dict[str, list[dict]] = {}
     for key, values in (dimensions or {}).items():
         counts: Counter[str] = Counter()
@@ -130,8 +153,14 @@ def apply_policy(
     policy: str,
     domain: str | None = None,
     dimensions: dict[str, list[str]] | None = None,
+    filters: dict[str, list[str]] | None = None,
 ) -> dict[str, Any]:
-    """Mutate an ExplorationRequest per policy; return what was injected (for the record)."""
+    """Mutate an ExplorationRequest per policy; return what was injected (for the record).
+
+    ``filters`` (``{"class": ["Warlock"]}``) limits the catalog to discoveries whose metadata
+    matches, so a focused exploration sees its own history rather than the most recent
+    families of the whole domain.
+    """
     if policy not in POLICIES:
         raise ValueError(f"novelty policy must be one of {POLICIES}")
     events = catalog.store.events()
@@ -143,12 +172,13 @@ def apply_policy(
         "catalog_context": 0,
         "catalog_workspace": catalog.workspace,
         "catalog_last_seq": events[-1]["seq"] if events else 0,
+        "filters": filters or {},
         "warnings": [],
     }
     if policy == "independent":
-        if domain or dimensions:
+        if domain or dimensions or filters:
             injected["warnings"].append(
-                "independent policy ignores --catalog-domain and --dimension"
+                "independent policy ignores --catalog-domain, --catalog-filter and --dimension"
             )
         return injected
     if dimensions and policy == "catalog-aware":
@@ -158,14 +188,14 @@ def apply_policy(
     room = max(0, 100 - len(request.explored_families))
     added = [
         (i, f)
-        for i, f in _summaries(catalog, domain, MAX_FAMILIES)
+        for i, f in _summaries(catalog, domain, MAX_FAMILIES, filters)
         if f not in request.explored_families
     ][:room]
     request.explored_families = [*request.explored_families, *(f for _, f in added)]
     injected["families"] = len(added)
     injected["family_ids"] = [i for i, _ in added]
     if policy == "gap-directed":
-        report = gaps(catalog, domain, dimensions)
+        report = gaps(catalog, domain, dimensions, filters=filters)
         lines = directives(report)
         room = max(0, 50 - len(request.constraints))
         request.constraints = [*request.constraints, *lines[:room]]
