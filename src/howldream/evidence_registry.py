@@ -301,6 +301,9 @@ def run_cli(args: Any) -> tuple[Any, int]:
         if action == "init":
             EvidenceRegistry.create(args.registry, args.workspace)
             return {"registry": str(args.registry)}, 0
+        if action == "verify":
+            result = EventStore(args.registry, SCHEMA).verify()
+            return result, 0 if result["valid"] else 1
         registry = EvidenceRegistry.open(args.registry)
         if action == "register":
             raw = json.loads(args.file.read_text())

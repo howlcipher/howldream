@@ -519,6 +519,10 @@ def run_cli(args: Any) -> tuple[Any, int]:
         if action == "init":
             catalog = DiscoveryCatalog.create(args.catalog, args.workspace, args.description)
             return {"catalog": str(args.catalog), "workspace": catalog.workspace}, 0
+        if action == "verify":
+            # Report corruption instead of failing to open the catalog.
+            result = EventStore(args.catalog, SCHEMA).verify()
+            return result, 0 if result["valid"] else 1
         catalog = DiscoveryCatalog.open(args.catalog)
         if action == "add":
             raw = args.file.read_text()

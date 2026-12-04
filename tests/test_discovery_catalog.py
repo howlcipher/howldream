@@ -401,3 +401,17 @@ def test_symmetric_relationships_share_one_key():
         Relationship(source="A", type="variant_of", target="B").key
         != Relationship(source="B", type="variant_of", target="A").key
     )
+
+
+def test_verify_cli_reports_corruption_instead_of_failing(tmp_path):
+    from argparse import Namespace
+
+    from howldream.catalog import run_cli
+
+    catalog = _catalog(tmp_path)
+    catalog.add(_items("A", "B"), "t")
+    lines = catalog.store.events_path.read_text().splitlines()
+    lines[1] = "junk"
+    catalog.store.events_path.write_text("\n".join(lines) + "\n")
+    result, code = run_cli(Namespace(catalog_action="verify", catalog=tmp_path / "cat"))
+    assert code == 1 and result == {"valid": False, "error": "corrupt store line 2"}
