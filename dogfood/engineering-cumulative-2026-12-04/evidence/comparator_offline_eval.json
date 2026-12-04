@@ -1,0 +1,118 @@
+{
+  "comparebench": {
+    "lexical": {
+      "development": {
+        "pairs": 15,
+        "equivalence_precision": 0.0,
+        "equivalence_recall": 0.0,
+        "false_duplicates": 4,
+        "missed_equivalents": 5,
+        "label_accuracy": 0.2,
+        "trap_false_duplicates": "2/4",
+        "variants_preserved": "1/3",
+        "duplicate_vs_rediscovery_correct": "0/0",
+        "confusion": {
+          "conceptual_duplicate->new_discovery": 2,
+          "independent_rediscovery->new_discovery": 3,
+          "meaningful_variant->new_discovery": 1,
+          "related_but_distinct->new_discovery": 2,
+          "related_but_distinct->independent_rediscovery": 2,
+          "meaningful_variant->independent_rediscovery": 1,
+          "meaningful_variant->conceptual_duplicate": 1
+        }
+      },
+      "held_out": {
+        "pairs": 12,
+        "equivalence_precision": 0.333,
+        "equivalence_recall": 0.5,
+        "false_duplicates": 4,
+        "missed_equivalents": 2,
+        "label_accuracy": 0.333,
+        "trap_false_duplicates": "3/4",
+        "variants_preserved": "1/2",
+        "duplicate_vs_rediscovery_correct": "2/2",
+        "confusion": {
+          "meaningful_variant->conceptual_duplicate": 1,
+          "related_but_distinct->conceptual_duplicate": 1,
+          "related_but_distinct->independent_rediscovery": 2,
+          "conceptual_duplicate->new_discovery": 1,
+          "independent_rediscovery->new_discovery": 1,
+          "meaningful_variant->new_discovery": 1,
+          "related_but_distinct->new_discovery": 1
+        }
+      }
+    },
+    "structured": {
+      "development": {
+        "pairs": 15,
+        "equivalence_precision": null,
+        "equivalence_recall": 0.0,
+        "false_duplicates": 0,
+        "missed_equivalents": 5,
+        "label_accuracy": 0.467,
+        "trap_false_duplicates": "0/4",
+        "variants_preserved": "3/3",
+        "duplicate_vs_rediscovery_correct": "0/0",
+        "confusion": {
+          "conceptual_duplicate->related_but_distinct": 1,
+          "independent_rediscovery->meaningful_variant": 2,
+          "related_but_distinct->new_discovery": 2,
+          "independent_rediscovery->new_discovery": 1,
+          "conceptual_duplicate->meaningful_variant": 1,
+          "meaningful_variant->related_but_distinct": 1
+        }
+      },
+      "held_out": {
+        "pairs": 12,
+        "equivalence_precision": null,
+        "equivalence_recall": 0.0,
+        "false_duplicates": 0,
+        "missed_equivalents": 4,
+        "label_accuracy": 0.5,
+        "trap_false_duplicates": "0/4",
+        "variants_preserved": "2/2",
+        "duplicate_vs_rediscovery_correct": "0/0",
+        "confusion": {
+          "conceptual_duplicate->meaningful_variant": 2,
+          "independent_rediscovery->meaningful_variant": 1,
+          "related_but_distinct->new_discovery": 2,
+          "independent_rediscovery->new_discovery": 1
+        }
+      }
+    }
+  },
+  "wow": {
+    "lexical": {
+      "development": {
+        "pairs": 1326,
+        "equivalence_precision": 0.046,
+        "equivalence_recall": 0.621,
+        "false_duplicates": 377,
+        "missed_equivalents": 11
+      },
+      "held_out": {
+        "pairs": 1378,
+        "equivalence_precision": 0.117,
+        "equivalence_recall": 0.568,
+        "false_duplicates": 188,
+        "missed_equivalents": 19
+      }
+    },
+    "structured": {
+      "development": {
+        "pairs": 1326,
+        "equivalence_precision": null,
+        "equivalence_recall": 0.0,
+        "false_duplicates": 0,
+        "missed_equivalents": 29
+      },
+      "held_out": {
+        "pairs": 1378,
+        "equivalence_precision": null,
+        "equivalence_recall": 0.0,
+        "false_duplicates": 0,
+        "missed_equivalents": 44
+      }
+    }
+  }
+}

@@ -491,6 +491,25 @@ def add_cli(commands: Any) -> None:
     exp.add_argument("--out", type=Path)
     ver = actions.add_parser("verify")
     ver.add_argument("catalog", type=Path)
+    cmp = actions.add_parser("compare", help="classify candidates against the catalog")
+    cmp.add_argument("catalog", type=Path)
+    source = cmp.add_mutually_exclusive_group(required=True)
+    source.add_argument("--file", type=Path, help="JSON discoveries to compare")
+    source.add_argument("--run", type=Path, help="native run directory to compare")
+    cmp.add_argument("--domain", default="general")
+    cmp.add_argument(
+        "--comparator", choices=("structured", "lexical", "provider"), default="structured"
+    )
+    cmp.add_argument(
+        "--scope-key", action="append", default=[], help="metadata key that must match"
+    )
+    cmp.add_argument("--top-k", type=int, default=3)
+    cmp.add_argument(
+        "--record", action="store_true", help="store candidates and proposed relationships"
+    )
+    cmp.add_argument("--actor", default="cli")
+    cmp.add_argument("--provider-command-config", type=Path)
+    cmp.add_argument("--allow-remote", action="store_true")
 
 
 def run_cli(args: Any) -> tuple[Any, int]:
@@ -539,6 +558,8 @@ def run_cli(args: Any) -> tuple[Any, int]:
                 write_private(args.out, scrub(text))
                 return {"out": str(args.out), "discoveries": len(data["discoveries"])}, 0
             return data if args.format == "json" else data["discoveries"], 0
+        if action == "compare":
+            return _compare_cli(catalog, args), 0
         if action == "verify":
             result = catalog.store.verify()
             return result, 0 if result["valid"] else 1
@@ -547,3 +568,86 @@ def run_cli(args: Any) -> tuple[Any, int]:
     except StoreError as error:
         raise ValueError(str(error)) from None
     raise ValueError(f"unknown catalog action {action}")
+
+
+def _compare_cli(catalog: DiscoveryCatalog, args: Any) -> dict:
+    from howldream.comparators import (
+        RELATION_FOR,
+        LexicalComparator,
+        ProviderComparator,
+        StructuredComparator,
+        compare_to_catalog,
+    )
+
+    if not 1 <= args.top_k <= 20:
+        raise ValueError("--top-k must be between 1 and 20")
+    candidates = (
+        parse_discoveries(
+            args.file.read_text()
+            if args.file.suffix == ".jsonl"
+            else json.loads(args.file.read_text())
+        )
+        if args.file
+        else discoveries_from_run(args.run, args.domain)
+    )
+    keys = tuple(args.scope_key)
+    prefilter = None
+    comparator: Any
+    if args.comparator == "structured":
+        comparator = StructuredComparator(scope_keys=keys)
+    elif args.comparator == "lexical":
+        comparator = LexicalComparator()
+    else:
+        if not (args.provider_command_config and args.allow_remote):
+            raise ValueError(
+                "provider comparison needs --provider-command-config and --allow-remote"
+            )
+        from howl_provider_core import CommandConfig
+
+        from howldream.providers import RemoteCommandProvider
+
+        comparator = ProviderComparator(
+            RemoteCommandProvider(CommandConfig.read(args.provider_command_config)), keys
+        )
+        prefilter = StructuredComparator(scope_keys=keys)
+    state = catalog.state()["discoveries"]
+    priors = [
+        Discovery.model_validate(e["revisions"][-1]["discovery"])
+        for e in state.values()
+        if e["status"] != "retired"
+    ]
+    report = []
+    relationships: list[Relationship] = []
+    for candidate in candidates:
+        results = compare_to_catalog(candidate, priors, comparator, args.top_k, prefilter)
+        report.append(
+            {
+                "candidate": candidate.id,
+                "title": candidate.title,
+                "comparisons": [r.to_dict() for r in results],
+            }
+        )
+        for r in results:
+            relation = RELATION_FOR.get(r.classification)
+            if relation and r.match_id != candidate.id:
+                relationships.append(
+                    Relationship(
+                        source=candidate.id,
+                        type=relation,
+                        target=r.match_id,
+                        rationale=r.rationale[:3900],
+                        review_state="proposed",
+                        comparator={
+                            **r.comparator,
+                            "classification": r.classification,
+                            "score": r.score,
+                        },
+                    )
+                )
+    recorded: dict[str, Any] = {}
+    if args.record:
+        # Candidates are always kept, even when they look like duplicates.
+        recorded = catalog.add(candidates, args.actor)
+        if relationships:
+            recorded["proposed_relationships"] = catalog.relate(relationships, args.actor)
+    return {"comparator": args.comparator, "results": report, "recorded": recorded}

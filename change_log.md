@@ -2,6 +2,20 @@
 
 ## Unreleased
 
+- **Pluggable discovery comparison (`comparators.py`, `howldream catalog compare`; backlog #9):**
+  `Comparator` protocol returning a typed classification (exact/conceptual duplicate,
+  independent rediscovery, meaningful variant, substantial evolution, related but distinct,
+  new, insufficient information) with basis, shared and distinguishing attributes,
+  confidence, rationale and comparator identity. `structured` (offline) compares mechanism
+  and entities within configurable scope keys; `provider` asks any configured provider for a
+  validated verdict behind a structured prefilter; `lexical` keeps the old behavior.
+  Comparisons are proposals: `--record` keeps every candidate and records `proposed`
+  relationships. New fixture `comparebench_v0_1_0.json` (four non-game domains, fixed held-out
+  split) and `scripts/eval_comparators.py`. Measured: structured has 0 false duplicates on
+  template and scope traps and on 2,704 WoW pairs (lexical: 565) but no paraphrase recall;
+  provider (Claude Opus, 27 live calls) had equivalence precision and recall 1.0 on both splits.
+  Tests: `tests/test_comparators.py`.
+
 - **Catalog review fixes (`store.py`, `catalog.py`, `participation.py`):** a complete final
   line without its newline no longer corrupts the next append (blocker); writes are
   transactions (state re-read under the lock, so concurrent imports of the same ids add once);

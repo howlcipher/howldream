@@ -337,6 +337,22 @@ howldream catalog export cat/ --format jsonl --out cat.jsonl
 howldream catalog verify cat/
 ```
 
+Compare new ideas with the catalog before accepting them. Results are proposals: candidates
+are always kept, and `--record` stores them with `proposed` relationships for review.
+
+```bash
+howldream catalog compare cat/ --file new_ideas.json --scope-key system --record
+howldream catalog compare cat/ --run .howldream/runs/hd-... --comparator provider \
+  --provider-command-config reviewed_profile.json --allow-remote
+```
+
+`structured` (default, offline, deterministic) compares mechanism and entities only, never
+calls ideas equivalent across a `--scope-key`, and tells same-source duplicates from
+independent rediscoveries by origin; it is precise but cannot recognize paraphrases.
+`provider` asks a configured model for a validated verdict (after a structured prefilter)
+for semantic recall; `lexical` is the legacy whole-text similarity. See
+`dogfood/engineering-cumulative-2026-12-04/HOWLDREAM_COMPARATOR_EVALUATION.md`.
+
 External ideas in `cluster --external` may also carry their own `origin`, so mixed-provider
 batches keep per-idea provenance through clustering and export.
 
