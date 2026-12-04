@@ -102,6 +102,16 @@ def build_parser() -> argparse.ArgumentParser:
         "--prior-art-command",
         help="command template for researching prior art, e.g. 'search_tool {query}'",
     )
+    explore_parser.add_argument("--catalog", type=Path, help="discovery catalog to steer by")
+    explore_parser.add_argument(
+        "--novelty-policy", choices=("independent", "catalog-aware", "gap-directed")
+    )
+    explore_parser.add_argument(
+        "--catalog-domain", help="only use catalog discoveries in this domain"
+    )
+    explore_parser.add_argument(
+        "--dimension", action="append", default=[], help="declared space for gaps: key=v1,v2"
+    )
     claim_audit = commands.add_parser("audit-report")
     claim_audit.add_argument("target", type=Path)
     claim_audit.add_argument("--validation", type=Path, required=True)
@@ -392,6 +402,21 @@ def main() -> int:
                 req = ExplorationRequest.model_validate(yaml.safe_load(args.target.read_text()))
             if args.max_calls is not None:
                 req.budget.max_calls = args.max_calls
+                req = ExplorationRequest.model_validate(req.model_dump())
+            if args.catalog or args.novelty_policy:
+                if not (args.catalog and args.novelty_policy):
+                    raise ValueError("--catalog and --novelty-policy must be used together")
+                from howldream.catalog import DiscoveryCatalog
+                from howldream.novelty import apply_policy, parse_dimensions
+
+                injected = apply_policy(
+                    req,
+                    DiscoveryCatalog.open(args.catalog),
+                    args.novelty_policy,
+                    args.catalog_domain,
+                    parse_dimensions(args.dimension),
+                )
+                req.provenance = req.provenance.model_copy(update={"novelty": injected})
                 req = ExplorationRequest.model_validate(req.model_dump())
             if provider_override:
                 if req.budget.local_only or "command" not in req.budget.provider_allowlist:

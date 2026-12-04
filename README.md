@@ -361,6 +361,27 @@ never re-proposes an existing relationship, so human reviews are not overwritten
 External ideas in `cluster --external` may also carry their own `origin`, so mixed-provider
 batches keep per-idea provenance through clustering and export.
 
+### Novelty-directed dreaming
+
+`explore --catalog cat/ --novelty-policy POLICY` steers generation with what the workspace
+already knows. `independent` injects nothing (compare afterwards, to preserve independent
+reasoning); `catalog-aware` adds compact, most recent summaries of explored discoveries to
+`explored_families` (bounded, never the whole portfolio); `gap-directed` also adds
+constraints toward thinly covered regions of a declared space (`--dimension class=A,B,C`)
+and recorded open questions. The applied policy is recorded in the exploration envelope
+(`provenance.request_provenance.novelty`).
+
+```bash
+howldream catalog gaps cat/ --domain wow --dimension class=Warlock,Priest,Shaman
+howldream explore req.json --catalog cat/ --novelty-policy gap-directed --catalog-domain wow \
+  --dimension class=Warlock,Priest,Shaman
+howldream catalog compare cat/ --run .howldream/runs/hd-... --scope-key class --cycle cycle-2
+howldream catalog cycles cat/          # new-idea share per cycle, diminishing-returns advice
+```
+
+Novelty is feedback, not the goal: a falling share of new ideas suggests changing method,
+perspective or provider, and useful refinements remain valuable.
+
 ### Structured candidates
 
 Add `output_schema` (a bounded JSON Schema subset: `type`, `properties`, `required`,

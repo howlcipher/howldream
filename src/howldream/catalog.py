@@ -301,6 +301,17 @@ class DiscoveryCatalog:
         self.store.transact(build, actor)
         return [r.key for r in relationships]
 
+    def record_cycle(self, label: str, summary: dict, actor: str) -> None:
+        """Record one comparison cycle's novelty summary (feedback across sessions)."""
+        self.store.append([{"type": "cycle", "data": {"label": label, "summary": summary}}], actor)
+
+    def cycles(self) -> list[dict]:
+        return [
+            {**e["data"], "seq": e["seq"], "at": e["at"]}
+            for e in self.store.events()
+            if e.get("type") == "cycle"
+        ]
+
     # -- queries -----------------------------------------------------------------------
     def search(
         self,
@@ -604,6 +615,17 @@ def add_cli(commands: Any) -> None:
     cmp.add_argument(
         "--max-calls", type=int, default=50, help="provider call budget (checked first)"
     )
+    cmp.add_argument("--cycle", help="record this comparison as a novelty cycle with this label")
+    fam = actions.add_parser("families", help="compact summaries used for catalog-aware dreaming")
+    fam.add_argument("catalog", type=Path)
+    fam.add_argument("--domain")
+    fam.add_argument("--limit", type=int, default=80)
+    gap = actions.add_parser("gaps", help="coverage of a declared space and open questions")
+    gap.add_argument("catalog", type=Path)
+    gap.add_argument("--domain")
+    gap.add_argument("--dimension", action="append", default=[], help="key=v1,v2")
+    cyc = actions.add_parser("cycles", help="novelty per recorded cycle and diminishing returns")
+    cyc.add_argument("catalog", type=Path)
 
 
 def run_cli(args: Any) -> tuple[Any, int]:
@@ -658,6 +680,18 @@ def run_cli(args: Any) -> tuple[Any, int]:
             return data if args.format == "json" else data["discoveries"], 0
         if action == "compare":
             return _compare_cli(catalog, args), 0
+        if action in {"families", "gaps", "cycles"}:
+            from howldream import novelty
+
+            if action == "families":
+                return novelty.families(catalog, args.domain, args.limit), 0
+            if action == "gaps":
+                report = novelty.gaps(
+                    catalog, args.domain, novelty.parse_dimensions(args.dimension)
+                )
+                return {**report, "directives": novelty.directives(report)}, 0
+            cycles = catalog.cycles()
+            return {"cycles": cycles, **novelty.trend(cycles)}, 0
         if action == "verify":
             result = catalog.store.verify()
             return result, 0 if result["valid"] else 1
@@ -757,7 +791,14 @@ def _compare_cli(catalog: DiscoveryCatalog, args: Any) -> dict:
             list(relationships.values()), args.actor
         )
     calls = getattr(comparator, "calls", 0)
+    cycle = None
+    if getattr(args, "cycle", None):
+        from howldream.novelty import cycle_summary
+
+        cycle = cycle_summary(report)
+        catalog.record_cycle(args.cycle, cycle, args.actor)
     return {
+        "cycle": cycle,
         "comparator": args.comparator,
         "provider_calls": calls,
         "warnings": warnings,

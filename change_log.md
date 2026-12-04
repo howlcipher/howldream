@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+- **Novelty-directed dreaming (`novelty.py`, `explore --catalog --novelty-policy`,
+  `catalog families|gaps|cycles`, `catalog compare --cycle`):** independent, catalog-aware and
+  gap-directed policies that respect request limits and are recorded in the exploration
+  envelope; declared-space coverage and open questions as gap directives; per-cycle novelty
+  summaries (best match per candidate) with a diminishing-returns signal. Tests:
+  `tests/test_novelty.py`.
+
 - **Native structured candidates (`structured.py`, `output_schema`, `structured_repairs`,
   `--structured-validator`, `howldream structured export`; backlog #12):** schema-described
   output beside the line format, a bounded JSON Schema subset validator that rejects unsupported
