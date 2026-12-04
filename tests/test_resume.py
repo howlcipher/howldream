@@ -128,7 +128,8 @@ def test_retention_disabled_runs_cannot_resume(tmp_path):
 @pytest.mark.skipif(fcntl is None, reason="flock is POSIX-only")
 def test_concurrent_resumes_of_one_run_are_refused(tmp_path):
     parent = _interrupted(tmp_path)
-    fd = os.open(parent / ".resume.lock", os.O_RDWR | os.O_CREAT, 0o600)
+    (tmp_path / "out").mkdir()
+    fd = os.open(tmp_path / "out" / f".resume-{parent.name}.lock", os.O_RDWR | os.O_CREAT, 0o600)
     try:
         fcntl.flock(fd, fcntl.LOCK_EX)
         with pytest.raises(ValueError, match="in progress"):
@@ -191,3 +192,128 @@ def test_default_budget_counts_the_parents_attempted_calls(tmp_path):
     manifest = load_run(child)["manifest"]
     assert manifest["resume"]["call_budget"] == 1 and manifest["call_count"] == 1
     assert manifest["status"] == "PARTIAL" and manifest["stop_reason"] == "BUDGET_EXHAUSTED"
+
+
+# -- review findings (resume review, 2026-12-04) --------------------------------------------
+class AlwaysMatch:
+    def research(self, text, objective=""):
+        from howldream.prior_art import PriorArtMatch
+
+        return PriorArtMatch(title="known", source_ref="x", summary="s", matched_terms=["a"])
+
+
+def test_prior_art_slot_accepted_at_budget_exhaustion_is_carried(tmp_path):
+    parent = run(_experiment(max_calls=3), tmp_path / "runs", prior_art_researcher=AlwaysMatch())
+    accepted = [r for r in load_run(parent)["candidates"] if r.get("accepted")]
+    assert len(accepted) == 1 and accepted[0]["status"] == "WHEEL_REINVENTED"
+    provider = Counting()
+    child = resume_run(parent, tmp_path / "out", provider_override=provider, max_calls=5)
+    candidates = load_run(child)["candidates"]
+    assert any(r["index"] == 0 and r.get("carried_from") for r in candidates)
+    assert provider.calls == 2  # slots 1 and 2 only; the accepted slot 0 is not regenerated
+    assert "prior_art_researcher" in load_run(child)["manifest"]["resume"]["not_carried"]
+
+
+def test_in_flight_count_includes_successful_structured_repairs(tmp_path):
+    schema = {"type": "object", "properties": {"name": {"type": "string"}}, "required": ["name"]}
+    with pytest.raises(KeyboardInterrupt):
+        run(
+            _experiment(max_calls=8, output_schema=schema, structured_repairs=1),
+            tmp_path / "runs",
+            provider_override=Counting({5: KeyboardInterrupt()}),
+        )
+    parent = next((tmp_path / "runs").iterdir())
+    child = resume_run(parent, tmp_path / "out", max_calls=4)
+    assert load_run(child)["manifest"]["resume"]["possibly_completed_remotely"] == 1
+
+
+def test_in_flight_count_ignores_carried_records_and_keeps_their_origin(tmp_path):
+    parent = _interrupted(tmp_path, at=2)
+    with pytest.raises(KeyboardInterrupt):
+        resume_run(parent, tmp_path / "out1", provider_override=Counting({2: KeyboardInterrupt()}))
+    child = next((tmp_path / "out1").iterdir())
+    grandchild = resume_run(child, tmp_path / "out2", max_calls=3)
+    artifacts = load_run(grandchild)
+    assert artifacts["manifest"]["resume"]["possibly_completed_remotely"] == 1
+    carried = [r for r in artifacts["baseline"] + artifacts["candidates"] if r.get("carried_via")]
+    assert carried and {r["carried_from"] for r in carried} == {parent.name}
+    assert {r["carried_via"] for r in carried} == {child.name}
+
+
+def test_killed_parent_in_flight_call_counts_as_spent(tmp_path, monkeypatch):
+    class Died(BaseException):
+        pass
+
+    class Kill(Counting):
+        def generate(self, *a, **k):
+            if self.calls == 2:  # killed inside the third call, before it returns
+                self.calls += 1
+                raise Died()
+            return super().generate(*a, **k)
+
+    monkeypatch.setattr(engine, "persist", lambda *_a, **_k: (_ for _ in ()).throw(Died()))
+    with pytest.raises(Died):
+        run(_experiment(), tmp_path / "runs", provider_override=Kill())
+    monkeypatch.undo()
+    parent = next((tmp_path / "runs").iterdir())
+    recover_run(parent)
+    child = resume_run(parent, tmp_path / "out")
+    assert load_run(child)["manifest"]["resume"]["call_budget"] == 1  # 4 - (2 done + 1 in flight)
+
+
+def test_repeated_resume_is_refused_unless_allowed_and_budget_is_shared(tmp_path):
+    parent = _interrupted(tmp_path, at=2)  # budget 4, 2 attempted
+    first = resume_run(parent, tmp_path / "out", max_calls=1)
+    assert load_run(first)["manifest"]["call_count"] == 1
+    with pytest.raises(ValueError, match="already resumed"):
+        resume_run(parent, tmp_path / "out")
+    second = resume_run(parent, tmp_path / "out", allow_repeat=True)
+    info = load_run(second)["manifest"]["resume"]
+    assert info["call_budget"] == 1 and info["earlier_resumes"] == [first.name]
+
+
+def test_resume_leaves_the_parent_directory_untouched_and_rejects_bad_budgets(tmp_path):
+    parent = _interrupted(tmp_path)
+    before = sorted(p.name for p in parent.iterdir())
+    with pytest.raises(ValueError, match="at least 1"):
+        resume_run(parent, tmp_path / "out", max_calls=0)
+    resume_run(parent, tmp_path / "out", max_calls=2)
+    assert sorted(p.name for p in parent.iterdir()) == before
+
+
+def test_provider_override_is_listed_as_a_change(tmp_path):
+    parent = _interrupted(tmp_path, provider=ProviderConfig(kind="mock", model="parent-model"))
+    child = resume_run(parent, tmp_path / "out", provider_override=Counting(), max_calls=2)
+    assert load_run(child)["manifest"]["resume"]["changed"] == ["provider"]
+    same = _interrupted(tmp_path / "same")
+    child = resume_run(same, tmp_path / "out2", provider_override=Counting(), max_calls=2)
+    assert load_run(child)["manifest"]["resume"]["changed"] == []
+
+
+def test_cli_resume_exit_codes(tmp_path):
+    import json
+    import subprocess
+    import sys
+
+    env = {
+        **os.environ,
+        "PYTHONPATH": os.pathsep.join(sys.path),
+        "HOWL_FORBID_LOCAL_INFERENCE": "1",
+    }
+
+    def cli(*args):
+        return subprocess.run(
+            [sys.executable, "-m", "howldream.cli", "resume", *args],
+            capture_output=True,
+            text=True,
+            env=env,
+            check=False,
+        )
+
+    parent = _interrupted(tmp_path)
+    partial = cli(str(parent), "--output", str(tmp_path / "a"))  # default budget 1 of 2 missing
+    assert partial.returncode == 1 and json.loads(partial.stdout)["status"] == "PARTIAL"
+    refused = cli(str(parent), "--output", str(tmp_path / "a"))
+    assert refused.returncode == 2 and "already resumed" in refused.stderr
+    done = cli(str(parent), "--output", str(tmp_path / "b"), "--max-calls", "2")
+    assert done.returncode == 0 and json.loads(done.stdout)["resume"]["parent"] == parent.name

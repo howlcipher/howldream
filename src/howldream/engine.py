@@ -525,9 +525,7 @@ def _finalize(artifacts: dict, experiment: Experiment, wake_now: bool) -> None:
         for row in artifacts["metrics"].values():
             row["failure_rate"] = None
     completed_slots = {
-        (c["trial"], c["index"])
-        for c in artifacts["candidates"]
-        if c.get("status") != "WHEEL_REINVENTED" or c.get("retries", 0) >= 3
+        (c["trial"], c["index"]) for c in artifacts["candidates"] if _slot_completed(c)
     }
     if (
         artifacts["manifest"].get("stop_reason") == "BUDGET_EXHAUSTED"
@@ -928,7 +926,10 @@ def run(
                         break
                     if carried and (group, trial, index) in carried:
                         # Completed in the parent run: reuse it, no provider call, no budget.
-                        reused = {**carried[(group, trial, index)], "carried_from": parent}
+                        prior = carried[(group, trial, index)]
+                        reused = {**prior, "carried_from": prior.get("carried_from") or parent}
+                        if prior.get("carried_from"):
+                            reused["carried_via"] = parent
                         artifacts[group].append(reused)
                         _checkpoint(
                             checkpoint,
@@ -1050,6 +1051,10 @@ def run(
                             consecutive_failures.clear()
                             continue
 
+                        if prior_art_match:
+                            # Accepted despite the match (retries or budget exhausted): resume
+                            # must carry it, not regenerate the slot.
+                            cand_rec["accepted"] = True
                         artifacts[group].append(cand_rec)
                         _checkpoint(
                             checkpoint, {"kind": "generation", "group": group, "record": cand_rec}
@@ -1190,6 +1195,34 @@ def replay(
 RESUMABLE_STOPS = {"INTERRUPTED", "BUDGET_EXHAUSTED"}
 
 
+def _slot_completed(record: dict) -> bool:
+    """A record that closed its slot (a rejected prior-art attempt did not)."""
+    return (
+        record.get("status") != "WHEEL_REINVENTED"
+        or record.get("accepted") is True
+        or record.get("retries", 0) >= 3
+    )
+
+
+def _prior_resumes(root: Path, parent: Path) -> list[dict[str, Any]]:
+    """Earlier child runs of ``parent`` under ``root`` (sequential resumes)."""
+    found: list[dict[str, Any]] = []
+    if not root.is_dir():
+        return found
+    for child in sorted(root.iterdir()):
+        manifest_path = child / "manifest.json"
+        if not child.is_dir() or child.is_symlink() or not manifest_path.is_file():
+            continue
+        try:
+            manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            continue
+        resume = manifest.get("resume") or {}
+        if manifest.get("parent_run") == parent.name and resume.get("parent") == parent.name:
+            found.append({"run_id": child.name, "call_count": int(manifest.get("call_count") or 0)})
+    return found
+
+
 def resume_run(
     path: Path,
     root: Path,
@@ -1198,6 +1231,7 @@ def resume_run(
     max_calls: int | None = None,
     allow_changed: bool = False,
     progress: bool = False,
+    allow_repeat: bool = False,
 ) -> Path:
     """Continue a PARTIAL run in a child run: reuse completed slots, generate only the rest.
 
@@ -1231,19 +1265,38 @@ def resume_run(
     carried: dict[tuple[str, int, int], dict] = {}
     for group in ("baseline", "candidates"):
         for record in artifacts[group]:
-            if record.get("status") != "WHEEL_REINVENTED" or record.get("retries", 0) >= 3:
+            if _slot_completed(record):
                 carried[(group, record["trial"], record["index"])] = record
     slots = experiment.trials * (experiment.baseline.candidates + experiment.generation.candidates)
     missing = slots - len(carried)
     if missing <= 0:
         raise ValueError("nothing to resume: every slot already has a completed record")
+    if max_calls is not None and max_calls < 1:
+        raise ValueError("--max-calls must be at least 1")
     used = int(manifest.get("call_count") or 0)
-    remaining = max_calls if max_calls is not None else experiment.max_calls - used
+    recovered = manifest.get("call_count_basis") == "completed_calls_from_checkpoint"
+    # A killed parent's in-flight call is unrecorded but may have completed (and cost)
+    # remotely: count it as spent, like an in-process interrupt does.
+    spent = used + (1 if recovered and stop == "INTERRUPTED" else 0)
+    earlier = _prior_resumes(root, path)
+    if earlier and not allow_repeat:
+        raise ValueError(
+            f"run was already resumed as {', '.join(e['run_id'] for e in earlier)}; resume that "
+            "child instead, or pass --allow-repeat"
+        )
+    spent += sum(e["call_count"] for e in earlier)
+    remaining = max_calls if max_calls is not None else experiment.max_calls - spent
     if remaining < 1:
         raise ValueError("the parent used its whole call budget; pass --max-calls to grant more")
+    own_records = [
+        r
+        for group in ("baseline", "candidates")
+        for r in artifacts[group]
+        if not r.get("carried_from")
+    ]
     recorded_calls = (
-        len(artifacts["baseline"])
-        + len(artifacts["candidates"])
+        len(own_records)
+        + sum(1 for r in own_records if (r.get("structured") or {}).get("repaired") is True)
         + sum(
             1
             for e in manifest.get("errors", [])
@@ -1264,7 +1317,10 @@ def resume_run(
         )
     if experiment.provider.kind == "command" and provider_override is None:
         raise ValueError("resuming a command-provider run requires --command-config")
+    parent_provider = experiment.provider.model_dump()
     apply_provider_override(experiment, provider_override)
+    if experiment.provider.model_dump() != parent_provider:
+        changes.append("provider")
     experiment.max_calls = remaining
     info = {
         "parent": path.name,
@@ -1274,9 +1330,24 @@ def resume_run(
         "parent_calls": used,
         "possibly_completed_remotely": in_flight,
         "changed": changes,
+        "earlier_resumes": [e["run_id"] for e in earlier],
+        # Run-time options are not stored in the parent and are not carried. New slots get no
+        # prior-art check; a slot interrupted during its structured repair keeps its
+        # unrepaired first pass.
+        "not_carried": [
+            "prior_art_researcher",
+            "structured_validator",
+            "evidence_registry_check",
+            "wake_now",
+            "exploration_envelope",
+        ],
     }
+    # The lock lives in the output root (never in the parent: raw evidence, maybe read-only).
+    root.mkdir(parents=True, exist_ok=True)
     lock_fd = os.open(
-        path / ".resume.lock", os.O_RDWR | os.O_CREAT | getattr(os, "O_NOFOLLOW", 0), 0o600
+        root / f".resume-{path.name}.lock",
+        os.O_RDWR | os.O_CREAT | getattr(os, "O_NOFOLLOW", 0),
+        0o600,
     )
     try:
         if fcntl is not None:

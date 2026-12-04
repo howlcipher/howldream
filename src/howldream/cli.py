@@ -56,6 +56,11 @@ def build_parser() -> argparse.ArgumentParser:
     resume_parser.add_argument("--allow-remote", action="store_true")
     resume_parser.add_argument("--max-calls", type=int)
     resume_parser.add_argument("--allow-changed", action="store_true")
+    resume_parser.add_argument(
+        "--allow-repeat",
+        action="store_true",
+        help="resume a parent that was already resumed (earlier children's calls are subtracted)",
+    )
     resume_parser.add_argument("--progress", action="store_true")
     from howldream.catalog import add_cli as add_catalog_cli
 
@@ -275,6 +280,7 @@ def main() -> int:
                 max_calls=args.max_calls,
                 allow_changed=args.allow_changed,
                 progress=args.progress,
+                allow_repeat=args.allow_repeat,
             )
             resumed = load_run(child)["manifest"]
             print(

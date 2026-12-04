@@ -447,9 +447,19 @@ howldream resume .howldream/runs/hd-... --max-calls 4 [--command-config profile.
 Completed slots are carried over (`carried_from`), never replayed; only missing slots are
 generated. The default budget is the parent's budget minus its *attempted* calls, because a call
 in flight at an interrupt may have completed (and cost money) remotely; the child reports it
-as `possibly_completed_remotely` and makes no exactly-once claim. Resume refuses when the
+as `possibly_completed_remotely` and makes no exactly-once claim. For a parent recovered after
+a hard kill, the unrecorded in-flight call is also counted as spent. A carried record keeps its
+original `carried_from`; a record carried twice adds `carried_via`. Resume refuses when the
 implementation changed (unless `--allow-changed`, which is recorded), when retention was
-disabled, when nothing is missing, and while another resume of the same run is running.
+disabled, when nothing is missing, while another resume of the same run is running (the lock
+sits in the output root, so the parent directory is never modified), and when the parent was
+already resumed into the same output root (resume that child instead, or pass
+`--allow-repeat`, which subtracts the earlier children's calls from the default budget).
+A provider override that changes the stored provider config is listed in `resume.changed`.
+Run-time options are not stored in the parent and are not carried, as `resume.not_carried`
+records: new slots get no prior-art check, structured validator or evidence-registry
+freshness check, and an `explore` parent's envelope is not re-emitted. A slot interrupted
+during its structured repair keeps its unrepaired first pass.
 
 Runs with text retention disabled are not checkpointed.
 `--progress` prints each call's outcome, including failure category and retryability.
