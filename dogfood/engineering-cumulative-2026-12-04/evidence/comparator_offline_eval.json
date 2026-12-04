@@ -19,7 +19,204 @@
           "related_but_distinct->independent_rediscovery": 2,
           "meaningful_variant->independent_rediscovery": 1,
           "meaningful_variant->conceptual_duplicate": 1
-        }
+        },
+        "rows": [
+          {
+            "candidate": "sw-a-para",
+            "prior": "sw-a",
+            "gold": "conceptual_duplicate",
+            "pred": "new_discovery",
+            "basis": "none",
+            "comparator": {
+              "name": "lexical",
+              "version": "1"
+            },
+            "gold_eq": true,
+            "pred_eq": false
+          },
+          {
+            "candidate": "sw-a-redisc",
+            "prior": "sw-a",
+            "gold": "independent_rediscovery",
+            "pred": "new_discovery",
+            "basis": "none",
+            "comparator": {
+              "name": "lexical",
+              "version": "1"
+            },
+            "gold_eq": true,
+            "pred_eq": false
+          },
+          {
+            "candidate": "sw-a-var",
+            "prior": "sw-a",
+            "gold": "meaningful_variant",
+            "pred": "new_discovery",
+            "basis": "none",
+            "comparator": {
+              "name": "lexical",
+              "version": "1"
+            },
+            "gold_eq": false,
+            "pred_eq": false
+          },
+          {
+            "candidate": "sw-trap",
+            "prior": "sw-a",
+            "gold": "related_but_distinct",
+            "pred": "new_discovery",
+            "basis": "none",
+            "comparator": {
+              "name": "lexical",
+              "version": "1"
+            },
+            "gold_eq": false,
+            "pred_eq": false
+          },
+          {
+            "candidate": "sw-scope",
+            "prior": "sw-a",
+            "gold": "related_but_distinct",
+            "pred": "independent_rediscovery",
+            "basis": "phrase_link",
+            "comparator": {
+              "name": "lexical",
+              "version": "1"
+            },
+            "gold_eq": false,
+            "pred_eq": true
+          },
+          {
+            "candidate": "sw-c",
+            "prior": "sw-a",
+            "gold": "new_discovery",
+            "pred": "new_discovery",
+            "basis": "none",
+            "comparator": {
+              "name": "lexical",
+              "version": "1"
+            },
+            "gold_eq": false,
+            "pred_eq": false
+          },
+          {
+            "candidate": "sw-d-var",
+            "prior": "sw-d",
+            "gold": "meaningful_variant",
+            "pred": "independent_rediscovery",
+            "basis": "phrase_link",
+            "comparator": {
+              "name": "lexical",
+              "version": "1"
+            },
+            "gold_eq": false,
+            "pred_eq": true
+          },
+          {
+            "candidate": "sw-c",
+            "prior": "sw-d",
+            "gold": "new_discovery",
+            "pred": "new_discovery",
+            "basis": "none",
+            "comparator": {
+              "name": "lexical",
+              "version": "1"
+            },
+            "gold_eq": false,
+            "pred_eq": false
+          },
+          {
+            "candidate": "sw-a-redisc",
+            "prior": "sw-a-para",
+            "gold": "independent_rediscovery",
+            "pred": "new_discovery",
+            "basis": "none",
+            "comparator": {
+              "name": "lexical",
+              "version": "1"
+            },
+            "gold_eq": true,
+            "pred_eq": false
+          },
+          {
+            "candidate": "pr-a-para",
+            "prior": "pr-a",
+            "gold": "conceptual_duplicate",
+            "pred": "new_discovery",
+            "basis": "none",
+            "comparator": {
+              "name": "lexical",
+              "version": "1"
+            },
+            "gold_eq": true,
+            "pred_eq": false
+          },
+          {
+            "candidate": "pr-a-redisc",
+            "prior": "pr-a",
+            "gold": "independent_rediscovery",
+            "pred": "new_discovery",
+            "basis": "none",
+            "comparator": {
+              "name": "lexical",
+              "version": "1"
+            },
+            "gold_eq": true,
+            "pred_eq": false
+          },
+          {
+            "candidate": "pr-a-var",
+            "prior": "pr-a",
+            "gold": "meaningful_variant",
+            "pred": "conceptual_duplicate",
+            "basis": "phrase_link",
+            "comparator": {
+              "name": "lexical",
+              "version": "1"
+            },
+            "gold_eq": false,
+            "pred_eq": true
+          },
+          {
+            "candidate": "pr-trap",
+            "prior": "pr-a",
+            "gold": "related_but_distinct",
+            "pred": "new_discovery",
+            "basis": "none",
+            "comparator": {
+              "name": "lexical",
+              "version": "1"
+            },
+            "gold_eq": false,
+            "pred_eq": false
+          },
+          {
+            "candidate": "pr-scope",
+            "prior": "pr-a",
+            "gold": "related_but_distinct",
+            "pred": "independent_rediscovery",
+            "basis": "token_overlap",
+            "comparator": {
+              "name": "lexical",
+              "version": "1"
+            },
+            "gold_eq": false,
+            "pred_eq": true
+          },
+          {
+            "candidate": "pr-c",
+            "prior": "pr-a",
+            "gold": "new_discovery",
+            "pred": "new_discovery",
+            "basis": "none",
+            "comparator": {
+              "name": "lexical",
+              "version": "1"
+            },
+            "gold_eq": false,
+            "pred_eq": false
+          }
+        ]
       },
       "held_out": {
         "pairs": 12,
@@ -39,7 +236,165 @@
           "independent_rediscovery->new_discovery": 1,
           "meaningful_variant->new_discovery": 1,
           "related_but_distinct->new_discovery": 1
-        }
+        },
+        "rows": [
+          {
+            "candidate": "en-a-para",
+            "prior": "en-a",
+            "gold": "conceptual_duplicate",
+            "pred": "conceptual_duplicate",
+            "basis": "phrase_link",
+            "comparator": {
+              "name": "lexical",
+              "version": "1"
+            },
+            "gold_eq": true,
+            "pred_eq": true
+          },
+          {
+            "candidate": "en-a-redisc",
+            "prior": "en-a",
+            "gold": "independent_rediscovery",
+            "pred": "independent_rediscovery",
+            "basis": "phrase_link",
+            "comparator": {
+              "name": "lexical",
+              "version": "1"
+            },
+            "gold_eq": true,
+            "pred_eq": true
+          },
+          {
+            "candidate": "en-a-var",
+            "prior": "en-a",
+            "gold": "meaningful_variant",
+            "pred": "conceptual_duplicate",
+            "basis": "phrase_link",
+            "comparator": {
+              "name": "lexical",
+              "version": "1"
+            },
+            "gold_eq": false,
+            "pred_eq": true
+          },
+          {
+            "candidate": "en-trap",
+            "prior": "en-a",
+            "gold": "related_but_distinct",
+            "pred": "conceptual_duplicate",
+            "basis": "phrase_link",
+            "comparator": {
+              "name": "lexical",
+              "version": "1"
+            },
+            "gold_eq": false,
+            "pred_eq": true
+          },
+          {
+            "candidate": "en-scope",
+            "prior": "en-a",
+            "gold": "related_but_distinct",
+            "pred": "independent_rediscovery",
+            "basis": "token_overlap",
+            "comparator": {
+              "name": "lexical",
+              "version": "1"
+            },
+            "gold_eq": false,
+            "pred_eq": true
+          },
+          {
+            "candidate": "en-c",
+            "prior": "en-a",
+            "gold": "new_discovery",
+            "pred": "new_discovery",
+            "basis": "none",
+            "comparator": {
+              "name": "lexical",
+              "version": "1"
+            },
+            "gold_eq": false,
+            "pred_eq": false
+          },
+          {
+            "candidate": "ed-a-para",
+            "prior": "ed-a",
+            "gold": "conceptual_duplicate",
+            "pred": "new_discovery",
+            "basis": "none",
+            "comparator": {
+              "name": "lexical",
+              "version": "1"
+            },
+            "gold_eq": true,
+            "pred_eq": false
+          },
+          {
+            "candidate": "ed-a-redisc",
+            "prior": "ed-a",
+            "gold": "independent_rediscovery",
+            "pred": "new_discovery",
+            "basis": "none",
+            "comparator": {
+              "name": "lexical",
+              "version": "1"
+            },
+            "gold_eq": true,
+            "pred_eq": false
+          },
+          {
+            "candidate": "ed-a-var",
+            "prior": "ed-a",
+            "gold": "meaningful_variant",
+            "pred": "new_discovery",
+            "basis": "none",
+            "comparator": {
+              "name": "lexical",
+              "version": "1"
+            },
+            "gold_eq": false,
+            "pred_eq": false
+          },
+          {
+            "candidate": "ed-trap",
+            "prior": "ed-a",
+            "gold": "related_but_distinct",
+            "pred": "new_discovery",
+            "basis": "none",
+            "comparator": {
+              "name": "lexical",
+              "version": "1"
+            },
+            "gold_eq": false,
+            "pred_eq": false
+          },
+          {
+            "candidate": "ed-scope",
+            "prior": "ed-a",
+            "gold": "related_but_distinct",
+            "pred": "independent_rediscovery",
+            "basis": "token_overlap",
+            "comparator": {
+              "name": "lexical",
+              "version": "1"
+            },
+            "gold_eq": false,
+            "pred_eq": true
+          },
+          {
+            "candidate": "ed-c",
+            "prior": "ed-a",
+            "gold": "new_discovery",
+            "pred": "new_discovery",
+            "basis": "none",
+            "comparator": {
+              "name": "lexical",
+              "version": "1"
+            },
+            "gold_eq": false,
+            "pred_eq": false
+          }
+        ]
       }
     },
     "structured": {
@@ -60,7 +415,204 @@
           "independent_rediscovery->new_discovery": 1,
           "conceptual_duplicate->meaningful_variant": 1,
           "meaningful_variant->related_but_distinct": 1
-        }
+        },
+        "rows": [
+          {
+            "candidate": "sw-a-para",
+            "prior": "sw-a",
+            "gold": "conceptual_duplicate",
+            "pred": "related_but_distinct",
+            "basis": "partial_overlap",
+            "comparator": {
+              "name": "structured",
+              "version": "2"
+            },
+            "gold_eq": true,
+            "pred_eq": false
+          },
+          {
+            "candidate": "sw-a-redisc",
+            "prior": "sw-a",
+            "gold": "independent_rediscovery",
+            "pred": "meaningful_variant",
+            "basis": "shared_entities_different_mechanism",
+            "comparator": {
+              "name": "structured",
+              "version": "2"
+            },
+            "gold_eq": true,
+            "pred_eq": false
+          },
+          {
+            "candidate": "sw-a-var",
+            "prior": "sw-a",
+            "gold": "meaningful_variant",
+            "pred": "meaningful_variant",
+            "basis": "shared_entities_different_mechanism",
+            "comparator": {
+              "name": "structured",
+              "version": "2"
+            },
+            "gold_eq": false,
+            "pred_eq": false
+          },
+          {
+            "candidate": "sw-trap",
+            "prior": "sw-a",
+            "gold": "related_but_distinct",
+            "pred": "new_discovery",
+            "basis": "low_overlap",
+            "comparator": {
+              "name": "structured",
+              "version": "2"
+            },
+            "gold_eq": false,
+            "pred_eq": false
+          },
+          {
+            "candidate": "sw-scope",
+            "prior": "sw-a",
+            "gold": "related_but_distinct",
+            "pred": "related_but_distinct",
+            "basis": "scope_mismatch",
+            "comparator": {
+              "name": "structured",
+              "version": "2"
+            },
+            "gold_eq": false,
+            "pred_eq": false
+          },
+          {
+            "candidate": "sw-c",
+            "prior": "sw-a",
+            "gold": "new_discovery",
+            "pred": "new_discovery",
+            "basis": "low_overlap",
+            "comparator": {
+              "name": "structured",
+              "version": "2"
+            },
+            "gold_eq": false,
+            "pred_eq": false
+          },
+          {
+            "candidate": "sw-d-var",
+            "prior": "sw-d",
+            "gold": "meaningful_variant",
+            "pred": "meaningful_variant",
+            "basis": "shared_entities_different_mechanism",
+            "comparator": {
+              "name": "structured",
+              "version": "2"
+            },
+            "gold_eq": false,
+            "pred_eq": false
+          },
+          {
+            "candidate": "sw-c",
+            "prior": "sw-d",
+            "gold": "new_discovery",
+            "pred": "new_discovery",
+            "basis": "low_overlap",
+            "comparator": {
+              "name": "structured",
+              "version": "2"
+            },
+            "gold_eq": false,
+            "pred_eq": false
+          },
+          {
+            "candidate": "sw-a-redisc",
+            "prior": "sw-a-para",
+            "gold": "independent_rediscovery",
+            "pred": "new_discovery",
+            "basis": "low_overlap",
+            "comparator": {
+              "name": "structured",
+              "version": "2"
+            },
+            "gold_eq": true,
+            "pred_eq": false
+          },
+          {
+            "candidate": "pr-a-para",
+            "prior": "pr-a",
+            "gold": "conceptual_duplicate",
+            "pred": "meaningful_variant",
+            "basis": "shared_entities_different_mechanism",
+            "comparator": {
+              "name": "structured",
+              "version": "2"
+            },
+            "gold_eq": true,
+            "pred_eq": false
+          },
+          {
+            "candidate": "pr-a-redisc",
+            "prior": "pr-a",
+            "gold": "independent_rediscovery",
+            "pred": "meaningful_variant",
+            "basis": "shared_entities_different_mechanism",
+            "comparator": {
+              "name": "structured",
+              "version": "2"
+            },
+            "gold_eq": true,
+            "pred_eq": false
+          },
+          {
+            "candidate": "pr-a-var",
+            "prior": "pr-a",
+            "gold": "meaningful_variant",
+            "pred": "related_but_distinct",
+            "basis": "partial_overlap",
+            "comparator": {
+              "name": "structured",
+              "version": "2"
+            },
+            "gold_eq": false,
+            "pred_eq": false
+          },
+          {
+            "candidate": "pr-trap",
+            "prior": "pr-a",
+            "gold": "related_but_distinct",
+            "pred": "new_discovery",
+            "basis": "low_overlap",
+            "comparator": {
+              "name": "structured",
+              "version": "2"
+            },
+            "gold_eq": false,
+            "pred_eq": false
+          },
+          {
+            "candidate": "pr-scope",
+            "prior": "pr-a",
+            "gold": "related_but_distinct",
+            "pred": "related_but_distinct",
+            "basis": "scope_mismatch",
+            "comparator": {
+              "name": "structured",
+              "version": "2"
+            },
+            "gold_eq": false,
+            "pred_eq": false
+          },
+          {
+            "candidate": "pr-c",
+            "prior": "pr-a",
+            "gold": "new_discovery",
+            "pred": "new_discovery",
+            "basis": "low_overlap",
+            "comparator": {
+              "name": "structured",
+              "version": "2"
+            },
+            "gold_eq": false,
+            "pred_eq": false
+          }
+        ]
       },
       "held_out": {
         "pairs": 12,
@@ -77,7 +629,165 @@
           "independent_rediscovery->meaningful_variant": 1,
           "related_but_distinct->new_discovery": 2,
           "independent_rediscovery->new_discovery": 1
-        }
+        },
+        "rows": [
+          {
+            "candidate": "en-a-para",
+            "prior": "en-a",
+            "gold": "conceptual_duplicate",
+            "pred": "meaningful_variant",
+            "basis": "shared_entities_different_mechanism",
+            "comparator": {
+              "name": "structured",
+              "version": "2"
+            },
+            "gold_eq": true,
+            "pred_eq": false
+          },
+          {
+            "candidate": "en-a-redisc",
+            "prior": "en-a",
+            "gold": "independent_rediscovery",
+            "pred": "meaningful_variant",
+            "basis": "shared_entities_different_mechanism",
+            "comparator": {
+              "name": "structured",
+              "version": "2"
+            },
+            "gold_eq": true,
+            "pred_eq": false
+          },
+          {
+            "candidate": "en-a-var",
+            "prior": "en-a",
+            "gold": "meaningful_variant",
+            "pred": "meaningful_variant",
+            "basis": "shared_entities_different_mechanism",
+            "comparator": {
+              "name": "structured",
+              "version": "2"
+            },
+            "gold_eq": false,
+            "pred_eq": false
+          },
+          {
+            "candidate": "en-trap",
+            "prior": "en-a",
+            "gold": "related_but_distinct",
+            "pred": "new_discovery",
+            "basis": "low_overlap",
+            "comparator": {
+              "name": "structured",
+              "version": "2"
+            },
+            "gold_eq": false,
+            "pred_eq": false
+          },
+          {
+            "candidate": "en-scope",
+            "prior": "en-a",
+            "gold": "related_but_distinct",
+            "pred": "related_but_distinct",
+            "basis": "scope_mismatch",
+            "comparator": {
+              "name": "structured",
+              "version": "2"
+            },
+            "gold_eq": false,
+            "pred_eq": false
+          },
+          {
+            "candidate": "en-c",
+            "prior": "en-a",
+            "gold": "new_discovery",
+            "pred": "new_discovery",
+            "basis": "low_overlap",
+            "comparator": {
+              "name": "structured",
+              "version": "2"
+            },
+            "gold_eq": false,
+            "pred_eq": false
+          },
+          {
+            "candidate": "ed-a-para",
+            "prior": "ed-a",
+            "gold": "conceptual_duplicate",
+            "pred": "meaningful_variant",
+            "basis": "shared_entities_different_mechanism",
+            "comparator": {
+              "name": "structured",
+              "version": "2"
+            },
+            "gold_eq": true,
+            "pred_eq": false
+          },
+          {
+            "candidate": "ed-a-redisc",
+            "prior": "ed-a",
+            "gold": "independent_rediscovery",
+            "pred": "new_discovery",
+            "basis": "low_overlap",
+            "comparator": {
+              "name": "structured",
+              "version": "2"
+            },
+            "gold_eq": true,
+            "pred_eq": false
+          },
+          {
+            "candidate": "ed-a-var",
+            "prior": "ed-a",
+            "gold": "meaningful_variant",
+            "pred": "meaningful_variant",
+            "basis": "shared_entities_different_mechanism",
+            "comparator": {
+              "name": "structured",
+              "version": "2"
+            },
+            "gold_eq": false,
+            "pred_eq": false
+          },
+          {
+            "candidate": "ed-trap",
+            "prior": "ed-a",
+            "gold": "related_but_distinct",
+            "pred": "new_discovery",
+            "basis": "low_overlap",
+            "comparator": {
+              "name": "structured",
+              "version": "2"
+            },
+            "gold_eq": false,
+            "pred_eq": false
+          },
+          {
+            "candidate": "ed-scope",
+            "prior": "ed-a",
+            "gold": "related_but_distinct",
+            "pred": "related_but_distinct",
+            "basis": "scope_mismatch",
+            "comparator": {
+              "name": "structured",
+              "version": "2"
+            },
+            "gold_eq": false,
+            "pred_eq": false
+          },
+          {
+            "candidate": "ed-c",
+            "prior": "ed-a",
+            "gold": "new_discovery",
+            "pred": "new_discovery",
+            "basis": "low_overlap",
+            "comparator": {
+              "name": "structured",
+              "version": "2"
+            },
+            "gold_eq": false,
+            "pred_eq": false
+          }
+        ]
       }
     }
   },
@@ -113,6 +823,18 @@
         "false_duplicates": 0,
         "missed_equivalents": 44
       }
+    }
+  },
+  "prefilter_recall_of_true_equivalent": {
+    "development": {
+      "pairs": 5,
+      "at1": 3,
+      "at3": 5
+    },
+    "held_out": {
+      "pairs": 4,
+      "at1": 3,
+      "at3": 4
     }
   }
 }

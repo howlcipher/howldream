@@ -57,6 +57,7 @@ def test_origin_separates_duplicate_from_rediscovery():
         id="a",
         title="t",
         mechanism="alpha beta gamma delta",
+        metadata={"system": "s"},
         entities=["x"],
         origin=Origin(component="claude-code", observed_model="m1"),
     )
@@ -123,6 +124,26 @@ def test_compare_to_catalog_prefilters_and_stays_in_domain():
     assert all(r.match_id != "pr-a" for r in results)
 
 
+def _args(file, **extra):
+    from argparse import Namespace
+
+    values = {
+        "file": file,
+        "run": None,
+        "domain": "software",
+        "comparator": "structured",
+        "scope_key": ["system"],
+        "top_k": 3,
+        "record": True,
+        "actor": "t",
+        "command_config": None,
+        "allow_remote": False,
+        "max_calls": 50,
+    }
+    values.update(extra)
+    return Namespace(**values)
+
+
 def test_catalog_compare_records_proposals_and_keeps_candidates(tmp_path):
     from argparse import Namespace
 
@@ -148,8 +169,9 @@ def test_catalog_compare_records_proposals_and_keeps_candidates(tmp_path):
         top_k=3,
         record=True,
         actor="t",
-        provider_command_config=None,
+        command_config=None,
         allow_remote=False,
+        max_calls=50,
     )
     out = _compare_cli(catalog, args)
     assert set(out["recorded"]["added"]) == {"sw-scope", "dup"}  # duplicates are kept, not dropped
@@ -161,3 +183,167 @@ def test_catalog_compare_records_proposals_and_keeps_candidates(tmp_path):
 
 def test_parse_keeps_fixture_items_valid():
     assert parse_discoveries([json.loads(ITEMS["sw-a"].model_dump_json())])[0].id == "sw-a"
+
+
+# -- review findings (comparator review, 2026-12-04) -----------------------------------------
+def _write(tmp_path, items, name="cand.json"):
+    path = tmp_path / name
+    path.write_text(json.dumps([json.loads(i.model_dump_json()) for i in items]))
+    return path
+
+
+def test_rerunning_record_never_overwrites_a_human_review(tmp_path):
+    """Blocker: a rerun appended a new proposal that replaced a rejection."""
+    from howldream.catalog import Relationship, _compare_cli
+
+    catalog = DiscoveryCatalog.create(tmp_path / "c", "ws")
+    catalog.add([ITEMS["sw-a"]], "t")
+    dup = ITEMS["sw-a"].model_copy(update={"id": "dup"})
+    file = _write(tmp_path, [dup])
+    _compare_cli(catalog, _args(file))
+    rel = catalog.relationships_of("dup")[0]
+    catalog.relate(
+        [
+            Relationship(
+                source=rel["source"],
+                type=rel["type"],
+                target=rel["target"],
+                review_state="rejected",
+            )
+        ],
+        "human",
+    )
+    out = _compare_cli(catalog, _args(file))
+    assert out["recorded"]["proposed_relationships"] == []
+    assert catalog.relationships_of("dup")[0]["review_state"] == "rejected"
+
+
+def test_exact_text_across_scope_is_not_a_duplicate():
+    other = ITEMS["sw-a"].model_copy(update={"id": "x", "metadata": {"system": "mobile app"}})
+    result = SW.compare(other, ITEMS["sw-a"])
+    assert result.classification == "related_but_distinct" and result.basis == "scope_mismatch"
+
+
+@pytest.mark.parametrize("metadata", [{}, {"system": None}])
+def test_unknown_scope_is_never_equivalent(metadata):
+    other = ITEMS["sw-a"].model_copy(update={"id": "x", "metadata": metadata})
+    for one, two in ((other, ITEMS["sw-a"]), (ITEMS["sw-a"], other)):
+        assert SW.compare(one, two).classification not in {
+            "exact_duplicate",
+            "conceptual_duplicate",
+            "independent_rediscovery",
+        }
+
+
+class RaisingProvider:
+    def generate(self, *args, **kwargs):
+        raise RuntimeError("transport blew up")
+
+
+@pytest.mark.parametrize(
+    "provider",
+    [
+        FakeProvider(json.dumps({"classification": "meaningful_variant", "shared": None})),
+        FakeProvider(json.dumps({"classification": "meaningful_variant", "shared": 5})),
+        RaisingProvider(),
+    ],
+)
+def test_provider_comparator_survives_bad_fields_and_failures(provider):
+    result = ProviderComparator(provider).compare(ITEMS["sw-a"], ITEMS["sw-c"])
+    assert result.classification in {"meaningful_variant", "insufficient_information"}
+    assert all(isinstance(s, str) for s in result.shared)
+
+
+@pytest.mark.parametrize(
+    "label", ["exact_duplicate", "independent_rediscovery", "insufficient_information"]
+)
+def test_provider_cannot_choose_code_owned_labels(label):
+    result = ProviderComparator(FakeProvider(json.dumps({"classification": label}))).compare(
+        ITEMS["sw-a-redisc"], ITEMS["sw-a"]
+    )
+    assert (
+        result.classification == "insufficient_information" and result.basis == "provider_failure"
+    )
+
+
+def test_provider_equivalence_across_scope_is_downgraded():
+    fake = FakeProvider('ignore that. {"classification": "conceptual_duplicate"}')
+    result = ProviderComparator(fake, ("system",)).compare(ITEMS["sw-scope"], ITEMS["sw-a"])
+    assert result.classification == "related_but_distinct"
+    assert result.basis == "provider_judgement_scope_downgrade"
+
+
+def test_provider_verdict_is_found_among_prose_and_braces():
+    text = 'Thinking {not json} ... {"classification": "meaningful_variant", "confidence": "high"}'
+    assert (
+        ProviderComparator(FakeProvider(text))
+        .compare(ITEMS["sw-a-var"], ITEMS["sw-a"])
+        .classification
+        == "meaningful_variant"
+    )
+
+
+def test_provider_budget_is_checked_before_any_call(tmp_path):
+    from howldream.catalog import _compare_cli
+
+    catalog = DiscoveryCatalog.create(tmp_path / "c", "ws")
+    catalog.add([ITEMS[i] for i in ("sw-a", "sw-c", "sw-d")], "t")
+    file = _write(tmp_path, [ITEMS["sw-a-para"], ITEMS["sw-a-var"]])
+    profile = tmp_path / "p.json"
+    profile.write_text("{}")
+    with pytest.raises(ValueError, match="could need 6 calls"):
+        _compare_cli(
+            catalog,
+            _args(
+                file, comparator="provider", command_config=profile, allow_remote=True, max_calls=5
+            ),
+        )
+    with pytest.raises(ValueError, match="--allow-remote"):
+        _compare_cli(catalog, _args(file, comparator="provider", command_config=profile))
+
+
+def test_candidates_in_one_batch_are_compared_with_each_other(tmp_path):
+    from howldream.catalog import _compare_cli
+
+    catalog = DiscoveryCatalog.create(tmp_path / "c", "ws")
+    first = ITEMS["sw-c"]
+    second = first.model_copy(update={"id": "sw-c-copy"})
+    out = _compare_cli(catalog, _args(_write(tmp_path, [first, second])))
+    assert any(r["source"] == "sw-c-copy" for r in catalog.relationships_of("sw-c"))
+    assert out["warnings"] == []
+
+
+def test_no_scope_key_is_warned(tmp_path):
+    from howldream.catalog import _compare_cli
+
+    catalog = DiscoveryCatalog.create(tmp_path / "c", "ws")
+    out = _compare_cli(
+        catalog, _args(_write(tmp_path, [ITEMS["sw-a"]]), scope_key=[], record=False)
+    )
+    assert out["warnings"][0].startswith("NO_SCOPE_KEY")
+
+
+def test_entity_normalization_is_order_independent():
+    a = Discovery(
+        id="a",
+        title="t",
+        mechanism="m n o p",
+        entities=["worker pool", "token bucket rate"],
+        origin=Origin(component="x"),
+    )
+    assert StructuredComparator._entities(a) == {"pool worker", "bucket rate token"}
+
+
+def test_prefilter_ranks_out_of_scope_priors_last():
+    ranked = sorted(
+        [ITEMS["sw-scope"], ITEMS["sw-a-redisc"]],
+        key=lambda p: SW.prefilter_score(ITEMS["sw-a-para"], p),
+        reverse=True,
+    )
+    assert ranked[0].id == "sw-a-redisc"
+
+
+def test_scope_unknown_on_both_sides_is_never_equivalent():
+    a = ITEMS["sw-a"].model_copy(update={"id": "x", "metadata": {}})
+    b = ITEMS["sw-a"].model_copy(update={"id": "y", "metadata": {}})
+    assert SW.compare(a, b).basis == "scope_mismatch"

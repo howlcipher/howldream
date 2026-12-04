@@ -152,13 +152,35 @@ def main() -> int:
             r = comp.compare(a, b)
             per_split.setdefault(split_of[a.domain], []).append(
                 {
+                    "candidate": a.id,
+                    "prior": b.id,
                     "gold": pair["label"],
                     "pred": r.classification,
+                    "basis": r.basis,
+                    "comparator": r.comparator,
                     "gold_eq": pair["label"] in EQUIVALENT,
                     "pred_eq": r.classification in EQUIVALENT,
                 }
             )
-        results["comparebench"][name] = {s: score(rows) for s, rows in per_split.items()}
+        results["comparebench"][name] = {
+            s: {**score(rows), "rows": rows} for s, rows in per_split.items()
+        }
+    # Deployed pipeline (offline part): does the structured prefilter put the true prior
+    # within the top k that a provider comparator would see?
+    prefilter_recall: dict[str, dict] = {}
+    for pair in pairs:
+        if pair["label"] not in EQUIVALENT:
+            continue
+        cand, gold = items[pair["b"]], items[pair["a"]]
+        pre = StructuredComparator(scope_keys=tuple(data["scope_keys"].get(cand.domain, ())))
+        pool = [i for i in items.values() if i.domain == cand.domain and i.id != cand.id]
+        ranked = sorted(pool, key=lambda p, c=cand, f=pre: f.prefilter_score(c, p), reverse=True)
+        rank = [p.id for p in ranked].index(gold.id) + 1
+        row = prefilter_recall.setdefault(split_of[cand.domain], {"pairs": 0, "at1": 0, "at3": 0})
+        row["pairs"] += 1
+        row["at1"] += rank <= 1
+        row["at3"] += rank <= 3
+    results["prefilter_recall_of_true_equivalent"] = prefilter_recall
     if args.wow_units and args.wow_groups:
         witems, group_of, wsplit = wow_items(args.wow_units, args.wow_groups)
         for name, make in comparators.items():

@@ -348,9 +348,14 @@ howldream catalog compare cat/ --run .howldream/runs/hd-... --comparator provide
 
 `structured` (default, offline, deterministic) compares mechanism and entities only, never
 calls ideas equivalent across a `--scope-key`, and tells same-source duplicates from
-independent rediscoveries by origin; it is precise but cannot recognize paraphrases.
+independent rediscoveries by origin. In evaluation it never proposed a false
+equivalence and preserved every variant, but it also never recognized a paraphrase
+(0 true and 0 false equivalences), so it is a safe default, not a deduplicator.
 `provider` asks a configured model for a validated verdict (after a structured prefilter)
-for semantic recall; `lexical` is the legacy whole-text similarity. See
+for semantic recall, behind a `--max-calls` budget checked before any call; code, not the
+model, decides exact duplicates, origin and scope. `lexical` is the legacy whole-text
+similarity. Without `--scope-key` the output warns `NO_SCOPE_KEY`. Re-running `--record`
+never re-proposes an existing relationship, so human reviews are not overwritten. See
 `dogfood/engineering-cumulative-2026-12-04/HOWLDREAM_COMPARATOR_EVALUATION.md`.
 
 External ideas in `cluster --external` may also carry their own `origin`, so mixed-provider

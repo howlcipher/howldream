@@ -508,8 +508,13 @@ def add_cli(commands: Any) -> None:
         "--record", action="store_true", help="store candidates and proposed relationships"
     )
     cmp.add_argument("--actor", default="cli")
-    cmp.add_argument("--provider-command-config", type=Path)
+    cmp.add_argument(
+        "--command-config", "--provider-command-config", dest="command_config", type=Path
+    )
     cmp.add_argument("--allow-remote", action="store_true")
+    cmp.add_argument(
+        "--max-calls", type=int, default=50, help="provider call budget (checked first)"
+    )
 
 
 def run_cli(args: Any) -> tuple[Any, int]:
@@ -595,6 +600,15 @@ def _compare_cli(catalog: DiscoveryCatalog, args: Any) -> dict:
         else discoveries_from_run(args.run, args.domain)
     )
     keys = tuple(args.scope_key)
+    warnings = (
+        [] if keys else ["NO_SCOPE_KEY: ideas from different scopes may be proposed as equivalent"]
+    )
+    state = catalog.state()
+    priors = [
+        Discovery.model_validate(e["revisions"][-1]["discovery"])
+        for e in state["discoveries"].values()
+        if e["status"] != "retired"
+    ]
     prefilter = None
     comparator: Any
     if args.comparator == "structured":
@@ -602,28 +616,28 @@ def _compare_cli(catalog: DiscoveryCatalog, args: Any) -> dict:
     elif args.comparator == "lexical":
         comparator = LexicalComparator()
     else:
-        if not (args.provider_command_config and args.allow_remote):
+        if not (args.command_config and args.allow_remote):
+            raise ValueError("provider comparison needs --command-config and --allow-remote")
+        planned = len(candidates) * min(args.top_k, len(priors) + len(candidates))
+        if planned > args.max_calls:
             raise ValueError(
-                "provider comparison needs --provider-command-config and --allow-remote"
+                f"provider comparison could need {planned} calls; --max-calls is {args.max_calls}"
             )
         from howl_provider_core import CommandConfig
 
         from howldream.providers import RemoteCommandProvider
 
         comparator = ProviderComparator(
-            RemoteCommandProvider(CommandConfig.read(args.provider_command_config)), keys
+            RemoteCommandProvider(CommandConfig.read(args.command_config)), keys
         )
         prefilter = StructuredComparator(scope_keys=keys)
-    state = catalog.state()["discoveries"]
-    priors = [
-        Discovery.model_validate(e["revisions"][-1]["discovery"])
-        for e in state.values()
-        if e["status"] != "retired"
-    ]
+    existing = set(state["relationships"])
     report = []
-    relationships: list[Relationship] = []
+    relationships: dict[str, Relationship] = {}
     for candidate in candidates:
+        # Earlier candidates in the same batch are priors for later ones.
         results = compare_to_catalog(candidate, priors, comparator, args.top_k, prefilter)
+        priors.append(candidate)
         report.append(
             {
                 "candidate": candidate.id,
@@ -633,25 +647,31 @@ def _compare_cli(catalog: DiscoveryCatalog, args: Any) -> dict:
         )
         for r in results:
             relation = RELATION_FOR.get(r.classification)
-            if relation and r.match_id != candidate.id:
-                relationships.append(
-                    Relationship(
-                        source=candidate.id,
-                        type=relation,
-                        target=r.match_id,
-                        rationale=r.rationale[:3900],
-                        review_state="proposed",
-                        comparator={
-                            **r.comparator,
-                            "classification": r.classification,
-                            "score": r.score,
-                        },
-                    )
-                )
+            if not relation or r.match_id == candidate.id:
+                continue
+            rel = Relationship(
+                source=candidate.id,
+                type=relation,
+                target=r.match_id,
+                rationale=r.rationale[:3900],
+                review_state="proposed",
+                comparator={**r.comparator, "classification": r.classification, "score": r.score},
+            )
+            # Never re-propose a key that already exists: that would overwrite a human review.
+            if rel.key not in existing and rel.key not in relationships:
+                relationships[rel.key] = rel
     recorded: dict[str, Any] = {}
     if args.record:
         # Candidates are always kept, even when they look like duplicates.
         recorded = catalog.add(candidates, args.actor)
-        if relationships:
-            recorded["proposed_relationships"] = catalog.relate(relationships, args.actor)
-    return {"comparator": args.comparator, "results": report, "recorded": recorded}
+        recorded["proposed_relationships"] = catalog.relate(
+            list(relationships.values()), args.actor
+        )
+    calls = getattr(comparator, "calls", 0)
+    return {
+        "comparator": args.comparator,
+        "provider_calls": calls,
+        "warnings": warnings,
+        "results": report,
+        "recorded": recorded,
+    }

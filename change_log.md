@@ -2,6 +2,18 @@
 
 ## Unreleased
 
+- **Comparator review fixes:** re-running `catalog compare --record` never re-proposes an
+  existing relationship, so human reviews are not overwritten (blocker); structured checks scope
+  before anything else and treats a missing scope value as unknown (never equivalent); exact
+  duplicates require equal entities; the provider may only choose semantic labels, code maps
+  origin and downgrades cross-scope equivalence, and any provider failure or malformed field
+  becomes `insufficient_information`; `--max-calls` budget checked before provider calls;
+  candidates in one batch are compared with each other; `NO_SCOPE_KEY` warning; deterministic
+  entity normalization; prefilter ranks out-of-scope priors last; `--command-config` flag name.
+  Evidence now records per-pair verdicts and observed models (27 Claude Opus calls, equivalence
+  precision and recall 1.0 on both splits) and prefilter recall (true match in top 3: 9/9);
+  `HOWLDREAM_COMPARATOR_EVALUATION.md` states that structured never predicted an equivalence.
+
 - **Evidence registry (`evidence_registry.py`, `howldream evidence`, `--evidence-registry`;
   backlog #11):** content-addressed evidence versions with text snapshots, explicit
   supersession and conflict events, per-record freshness policies, status checks
