@@ -48,22 +48,76 @@ TYPES: dict[str, type | tuple[type, ...]] = {
     "number": (int, float),
     "integer": int,
 }
-FENCE = re.compile(r"```json\s*\n(.*?)\n```", re.DOTALL)
+FENCE = re.compile(r"```json[ \t]*\r?\n(.*?)\r?\n?```", re.DOTALL | re.IGNORECASE)
 
 
-def check_schema(schema: Any, path: str = "$") -> None:
-    """Reject schemas that use keywords this validator would silently ignore."""
+MAX_ITEM_DEPTH = 32
+
+
+def nesting_depth(value: Any, limit: int = MAX_ITEM_DEPTH) -> int:
+    """Iterative nesting depth (stops counting past ``limit``), safe on hostile input."""
+    deepest, stack = 0, [(value, 0)]
+    while stack:
+        current, depth = stack.pop()
+        deepest = max(deepest, depth)
+        if deepest > limit:
+            return deepest
+        if isinstance(current, dict):
+            stack.extend((v, depth + 1) for v in current.values())
+        elif isinstance(current, list):
+            stack.extend((v, depth + 1) for v in current)
+    return deepest
+
+
+def _no_constants(name: str) -> Any:
+    raise ValueError(f"non-standard JSON constant {name}")
+
+
+MAX_SCHEMA_DEPTH = 20
+MAX_BLOCK_CHARS = 200_000
+
+
+def _number(value: Any) -> bool:
+    return isinstance(value, (int, float)) and not isinstance(value, bool)
+
+
+def check_schema(schema: Any, path: str = "$", depth: int = 0) -> None:
+    """Reject schemas this validator would ignore or crash on; raises only ValueError."""
+    if depth > MAX_SCHEMA_DEPTH:
+        raise ValueError(f"{path}: schema nested deeper than {MAX_SCHEMA_DEPTH}")
     if not isinstance(schema, dict):
         raise ValueError(f"{path}: schema must be an object")  # noqa: TRY004 - pydantic validator
     unknown = set(schema) - SUPPORTED_KEYWORDS
     if unknown:
         raise ValueError(f"{path}: unsupported schema keywords {sorted(unknown)}")
-    if "type" in schema and schema["type"] not in TYPES:
+    if "type" in schema and (not isinstance(schema["type"], str) or schema["type"] not in TYPES):
         raise ValueError(f"{path}: unsupported type {schema['type']!r}")
-    for name, sub in (schema.get("properties") or {}).items():
-        check_schema(sub, f"{path}.{name}")
+    for key in ("minimum", "maximum"):
+        if key in schema and not _number(schema[key]):
+            raise ValueError(f"{path}: {key} must be a number")
+    for key in ("minLength", "maxLength", "minItems", "maxItems"):
+        value = schema.get(key, 0)
+        if isinstance(value, bool) or not isinstance(value, int) or value < 0:
+            raise ValueError(f"{path}: {key} must be a non-negative integer")
+    required = schema.get("required", [])
+    if not isinstance(required, list) or not all(isinstance(r, str) for r in required):
+        raise ValueError(f"{path}: required must be a list of strings")
+    if "enum" in schema and not isinstance(schema["enum"], list):
+        raise ValueError(f"{path}: enum must be a list")
+    if "additionalProperties" in schema and not isinstance(schema["additionalProperties"], bool):
+        raise ValueError(
+            f"{path}: additionalProperties must be true or false (schemas unsupported)"
+        )
+    for key in ("description", "title"):
+        if key in schema and not isinstance(schema[key], str):
+            raise ValueError(f"{path}: {key} must be a string")
+    properties = schema.get("properties", {})
+    if not isinstance(properties, dict):
+        raise ValueError(f"{path}: properties must be an object")  # noqa: TRY004
+    for name, sub in properties.items():
+        check_schema(sub, f"{path}.{name}", depth + 1)
     if "items" in schema:
-        check_schema(schema["items"], f"{path}[]")
+        check_schema(schema["items"], f"{path}[]", depth + 1)
 
 
 def validate(value: Any, schema: dict, path: str = "$") -> list[str]:
@@ -74,9 +128,12 @@ def validate(value: Any, schema: dict, path: str = "$") -> list[str]:
         python_type = TYPES[expected]
         if isinstance(value, bool) and expected in {"number", "integer"}:
             return [f"{path}: expected {expected}, got boolean"]
-        if not isinstance(value, python_type):
+        integral_float = expected == "integer" and isinstance(value, float) and value.is_integer()
+        if not isinstance(value, python_type) and not integral_float:
             return [f"{path}: expected {expected}, got {type(value).__name__}"]
-    if "enum" in schema and value not in schema["enum"]:
+    if "enum" in schema and not any(
+        type(value) is type(option) and value == option for option in schema["enum"]
+    ):
         errors.append(f"{path}: {value!r} not one of {schema['enum']}")
     if isinstance(value, (int, float)) and not isinstance(value, bool):
         if "minimum" in schema and value < schema["minimum"]:
@@ -138,14 +195,22 @@ def parse(text: str, schema: dict) -> dict[str, Any]:
             "invalid": [],
             "errors": [f"expected exactly one ```json block, found {len(blocks)}"],
         }
+    if len(blocks[0]) > MAX_BLOCK_CHARS:
+        return {
+            "items": [],
+            "invalid": [],
+            "errors": [f"json block longer than {MAX_BLOCK_CHARS} characters"],
+        }
     try:
-        data = json.loads(blocks[0])
+        data = json.loads(blocks[0], parse_constant=_no_constants)
     except json.JSONDecodeError as error:
         return {
             "items": [],
             "invalid": [],
             "errors": [f"invalid JSON: {error.msg} at line {error.lineno}"],
         }
+    except (RecursionError, ValueError) as error:
+        return {"items": [], "invalid": [], "errors": [f"unusable JSON: {type(error).__name__}"]}
     if not isinstance(data, list):
         return {"items": [], "invalid": [], "errors": ["the json block must be an array"]}
     errors: list[str] = []
@@ -155,7 +220,20 @@ def parse(text: str, schema: dict) -> dict[str, Any]:
     items: list[dict] = []
     invalid: list[dict] = []
     for index, item in enumerate(data):
-        problems = validate(item, schema, f"$[{index}]")
+        if nesting_depth(item) > MAX_ITEM_DEPTH:
+            # Never store or walk hostile nesting; keep the fact that an item was rejected.
+            invalid.append(
+                {
+                    "index": index,
+                    "item": "[omitted: nested too deeply]",
+                    "errors": [f"$[{index}]: nested deeper than {MAX_ITEM_DEPTH}"],
+                }
+            )
+            continue
+        try:
+            problems = validate(item, schema, f"$[{index}]")
+        except RecursionError:
+            problems = [f"$[{index}]: nested too deeply to validate"]
         (invalid if problems else items).append({"index": index, "item": item, "errors": problems})
     return {"items": items, "invalid": invalid, "errors": errors}
 
@@ -177,7 +255,13 @@ class CommandValidator:
             raise ValueError("validator command is empty")
         self.timeout = timeout
 
+    ENV = ("PATH", "HOME", "LANG", "LC_ALL", "PYTHONPATH")
+    MAX_OUTPUT = 100_000
+
     def __call__(self, item: Any) -> dict:
+        import os
+
+        env = {k: v for k, v in os.environ.items() if k in self.ENV}
         try:
             done = subprocess.run(
                 self.argv,
@@ -186,36 +270,50 @@ class CommandValidator:
                 text=True,
                 timeout=self.timeout,
                 check=False,
+                env=env,
             )
-            verdict = json.loads(done.stdout or "{}")
-            if not isinstance(verdict, dict) or not isinstance(verdict.get("valid"), bool):
+            if done.returncode != 0:
+                return {
+                    "valid": False,
+                    "errors": [f"validator exited with status {done.returncode}"],
+                }
+            verdict = json.loads(done.stdout[: self.MAX_OUTPUT] or "{}")
+            errors = verdict.get("errors", []) if isinstance(verdict, dict) else None
+            if (
+                not isinstance(verdict, dict)
+                or not isinstance(verdict.get("valid"), bool)
+                or not isinstance(errors, list)
+            ):
                 raise ValueError('validator must print {"valid": bool, "errors": [...]}')  # noqa: TRY004
-            return {
-                "valid": verdict["valid"],
-                "errors": [str(e)[:500] for e in verdict.get("errors", [])][:50],
-            }
-        except (OSError, ValueError, subprocess.TimeoutExpired) as error:
+            return {"valid": verdict["valid"], "errors": [str(e)[:500] for e in errors][:50]}
+        except Exception as error:  # noqa: BLE001 - a validator can never abort a run
             return {"valid": False, "errors": [f"validator unavailable: {type(error).__name__}"]}
 
 
 # -- canonical exports ---------------------------------------------------------------------
-PLACEHOLDER = re.compile(r"\{([A-Za-z_][A-Za-z0-9_]*)\}")
+TOKEN = re.compile(r"\{\{|\}\}|\{([A-Za-z_][A-Za-z0-9_]*)\}")
 
 
-def render(template: str, item: dict) -> str:
-    """Fill ``{field}`` placeholders only; no attribute access, indexing or format specs."""
+def _md(value: Any) -> str:
+    """Model text is untrusted: neutralize raw HTML in Markdown output."""
+    return str(value).replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
+
+
+def render(template: str, item: Any) -> str:
+    """Fill ``{field}`` placeholders only; ``{{`` and ``}}`` are literal braces. No attribute
+    access, indexing or format specs; unknown fields render empty."""
+    fields = item if isinstance(item, dict) else {"value": item}
 
     def value(match: re.Match) -> str:
-        found = item.get(match.group(1), "")
-        if isinstance(found, list):
-            return "; ".join(str(v) for v in found)
-        return str(found)
+        token = match.group(0)
+        if token == "{{":
+            return "{"
+        if token == "}}":
+            return "}"
+        found = fields.get(match.group(1), "")
+        return _md("; ".join(str(v) for v in found) if isinstance(found, list) else found)
 
-    return (
-        PLACEHOLDER.sub(value, template.replace("{{", "\0").replace("}}", "\1"))
-        .replace("\0", "{")
-        .replace("\1", "}")
-    )
+    return TOKEN.sub(value, template)
 
 
 def collect(run_dir: Path) -> list[dict]:
@@ -257,17 +355,17 @@ def export(rows: list[dict], fmt: str, template: str | None = None) -> str:
             if template:
                 parts.append(header + render(template, row["item"]))
                 continue
-            item = row["item"]
+            item = row["item"] if isinstance(row["item"], dict) else {"value": row["item"]}
             title = item.get("title") or item.get("name") or f"Item {src['item_index']}"
-            lines = [header + f"## {title}", ""]
+            lines = [header + f"## {_md(title)}", ""]
             for key, val in item.items():
                 if key in {"title", "name"}:
                     continue
                 if isinstance(val, list):
-                    lines.append(f"- **{key}:**")
-                    lines += [f"  - {v}" for v in val]
+                    lines.append(f"- **{_md(key)}:**")
+                    lines += [f"  - {_md(v)}" for v in val]
                 else:
-                    lines.append(f"- **{key}:** {val}")
+                    lines.append(f"- **{_md(key)}:** {_md(val)}")
             parts.append("\n".join(lines))
         return "\n\n".join(parts) + "\n"
     raise ValueError("format must be json, jsonl or md")

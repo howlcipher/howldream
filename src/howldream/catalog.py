@@ -420,12 +420,16 @@ _LIST_FIELDS = (
 def _discovery_from_item(
     entry: dict, domain: str, discovery_id: str, origin: Origin, condition: Any
 ) -> Discovery:
-    """Map a structured item onto discovery fields; everything else stays in metadata."""
+    """Map a structured item onto discovery fields.
+
+    Unmapped item fields go under ``metadata["item"]``, so model output can never overwrite
+    or impersonate the reserved keys HowlDream writes (``condition``, ``domain_validation``).
+    """
     item = (
         entry["item"] if isinstance(entry.get("item"), dict) else {"description": entry.get("item")}
     )
     fields: dict[str, Any] = {}
-    metadata: dict[str, Any] = {"condition": condition}
+    extra: dict[str, Any] = {}
     for key, value in item.items():
         if key in _TEXT_FIELDS and isinstance(value, str):
             fields[key] = value[:TEXT_LIMIT]
@@ -436,7 +440,9 @@ def _discovery_from_item(
         ):
             fields[key] = value[:LIST_LIMIT]
         else:
-            metadata[key] = value
+            extra[key] = value
+    metadata: dict[str, Any] = {"item": extra} if extra else {}
+    metadata["condition"] = condition
     if entry.get("domain_validation") is not None:
         metadata["domain_validation"] = entry["domain_validation"]
     title = (
@@ -456,7 +462,10 @@ def _discovery_from_item(
 
 
 def discoveries_from_run(
-    run_dir: Path, domain: str, actor_component: str = "howldream"
+    run_dir: Path,
+    domain: str,
+    actor_component: str = "howldream",
+    warnings: list[str] | None = None,
 ) -> list[Discovery]:
     """Turn a native run's discovery units into candidate discoveries with exact provenance."""
     from howldream.artifacts import load_run
@@ -474,8 +483,8 @@ def discoveries_from_run(
         execution = candidate.get("execution") or {}
         generated = generated_by_provider(execution)
         for entry in items:
-            out.append(
-                _discovery_from_item(
+            try:
+                discovery = _discovery_from_item(
                     entry,
                     domain,
                     stable_id(
@@ -499,7 +508,14 @@ def discoveries_from_run(
                     ),
                     candidate.get("condition"),
                 )
-            )
+            except ValueError as error:
+                # One oversize or malformed item must not fail the whole import.
+                if warnings is not None:
+                    warnings.append(
+                        f"skipped {candidate['id']}/item/{entry['index']}: {str(error)[:200]}"
+                    )
+                continue
+            out.append(discovery)
     for unit in units:
         if unit["candidate_id"] in structured_candidates:
             continue
@@ -645,8 +661,10 @@ def run_cli(args: Any) -> tuple[Any, int]:
             items = parse_discoveries(raw if args.file.suffix == ".jsonl" else json.loads(raw))
             return catalog.add(items, args.actor), 0
         if action == "import-run":
-            items = discoveries_from_run(args.run_dir, args.domain)
-            return {**catalog.add(items, "howldream import-run"), "run": str(args.run_dir)}, 0
+            skipped: list[str] = []
+            items = discoveries_from_run(args.run_dir, args.domain, warnings=skipped)
+            result = catalog.add(items, "howldream import-run")
+            return {**result, "run": str(args.run_dir), "skipped": skipped}, 0
         if action == "list":
             filters = {
                 k: getattr(args, k)

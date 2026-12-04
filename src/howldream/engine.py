@@ -6,6 +6,7 @@ import os
 import subprocess
 import sys
 import time
+from hashlib import sha256
 
 try:
     import fcntl
@@ -53,7 +54,9 @@ from howldream.providers import (
 from howldream.schema import Evidence, Experiment, Generation, Perturbation, ProviderConfig
 from howldream.scoring import metrics, score_group
 from howldream.structured import STRUCTURED_TEMPLATE
+from howldream.structured import all_errors as all_structured_errors
 from howldream.structured import instructions as structured_instructions
+from howldream.structured import repair_prompt as structured_repair_prompt
 from howldream.verification import extract, verify
 
 TEMPLATE_VERSION = "line_experiment/v2"
@@ -250,6 +253,24 @@ def report(artifacts: dict) -> str:
     return "\n".join(lines)
 
 
+def _analysis_view(rows: list[dict]) -> list[dict]:
+    """Candidates as line-based analysis sees them: a structured JSON block is not prose.
+
+    The stored text is never changed; claim extraction, scoring and discovery simply skip the
+    fenced block so structured runs stay comparable with line-only runs.
+    """
+    from howldream.structured import FENCE
+
+    def blank(match) -> str:
+        # Same length, so discovery spans still index the stored text exactly.
+        return "".join(ch if ch in "\r\n" else " " for ch in match.group(0))
+
+    return [
+        {**row, "text": FENCE.sub(blank, row["text"])} if row.get("structured") else row
+        for row in rows
+    ]
+
+
 def analyze(artifacts: dict, experiment: Experiment):
     artifacts["manifest"]["analysis"] = {
         "version": __version__,
@@ -257,7 +278,10 @@ def analyze(artifacts: dict, experiment: Experiment):
         "analyzed_at": datetime.now(UTC).isoformat(),
         "git_commit": current_commit(),
     }
-    all_candidates = artifacts["baseline"] + artifacts["candidates"]
+    baseline_view = _analysis_view(artifacts["baseline"])
+    candidate_view = _analysis_view(artifacts["candidates"])
+    views = {"baseline": baseline_view, "candidates": candidate_view}
+    all_candidates = baseline_view + candidate_view
     artifacts["claims"] = [
         claim
         for candidate in all_candidates
@@ -265,21 +289,21 @@ def analyze(artifacts: dict, experiment: Experiment):
     ]
     artifacts["verification"] = verify(artifacts["claims"], experiment.evidence)
     artifacts["scores"] = score_group(
-        artifacts["candidates"],
-        artifacts["baseline"],
+        candidate_view,
+        baseline_view,
         artifacts["verification"],
         experiment.objective,
     )
     artifacts["metrics"] = {
-        "baseline": metrics(artifacts["baseline"], artifacts["verification"]),
-        "experimental": metrics(artifacts["candidates"], artifacts["verification"]),
+        "baseline": metrics(baseline_view, artifacts["verification"]),
+        "experimental": metrics(candidate_view, artifacts["verification"]),
     }
     artifacts["metrics"]["trials"] = [
         {
             "trial": trial,
             **{
                 group: metrics(
-                    [c for c in artifacts[key] if c["trial"] == trial], artifacts["verification"]
+                    [c for c in views[key] if c["trial"] == trial], artifacts["verification"]
                 )
                 for group, key in (("baseline", "baseline"), ("experimental", "candidates"))
             },
@@ -287,14 +311,18 @@ def analyze(artifacts: dict, experiment: Experiment):
         for trial in range(experiment.trials)
     ]
     artifacts["discovery"] = analyze_discovery(
-        artifacts["candidates"],
-        artifacts["baseline"],
+        candidate_view,
+        baseline_view,
         experiment.objective,
         [e.model_dump() for e in experiment.evidence],
         experiment.explored_families,
         experiment.ranking_criteria,
         purpose=experiment.purpose,
     )
+    stored = {r["id"]: r["text"] for r in artifacts["baseline"] + artifacts["candidates"]}
+    for unit in artifacts["discovery"]["units"]:
+        # Unit provenance hashes the stored text, not the analysis view.
+        unit["source_hash"] = sha256(stored[unit["candidate_id"]].encode()).hexdigest()
     artifacts["discovery"]["participation"] = run_participation(
         artifacts["candidates"], artifacts["discovery"]
     )
@@ -399,6 +427,7 @@ _HEADER_MANIFEST_KEYS = {
     "replay_available",
     "warnings",
     "evidence_status",
+    "structured_template",
 }
 
 
@@ -599,6 +628,20 @@ def _rebuild_from_checkpoint(path: Path, target: Path) -> Path:
             if isinstance(family, str) and family not in experiment.explored_families:
                 experiment.explored_families.append(family)
             calls += 1
+        elif entry.get("kind") == "repair" and isinstance(entry.get("structured"), dict):
+            repaired_record = next(
+                (
+                    r
+                    for g in ("baseline", "candidates")
+                    for r in artifacts[g]
+                    if r["id"] == entry.get("record_id")
+                ),
+                None,
+            )
+            if repaired_record is None:
+                raise ValueError("checkpoint repair refers to an unknown record")
+            repaired_record["structured"] = entry["structured"]
+            calls += 1 if entry.get("call") is True else 0
         elif entry.get("kind") == "error" and isinstance(entry.get("error"), dict):
             manifest["errors"].append(entry["error"])
             calls += 1
@@ -704,50 +747,26 @@ def apply_provider_override(experiment: Experiment, provider_override: Provider 
     experiment.provider = resolve_provider_config(experiment.provider, provider_override)
 
 
-def _structured_for(
-    experiment: Experiment,
-    provider: Provider,
-    prompt: str,
-    text: str,
-    condition: str,
-    index: int,
-    temperature: float,
-    seed: int,
-    validator: Any | None,
-    call_budget: int,
-) -> tuple[dict, int]:
-    """Parse structured items; optionally one bounded repair call; domain-validate items."""
-    from howldream.structured import all_errors, parse, repair_prompt
+def _structured_first_pass(experiment: Experiment, text: str, validator: Any | None) -> dict:
+    """Parse and domain-validate structured items without any provider call."""
+    from howldream.structured import parse
 
-    schema = experiment.output_schema or {}
-    result = parse(text, schema)
-    record: dict[str, Any] = {**result, "repaired": False, "template": STRUCTURED_TEMPLATE}
-    calls = 0
-    problems = all_errors(result)
-    if problems and experiment.structured_repairs and call_budget > 0:
-        calls = 1
-        record["original_errors"] = problems
-        try:
-            repaired = provider.generate(
-                repair_prompt(prompt, text, problems), condition, index, temperature, seed
-            )
-            second = parse(repaired.text, schema)
-            record.update(second)
-            record.update(
-                repaired=True,
-                repaired_text=repaired.text,
-                repair_execution=repaired.execution,
-                repair_model=repaired.model,
-            )
-        except ValueError as error:
-            failure = getattr(error, "failure", None) or {}
-            record["repair_error"] = failure.get("category", type(error).__name__)
-    elif problems and experiment.structured_repairs:
-        record["repair_skipped"] = "CALL_BUDGET_EXHAUSTED"
+    record: dict[str, Any] = {**parse(text, experiment.output_schema or {}), "repaired": False}
+    record["template"] = STRUCTURED_TEMPLATE
+    _validate_items(record, validator)
+    return record
+
+
+def _validate_items(record: dict, validator: Any | None) -> None:
     if validator is not None:
         for entry in record["items"]:
             entry["domain_validation"] = validator(entry["item"])
-    return record, calls
+
+
+def _needs_repair(record: dict | None) -> bool:
+    from howldream.structured import all_errors
+
+    return bool(record) and bool(all_errors(record or {}))
 
 
 def run(
@@ -819,6 +838,55 @@ def run(
     call_count = 0
     provider_stopped = False
     consecutive_failures: dict[str, int] = {}
+
+    def record_failure(
+        error: ValueError, candidate_id: str, code: str = "PROVIDER_FAILURE"
+    ) -> bool:
+        """Record a provider failure (generation or repair); return True when the run must stop."""
+        nonlocal consecutive_failures
+        is_provider = isinstance(error, ProviderError)
+        artifacts["manifest"]["errors"].append(
+            {
+                "candidate_id": candidate_id,
+                "code": code,
+                "failure": error.failure  # type: ignore[attr-defined]
+                if is_provider
+                else {
+                    "category": "UNKNOWN_PROVIDER_FAILURE",
+                    "retryable": False,
+                    "sanitized_message": "provider request failed",
+                },
+                "execution": error.execution if is_provider else None,  # type: ignore[attr-defined]
+            }
+        )
+        _checkpoint(checkpoint, {"kind": "error", "error": artifacts["manifest"]["errors"][-1]})
+        failure = artifacts["manifest"]["errors"][-1]["failure"]
+        if progress:
+            print(
+                f"[howldream] call {call_count} failed: {failure.get('category')} "
+                f"(retryable={failure.get('retryable')})",
+                file=sys.stderr,
+                flush=True,
+            )
+        category = failure.get("category") if is_provider else None
+        if category:
+            consecutive_failures = {category: consecutive_failures.get(category, 0) + 1}
+        else:
+            consecutive_failures = {}  # an unclassified failure breaks a run of rate limits
+        if category in PROVIDER_STOP_CATEGORIES and consecutive_failures[
+            category
+        ] >= CONSECUTIVE_FAILURES_TO_STOP.get(category, 1):
+            artifacts["manifest"]["stop_reason"] = f"PROVIDER_{category}"
+            if progress:
+                print(
+                    f"[howldream] stopping: {category} ({consecutive_failures[category]} in a row); "
+                    "completed calls are kept, rerun later",
+                    file=sys.stderr,
+                    flush=True,
+                )
+            return True
+        return False
+
     checkpoint = _open_checkpoint(path, artifacts, experiment, wake_now)
     interrupted: BaseException | None = None
     try:
@@ -876,21 +944,11 @@ def run(
                                 flush=True,
                             )
 
-                        structured_record = None
-                        if experiment.output_schema is not None:
-                            structured_record, extra_calls = _structured_for(
-                                experiment,
-                                provider,
-                                prompt,
-                                response.text,
-                                condition,
-                                index,
-                                config.temperature,
-                                seed,
-                                structured_validator,
-                                call_budget=experiment.max_calls - call_count,
-                            )
-                            call_count += extra_calls
+                        structured_record = (
+                            _structured_first_pass(experiment, response.text, structured_validator)
+                            if experiment.output_schema is not None
+                            else None
+                        )
 
                         prior_art_match = None
                         if prior_art_researcher and group == "candidates":
@@ -962,61 +1020,75 @@ def run(
                         attempt = 0
                         latest_avoidance = None
                         consecutive_failures.clear()
-                    except ValueError as error:
-                        artifacts["manifest"]["errors"].append(
-                            {
-                                "candidate_id": candidate_id,
-                                "code": "PROVIDER_FAILURE",
-                                "failure": error.failure
-                                if isinstance(error, ProviderError)
-                                else {
-                                    "category": "UNKNOWN_PROVIDER_FAILURE",
-                                    "retryable": False,
-                                    "sanitized_message": "provider request failed",
-                                },
-                                "execution": error.execution
-                                if isinstance(error, ProviderError)
-                                else None,
-                            }
-                        )
-                        _checkpoint(
-                            checkpoint,
-                            {"kind": "error", "error": artifacts["manifest"]["errors"][-1]},
-                        )
-                        if progress:
-                            failure = artifacts["manifest"]["errors"][-1]["failure"]
-                            print(
-                                f"[howldream] call {call_count} failed: "
-                                f"{failure.get('category')} "
-                                f"(retryable={failure.get('retryable')})",
-                                file=sys.stderr,
-                                flush=True,
-                            )
-                        category = (
-                            error.failure.get("category")
-                            if isinstance(error, ProviderError)
-                            else None
-                        )
-                        if category:
-                            consecutive_failures = {
-                                category: consecutive_failures.get(category, 0) + 1
-                            }
-                        else:
-                            # An unclassified failure breaks a run of rate limits.
-                            consecutive_failures = {}
-                        if category in PROVIDER_STOP_CATEGORIES and consecutive_failures[
-                            category
-                        ] >= CONSECUTIVE_FAILURES_TO_STOP.get(category, 1):
-                            provider_stopped = True
-                            artifacts["manifest"]["stop_reason"] = f"PROVIDER_{category}"
-                            if progress:
-                                print(
-                                    f"[howldream] stopping: {category} "
-                                    f"({consecutive_failures[category]} in a row); "
-                                    "completed calls are kept, rerun later",
-                                    file=sys.stderr,
-                                    flush=True,
+                        if experiment.structured_repairs and _needs_repair(structured_record):
+                            if call_count >= experiment.max_calls:
+                                cand_rec["structured"]["repair_skipped"] = "CALL_BUDGET_EXHAUSTED"
+                                _checkpoint(
+                                    checkpoint,
+                                    {
+                                        "kind": "repair",
+                                        "call": False,
+                                        "record_id": cand_rec["id"],
+                                        "structured": cand_rec["structured"],
+                                    },
                                 )
+                            else:
+                                # The original record is already persisted in the checkpoint;
+                                # the repair is its own counted, failure-handled call.
+                                call_count += 1
+                                if progress:
+                                    print(
+                                        f"[howldream] call {call_count}/{experiment.max_calls} "
+                                        f"{group}[{index - 1}] (structured repair)",
+                                        file=sys.stderr,
+                                        flush=True,
+                                    )
+                                try:
+                                    repaired = provider.generate(
+                                        structured_repair_prompt(
+                                            prompt,
+                                            response.text,
+                                            all_structured_errors(cand_rec["structured"]),
+                                        ),
+                                        condition,
+                                        index - 1,
+                                        config.temperature,
+                                        seed,
+                                    )
+                                except ValueError as error:
+                                    if record_failure(
+                                        error, cand_rec["id"], "STRUCTURED_REPAIR_FAILURE"
+                                    ):
+                                        provider_stopped = True
+                                    continue
+                                first = cand_rec["structured"]
+                                second = _structured_first_pass(
+                                    experiment, repaired.text, structured_validator
+                                )
+                                cand_rec["structured"] = {
+                                    **second,
+                                    "repaired": True,
+                                    "original": {
+                                        k: first[k] for k in ("items", "invalid", "errors")
+                                    },
+                                    "original_errors": all_structured_errors(first),
+                                    "repaired_text": repaired.text,
+                                    "repair_model": repaired.model,
+                                    "repair_execution": repaired.execution,
+                                }
+                                _checkpoint(
+                                    checkpoint,
+                                    {
+                                        "kind": "repair",
+                                        "call": True,
+                                        "record_id": cand_rec["id"],
+                                        "structured": cand_rec["structured"],
+                                    },
+                                )
+                                consecutive_failures.clear()
+                    except ValueError as error:
+                        if record_failure(error, candidate_id):
+                            provider_stopped = True
                             break
                         index += 1
                         attempt = 0

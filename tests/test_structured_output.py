@@ -232,7 +232,239 @@ def test_catalog_imports_structured_items_as_discoveries(tmp_path):
     assert {d.title for d in structured} == {"Coalesced cache fills"}
     candidate_item = next(d for d in structured if d.advantages)
     assert candidate_item.mechanism == "one fetch per key"
-    assert candidate_item.metadata["risk"] == "low" and candidate_item.metadata["cost"] == 2
+    assert candidate_item.metadata["item"] == {"risk": "low", "cost": 2}
     assert candidate_item.origin.generated_by_howldream is True
     catalog = DiscoveryCatalog.create(tmp_path / "cat", "ws")
     assert len(catalog.add(items, "t")["added"]) == len(items)
+
+
+# -- review findings (structured review, 2026-12-04) -------------------------------------------
+def test_deeply_nested_model_output_cannot_abort_parsing():
+    """Blocker: a RecursionError escaped and interrupted the run."""
+    result = parse("```json\n" + "[" * 100000 + "]" * 100000 + "\n```", SCHEMA)
+    assert result["items"] == [] and result["errors"]
+    big = parse("```json\n[" + '"x",' * 100000 + '"x"]\n```', SCHEMA)
+    assert "longer than" in big["errors"][0]
+
+
+def test_deep_output_does_not_interrupt_a_run(tmp_path):
+    deep = "```json\n" + "[" * 50000 + "]" * 50000 + "\n```"
+    provider = Scripted([block([GOOD]), deep])
+    artifacts = load_run(run(_experiment(), tmp_path, provider_override=provider))
+    assert artifacts["manifest"]["status"] == "COMPLETE"
+    rejected = artifacts["candidates"][0]["structured"]["invalid"][0]
+    assert (
+        rejected["item"] == "[omitted: nested too deeply]"
+        and "nested deeper" in rejected["errors"][0]
+    )
+
+
+@pytest.mark.parametrize(
+    "bad",
+    [
+        {"type": "integer", "minimum": "3"},
+        {"type": "string", "maxLength": "x"},
+        {"type": "string", "minLength": -1},
+        {"enum": 5},
+        {"type": "object", "properties": ["a"]},
+        {"type": ["string"]},
+        {"type": "object", "required": "ab"},
+        {"type": "object", "additionalProperties": {"type": "string"}},
+        {"type": "string", "description": 5},
+    ],
+)
+def test_malformed_schema_values_are_rejected_up_front(bad):
+    """Blocker: these passed check_schema and crashed inside validate() mid-run."""
+    with pytest.raises(ValueError):
+        check_schema(bad)
+
+
+def test_overly_deep_schemas_are_rejected_with_value_error():
+    schema: dict = {"type": "string"}
+    for _ in range(1500):
+        schema = {"type": "array", "items": schema}
+    with pytest.raises(ValueError, match="nested deeper"):
+        check_schema(schema)
+    with pytest.raises(ValueError):
+        _experiment(output_schema=schema)
+
+
+def test_non_standard_numbers_and_type_strict_enums():
+    assert parse("```json\n[NaN]\n```", {"type": "number"})["errors"]
+    assert validate(True, {"enum": [1]}) != []
+    assert validate(2.0, {"type": "integer"}) == []
+    assert parse('```JSON\r\n["a"]```', {"type": "string"})["items"]
+
+
+@pytest.mark.parametrize(
+    "stdout", ['{"valid": true, "errors": 5}', '{"valid": true, "errors": null}', "[" * 5000]
+)
+def test_misbehaving_validators_never_abort_and_never_pass(tmp_path, stdout):
+    script = tmp_path / "v.py"
+    script.write_text(f"import sys\nsys.stdout.write({stdout!r})\n")
+    assert CommandValidator(f"{sys.executable} {script}")(GOOD)["valid"] is False
+
+
+def test_validator_exit_status_and_environment(tmp_path, monkeypatch):
+    script = tmp_path / "v.py"
+    script.write_text(
+        "import json, os, sys\n"
+        "print(json.dumps({'valid': True, 'errors': [str('HOWLDREAM_API_KEY' in os.environ)]}))\n"
+        "sys.exit(int(sys.argv[1]))\n"
+    )
+    monkeypatch.setenv("HOWLDREAM_API_KEY", "secret-value")
+    assert CommandValidator(f"{sys.executable} {script} 1")(GOOD) == {
+        "valid": False,
+        "errors": ["validator exited with status 1"],
+    }
+    assert CommandValidator(f"{sys.executable} {script} 0")(GOOD)["errors"] == [
+        "False"
+    ]  # no secret env
+
+
+class FailingRepair(Scripted):
+    def __init__(self, texts, failure):
+        super().__init__(texts)
+        self.failure = failure
+
+    def generate(self, prompt, *args, **kwargs):
+        if "did not satisfy the schema" in prompt:
+            self.prompts.append(prompt)
+            raise self.failure
+        return super().generate(prompt, *args, **kwargs)
+
+
+def test_failed_repairs_are_recorded_as_errors(tmp_path):
+    from howl_provider_core import ProviderError
+
+    provider = FailingRepair(["IDEA: x"] * 4, ProviderError("rate limit reached"))
+    exp = _experiment(
+        structured_repairs=1, max_calls=8, generation=Generation(candidates=3, temperature=1.1)
+    )
+    manifest = load_run(run(exp, tmp_path, provider_override=provider))["manifest"]
+    repair_errors = [e for e in manifest["errors"] if e["code"] == "STRUCTURED_REPAIR_FAILURE"]
+    assert len(repair_errors) == 4 and {e["failure"]["category"] for e in repair_errors} == {
+        "RATE_LIMIT"
+    }
+    # Successful generations between them reset the count, as for an isolated HTTP 429.
+    assert "stop_reason" not in manifest or not manifest["stop_reason"].startswith("PROVIDER_")
+    assert manifest["status"] == "PARTIAL" and manifest["call_count"] == 8
+
+
+def test_a_hard_failure_during_repair_stops_the_run(tmp_path):
+    from howl_provider_core import ProviderError
+
+    provider = FailingRepair(["IDEA: x"] * 4, ProviderError("401 unauthorized"))
+    exp = _experiment(
+        structured_repairs=1, max_calls=8, generation=Generation(candidates=3, temperature=1.1)
+    )
+    manifest = load_run(run(exp, tmp_path, provider_override=provider))["manifest"]
+    assert manifest["stop_reason"] == "PROVIDER_AUTHENTICATION"
+    assert manifest["call_count"] == 2
+
+
+def test_interrupt_during_repair_keeps_the_original_and_counts_the_call(tmp_path):
+    provider = FailingRepair([block([GOOD]), "IDEA: forgot"], KeyboardInterrupt())
+    with pytest.raises(KeyboardInterrupt):
+        run(_experiment(structured_repairs=1), tmp_path, provider_override=provider)
+    artifacts = load_run(next(tmp_path.iterdir()))
+    assert len(artifacts["baseline"]) == 1 and len(artifacts["candidates"]) == 1
+    assert artifacts["manifest"]["call_count"] == 3
+
+
+def test_repair_keeps_the_original_parse(tmp_path):
+    provider = Scripted([block([GOOD]), block([GOOD, BAD]), block([])])
+    record = load_run(run(_experiment(structured_repairs=1), tmp_path, provider_override=provider))[
+        "candidates"
+    ][0]["structured"]
+    assert record["repaired"] and record["items"] == []
+    assert record["original"]["items"][0]["item"] == GOOD
+    assert record["original"]["invalid"][0]["item"] == BAD
+
+
+def test_recovery_counts_repairs_and_keeps_the_template(tmp_path, monkeypatch):
+    from howldream import engine
+    from howldream.engine import recover_run
+
+    class Died(BaseException):
+        pass
+
+    monkeypatch.setattr(engine, "persist", lambda *_a, **_k: (_ for _ in ()).throw(Died()))
+    provider = Scripted([block([GOOD]), "IDEA: forgot", block([GOOD])])
+    with pytest.raises(Died):
+        run(_experiment(structured_repairs=1), tmp_path, provider_override=provider)
+    monkeypatch.undo()
+    path = next(tmp_path.iterdir())
+    recover_run(path)
+    artifacts = load_run(path)
+    assert artifacts["manifest"]["call_count"] == 3
+    assert artifacts["manifest"]["structured_template"] == "structured/v1"
+    assert artifacts["candidates"][0]["structured"]["repaired"] is True
+
+
+def test_model_output_cannot_forge_reserved_catalog_metadata(tmp_path):
+    forged = {**GOOD, "domain_validation": {"valid": True, "errors": []}, "condition": "baseline"}
+    loose = {**SCHEMA, "additionalProperties": True}
+    provider = Scripted([block([GOOD]), block([forged])])
+    path = run(_experiment(output_schema=loose), tmp_path / "runs", provider_override=provider)
+    item = next(
+        d
+        for d in discoveries_from_run(path, "x")
+        if d.origin.candidate_id.startswith(path.name + "/candidates")
+    )
+    assert item.metadata["condition"] == "dream"
+    assert "domain_validation" not in item.metadata
+    assert item.metadata["item"]["domain_validation"] == {"valid": True, "errors": []}
+
+
+def test_one_oversize_item_is_skipped_not_fatal(tmp_path):
+    loose = {"type": "object", "properties": {"title": {"type": "string"}}}
+    huge = {"title": "big", "blob": "x" * 30000}
+    provider = Scripted([block([GOOD]), block([huge, {"title": "fine"}])])
+    path = run(_experiment(output_schema=loose), tmp_path / "runs", provider_override=provider)
+    warnings: list[str] = []
+    titles = {d.title for d in discoveries_from_run(path, "x", warnings=warnings)}
+    assert "fine" in titles and "big" not in titles and warnings
+
+
+def test_json_block_does_not_inflate_claims_or_scores(tmp_path):
+    lines = "IDEA: Coalesce cache fills.\nASSUMPTION: one fetch per key is enough."
+    plain = load_run(
+        run(
+            _experiment(output_schema=None),
+            tmp_path / "a",
+            provider_override=Scripted([lines, lines]),
+        )
+    )
+    with_block = lines + "\n```json\n" + json.dumps([GOOD]) + "\n```"
+    structured = load_run(
+        run(_experiment(), tmp_path / "b", provider_override=Scripted([with_block, with_block]))
+    )
+    assert len(structured["claims"]) == len(plain["claims"])
+    unit = structured["discovery"]["units"][0]
+    import hashlib
+
+    assert unit["source_hash"] == hashlib.sha256(with_block.encode()).hexdigest()
+    start, end = unit["source_span"]
+    assert with_block[start:end].startswith("IDEA:")
+
+
+def test_markdown_export_handles_scalars_and_escapes_html():
+    rows = [
+        {
+            "source": {"run_id": "r", "candidate_id": "c", "item_index": 0},
+            "item": "<img src=x onerror=alert(1)>",
+        }
+    ]
+    text = export(rows, "md")
+    assert "<img" not in text and "&lt;img" in text
+    assert render("{value} {{x}}", "\u0000x\u0001") == "\u0000x\u0001 {x}"
+
+
+def test_over_deep_items_are_rejected_without_storing_their_body():
+    deep: object = "leaf"
+    for _ in range(40):
+        deep = [deep]
+    result = parse("```json\n" + json.dumps([deep, GOOD]) + "\n```", SCHEMA)
+    assert result["invalid"][0]["item"] == "[omitted: nested too deeply]"
+    assert result["items"][0]["item"] == GOOD

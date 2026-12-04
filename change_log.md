@@ -2,6 +2,19 @@
 
 ## Unreleased
 
+- **Structured output review fixes:** hostile model JSON can no longer abort or stall a run
+  (block size cap, iterative item-depth cap of 32 with bodies omitted, NaN/Infinity rejected,
+  catch-all parsing); schemas are type-checked keyword by keyword with a depth cap and raise only
+  `ValueError`; validators run with a minimal environment, treat nonzero exits and malformed
+  verdicts as invalid, and can never abort a run; repairs are their own counted,
+  checkpointed calls: failures are manifest errors (`STRUCTURED_REPAIR_FAILURE`) feeding the stop
+  rules, an interrupt during repair keeps the original record, recovery counts repairs and keeps
+  `structured_template`, and the original parse is kept under `original`; claim extraction,
+  scoring and discovery ignore the JSON block (spans and hashes still index the stored text);
+  catalog imports nest item fields under `metadata.item` so model output cannot forge reserved
+  keys, and skip oversize items with a warning; Markdown exports escape HTML and accept scalar
+  items; templates use a real tokenizer. `docs/trust_privacy.md` covers the validator and repairs.
+
 - **Novelty-directed dreaming (`novelty.py`, `explore --catalog --novelty-policy`,
   `catalog families|gaps|cycles`, `catalog compare --cycle`):** independent, catalog-aware and
   gap-directed policies that respect request limits and are recorded in the exploration

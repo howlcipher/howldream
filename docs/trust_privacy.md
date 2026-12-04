@@ -47,5 +47,14 @@ It is deleted once the run is persisted. If the process is killed outright, it s
 disk as plaintext until `howldream recover RUN_DIR` rebuilds the run or you delete it.
 Runs with `retain_text: false` never write a checkpoint.
 
+Structured candidates: model JSON is untrusted data. Items nested deeper than 32 levels,
+blocks over 200,000 characters and non-standard constants (NaN, Infinity) are recorded as
+rejected without storing their bodies. A repair call's text (`repaired_text`) is persisted and
+checkpointed like any output. `--structured-validator` runs an operator-supplied command per
+item with a minimal environment (PATH, HOME, LANG, LC_ALL, PYTHONPATH; no API keys), a 30 s
+timeout and a 100 KB output cap; a nonzero exit or malformed verdict counts as invalid, and
+verdicts never change items. Experiments and exploration requests cannot name a validator.
+Discovery catalogs and evidence registries are plaintext 0600 event logs; exports are 0600.
+
 Report security issues privately through the repository's GitHub security reporting
 mechanism when available. Do not put secrets into public issues.
