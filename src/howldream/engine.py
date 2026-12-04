@@ -442,6 +442,7 @@ _HEADER_MANIFEST_KEYS = {
     "evidence_status",
     "structured_template",
     "resume",
+    "budget_enforcement",
 }
 
 
@@ -759,6 +760,39 @@ def apply_provider_override(experiment: Experiment, provider_override: Provider 
     experiment.provider = resolve_provider_config(experiment.provider, provider_override)
 
 
+def budget_enforcement(experiment: Experiment, provider: Any) -> dict[str, Any]:
+    """How each budget is actually enforced for this run's provider (never overstated)."""
+    kind = experiment.provider.kind
+    command = isinstance(provider, RemoteCommandProvider) or kind == "command"
+    timeout = (
+        getattr(
+            getattr(getattr(provider, "adapter", None), "config", None), "timeout_seconds", None
+        )
+        if command
+        else experiment.provider.timeout_seconds
+    )
+    return {
+        "max_calls": {"limit": experiment.max_calls, "enforcement": "hard_dream"},
+        "per_call_timeout_seconds": {
+            "limit": timeout,
+            "enforcement": "hard_provider" if kind != "mock" else "not_applicable",
+            "set_by": "operator_command_profile" if command else "experiment_provider_config",
+        },
+        "max_tokens": {
+            "limit": experiment.provider.max_tokens,
+            "enforcement": (
+                "provider_supported"
+                if kind in {"ollama", "openai_compatible"} and not command
+                else "advisory_not_sent"
+                if command
+                else "not_applicable"
+            ),
+        },
+        "whole_run_deadline": {"limit": None, "enforcement": "none"},
+        "structured_repairs": {"limit": experiment.structured_repairs, "enforcement": "hard_dream"},
+    }
+
+
 def _structured_first_pass(experiment: Experiment, text: str, validator: Any | None) -> dict:
     """Parse and domain-validate structured items without any provider call."""
     from howldream.structured import parse
@@ -825,6 +859,7 @@ def run(
             "template_hash": digest(INSTRUCTIONS),
             "structured_template": STRUCTURED_TEMPLATE if experiment.output_schema else None,
             "resume": resume_info,
+            "budget_enforcement": budget_enforcement(experiment, provider),
             "source_hashes": {s.id: digest(s.model_dump_json()) for s in experiment.evidence},
             "replay": "EXACT_OUTPUT_REPLAY"
             if experiment.provider.kind == "mock"
