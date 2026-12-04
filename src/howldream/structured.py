@@ -48,7 +48,7 @@ TYPES: dict[str, type | tuple[type, ...]] = {
     "number": (int, float),
     "integer": int,
 }
-FENCE = re.compile(r"```json[ \t]*\r?\n(.*?)\r?\n?```", re.DOTALL | re.IGNORECASE)
+FENCE = re.compile(r"```json[ \t]*\r?\n(.*?)\r?\n```[ \t]*(?=\r?\n|$)", re.DOTALL | re.IGNORECASE)
 
 
 MAX_ITEM_DEPTH = 32

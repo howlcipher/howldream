@@ -293,7 +293,7 @@ def test_non_standard_numbers_and_type_strict_enums():
     assert parse("```json\n[NaN]\n```", {"type": "number"})["errors"]
     assert validate(True, {"enum": [1]}) != []
     assert validate(2.0, {"type": "integer"}) == []
-    assert parse('```JSON\r\n["a"]```', {"type": "string"})["items"]
+    assert parse('```JSON\r\n["a"]\r\n```', {"type": "string"})["items"]
 
 
 @pytest.mark.parametrize(
@@ -468,3 +468,18 @@ def test_over_deep_items_are_rejected_without_storing_their_body():
     result = parse("```json\n" + json.dumps([deep, GOOD]) + "\n```", SCHEMA)
     assert result["invalid"][0]["item"] == "[omitted: nested too deeply]"
     assert result["items"][0]["item"] == GOOD
+
+
+def test_backticks_inside_json_strings_do_not_end_the_block():
+    item = {"title": "t", "mechanism": "use ```bash``` here", "risk": "low"}
+    assert parse(block([item]), SCHEMA)["items"][0]["item"] == item
+
+
+def test_api_validator_exceptions_are_recorded_not_raised(tmp_path):
+    def broken(item):
+        raise TypeError("boom")
+
+    provider = Scripted([block([GOOD]), block([GOOD])])
+    path = run(_experiment(), tmp_path, provider_override=provider, structured_validator=broken)
+    entry = load_run(path)["candidates"][0]["structured"]["items"][0]
+    assert entry["domain_validation"] == {"valid": False, "errors": ["validator failed: TypeError"]}

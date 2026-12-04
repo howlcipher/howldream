@@ -760,7 +760,13 @@ def _structured_first_pass(experiment: Experiment, text: str, validator: Any | N
 def _validate_items(record: dict, validator: Any | None) -> None:
     if validator is not None:
         for entry in record["items"]:
-            entry["domain_validation"] = validator(entry["item"])
+            try:
+                entry["domain_validation"] = validator(entry["item"])
+            except Exception as error:  # noqa: BLE001 - an API-supplied validator must not abort a run
+                entry["domain_validation"] = {
+                    "valid": False,
+                    "errors": [f"validator failed: {type(error).__name__}"],
+                }
 
 
 def _needs_repair(record: dict | None) -> bool:
