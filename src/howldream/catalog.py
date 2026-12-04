@@ -583,7 +583,9 @@ def add_cli(commands: Any) -> None:
     source = cmp.add_mutually_exclusive_group(required=True)
     source.add_argument("--file", type=Path, help="JSON discoveries to compare")
     source.add_argument("--run", type=Path, help="native run directory to compare")
-    cmp.add_argument("--domain", default="general")
+    cmp.add_argument(
+        "--domain", default="general", help="domain for --run imports (applies to --run only)"
+    )
     cmp.add_argument(
         "--comparator", choices=("structured", "lexical", "provider"), default="structured"
     )

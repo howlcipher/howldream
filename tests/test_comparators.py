@@ -347,3 +347,19 @@ def test_scope_unknown_on_both_sides_is_never_equivalent():
     a = ITEMS["sw-a"].model_copy(update={"id": "x", "metadata": {}})
     b = ITEMS["sw-a"].model_copy(update={"id": "y", "metadata": {}})
     assert SW.compare(a, b).basis == "scope_mismatch"
+
+
+def test_provider_variant_across_scope_is_capped():
+    fake = FakeProvider(json.dumps({"classification": "meaningful_variant"}))
+    result = ProviderComparator(fake, ("system",)).compare(ITEMS["sw-scope"], ITEMS["sw-a"])
+    assert result.classification == "related_but_distinct"
+
+
+def test_only_top_level_verdicts_count():
+    text = json.dumps(
+        {"classification": "new_discovery", "shared": [{"classification": "conceptual_duplicate"}]}
+    )
+    assert (
+        ProviderComparator(FakeProvider(text)).compare(ITEMS["sw-a"], ITEMS["sw-c"]).classification
+        == "new_discovery"
+    )

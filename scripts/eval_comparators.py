@@ -124,9 +124,32 @@ def main() -> int:
     ap.add_argument("--allow-remote", action="store_true")
     ap.add_argument("--max-provider-pairs", type=int, default=30)
     ap.add_argument("--out", type=Path)
+    ap.add_argument("--sweep", help="comma-separated structured thresholds; development split only")
     args = ap.parse_args()
 
     data, items, pairs = load_bench()
+    if args.sweep:
+        split = {d: s for s, ds in data["splits"].items() for d in ds}
+        sweep = {}
+        for threshold in (float(t) for t in args.sweep.split(",")):
+            rows = []
+            for pair in pairs:
+                a, b = items[pair["b"]], items[pair["a"]]
+                if split[a.domain] != "development":
+                    continue
+                keys = tuple(data["scope_keys"].get(a.domain, ()))
+                r = StructuredComparator(scope_keys=keys, equivalent_at=threshold).compare(a, b)
+                rows.append(
+                    {
+                        "gold": pair["label"],
+                        "pred": r.classification,
+                        "gold_eq": pair["label"] in EQUIVALENT,
+                        "pred_eq": r.classification in EQUIVALENT,
+                    }
+                )
+            sweep[str(threshold)] = {k: v for k, v in score(rows).items() if k != "confusion"}
+        print(json.dumps({"development_sweep": sweep}, indent=2))
+        return 0
     comparators: dict = {}
     for name in args.comparators.split(","):
         if name == "lexical":

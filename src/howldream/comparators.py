@@ -320,13 +320,16 @@ def _last_json_object(text: str) -> dict:
     """The last JSON object in the text that has a classification (tolerates prose)."""
     decoder = json.JSONDecoder()
     found: dict = {}
-    for start in [m.start() for m in re.finditer(r"\{", text)]:
+    position = 0
+    while (start := text.find("{", position)) != -1:
         try:
-            value, _ = decoder.raw_decode(text, start)
+            value, end = decoder.raw_decode(text, start)
         except json.JSONDecodeError:
+            position = start + 1
             continue
         if isinstance(value, dict) and "classification" in value:
             found = value
+        position = end  # skip nested objects: only top-level objects count
     return found
 
 
@@ -374,12 +377,11 @@ class ProviderComparator:
             if label not in MODEL_LABELS:
                 raise ValueError("unrecognized classification")
             basis = "provider_judgement"
-            if label == "conceptual_duplicate":
-                scope = scope_problems(candidate, prior, self.scope_keys)
-                if scope:
-                    label, basis = "related_but_distinct", "provider_judgement_scope_downgrade"
-                else:
-                    label = _equivalent(candidate, prior)
+            if label != "new_discovery" and scope_problems(candidate, prior, self.scope_keys):
+                # Across or without a shared scope, nothing is more than related (as structured).
+                label, basis = "related_but_distinct", "provider_judgement_scope_downgrade"
+            elif label == "conceptual_duplicate":
+                label = _equivalent(candidate, prior)
             raw_confidence = str(verdict.get("confidence", ""))
             confidence = raw_confidence if raw_confidence in {"low", "medium", "high"} else "low"
             return Comparison(

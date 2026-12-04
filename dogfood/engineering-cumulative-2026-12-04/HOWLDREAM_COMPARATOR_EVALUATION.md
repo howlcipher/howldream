@@ -35,10 +35,13 @@ labels from a separate curator, and the per-pair evidence are mitigations, not p
 | provider (Claude Opus, medium effort, 27 calls) | dev | **1.00 / 1.00** | 0.87 | **0/4** | **3/3** | 5/5 |
 | provider | held-out | **1.00 / 1.00** | 0.92 | **0/4** | **2/2** | 4/4 |
 
-Provider errors were all between non-equivalent labels: one unrelated pair called related,
-and one template trap called a variant (in each split). In each split the model also called a
-**scope-trap pair a duplicate**, and code downgraded it to `related_but_distinct`
-(`provider_judgement_scope_downgrade`).
+Provider errors (v2 rows) were all between non-equivalent labels. Development: one unrelated
+pair (`sw-c`/`sw-d`) was called related, and one **scope trap** (`pr-scope`) was called a
+variant. Held-out: one **scope trap** (`ed-scope`) was called a variant. In each split the model
+also called a scope trap a duplicate, and code downgraded it to `related_but_distinct`.
+After review, code now caps *every* provider label except `new_discovery` at
+`related_but_distinct` across or without a shared scope, so both scope-trap variant errors
+would now also be corrected (not re-measured live).
 
 ### Deployed pipeline (structured prefilter, then provider)
 
@@ -62,16 +65,19 @@ class. The provider comparator was not run on the 2,704 WoW pairs (cost).
 
 ## Threshold choice (structured)
 
-The equivalence threshold was swept on the **development split only**:
+The equivalence threshold was swept on the **development split only** (manual sweep with the
+`scripts/eval_comparators.py` scoring functions; reproduce with
+`python scripts/eval_comparators.py --sweep 0.2,0.45,0.55,0.7`):
 
 | `equivalent_at` | dev label accuracy | dev variants preserved | dev trap merges | WoW dev false duplicates |
 | --- | --- | --- | --- | --- |
-| 0.20 | 0.47 | **0/3** | 0/4 | 9 |
+| 0.20 | 0.53 | **0/3** | 0/4 | 9 |
 | 0.45 | 0.40 | 2/3 | 0/4 | 0 |
 | **0.55 (chosen)** | 0.47 | **3/3** | 0/4 | 0 |
 | 0.70 | 0.47 | 3/3 | 0/4 | 0 |
 
-Lower thresholds buy paraphrase recall only by merging real variants (they share as much
+The WoW column comes from the earlier ad-hoc sweep (same scoring, `class` scope); `--sweep`
+reproduces the comparebench columns. Lower thresholds buy paraphrase recall only by merging real variants (they share as much
 vocabulary as paraphrases). 0.55 is just above every in-scope dev pair (variant at 0.50,
 equivalents at most 0.31). A held-out rediscovery scores 0.52, close to the line.
 
