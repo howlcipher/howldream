@@ -50,6 +50,13 @@ def build_parser() -> argparse.ArgumentParser:
     from howldream.catalog import add_cli as add_catalog_cli
 
     add_catalog_cli(commands)
+    structured_parser = commands.add_parser("structured", help="structured candidate exports")
+    structured_actions = structured_parser.add_subparsers(dest="structured_action", required=True)
+    structured_export = structured_actions.add_parser("export")
+    structured_export.add_argument("run_dir", type=Path)
+    structured_export.add_argument("--format", choices=("json", "jsonl", "md"), default="json")
+    structured_export.add_argument("--template", type=Path, help="Markdown template with {field}")
+    structured_export.add_argument("--out", type=Path)
     from howldream.evidence_registry import add_cli as add_evidence_cli
 
     add_evidence_cli(commands)
@@ -155,6 +162,10 @@ def build_parser() -> argparse.ArgumentParser:
             "--progress", action="store_true", help="print per-call progress to stderr"
         )
         commands.choices[name].add_argument(
+            "--structured-validator",
+            help="operator-reviewed command that checks each structured item (JSON on stdin)",
+        )
+        commands.choices[name].add_argument(
             "--evidence-registry",
             type=Path,
             help="report superseded, stale, conflicted or unregistered evidence in the manifest",
@@ -164,6 +175,15 @@ def build_parser() -> argparse.ArgumentParser:
         "--progress", action="store_true", help="print per-call progress to stderr"
     )
     return parser
+
+
+def _validator(args):
+    template = getattr(args, "structured_validator", None)
+    if not template:
+        return None
+    from howldream.structured import CommandValidator
+
+    return CommandValidator(template)
 
 
 def _exit_on_signal(signum, _frame):
@@ -197,6 +217,20 @@ def main() -> int:
             if not args.allow_remote:
                 raise ValueError("command requires --allow-remote after reviewing the profile")
             provider_override = RemoteCommandProvider(CommandConfig.read(args.command_config))
+        if args.command == "structured":
+            from howldream.store import write_private
+            from howldream.structured import collect
+            from howldream.structured import export as structured_export_text
+
+            rows = collect(args.run_dir)
+            template = args.template.read_text() if args.template else None
+            text = structured_export_text(rows, args.format, template)
+            if args.out:
+                write_private(args.out, scrub(text))
+                print(json.dumps({"out": str(args.out), "items": len(rows)}))
+            else:
+                print(scrub(text), end="")
+            return 0
         if args.command == "evidence":
             from howldream.evidence_registry import run_cli as run_evidence_cli
 
@@ -381,6 +415,7 @@ def main() -> int:
                 prior_art_researcher=prior_art_researcher,
                 progress=bool(getattr(args, "progress", False)),
                 evidence_registry=getattr(args, "evidence_registry", None),
+                structured_validator=_validator(args),
             )
             print(exp_res.model_dump_json(indent=2))
             return 1 if load_run(_run_dir)["manifest"]["status"] == "PARTIAL" else 0
@@ -478,6 +513,7 @@ def main() -> int:
                     provider_override=provider_override,
                     progress=bool(getattr(args, "progress", False)),
                     evidence_registry=getattr(args, "evidence_registry", None),
+                    structured_validator=_validator(args),
                 )
             artifacts = load_run(path)
             result = {

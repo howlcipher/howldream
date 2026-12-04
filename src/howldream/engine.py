@@ -13,7 +13,7 @@ except ImportError:  # pragma: no cover - non-POSIX: no advisory locking
     fcntl = None  # type: ignore[assignment]
 from datetime import UTC, datetime
 from pathlib import Path
-from typing import Literal
+from typing import Any, Literal
 from uuid import uuid4
 
 from howl_provider_core import ProviderError
@@ -52,6 +52,8 @@ from howldream.providers import (
 )
 from howldream.schema import Evidence, Experiment, Generation, Perturbation, ProviderConfig
 from howldream.scoring import metrics, score_group
+from howldream.structured import STRUCTURED_TEMPLATE
+from howldream.structured import instructions as structured_instructions
 from howldream.verification import extract, verify
 
 TEMPLATE_VERSION = "line_experiment/v2"
@@ -116,37 +118,41 @@ def prompt_for(
             f" Do not reinvent existing wheels: {avoid_reinvention}."
             " Propose a distinct, uncaptured engineering approach."
         )
-    return INSTRUCTIONS + json.dumps(
-        {
-            "objective": experiment.objective,
-            "purpose": experiment.purpose,
-            "constraints": experiment.constraints,
-            "constraint_scope": "Generation guidance; compliance requires downstream verification",
-            "already_explored_families": families,
-            "condition": condition,
-            "candidate_index": index,
-            "request": request,
-            "evidence": context,
-            "unverified_candidate_context": [
-                {
-                    key: value.get(key)
-                    for key in (
-                        "candidate_id",
-                        "objective",
-                        "text",
-                        "trust",
-                        "claims",
-                        "assumptions",
-                        "unresolved_issues",
-                        "contradictions",
-                        "verified_constraints",
-                    )
-                }
-                for value in experiment.speculative_candidates
-            ],
-            "injected_material": notes,
-        },
-        ensure_ascii=False,
+    return (
+        INSTRUCTIONS
+        + json.dumps(
+            {
+                "objective": experiment.objective,
+                "purpose": experiment.purpose,
+                "constraints": experiment.constraints,
+                "constraint_scope": "Generation guidance; compliance requires downstream verification",
+                "already_explored_families": families,
+                "condition": condition,
+                "candidate_index": index,
+                "request": request,
+                "evidence": context,
+                "unverified_candidate_context": [
+                    {
+                        key: value.get(key)
+                        for key in (
+                            "candidate_id",
+                            "objective",
+                            "text",
+                            "trust",
+                            "claims",
+                            "assumptions",
+                            "unresolved_issues",
+                            "contradictions",
+                            "verified_constraints",
+                        )
+                    }
+                    for value in experiment.speculative_candidates
+                ],
+                "injected_material": notes,
+            },
+            ensure_ascii=False,
+        )
+        + (structured_instructions(experiment.output_schema) if experiment.output_schema else "")
     )
 
 
@@ -334,6 +340,14 @@ def persist(path: Path, artifacts: dict, retain: bool):
             for candidate in artifacts[group]:
                 candidate["text"] = "[NOT RETAINED]"
                 candidate["prompt"] = "[NOT RETAINED]"
+                if candidate.get("structured"):
+                    kept = candidate["structured"]
+                    candidate["structured"] = {
+                        "retention_disabled": True,
+                        "valid_items": len(kept.get("items", [])),
+                        "invalid_items": len(kept.get("invalid", [])),
+                        "repaired": kept.get("repaired", False),
+                    }
         for claim in artifacts["claims"]:
             claim["text"] = "[NOT RETAINED]"
         for result in artifacts["verification"]:
@@ -690,6 +704,52 @@ def apply_provider_override(experiment: Experiment, provider_override: Provider 
     experiment.provider = resolve_provider_config(experiment.provider, provider_override)
 
 
+def _structured_for(
+    experiment: Experiment,
+    provider: Provider,
+    prompt: str,
+    text: str,
+    condition: str,
+    index: int,
+    temperature: float,
+    seed: int,
+    validator: Any | None,
+    call_budget: int,
+) -> tuple[dict, int]:
+    """Parse structured items; optionally one bounded repair call; domain-validate items."""
+    from howldream.structured import all_errors, parse, repair_prompt
+
+    schema = experiment.output_schema or {}
+    result = parse(text, schema)
+    record: dict[str, Any] = {**result, "repaired": False, "template": STRUCTURED_TEMPLATE}
+    calls = 0
+    problems = all_errors(result)
+    if problems and experiment.structured_repairs and call_budget > 0:
+        calls = 1
+        record["original_errors"] = problems
+        try:
+            repaired = provider.generate(
+                repair_prompt(prompt, text, problems), condition, index, temperature, seed
+            )
+            second = parse(repaired.text, schema)
+            record.update(second)
+            record.update(
+                repaired=True,
+                repaired_text=repaired.text,
+                repair_execution=repaired.execution,
+                repair_model=repaired.model,
+            )
+        except ValueError as error:
+            failure = getattr(error, "failure", None) or {}
+            record["repair_error"] = failure.get("category", type(error).__name__)
+    elif problems and experiment.structured_repairs:
+        record["repair_skipped"] = "CALL_BUDGET_EXHAUSTED"
+    if validator is not None:
+        for entry in record["items"]:
+            entry["domain_validation"] = validator(entry["item"])
+    return record, calls
+
+
 def run(
     experiment: Experiment,
     root: Path,
@@ -699,6 +759,7 @@ def run(
     prior_art_researcher: PriorArtResearcher | None = None,
     progress: bool = False,
     evidence_registry: Path | None = None,
+    structured_validator: Any | None = None,
 ) -> Path:
     provider = provider_override or make_provider(experiment.provider)
     path = new_path(root)
@@ -723,6 +784,7 @@ def run(
             "errors": [],
             "template_version": TEMPLATE_VERSION,
             "template_hash": digest(INSTRUCTIONS),
+            "structured_template": STRUCTURED_TEMPLATE if experiment.output_schema else None,
             "source_hashes": {s.id: digest(s.model_dump_json()) for s in experiment.evidence},
             "replay": "EXACT_OUTPUT_REPLAY"
             if experiment.provider.kind == "mock"
@@ -814,6 +876,22 @@ def run(
                                 flush=True,
                             )
 
+                        structured_record = None
+                        if experiment.output_schema is not None:
+                            structured_record, extra_calls = _structured_for(
+                                experiment,
+                                provider,
+                                prompt,
+                                response.text,
+                                condition,
+                                index,
+                                config.temperature,
+                                seed,
+                                structured_validator,
+                                call_budget=experiment.max_calls - call_count,
+                            )
+                            call_count += extra_calls
+
                         prior_art_match = None
                         if prior_art_researcher and group == "candidates":
                             prior_art_match = prior_art_researcher.research(
@@ -845,6 +923,7 @@ def run(
                             else None,
                             "seed": seed if provider.capabilities["supports_seed"] else None,
                             "latency_seconds": response.latency_seconds,
+                            "structured": structured_record,
                             "usage": response.usage,
                             "retries": attempt,
                         }
@@ -1024,6 +1103,7 @@ def explore(
     prior_art_researcher: PriorArtResearcher | None = None,
     progress: bool = False,
     evidence_registry: Path | None = None,
+    structured_validator: Any | None = None,
 ) -> tuple[Path, ExplorationResult]:
     """Execute bounded exploration request and emit versioned result with DescentDAG."""
     if request.authority.executable or request.authority.type != "ADVISORY":
@@ -1096,6 +1176,8 @@ def explore(
         perturbations=perturbations,
         provider=provider_config,
         retain_text=True,
+        output_schema=request.output_schema,
+        structured_repairs=request.structured_repairs,
     )
 
     run_dir = run(
@@ -1107,6 +1189,7 @@ def explore(
         prior_art_researcher=prior_art_researcher,
         progress=progress,
         evidence_registry=evidence_registry,
+        structured_validator=structured_validator,
     )
     artifacts = load_run(run_dir)
 

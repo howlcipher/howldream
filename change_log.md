@@ -2,6 +2,16 @@
 
 ## Unreleased
 
+- **Native structured candidates (`structured.py`, `output_schema`, `structured_repairs`,
+  `--structured-validator`, `howldream structured export`; backlog #12):** schema-described
+  output beside the line format, a bounded JSON Schema subset validator that rejects unsupported
+  keywords, invalid items preserved with errors, one budgeted repair call with original and
+  repaired texts kept, operator domain-validator hook (verdicts recorded, items unchanged),
+  canonical JSON/JSONL/Markdown exports with source identifiers and placeholder-only templates,
+  retention-safe summaries, and catalog import of structured items as discoveries.
+  `howl.exploration/v1` gains the optional fields (schemas regenerated). Tests:
+  `tests/test_structured_output.py`.
+
 - **Comparator review fixes:** re-running `catalog compare --record` never re-proposes an
   existing relationship, so human reviews are not overwritten (blocker); structured checks scope
   before anything else and treats a missing scope value as unknown (never equivalent); exact

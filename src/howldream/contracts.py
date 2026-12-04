@@ -104,6 +104,8 @@ class ExplorationRequest(StrictModel):
     provider: dict[str, Any] | None = None
     source_candidates: list[CandidateHandoff] = Field(default_factory=list)
     provenance: Provenance = Field(default_factory=Provenance)
+    output_schema: dict[str, Any] | None = None
+    structured_repairs: int = Field(default=0, ge=0, le=1)
 
     @model_validator(mode="before")
     @classmethod

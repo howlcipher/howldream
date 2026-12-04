@@ -475,6 +475,19 @@
       "title": "Originating Component",
       "type": "string"
     },
+    "output_schema": {
+      "anyOf": [
+        {
+          "additionalProperties": true,
+          "type": "object"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Output Schema"
+    },
     "parent_run_id": {
       "anyOf": [
         {
@@ -558,6 +571,13 @@
       },
       "title": "Source Candidates",
       "type": "array"
+    },
+    "structured_repairs": {
+      "default": 0,
+      "maximum": 1,
+      "minimum": 0,
+      "title": "Structured Repairs",
+      "type": "integer"
     }
   },
   "required": [

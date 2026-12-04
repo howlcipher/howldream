@@ -394,6 +394,56 @@ def parse_discoveries(payload: Any, default_origin: dict | None = None) -> list[
     return out
 
 
+_TEXT_FIELDS = ("title", "description", "mechanism", "objective")
+_LIST_FIELDS = (
+    "entities",
+    "assumptions",
+    "constraints",
+    "dependencies",
+    "advantages",
+    "tradeoffs",
+    "open_questions",
+)
+
+
+def _discovery_from_item(
+    entry: dict, domain: str, discovery_id: str, origin: Origin, condition: Any
+) -> Discovery:
+    """Map a structured item onto discovery fields; everything else stays in metadata."""
+    item = (
+        entry["item"] if isinstance(entry.get("item"), dict) else {"description": entry.get("item")}
+    )
+    fields: dict[str, Any] = {}
+    metadata: dict[str, Any] = {"condition": condition}
+    for key, value in item.items():
+        if key in _TEXT_FIELDS and isinstance(value, str):
+            fields[key] = value[:TEXT_LIMIT]
+        elif (
+            key in _LIST_FIELDS
+            and isinstance(value, list)
+            and all(isinstance(v, str) for v in value)
+        ):
+            fields[key] = value[:LIST_LIMIT]
+        else:
+            metadata[key] = value
+    if entry.get("domain_validation") is not None:
+        metadata["domain_validation"] = entry["domain_validation"]
+    title = (
+        fields.pop("title", None)
+        or item.get("name")
+        or fields.get("description", "")[:120]
+        or discovery_id
+    )
+    return Discovery(
+        id=discovery_id,
+        domain=domain,
+        title=str(title)[:300],
+        metadata=metadata,
+        origin=origin,
+        **fields,
+    )
+
+
 def discoveries_from_run(
     run_dir: Path, domain: str, actor_component: str = "howldream"
 ) -> list[Discovery]:
@@ -404,7 +454,44 @@ def discoveries_from_run(
     by_candidate = {c["id"]: c for c in run["baseline"] + run["candidates"]}
     units = run.get("discovery", {}).get("units", [])
     out = []
+    structured_candidates = set()
+    for candidate in run["baseline"] + run["candidates"]:
+        items = (candidate.get("structured") or {}).get("items") or []
+        if not items:
+            continue
+        structured_candidates.add(candidate["id"])
+        execution = candidate.get("execution") or {}
+        generated = generated_by_provider(execution)
+        for entry in items:
+            out.append(
+                _discovery_from_item(
+                    entry,
+                    domain,
+                    stable_id(
+                        "run", run["manifest"]["run_id"], f"{candidate['id']}/item/{entry['index']}"
+                    ),
+                    Origin(
+                        component=actor_component,
+                        provider=execution.get("actual_provider")
+                        or run["manifest"]["provider"].get("kind"),
+                        requested_model=execution.get("requested_model")
+                        or run["manifest"]["provider"].get("model"),
+                        observed_model=candidate.get("model") if generated else None,
+                        run_id=run["manifest"]["run_id"],
+                        candidate_id=f"{candidate['id']}/item/{entry['index']}",
+                        import_source=str(run_dir),
+                        transformations=["structured_output"]
+                        + (
+                            ["structured_repair"] if candidate["structured"].get("repaired") else []
+                        ),
+                        generated_by_howldream=generated,
+                    ),
+                    candidate.get("condition"),
+                )
+            )
     for unit in units:
+        if unit["candidate_id"] in structured_candidates:
+            continue
         candidate = by_candidate.get(unit["candidate_id"], {})
         execution = candidate.get("execution") or {}
         generated = generated_by_provider(execution)

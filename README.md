@@ -361,6 +361,27 @@ never re-proposes an existing relationship, so human reviews are not overwritten
 External ideas in `cluster --external` may also carry their own `origin`, so mixed-provider
 batches keep per-idea provenance through clustering and export.
 
+### Structured candidates
+
+Add `output_schema` (a bounded JSON Schema subset: `type`, `properties`, `required`,
+`additionalProperties`, `items`, `enum`, numeric bounds, lengths) to an experiment or
+exploration request. Dream asks for one fenced JSON array beside the usual `IDEA:` lines, so
+line-based analysis is unchanged, and records each candidate's `structured` result: valid
+items, invalid items with their structural errors (never dropped), and parse errors.
+`structured_repairs: 1` allows one repair call within the call budget; original and repaired
+texts are both kept, and values are never invented. Unsupported schema keywords are rejected
+rather than ignored.
+
+```bash
+howldream run experiment.yaml --structured-validator "python3 my_rules.py"   # domain checks
+howldream structured export .howldream/runs/hd-... --format md --template card.md --out ideas.md
+howldream catalog import-run cat/ .howldream/runs/hd-...                      # items -> discoveries
+```
+
+The validator is an operator-supplied command (item JSON on stdin, `{"valid": bool,
+"errors": [...]}` on stdout); its verdicts are recorded beside items and never change them.
+Templates fill `{field}` placeholders only. Structural validity is not factual validity.
+
 ### Versioned evidence and stale grounding
 
 An evidence registry records each version of a piece of evidence (`id@hash`, with its text

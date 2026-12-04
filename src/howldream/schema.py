@@ -1,7 +1,8 @@
 """Strict, bounded, versioned experiment input."""
 
+import json
 from pathlib import Path
-from typing import Literal
+from typing import Any, Literal
 
 import yaml
 from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
@@ -75,6 +76,8 @@ class Experiment(StrictModel):
     speculative_candidates: list[dict] = Field(default_factory=list, max_length=50)
     perturbations: list[Perturbation] = Field(default_factory=list, max_length=10)
     retain_text: bool = True
+    output_schema: dict[str, Any] | None = None
+    structured_repairs: int = Field(default=0, ge=0, le=1)
 
     @field_validator("schema_version", mode="before")
     @classmethod
@@ -96,6 +99,14 @@ class Experiment(StrictModel):
             raise ValueError("evidence IDs must be unique")
         if self.trials * (self.baseline.candidates + self.generation.candidates) > 500:
             raise ValueError("experiment budget exceeds 500 total generations")
+        if self.output_schema is not None:
+            from howldream.structured import MAX_SCHEMA_CHARS, check_schema
+
+            if len(json.dumps(self.output_schema)) > MAX_SCHEMA_CHARS:
+                raise ValueError("output_schema is too large")
+            check_schema(self.output_schema)
+        elif self.structured_repairs:
+            raise ValueError("structured_repairs requires output_schema")
         return self
 
 
