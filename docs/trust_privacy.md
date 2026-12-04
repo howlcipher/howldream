@@ -56,5 +56,10 @@ timeout and a 100 KB output cap; a nonzero exit or malformed verdict counts as i
 verdicts never change items. Experiments and exploration requests cannot name a validator.
 Discovery catalogs and evidence registries are plaintext 0600 event logs; exports are 0600.
 
+`explore --catalog` puts catalog summaries into the prompt (explored families) and, for
+`gap-directed`, unresolved questions into an `unverified_catalog_context` field marked as
+untrusted data. With a remote provider that catalog text leaves the machine. Catalog text
+never enters `constraints`; only operator-declared dimension values do.
+
 Report security issues privately through the repository's GitHub security reporting
 mechanism when available. Do not put secrets into public issues.

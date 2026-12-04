@@ -425,6 +425,14 @@
     "budget": {
       "$ref": "#/$defs/ExplorationBudget"
     },
+    "catalog_context": {
+      "items": {
+        "type": "string"
+      },
+      "maxItems": 60,
+      "title": "Catalog Context",
+      "type": "array"
+    },
     "constraints": {
       "items": {
         "type": "string"

@@ -303,7 +303,13 @@ class DiscoveryCatalog:
 
     def record_cycle(self, label: str, summary: dict, actor: str) -> None:
         """Record one comparison cycle's novelty summary (feedback across sessions)."""
-        self.store.append([{"type": "cycle", "data": {"label": label, "summary": summary}}], actor)
+
+        def build(events: list[dict]) -> list[dict]:
+            if any(e.get("type") == "cycle" and e["data"].get("label") == label for e in events):
+                raise ValueError(f"cycle {label!r} is already recorded")
+            return [{"type": "cycle", "data": {"label": label, "summary": summary}}]
+
+        self.store.transact(build, actor)
 
     def cycles(self) -> list[dict]:
         return [
@@ -815,6 +821,10 @@ def _compare_cli(catalog: DiscoveryCatalog, args: Any) -> dict:
 
         cycle = cycle_summary(report)
         catalog.record_cycle(args.cycle, cycle, args.actor)
+        if not args.record:
+            warnings.append(
+                "CYCLE_WITHOUT_RECORD: candidates were not added, so the next cycle cannot see them"
+            )
     return {
         "cycle": cycle,
         "comparator": args.comparator,

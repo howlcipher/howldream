@@ -77,6 +77,7 @@ class Experiment(StrictModel):
     perturbations: list[Perturbation] = Field(default_factory=list, max_length=10)
     retain_text: bool = True
     output_schema: dict[str, Any] | None = None
+    catalog_context: list[str] = Field(default_factory=list, max_length=60)
     structured_repairs: int = Field(default=0, ge=0, le=1)
 
     @field_validator("schema_version", mode="before")
@@ -92,7 +93,10 @@ class Experiment(StrictModel):
             raise ValueError(
                 "Discovery uses explored_families; selected candidates require development"
             )
-        if any(not c.strip() or len(c) > 2000 for c in self.constraints + self.explored_families):
+        if any(
+            not c.strip() or len(c) > 2000
+            for c in self.constraints + self.explored_families + self.catalog_context
+        ):
             raise ValueError("Control entries must be nonempty and at most 2000 characters")
         ids = [source.id for source in self.evidence]
         if len(ids) != len(set(ids)):

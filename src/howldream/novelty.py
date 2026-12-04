@@ -40,16 +40,24 @@ def _current(catalog: DiscoveryCatalog, domain: str | None) -> list[dict]:
     return sorted(rows, key=lambda d: d["_seq"], reverse=True)
 
 
+def _summaries(catalog: DiscoveryCatalog, domain: str | None, limit: int) -> list[tuple[str, str]]:
+    out: list[tuple[str, str]] = []
+    for d in _current(catalog, domain):
+        if len(out) >= max(0, min(limit, MAX_FAMILIES)):
+            break
+        title = " ".join(str(d.get("title", "")).split())
+        mechanism = " ".join(str(d.get("mechanism") or d.get("description") or "").split())
+        text = f"{title}: {mechanism}" if title and mechanism else title or mechanism
+        if text:  # empty or whitespace-only entries are skipped, never injected
+            out.append((d["id"], text[:SUMMARY_CHARS]))
+    return out
+
+
 def families(
     catalog: DiscoveryCatalog, domain: str | None = None, limit: int = MAX_FAMILIES
 ) -> list[str]:
     """Compact, most recent first summaries of explored discoveries."""
-    out = []
-    for d in _current(catalog, domain)[: max(0, min(limit, MAX_FAMILIES))]:
-        mechanism = (d.get("mechanism") or d.get("description") or "").strip()
-        text = f"{d['title']}: {mechanism}" if mechanism else d["title"]
-        out.append(text[:SUMMARY_CHARS])
-    return out
+    return [text for _, text in _summaries(catalog, domain, limit)]
 
 
 def parse_dimensions(specs: list[str]) -> dict[str, list[str]]:
@@ -74,7 +82,12 @@ def gaps(
     rows = _current(catalog, domain)
     coverage: dict[str, list[dict]] = {}
     for key, values in (dimensions or {}).items():
-        counts = Counter(str(d.get("metadata", {}).get(key)) for d in rows)
+        counts: Counter[str] = Counter()
+        for d in rows:
+            value = d.get("metadata", {}).get(key)
+            for v in value if isinstance(value, list) else [value]:
+                if v is not None:  # a missing key never matches a declared value
+                    counts[str(v)] += 1
         coverage[key] = sorted(
             ({"value": v, "discoveries": counts.get(v, 0)} for v in values),
             key=lambda r: r["discoveries"],
@@ -82,7 +95,8 @@ def gaps(
     questions = []
     for d in rows:
         for question in d.get("open_questions", []):
-            questions.append({"question": question, "from": d["id"]})
+            if str(question).strip():
+                questions.append({"question": " ".join(str(question).split()), "from": d["id"]})
     return {
         "discoveries": len(rows),
         "coverage": coverage,
@@ -91,7 +105,7 @@ def gaps(
 
 
 def directives(gap_report: dict[str, Any], per_dimension: int = 2) -> list[str]:
-    """Constraint lines steering generation toward the thinnest regions."""
+    """Operator-trusted constraint lines from *declared* dimensions only (no catalog text)."""
     lines = []
     for key, rows in gap_report["coverage"].items():
         thin = [r["value"] for r in rows[:per_dimension]]
@@ -99,13 +113,15 @@ def directives(gap_report: dict[str, Any], per_dimension: int = 2) -> list[str]:
             lines.append(
                 f"Prefer ideas where {key} is {' or '.join(thin)} (least explored so far)."
             )
-    for row in gap_report["open_questions"][:3]:
-        lines.append(
-            f"Consider exploring this unresolved question (from {row['from']}): {row['question']}"[
-                :1900
-            ]
-        )
     return lines
+
+
+def question_context(gap_report: dict[str, Any], limit: int = 3) -> list[str]:
+    """Unresolved questions from catalog discoveries: untrusted context, never constraints."""
+    return [
+        f"Open question from {row['from']}: {row['question']}"[:1900]
+        for row in gap_report["open_questions"][:limit]
+    ]
 
 
 def apply_policy(
@@ -118,23 +134,54 @@ def apply_policy(
     """Mutate an ExplorationRequest per policy; return what was injected (for the record)."""
     if policy not in POLICIES:
         raise ValueError(f"novelty policy must be one of {POLICIES}")
-    injected: dict[str, Any] = {"policy": policy, "families": 0, "directives": []}
+    events = catalog.store.events()
+    injected: dict[str, Any] = {
+        "policy": policy,
+        "families": 0,
+        "family_ids": [],
+        "directives": [],
+        "catalog_context": 0,
+        "catalog_workspace": catalog.workspace,
+        "catalog_last_seq": events[-1]["seq"] if events else 0,
+        "warnings": [],
+    }
     if policy == "independent":
+        if domain or dimensions:
+            injected["warnings"].append(
+                "independent policy ignores --catalog-domain and --dimension"
+            )
         return injected
+    if dimensions and policy == "catalog-aware":
+        injected["warnings"].append("catalog-aware policy ignores --dimension (use gap-directed)")
+    if not domain:
+        injected["warnings"].append("no --catalog-domain: discoveries from every domain are used")
     room = max(0, 100 - len(request.explored_families))
-    added = [f for f in families(catalog, domain) if f not in request.explored_families][:room]
-    request.explored_families = [*request.explored_families, *added]
+    added = [
+        (i, f)
+        for i, f in _summaries(catalog, domain, MAX_FAMILIES)
+        if f not in request.explored_families
+    ][:room]
+    request.explored_families = [*request.explored_families, *(f for _, f in added)]
     injected["families"] = len(added)
+    injected["family_ids"] = [i for i, _ in added]
     if policy == "gap-directed":
-        lines = directives(gaps(catalog, domain, dimensions))
+        report = gaps(catalog, domain, dimensions)
+        lines = directives(report)
         room = max(0, 50 - len(request.constraints))
         request.constraints = [*request.constraints, *lines[:room]]
         injected["directives"] = lines[:room]
+        context = question_context(report)
+        request.catalog_context = [*request.catalog_context, *context][:60]
+        injected["catalog_context"] = len(context)
     return injected
 
 
 def cycle_summary(results: list[dict]) -> dict[str, Any]:
-    """Best classification per candidate from ``catalog compare`` results."""
+    """Best classification per candidate from ``catalog compare`` results.
+
+    Candidates whose comparisons all failed are ``unresolved``: they count toward neither
+    share, so a comparator outage cannot look like declining novelty.
+    """
     order = [
         "exact_duplicate",
         "conceptual_duplicate",
@@ -148,31 +195,41 @@ def cycle_summary(results: list[dict]) -> dict[str, Any]:
     best: Counter[str] = Counter()
     for row in results:
         labels = [c["classification"] for c in row["comparisons"]]
-        best[min(labels, key=order.index) if labels else "new_discovery"] += 1
-    total = sum(best.values())
+        resolved = [label for label in labels if label != "insufficient_information"]
+        if labels and not resolved:
+            best["insufficient_information"] += 1
+            continue
+        best[min(resolved, key=order.index) if resolved else "new_discovery"] += 1
+    unresolved = best.get("insufficient_information", 0)
+    judged = sum(best.values()) - unresolved
     return {
-        "candidates": total,
+        "candidates": sum(best.values()),
+        "unresolved": unresolved,
         "by_classification": dict(best),
-        "new_share": round(sum(best[k] for k in NEW_LABELS) / total, 3) if total else None,
-        "fresh_share": round(sum(best[k] for k in FRESH_LABELS) / total, 3) if total else None,
+        "new_share": round(sum(best[k] for k in NEW_LABELS) / judged, 3) if judged else None,
+        "fresh_share": round(sum(best[k] for k in FRESH_LABELS) / judged, 3) if judged else None,
     }
 
 
 def trend(cycles: list[dict], window: int = 2, floor: float = 0.25) -> dict[str, Any]:
-    """Flag diminishing returns when the new-idea share fell for ``window`` cycles in a row."""
+    """Diminishing returns: the new-idea share fell for ``window`` consecutive cycles."""
     shares = [
         c["summary"].get("new_share") for c in cycles if c["summary"].get("new_share") is not None
     ]
     falling = len(shares) > window and all(shares[-i - 1] < shares[-i - 2] for i in range(window))
     low = bool(shares) and shares[-1] < floor
     advice = None
-    if falling or low:
+    if falling:
         advice = (
-            "Diminishing returns: change perspective, methodology, provider or constraints "
-            "(for example gap-directed policy or cross-pollination) rather than repeating the prompt."
+            "Diminishing returns: the share of new ideas fell for consecutive cycles. Change "
+            "perspective, methodology, provider or constraints (for example gap-directed policy "
+            "or cross-pollination) rather than repeating the prompt."
         )
+    elif low:
+        advice = "Low novelty in the latest cycle; consider a different method or perspective."
     return {
         "new_share_by_cycle": shares,
-        "diminishing_returns": bool(falling or low),
+        "diminishing_returns": falling,
+        "low_novelty": low,
         "advice": advice,
     }

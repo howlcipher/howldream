@@ -452,6 +452,8 @@ def main() -> int:
                     parse_dimensions(args.dimension),
                 )
                 req.provenance = req.provenance.model_copy(update={"novelty": injected})
+                for warning in injected["warnings"]:
+                    print(json.dumps({"warning": warning}), file=sys.stderr)
                 req = ExplorationRequest.model_validate(req.model_dump())
             if provider_override:
                 if req.budget.local_only or "command" not in req.budget.provider_allowlist:
