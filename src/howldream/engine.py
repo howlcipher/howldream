@@ -911,6 +911,9 @@ def run(
                             consecutive_failures = {
                                 category: consecutive_failures.get(category, 0) + 1
                             }
+                        else:
+                            # An unclassified failure breaks a run of rate limits.
+                            consecutive_failures = {}
                         if category in PROVIDER_STOP_CATEGORIES and consecutive_failures[
                             category
                         ] >= CONSECUTIVE_FAILURES_TO_STOP.get(category, 1):
@@ -934,6 +937,7 @@ def run(
             {"code": "INTERRUPTED", "exception": type(exc).__name__}
         )
     artifacts["manifest"]["call_count"] = call_count
+    artifacts["manifest"]["call_count_basis"] = "attempted_calls"
     try:
         _finalize(artifacts, experiment, wake_now)
         persist(path, artifacts, experiment.retain_text)

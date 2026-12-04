@@ -64,3 +64,19 @@ def test_create_refuses_to_overwrite_a_stale_venv(tmp_path):
     with pytest.raises(SystemExit, match="refusing to delete"):
         dev_env.create(env, siblings=False, local_provider_core=False)
     assert (env / "bin" / "howldream").exists()
+
+
+def test_dangling_python_symlink_is_reported(tmp_path):
+    env = _fake_venv(tmp_path, sys.executable, str(ROOT / "src"))
+    (env / "bin" / "python").symlink_to(tmp_path / "gone" / "python3")
+    report = dev_env.check(env)
+    assert any("symlink target" in p for p in report["stale"])
+
+
+def test_create_probes_imports_before_calling_a_venv_healthy(tmp_path, capsys):
+    """A venv without stale paths but without howldream is not healthy."""
+    env = _fake_venv(tmp_path, sys.executable, str(ROOT / "src"))
+    (env / "bin" / "python").write_text("#!/bin/sh\nexit 1\n")
+    (env / "bin" / "python").chmod(0o755)
+    with pytest.raises(SystemExit, match="refusing to delete"):
+        dev_env.create(env, siblings=False, local_provider_core=False)

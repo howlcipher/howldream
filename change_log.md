@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- **Integration review follow-ups:** an unclassified provider failure resets the consecutive
+  rate-limit count; live runs record `call_count_basis: attempted_calls` (recovered runs
+  record `completed_calls_from_checkpoint`); `dev_env.py` reports a dangling `python`
+  symlink and probes imports before calling an existing venv healthy.
+
 - **Portable development environment (`scripts/dev_env.py`, issue #6 closed):** the
   recurring "missing `howldream` entry point" and excluded quickstart test were a
   non-relocatable venv used across mount paths, not a code defect. `dev_env.py check`

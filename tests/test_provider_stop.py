@@ -139,3 +139,32 @@ def test_stop_categories_come_from_the_public_classifier(category):
     from howl_provider_core import classify_failure
 
     assert classify_failure(REPRESENTATIVE[category])["category"] == category
+
+
+class Sequence(MockProvider):
+    """Raises the given exceptions on the listed call numbers."""
+
+    def __init__(self, failures: dict[int, Exception]):
+        super().__init__()
+        self.calls, self.failures = 0, failures
+
+    def generate(self, *args, **kwargs):
+        self.calls += 1
+        if self.calls in self.failures:
+            raise self.failures[self.calls]
+        return super().generate(*args, **kwargs)
+
+
+def test_unclassified_failure_breaks_a_run_of_rate_limits(tmp_path):
+    """Integration review nit: RATE_LIMIT, unknown failure, RATE_LIMIT is not two in a row."""
+    provider = Sequence(
+        {2: ProviderError("429"), 3: ValueError("odd adapter output"), 4: ProviderError("429")}
+    )
+    manifest = load_run(run(_experiment(), tmp_path, provider_override=provider))["manifest"]
+    assert provider.calls == 5
+    assert not manifest.get("stop_reason", "").startswith("PROVIDER_")
+
+
+def test_live_runs_state_their_call_count_basis(tmp_path):
+    manifest = load_run(run(_experiment(), tmp_path))["manifest"]
+    assert manifest["call_count_basis"] == "attempted_calls"

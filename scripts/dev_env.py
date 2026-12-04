@@ -62,7 +62,9 @@ def check(env: Path) -> dict:
         report["advice"] = f"no venv; run: python3 scripts/dev_env.py create --venv {env}"
         return report
     report["stale"] = stale_paths(env)
-    if python.exists():
+    if python.is_symlink() and not python.exists():
+        report["stale"].append(f"{python.name}: symlink target {python.resolve()} does not exist")
+    elif python.exists():
         probe = subprocess.run(
             [
                 str(python),
@@ -86,9 +88,9 @@ def check(env: Path) -> dict:
 
 def create(env: Path, siblings: bool, local_provider_core: bool) -> int:
     if env.exists() and any(env.iterdir()):
-        problems = stale_paths(env)
-        if not problems:
-            print(json.dumps({"venv": str(env), "status": "exists and is healthy"}))
+        report = check(env)
+        if not report["stale"]:
+            print(json.dumps({**report, "status": "exists and is healthy"}))
             return 0
         raise SystemExit(
             f"{env} exists with stale paths; move it aside or pass another --venv "
