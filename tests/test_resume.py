@@ -1,0 +1,193 @@
+"""Resume a PARTIAL run in a child run without replaying completed calls (backlog #14)."""
+
+import os
+
+import pytest
+from howl_provider_core import ProviderError
+
+from howldream import engine
+from howldream.artifacts import load_run
+from howldream.engine import recover_run, resume_run, run
+from howldream.providers import MockProvider
+from howldream.schema import Evidence, Experiment, Generation, ProviderConfig
+
+try:
+    import fcntl
+except ImportError:  # pragma: no cover
+    fcntl = None
+
+
+def _experiment(**extra) -> Experiment:
+    values = {
+        "schema_version": 1,
+        "name": "resume",
+        "objective": "Find unconventional ways to detect hallucination.",
+        "mode": "dream",
+        "baseline": Generation(candidates=1, temperature=0.2),
+        "generation": Generation(candidates=3, temperature=1.1),
+        "max_calls": 4,
+        "evidence": [Evidence(id="s1", text="ledger", facts={})],
+        "provider": ProviderConfig(kind="mock"),
+    }
+    values.update(extra)
+    return Experiment(**values)
+
+
+class Counting(MockProvider):
+    def __init__(self, fail_on: dict | None = None):
+        super().__init__()
+        self.calls = 0
+        self.fail_on = fail_on or {}
+
+    def generate(self, *args, **kwargs):
+        self.calls += 1
+        if self.calls in self.fail_on:
+            raise self.fail_on[self.calls]
+        return super().generate(*args, **kwargs)
+
+
+def _interrupted(tmp_path, at=3, **extra):
+    with pytest.raises(KeyboardInterrupt):
+        run(
+            _experiment(**extra),
+            tmp_path / "runs",
+            provider_override=Counting({at: KeyboardInterrupt()}),
+        )
+    return next((tmp_path / "runs").iterdir())
+
+
+def test_resume_reuses_completed_slots_and_generates_only_the_rest(tmp_path):
+    parent = _interrupted(tmp_path)
+    provider = Counting()
+    child = resume_run(parent, tmp_path / "out", provider_override=provider, max_calls=2)
+    artifacts = load_run(child)
+    manifest = artifacts["manifest"]
+    assert manifest["parent_run"] == parent.name and manifest["status"] == "COMPLETE"
+    assert provider.calls == 2  # two missing candidate slots; nothing replayed
+    assert manifest["call_count"] == 2
+    carried = [r for r in artifacts["baseline"] + artifacts["candidates"] if r.get("carried_from")]
+    assert len(carried) == 2 and {r["carried_from"] for r in carried} == {parent.name}
+    assert len(artifacts["candidates"]) == 3 and len(artifacts["baseline"]) == 1
+    assert manifest["resume"]["carried_slots"] == 2 and manifest["resume"]["missing_slots"] == 2
+    assert manifest["resume"]["possibly_completed_remotely"] == 1  # the call in flight at interrupt
+
+
+def test_recovered_parent_reports_unknown_in_flight_calls(tmp_path, monkeypatch):
+    class Died(BaseException):
+        pass
+
+    monkeypatch.setattr(engine, "persist", lambda *_a, **_k: (_ for _ in ()).throw(Died()))
+    with pytest.raises(Died):
+        run(_experiment(), tmp_path / "runs", provider_override=Counting())
+    monkeypatch.undo()
+    parent = next((tmp_path / "runs").iterdir())
+    recover_run(parent)
+    # A recovered run of 4 completed calls has nothing missing.
+    with pytest.raises(ValueError, match="every slot"):
+        resume_run(parent, tmp_path / "out")
+
+
+def test_budget_exhausted_parent_needs_a_new_budget(tmp_path):
+    parent = run(_experiment(max_calls=2), tmp_path / "runs")
+    assert load_run(parent)["manifest"]["stop_reason"] == "BUDGET_EXHAUSTED"
+    with pytest.raises(ValueError, match="whole call budget"):
+        resume_run(parent, tmp_path / "out")
+    child = resume_run(parent, tmp_path / "out", max_calls=2)
+    assert load_run(child)["manifest"]["status"] == "COMPLETE"
+
+
+def test_provider_stops_are_resumable(tmp_path):
+    failure = ProviderError("401 unauthorized")
+    parent = run(_experiment(), tmp_path / "runs", provider_override=Counting({2: failure}))
+    assert load_run(parent)["manifest"]["stop_reason"] == "PROVIDER_AUTHENTICATION"
+    child = resume_run(parent, tmp_path / "out")
+    assert load_run(child)["manifest"]["resume"]["missing_slots"] == 3
+
+
+def test_complete_runs_have_nothing_to_resume(tmp_path):
+    parent = run(_experiment(), tmp_path / "runs")
+    with pytest.raises(ValueError, match="not PARTIAL"):
+        resume_run(parent, tmp_path / "out")
+
+
+def test_changed_implementation_requires_explicit_permission(tmp_path, monkeypatch):
+    parent = _interrupted(tmp_path)
+    monkeypatch.setattr(engine, "implementation_hash", lambda: "different")
+    with pytest.raises(ValueError, match="implementation changed"):
+        resume_run(parent, tmp_path / "out")
+    child = resume_run(parent, tmp_path / "out", allow_changed=True)
+    assert load_run(child)["manifest"]["resume"]["changed"] == ["implementation_hash"]
+
+
+def test_retention_disabled_runs_cannot_resume(tmp_path):
+    parent = _interrupted(tmp_path, retain_text=False)
+    with pytest.raises(ValueError, match="retention disabled"):
+        resume_run(parent, tmp_path / "out")
+
+
+@pytest.mark.skipif(fcntl is None, reason="flock is POSIX-only")
+def test_concurrent_resumes_of_one_run_are_refused(tmp_path):
+    parent = _interrupted(tmp_path)
+    fd = os.open(parent / ".resume.lock", os.O_RDWR | os.O_CREAT, 0o600)
+    try:
+        fcntl.flock(fd, fcntl.LOCK_EX)
+        with pytest.raises(ValueError, match="in progress"):
+            resume_run(parent, tmp_path / "out")
+    finally:
+        os.close(fd)
+    child = resume_run(parent, tmp_path / "out", max_calls=2)
+    assert load_run(child)["manifest"]["status"] == "COMPLETE"
+
+
+def test_a_resumed_run_can_itself_be_resumed(tmp_path):
+    parent = _interrupted(tmp_path, at=2)
+    with pytest.raises(KeyboardInterrupt):
+        resume_run(parent, tmp_path / "out1", provider_override=Counting({2: KeyboardInterrupt()}))
+    child = next((tmp_path / "out1").iterdir())
+    assert load_run(child)["manifest"]["status"] == "PARTIAL"
+    grandchild = resume_run(child, tmp_path / "out2", max_calls=3)
+    artifacts = load_run(grandchild)
+    assert artifacts["manifest"]["status"] == "COMPLETE"
+    assert artifacts["manifest"]["parent_run"] == child.name
+    assert len(artifacts["candidates"]) == 3
+
+
+def test_interrupted_resume_is_recoverable_and_does_not_count_carried_as_calls(
+    tmp_path, monkeypatch
+):
+    parent = _interrupted(tmp_path)
+
+    class Died(BaseException):
+        pass
+
+    monkeypatch.setattr(engine, "persist", lambda *_a, **_k: (_ for _ in ()).throw(Died()))
+    with pytest.raises(Died):
+        resume_run(parent, tmp_path / "out", provider_override=Counting(), max_calls=2)
+    monkeypatch.undo()
+    child = next((tmp_path / "out").iterdir())
+    recover_run(child)
+    manifest = load_run(child)["manifest"]
+    assert manifest["call_count"] == 2  # carried records are not calls
+    assert manifest["resume"]["parent"] == parent.name
+
+
+def test_command_runs_need_a_profile_and_corrupt_parents_are_rejected(tmp_path):
+    parent = _interrupted(tmp_path)
+    (parent / "candidates.jsonl").write_text("tampered\n")
+    with pytest.raises(ValueError, match="integrity"):
+        resume_run(parent, tmp_path / "out")
+    other = tmp_path / "other"
+    parent2 = _interrupted(other, provider=ProviderConfig(kind="command", allow_remote=True))
+    with pytest.raises(ValueError, match="allow-remote"):
+        resume_run(parent2, tmp_path / "out")
+    with pytest.raises(ValueError, match="command-config"):
+        resume_run(parent2, tmp_path / "out", allow_remote=True)
+
+
+def test_default_budget_counts_the_parents_attempted_calls(tmp_path):
+    """The in-flight call may have cost money remotely, so it counts as spent."""
+    parent = _interrupted(tmp_path)  # budget 4, 3 attempted (2 completed + 1 in flight)
+    child = resume_run(parent, tmp_path / "out")
+    manifest = load_run(child)["manifest"]
+    assert manifest["resume"]["call_budget"] == 1 and manifest["call_count"] == 1
+    assert manifest["status"] == "PARTIAL" and manifest["stop_reason"] == "BUDGET_EXHAUSTED"

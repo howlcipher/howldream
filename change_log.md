@@ -2,6 +2,15 @@
 
 ## Unreleased
 
+- **Checkpoint resume (`howldream resume`, `engine.resume_run`; backlog #14):** continues a
+  PARTIAL run (interrupted, budget-exhausted or provider-stopped) in a child run linked by
+  `parent_run`, carrying completed slots without replay and generating only missing ones within
+  a conservative budget (parent budget minus attempted calls). Records `resume` metadata
+  including `possibly_completed_remotely`; refuses changed implementations unless
+  `--allow-changed`, retention-disabled parents, complete runs and concurrent resumes (lock).
+  Carried records are checkpointed but not counted as calls on recovery. Tests:
+  `tests/test_resume.py`.
+
 - **Structured output review fixes:** hostile model JSON can no longer abort or stall a run
   (block size cap, iterative item-depth cap of 32 with bodies omitted, NaN/Infinity rejected,
   catch-all parsing); schemas are type-checked keyword by keyword with a depth cap and raise only

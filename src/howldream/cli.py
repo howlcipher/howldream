@@ -47,6 +47,16 @@ def build_parser() -> argparse.ArgumentParser:
     commands.add_parser(
         "recover", help="rebuild a PARTIAL run from the checkpoint an interrupted run left"
     ).add_argument("target", type=Path)
+    resume_parser = commands.add_parser(
+        "resume", help="continue a PARTIAL run in a child run without replaying completed calls"
+    )
+    resume_parser.add_argument("target", type=Path)
+    resume_parser.add_argument("--output", type=Path, default=Path(".howldream/runs"))
+    resume_parser.add_argument("--command-config", type=Path)
+    resume_parser.add_argument("--allow-remote", action="store_true")
+    resume_parser.add_argument("--max-calls", type=int)
+    resume_parser.add_argument("--allow-changed", action="store_true")
+    resume_parser.add_argument("--progress", action="store_true")
     from howldream.catalog import add_cli as add_catalog_cli
 
     add_catalog_cli(commands)
@@ -253,6 +263,31 @@ def main() -> int:
             catalog_result, code = run_catalog_cli(args)
             print(json.dumps(scrub(catalog_result), indent=2))
             return code
+        if args.command == "resume":
+            from howldream.engine import resume_run
+
+            _install_termination_handlers()
+            child = resume_run(
+                args.target,
+                args.output,
+                provider_override=provider_override,
+                allow_remote=args.allow_remote,
+                max_calls=args.max_calls,
+                allow_changed=args.allow_changed,
+                progress=args.progress,
+            )
+            resumed = load_run(child)["manifest"]
+            print(
+                json.dumps(
+                    {
+                        "run_id": child.name,
+                        "path": str(child),
+                        "status": resumed["status"],
+                        "resume": resumed["resume"],
+                    }
+                )
+            )
+            return 1 if resumed["status"] == "PARTIAL" else 0
         if args.command == "recover":
             from howldream.engine import recover_run
 

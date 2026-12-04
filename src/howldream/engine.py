@@ -428,6 +428,7 @@ _HEADER_MANIFEST_KEYS = {
     "warnings",
     "evidence_status",
     "structured_template",
+    "resume",
 }
 
 
@@ -627,7 +628,7 @@ def _rebuild_from_checkpoint(path: Path, target: Path) -> Path:
             family = entry.get("family")
             if isinstance(family, str) and family not in experiment.explored_families:
                 experiment.explored_families.append(family)
-            calls += 1
+            calls += 0 if entry.get("carried") is True else 1
         elif entry.get("kind") == "repair" and isinstance(entry.get("structured"), dict):
             repaired_record = next(
                 (
@@ -785,6 +786,8 @@ def run(
     progress: bool = False,
     evidence_registry: Path | None = None,
     structured_validator: Any | None = None,
+    carried: dict[tuple[str, int, int], dict] | None = None,
+    resume_info: dict | None = None,
 ) -> Path:
     provider = provider_override or make_provider(experiment.provider)
     path = new_path(root)
@@ -810,6 +813,7 @@ def run(
             "template_version": TEMPLATE_VERSION,
             "template_hash": digest(INSTRUCTIONS),
             "structured_template": STRUCTURED_TEMPLATE if experiment.output_schema else None,
+            "resume": resume_info,
             "source_hashes": {s.id: digest(s.model_dump_json()) for s in experiment.evidence},
             "replay": "EXACT_OUTPUT_REPLAY"
             if experiment.provider.kind == "mock"
@@ -909,6 +913,21 @@ def run(
                 while index < config.candidates:
                     if provider_stopped:
                         break
+                    if carried and (group, trial, index) in carried:
+                        # Completed in the parent run: reuse it, no provider call, no budget.
+                        reused = {**carried[(group, trial, index)], "carried_from": parent}
+                        artifacts[group].append(reused)
+                        _checkpoint(
+                            checkpoint,
+                            {
+                                "kind": "generation",
+                                "group": group,
+                                "record": reused,
+                                "carried": True,
+                            },
+                        )
+                        index += 1
+                        continue
                     if call_count >= experiment.max_calls:
                         if artifacts["manifest"].get("stop_reason") != "BUDGET_EXHAUSTED":
                             artifacts["manifest"]["stop_reason"] = "BUDGET_EXHAUSTED"
@@ -1153,6 +1172,116 @@ def replay(
         provider_override=provider_override,
         progress=progress,
     )
+
+
+RESUMABLE_STOPS = {"INTERRUPTED", "BUDGET_EXHAUSTED"}
+
+
+def resume_run(
+    path: Path,
+    root: Path,
+    provider_override: Provider | None = None,
+    allow_remote: bool = False,
+    max_calls: int | None = None,
+    allow_changed: bool = False,
+    progress: bool = False,
+) -> Path:
+    """Continue a PARTIAL run in a child run: reuse completed slots, generate only the rest.
+
+    Completed provider calls are never replayed. Remote execution is not exactly-once: a call
+    in flight when the parent stopped may have completed remotely without being recorded,
+    and is reported as ``possibly_completed_remotely`` rather than assumed lost or done.
+    """
+    artifacts = load_run(path)
+    manifest = artifacts["manifest"]
+    if manifest.get("status") != "PARTIAL":
+        raise ValueError("nothing to resume: the run is not PARTIAL")
+    stop = manifest.get("stop_reason") or ""
+    if not (stop in RESUMABLE_STOPS or stop.startswith("PROVIDER_")):
+        raise ValueError(
+            f"run stopped for {stop or 'an unrecorded reason'}; resume is not supported"
+        )
+    if artifacts["experiment"].get("retention_disabled"):
+        raise ValueError(
+            "cannot resume a run with text retention disabled: its experiment was not kept"
+        )
+    changes = []
+    if manifest.get("implementation_hash") != implementation_hash():
+        changes.append("implementation_hash")
+    if manifest.get("version") != __version__:
+        changes.append("version")
+    if changes and not allow_changed:
+        raise ValueError(
+            f"implementation changed since the parent run ({', '.join(changes)}); pass --allow-changed to resume anyway"
+        )
+    experiment = Experiment.model_validate(artifacts["experiment"])
+    carried: dict[tuple[str, int, int], dict] = {}
+    for group in ("baseline", "candidates"):
+        for record in artifacts[group]:
+            if record.get("status") != "WHEEL_REINVENTED" or record.get("retries", 0) >= 3:
+                carried[(group, record["trial"], record["index"])] = record
+    slots = experiment.trials * (experiment.baseline.candidates + experiment.generation.candidates)
+    missing = slots - len(carried)
+    if missing <= 0:
+        raise ValueError("nothing to resume: every slot already has a completed record")
+    used = int(manifest.get("call_count") or 0)
+    remaining = max_calls if max_calls is not None else experiment.max_calls - used
+    if remaining < 1:
+        raise ValueError("the parent used its whole call budget; pass --max-calls to grant more")
+    recorded_calls = (
+        len(artifacts["baseline"])
+        + len(artifacts["candidates"])
+        + sum(
+            1
+            for e in manifest.get("errors", [])
+            if e.get("code") in {"PROVIDER_FAILURE", "STRUCTURED_REPAIR_FAILURE"}
+        )
+    )
+    in_flight: int | str = (
+        max(used - recorded_calls, 0)
+        if manifest.get("call_count_basis") == "attempted_calls" and stop == "INTERRUPTED"
+        else "unknown"
+        if stop == "INTERRUPTED"
+        else 0
+    )
+    needs_remote = experiment.provider.allow_remote or _provider_is_remote(provider_override)
+    if needs_remote and not allow_remote:
+        raise ValueError(
+            "remote resume requires --allow-remote after reviewing the stored endpoint and input"
+        )
+    if experiment.provider.kind == "command" and provider_override is None:
+        raise ValueError("resuming a command-provider run requires --command-config")
+    apply_provider_override(experiment, provider_override)
+    experiment.max_calls = remaining
+    info = {
+        "parent": path.name,
+        "carried_slots": len(carried),
+        "missing_slots": missing,
+        "call_budget": remaining,
+        "parent_calls": used,
+        "possibly_completed_remotely": in_flight,
+        "changed": changes,
+    }
+    lock_fd = os.open(
+        path / ".resume.lock", os.O_RDWR | os.O_CREAT | getattr(os, "O_NOFOLLOW", 0), 0o600
+    )
+    try:
+        if fcntl is not None:
+            try:
+                fcntl.flock(lock_fd, fcntl.LOCK_EX | fcntl.LOCK_NB)
+            except BlockingIOError:
+                raise ValueError("another resume of this run is in progress") from None
+        return run(
+            experiment,
+            root,
+            parent=path.name,
+            provider_override=provider_override,
+            progress=progress,
+            carried=carried,
+            resume_info=info,
+        )
+    finally:
+        os.close(lock_fd)
 
 
 def wake(path: Path, root: Path) -> Path:

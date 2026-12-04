@@ -438,6 +438,19 @@ Only completed calls are recovered; a call in flight is lost. Recovery refuses w
 run's own process is still alive, validates the checkpoint like any stored run, keeps the
 redaction signal (replay stays unavailable when output was redacted), is idempotent, and
 never overwrites a persisted run. Like `run`, it exits 1 because the result is `PARTIAL`.
+To continue rather than just preserve, resume the PARTIAL run in a child run:
+
+```bash
+howldream resume .howldream/runs/hd-... --max-calls 4 [--command-config profile.json --allow-remote]
+```
+
+Completed slots are carried over (`carried_from`), never replayed; only missing slots are
+generated. The default budget is the parent's budget minus its *attempted* calls, because a call
+in flight at an interrupt may have completed (and cost money) remotely; the child reports it
+as `possibly_completed_remotely` and makes no exactly-once claim. Resume refuses when the
+implementation changed (unless `--allow-changed`, which is recorded), when retention was
+disabled, when nothing is missing, and while another resume of the same run is running.
+
 Runs with text retention disabled are not checkpointed.
 `--progress` prints each call's outcome, including failure category and retryability.
 A run stops at the first authentication, session-limit, cancellation or budget-exhausted
