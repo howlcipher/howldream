@@ -47,6 +47,9 @@ def build_parser() -> argparse.ArgumentParser:
     commands.add_parser(
         "recover", help="rebuild a PARTIAL run from the checkpoint an interrupted run left"
     ).add_argument("target", type=Path)
+    from howldream.catalog import add_cli as add_catalog_cli
+
+    add_catalog_cli(commands)
     benchmark_parser = commands.add_parser("benchmark")
     benchmark_parser.add_argument(
         "action", nargs="?", choices=["list", "run", "report", "dreambench"]
@@ -186,6 +189,12 @@ def main() -> int:
             if not args.allow_remote:
                 raise ValueError("command requires --allow-remote after reviewing the profile")
             provider_override = RemoteCommandProvider(CommandConfig.read(args.command_config))
+        if args.command == "catalog":
+            from howldream.catalog import run_cli as run_catalog_cli
+
+            catalog_result, code = run_catalog_cli(args)
+            print(json.dumps(scrub(catalog_result), indent=2))
+            return code
         if args.command == "recover":
             from howldream.engine import recover_run
 

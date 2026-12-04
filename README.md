@@ -318,6 +318,28 @@ Provider artifacts use shared credential redaction, including bearer-prefixed
 assignments and hyphenated GitHub token bodies. Synthetic persistence regressions
 cover unknown provider echoes as well as configured secrets.
 
+### Persistent discovery catalog
+
+A catalog keeps a workspace's discoveries across sessions, models and tools. It is an
+append-only, hash-chained event log (`howldream.store`), so imports are idempotent,
+revisions and relationship reviews never overwrite history, and concurrent writers are
+serialized with a file lock. Discoveries are always `UNVERIFIED` creative data, never
+evidence, and each records its own origin (component, provider, requested and observed
+model, run, candidate, import source).
+
+```bash
+howldream catalog init cat/ --workspace cache-design
+howldream catalog import-run cat/ .howldream/runs/hd-... --domain software
+howldream catalog add cat/ --file external_ideas.json      # per-idea origin required
+howldream catalog relate cat/ B variant_of A --rationale "same idea, write path"
+howldream catalog list cat/ --query prefetch --model claude-opus-5-5
+howldream catalog export cat/ --format jsonl --out cat.jsonl
+howldream catalog verify cat/
+```
+
+External ideas in `cluster --external` may also carry their own `origin`, so mixed-provider
+batches keep per-idea provenance through clustering and export.
+
 ### Interrupted runs and recovery
 
 Long remote runs write each completed provider call to a private `checkpoint.jsonl` in the

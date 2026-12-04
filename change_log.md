@@ -2,6 +2,16 @@
 
 ## Unreleased
 
+- **Persistent discovery catalog (`store.py`, `catalog.py`, `howldream catalog`; backlog #8
+  foundation):** workspace catalogs stored as an append-only, hash-chained, fsynced JSONL event
+  log with `flock`-serialized writers and truncated-tail recovery. Idempotent imports, full
+  revision history, typed relationships with review state and referential integrity, status,
+  search/filter, JSON/JSONL export, chain verification. Discoveries are always UNVERIFIED and
+  carry per-discovery origin; external imports cannot claim HowlDream authorship.
+- **Per-idea origin in `cluster --external` (backlog #10):** each idea may carry its own
+  `origin`; units, participation records and `export` keep it.
+  Tests: `tests/test_discovery_catalog.py`, `tests/test_per_idea_origin.py`.
+
 - **Integration review follow-ups:** an unclassified provider failure resets the consecutive
   rate-limit count; live runs record `call_count_basis: attempted_calls` (recovered runs
   record `completed_calls_from_checkpoint`); `dev_env.py` reports a dangling `python`

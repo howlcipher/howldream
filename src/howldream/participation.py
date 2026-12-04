@@ -147,6 +147,7 @@ def cluster_external(payload: dict, ranking_criteria: tuple[str, ...] = ()) -> d
     if not isinstance(payload, dict):
         raise TypeError("external ideas payload must be a JSON object")
     origin = _origin(payload.get("origin"))
+    origins: dict[str, dict] = {}
     objective = payload.get("objective")
     if not isinstance(objective, str) or not objective.strip():
         raise ValueError("external ideas payload requires an objective")
@@ -159,6 +160,10 @@ def cluster_external(payload: dict, ranking_criteria: tuple[str, ...] = ()) -> d
         if not isinstance(text, str) or not text.strip() or len(text) > MAX_IDEA_CHARS:
             raise ValueError(f"ideas[{index - 1}] needs text of 1 to {MAX_IDEA_CHARS} characters")
         supplied = idea.get("id") if isinstance(idea, dict) else None
+        # Per-idea provenance: an idea may name its own origin; otherwise the batch origin.
+        idea_origin = (
+            _origin(idea["origin"]) if isinstance(idea, dict) and "origin" in idea else origin
+        )
         cleaned_lines = []
         for raw_line in text.splitlines():
             line = raw_line.strip()
@@ -176,20 +181,26 @@ def cluster_external(payload: dict, ranking_criteria: tuple[str, ...] = ()) -> d
                 "text": f"IDEA: {normalized}",
             }
         )
+        origins[f"ext-{index}"] = idea_origin
     discovery = analyze_discovery(candidates, [], objective, [], [], ranking_criteria)
     by_candidate = {c["id"]: c for c in candidates}
     for unit in discovery["units"]:
-        unit["origin"] = origin
+        unit["origin"] = origins[unit["candidate_id"]]
         unit["supplied_id"] = by_candidate[unit["candidate_id"]]["supplied_id"]
+    groups: dict[tuple, int] = {}
+    for unit in discovery["units"]:
+        key = (unit["origin"]["component"], unit["origin"]["provider"], unit["origin"]["model"])
+        groups[key] = groups.get(key, 0) + 1
     participation = [
         record(
             "CLUSTERED",
-            subject_count=discovery["idea_count"],
-            origin_component=origin["component"],
-            origin_provider=origin["provider"],
-            origin_model=origin["model"],
+            subject_count=count,
+            origin_component=component,
+            origin_provider=provider,
+            origin_model=model,
             note="Externally supplied ideas; Dream clustered them and generated none.",
         )
+        for (component, provider, model), count in groups.items()
     ]
     if discovery["ranking"]:
         participation.append(
@@ -199,10 +210,13 @@ def cluster_external(payload: dict, ranking_criteria: tuple[str, ...] = ()) -> d
                 origin_component=origin["component"],
                 origin_provider=origin["provider"],
                 origin_model=origin["model"],
+                note="Ranked clusters; each unit keeps its own origin.",
             )
         )
     payload_hash = sha256(
-        repr(sorted((c["id"], c["text"]) for c in candidates)).encode()
+        repr(
+            sorted((c["id"], c["text"], sorted(origins[str(c["id"])].items())) for c in candidates)
+        ).encode()
     ).hexdigest()
     return {
         "schema": EXTERNAL_SCHEMA,
@@ -226,7 +240,8 @@ def export_external(discovery: dict, unit_id: str) -> dict:
     unit = next((u for u in discovery["units"] if u["id"] == unit_id), None)
     if unit is None:
         raise ValueError("idea unit not present in external discovery")
-    origin = discovery["origin"]
+    # Per-idea origin when recorded (mixed-provider batches); batch origin for older artifacts.
+    origin = unit.get("origin") or discovery["origin"]
     participation = list(discovery["participation"]) + [
         record(
             "SELECTED",
