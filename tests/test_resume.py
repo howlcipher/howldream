@@ -317,3 +317,21 @@ def test_cli_resume_exit_codes(tmp_path):
     assert refused.returncode == 2 and "already resumed" in refused.stderr
     done = cli(str(parent), "--output", str(tmp_path / "b"), "--max-calls", "2")
     assert done.returncode == 0 and json.loads(done.stdout)["resume"]["parent"] == parent.name
+
+
+def test_a_killed_unrecovered_child_counts_as_an_earlier_resume(tmp_path, monkeypatch):
+    parent = _interrupted(tmp_path, at=2)  # budget 4, 2 attempted
+
+    class Died(BaseException):
+        pass
+
+    monkeypatch.setattr(engine, "persist", lambda *_a, **_k: (_ for _ in ()).throw(Died()))
+    with pytest.raises(Died):
+        resume_run(parent, tmp_path / "out", provider_override=Counting(), max_calls=1)
+    monkeypatch.undo()
+    child = next(p for p in (tmp_path / "out").iterdir() if p.is_dir())
+    assert not (child / "manifest.json").exists()
+    with pytest.raises(ValueError, match="already resumed"):
+        resume_run(parent, tmp_path / "out")
+    second = resume_run(parent, tmp_path / "out", allow_repeat=True)
+    assert load_run(second)["manifest"]["resume"]["call_budget"] == 1  # 4 - 2 - child's grant of 1

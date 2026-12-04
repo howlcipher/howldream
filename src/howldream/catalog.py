@@ -737,6 +737,10 @@ def _compare_cli(catalog: DiscoveryCatalog, args: Any) -> dict:
 
     if not 1 <= args.top_k <= 20:
         raise ValueError("--top-k must be between 1 and 20")
+    cycle_label = getattr(args, "cycle", None)
+    if cycle_label and any(c.get("label") == cycle_label for c in catalog.cycles()):
+        # Refuse before comparing or recording anything (rechecked inside the transaction).
+        raise ValueError(f"cycle {cycle_label!r} is already recorded")
     candidates = (
         parse_discoveries(
             args.file.read_text()

@@ -233,16 +233,16 @@ def test_catalog_context_is_labeled_untrusted_in_the_prompt(tmp_path):
     from howldream.engine import prompt_for
     from howldream.schema import Evidence, Experiment, Generation, ProviderConfig
 
-    base = dict(
-        schema_version=1,
-        name="p",
-        objective="o",
-        mode="dream",
-        baseline=Generation(candidates=1, temperature=0.2),
-        generation=Generation(candidates=1, temperature=1),
-        evidence=[Evidence(id="s", text="t", facts={})],
-        provider=ProviderConfig(kind="mock"),
-    )
+    base = {
+        "schema_version": 1,
+        "name": "p",
+        "objective": "o",
+        "mode": "dream",
+        "baseline": Generation(candidates=1, temperature=0.2),
+        "generation": Generation(candidates=1, temperature=1),
+        "evidence": [Evidence(id="s", text="t", facts={})],
+        "provider": ProviderConfig(kind="mock"),
+    }
     plain = prompt_for(Experiment(**base), "dream", 0)
     assert "unverified_catalog_context" not in plain  # unchanged without a catalog
     prompt = prompt_for(
@@ -309,3 +309,22 @@ def test_ignored_flags_warn_and_cycles_are_unique(tmp_path):
 def test_single_low_cycle_is_low_novelty_not_diminishing():
     report = trend([{"summary": {"new_share": 0.1}}])
     assert report["diminishing_returns"] is False and report["low_novelty"] is True
+
+
+def test_duplicate_cycle_label_is_refused_before_anything_is_recorded(tmp_path):
+    _catalog(tmp_path)
+    for name, ident in (("a.json", "n1"), ("b.json", "n2")):
+        (tmp_path / name).write_text(
+            json.dumps([{"id": ident, "title": f"idea {ident}", "domain": "wow", "origin": ORIGIN}])
+        )
+    args = ("catalog", "compare", str(tmp_path / "cat"), "--record", "--cycle", "c1")
+    assert _cli(*args[:3], "--file", str(tmp_path / "a.json"), *args[3:]).returncode == 0
+    refused = _cli(*args[:3], "--file", str(tmp_path / "b.json"), *args[3:])
+    assert refused.returncode == 2 and "already recorded" in refused.stderr
+    listed = _cli("catalog", "list", str(tmp_path / "cat")).stdout
+    assert "n1" in listed and "n2" not in listed
+
+
+def test_request_rejects_blank_catalog_context():
+    with pytest.raises(ValueError):
+        ExplorationRequest(request_id="r", objective="o", catalog_context=["  "])

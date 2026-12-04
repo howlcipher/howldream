@@ -170,8 +170,9 @@ def apply_policy(
         room = max(0, 50 - len(request.constraints))
         request.constraints = [*request.constraints, *lines[:room]]
         injected["directives"] = lines[:room]
-        context = question_context(report)
-        request.catalog_context = [*request.catalog_context, *context][:60]
+        room = max(0, 60 - len(request.catalog_context))
+        context = question_context(report)[:room]
+        request.catalog_context = [*request.catalog_context, *context]
         injected["catalog_context"] = len(context)
     return injected
 

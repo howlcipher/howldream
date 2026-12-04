@@ -121,7 +121,10 @@ class ExplorationRequest(StrictModel):
             raise ValueError("UNSUPPORTED_CONTROL: context_refs; supply explicit evidence_refs")
         if self.risk_class != "EXPLORATORY":
             raise ValueError("UNSUPPORTED_CONTROL: risk_class; only EXPLORATORY is supported")
-        if any(not c.strip() or len(c) > 2000 for c in self.constraints + self.explored_families):
+        if any(
+            not c.strip() or len(c) > 2000
+            for c in self.constraints + self.explored_families + self.catalog_context
+        ):
             raise ValueError("Control entries must be nonempty and at most 2000 characters")
         if self.purpose == "discovery" and self.source_candidates:
             raise ValueError(
