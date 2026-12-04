@@ -379,6 +379,11 @@ howldream catalog compare cat/ --run .howldream/runs/hd-... --scope-key class --
 howldream catalog cycles cat/          # new-idea share per cycle, diminishing-returns advice
 ```
 
+Structured item fields are stored under `metadata.item`. To use one as a scope key,
+dimension or filter, promote it on import: `catalog import-run ... --promote class` or
+`catalog compare --run ... --promote class`. Only scalar values are copied, and the reserved
+keys (`item`, `condition`, `domain_validation`) are never overwritten.
+
 `--catalog-filter class=Warlock` (explore) or `--filter` (`catalog families`, `catalog gaps`)
 limits the catalog to discoveries whose metadata matches, so a focused exploration is steered
 by its own history rather than the most recent families of the whole domain.

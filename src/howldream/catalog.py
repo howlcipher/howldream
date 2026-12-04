@@ -423,8 +423,16 @@ _LIST_FIELDS = (
 )
 
 
+RESERVED_METADATA = frozenset({"item", "condition", "domain_validation"})
+
+
 def _discovery_from_item(
-    entry: dict, domain: str, discovery_id: str, origin: Origin, condition: Any
+    entry: dict,
+    domain: str,
+    discovery_id: str,
+    origin: Origin,
+    condition: Any,
+    promote: tuple[str, ...] = (),
 ) -> Discovery:
     """Map a structured item onto discovery fields.
 
@@ -448,6 +456,11 @@ def _discovery_from_item(
         else:
             extra[key] = value
     metadata: dict[str, Any] = {"item": extra} if extra else {}
+    for key in promote:
+        # Operator-chosen fields become scope/filter keys; never reserved keys, scalars only.
+        value = item.get(key)
+        if key not in RESERVED_METADATA and isinstance(value, (str, int, float, bool)):
+            metadata[key] = value
     metadata["condition"] = condition
     if entry.get("domain_validation") is not None:
         metadata["domain_validation"] = entry["domain_validation"]
@@ -472,8 +485,16 @@ def discoveries_from_run(
     domain: str,
     actor_component: str = "howldream",
     warnings: list[str] | None = None,
+    promote: tuple[str, ...] = (),
 ) -> list[Discovery]:
-    """Turn a native run's discovery units into candidate discoveries with exact provenance."""
+    """Turn a native run's discovery units into candidate discoveries with exact provenance.
+
+    ``promote`` names structured item fields to copy into top-level metadata, so they can be
+    used as comparison scope keys, gap dimensions and filters (for example ``class``).
+    """
+    bad = sorted(set(promote) & RESERVED_METADATA)
+    if bad:
+        raise ValueError(f"cannot promote reserved metadata keys: {', '.join(bad)}")
     from howldream.artifacts import load_run
 
     run = load_run(run_dir)
@@ -513,6 +534,7 @@ def discoveries_from_run(
                         generated_by_howldream=generated,
                     ),
                     candidate.get("condition"),
+                    promote,
                 )
             except ValueError as error:
                 # One oversize or malformed item must not fail the whole import.
@@ -584,6 +606,12 @@ def add_cli(commands: Any) -> None:
     imp.add_argument("catalog", type=Path)
     imp.add_argument("run_dir", type=Path)
     imp.add_argument("--domain", default="general")
+    imp.add_argument(
+        "--promote",
+        action="append",
+        default=[],
+        help="copy this structured item field into metadata (scope key, dimension, filter)",
+    )
     lst = actions.add_parser("list")
     lst.add_argument("catalog", type=Path)
     for name in ("query", "domain", "status", "entity", "component", "model"):
@@ -618,6 +646,12 @@ def add_cli(commands: Any) -> None:
     source.add_argument("--run", type=Path, help="native run directory to compare")
     cmp.add_argument(
         "--domain", default="general", help="domain for --run imports (applies to --run only)"
+    )
+    cmp.add_argument(
+        "--promote",
+        action="append",
+        default=[],
+        help="copy this structured item field into metadata for --run imports (e.g. a scope key)",
     )
     cmp.add_argument(
         "--comparator", choices=("structured", "lexical", "provider"), default="structured"
@@ -670,7 +704,9 @@ def run_cli(args: Any) -> tuple[Any, int]:
             return catalog.add(items, args.actor), 0
         if action == "import-run":
             skipped: list[str] = []
-            items = discoveries_from_run(args.run_dir, args.domain, warnings=skipped)
+            items = discoveries_from_run(
+                args.run_dir, args.domain, warnings=skipped, promote=tuple(args.promote)
+            )
             result = catalog.add(items, "howldream import-run")
             return {**result, "run": str(args.run_dir), "skipped": skipped}, 0
         if action == "list":
@@ -754,7 +790,9 @@ def _compare_cli(catalog: DiscoveryCatalog, args: Any) -> dict:
             else json.loads(args.file.read_text())
         )
         if args.file
-        else discoveries_from_run(args.run, args.domain)
+        else discoveries_from_run(
+            args.run, args.domain, promote=tuple(getattr(args, "promote", []) or [])
+        )
     )
     keys = tuple(args.scope_key)
     warnings = (

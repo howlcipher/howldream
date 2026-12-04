@@ -415,3 +415,29 @@ def test_verify_cli_reports_corruption_instead_of_failing(tmp_path):
     catalog.store.events_path.write_text("\n".join(lines) + "\n")
     result, code = run_cli(Namespace(catalog_action="verify", catalog=tmp_path / "cat"))
     assert code == 1 and result == {"valid": False, "error": "corrupt store line 2"}
+
+
+def test_promoted_item_fields_become_scope_keys_but_never_reserved_ones(tmp_path):
+    from howldream.catalog import Origin, _discovery_from_item
+
+    origin = Origin(component="t")
+    entry = {
+        "index": 0,
+        "item": {"name": "x", "class": "Warlock", "condition": "forged", "deep": {"a": 1}},
+    }
+    plain = _discovery_from_item(entry, "wow", "id1", origin, "dream")
+    assert "class" not in plain.metadata and plain.metadata["item"]["class"] == "Warlock"
+    promoted = _discovery_from_item(
+        entry, "wow", "id1", origin, "dream", ("class", "deep", "missing")
+    )
+    assert promoted.metadata["class"] == "Warlock"
+    assert "deep" not in promoted.metadata  # scalars only
+    assert promoted.metadata["condition"] == "dream"  # model output cannot impersonate it
+    forged = {"index": 0, "item": {"name": "x", "domain_validation": "valid", "item": "flat"}}
+    guarded = _discovery_from_item(
+        forged, "wow", "id2", origin, "dream", ("domain_validation", "item")
+    )
+    assert "domain_validation" not in guarded.metadata
+    assert guarded.metadata["item"] == {"name": "x", "domain_validation": "valid", "item": "flat"}
+    with pytest.raises(ValueError, match="reserved"):
+        discoveries_from_run(tmp_path, "wow", promote=("condition",))
