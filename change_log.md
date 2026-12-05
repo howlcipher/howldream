@@ -2,6 +2,209 @@
 
 ## Unreleased
 
+- **Evidence withheld warning:** a discovery-purpose run that was given evidence records
+  `EVIDENCE_WITHHELD_FROM_GENERATION`. Discovery sends no evidence to generation by design;
+  Dogfood A lost its talent sheet this way without notice.
+
+- **Evidence registry review fixes:** `retrieved_at` must be ISO 8601 and `max_age_days`
+  must match its policy; an unparsable stored time gives `FRESHNESS_UNKNOWN` instead of
+  breaking runs; versions changed by secret scrubbing are marked `redacted` and refused by
+  `snapshot`; discovery-purpose runs record `evidence_status_scope` and add no evidence
+  warnings; the registry is opened before the run directory is created; re-supersession and
+  supersession cycles are refused; ambiguous prefixes, duplicate records and invalid record
+  files give clear results.
+
+- **Catalog steering for focused work:** `explore --catalog-filter key=v1,v2` and `--filter`
+  on `catalog families|gaps` restrict steering to discoveries whose metadata matches.
+  `catalog import-run|compare --promote KEY` copies a scalar structured item field into
+  metadata so it can serve as a scope key, dimension or filter. Reserved keys are refused.
+
+- **Budget transparency:** the run manifest's `budget_enforcement` states each limit and how
+  it is enforced. This includes the command profile's effective per-call timeout, and states
+  that there is no whole-run deadline.
+
+- **Novelty and resume review fixes:** catalog-derived questions go to an untrusted
+  `unverified_catalog_context` field and never to `constraints`; blank catalog entries are
+  skipped; comparator failures are `unresolved` and do not lower novelty shares; provenance
+  records the injected discovery ids and catalog sequence; duplicate cycle labels are refused
+  before anything is recorded. Resume carries accepted prior-art slots, counts repairs and
+  excludes carried records when estimating in-flight calls, charges a killed parent's or
+  child's in-flight call, refuses repeated resumes unless `--allow-repeat`, keeps the lock out
+  of the parent directory, keeps the original `carried_from`, and lists provider changes and
+  options it does not carry. The prompt template is now `line_experiment/v3`.
+
+- **Checkpoint resume (`howldream resume`, `engine.resume_run`; backlog #14):** continues a
+  PARTIAL run (interrupted, budget-exhausted or provider-stopped) in a child run linked by
+  `parent_run`, carrying completed slots without replay and generating only missing ones within
+  a conservative budget (parent budget minus attempted calls). Records `resume` metadata
+  including `possibly_completed_remotely`; refuses changed implementations unless
+  `--allow-changed`, retention-disabled parents, complete runs and concurrent resumes (lock).
+  Carried records are checkpointed but not counted as calls on recovery. Tests:
+  `tests/test_resume.py`.
+
+- **Structured output review fixes:** hostile model JSON can no longer abort or stall a run
+  (block size cap, iterative item-depth cap of 32 with bodies omitted, NaN/Infinity rejected,
+  catch-all parsing); schemas are type-checked keyword by keyword with a depth cap and raise only
+  `ValueError`; validators run with a minimal environment, treat nonzero exits and malformed
+  verdicts as invalid, and can never abort a run; repairs are their own counted,
+  checkpointed calls: failures are manifest errors (`STRUCTURED_REPAIR_FAILURE`) feeding the stop
+  rules, an interrupt during repair keeps the original record, recovery counts repairs and keeps
+  `structured_template`, and the original parse is kept under `original`; claim extraction,
+  scoring and discovery ignore the JSON block (spans and hashes still index the stored text);
+  catalog imports nest item fields under `metadata.item` so model output cannot forge reserved
+  keys, and skip oversize items with a warning; Markdown exports escape HTML and accept scalar
+  items; templates use a real tokenizer. `docs/trust_privacy.md` covers the validator and repairs.
+
+- **Novelty-directed dreaming (`novelty.py`, `explore --catalog --novelty-policy`,
+  `catalog families|gaps|cycles`, `catalog compare --cycle`):** independent, catalog-aware and
+  gap-directed policies that respect request limits and are recorded in the exploration
+  envelope; declared-space coverage and open questions as gap directives; per-cycle novelty
+  summaries (best match per candidate) with a diminishing-returns signal. Tests:
+  `tests/test_novelty.py`.
+
+- **Native structured candidates (`structured.py`, `output_schema`, `structured_repairs`,
+  `--structured-validator`, `howldream structured export`; backlog #12):** schema-described
+  output beside the line format, a bounded JSON Schema subset validator that rejects unsupported
+  keywords, invalid items preserved with errors, one budgeted repair call with original and
+  repaired texts kept, operator domain-validator hook (verdicts recorded, items unchanged),
+  canonical JSON/JSONL/Markdown exports with source identifiers and placeholder-only templates,
+  retention-safe summaries, and catalog import of structured items as discoveries.
+  `howl.exploration/v1` gains the optional fields (schemas regenerated). Tests:
+  `tests/test_structured_output.py`.
+
+- **Comparator review fixes:** re-running `catalog compare --record` never re-proposes an
+  existing relationship, so human reviews are not overwritten (blocker); structured checks scope
+  before anything else and treats a missing scope value as unknown (never equivalent); exact
+  duplicates require equal entities; the provider may only choose semantic labels, code maps
+  origin and downgrades cross-scope equivalence, and any provider failure or malformed field
+  becomes `insufficient_information`; `--max-calls` budget checked before provider calls;
+  candidates in one batch are compared with each other; `NO_SCOPE_KEY` warning; deterministic
+  entity normalization; prefilter ranks out-of-scope priors last; `--command-config` flag name.
+  Evidence now records per-pair verdicts and observed models (27 Claude Opus calls, equivalence
+  precision and recall 1.0 on both splits) and prefilter recall (true match in top 3: 9/9);
+  `HOWLDREAM_COMPARATOR_EVALUATION.md` states that structured never predicted an equivalence.
+
+- **Evidence registry (`evidence_registry.py`, `howldream evidence`, `--evidence-registry`;
+  backlog #11):** content-addressed evidence versions with text snapshots, explicit
+  supersession and conflict events, per-record freshness policies, status checks
+  (`SUPERSEDED`, `NEWER_VERSION_REGISTERED`, `STALE`, `CONFLICTED`, `UNREGISTERED`), run
+  manifest `evidence_status` and warnings without changing the evidence sent, `affected`
+  discoveries report, and `snapshot` to produce experiment evidence. Reuses the event store and
+  the existing `Evidence`/`EvidenceProvenance` models. Tests: `tests/test_evidence_registry.py`.
+
+- **Pluggable discovery comparison (`comparators.py`, `howldream catalog compare`; backlog #9):**
+  `Comparator` protocol returning a typed classification (exact/conceptual duplicate,
+  independent rediscovery, meaningful variant, substantial evolution, related but distinct,
+  new, insufficient information) with basis, shared and distinguishing attributes,
+  confidence, rationale and comparator identity. `structured` (offline) compares mechanism
+  and entities within configurable scope keys; `provider` asks any configured provider for a
+  validated verdict behind a structured prefilter; `lexical` keeps the old behavior.
+  Comparisons are proposals: `--record` keeps every candidate and records `proposed`
+  relationships. New fixture `comparebench_v0_1_0.json` (four non-game domains, fixed held-out
+  split) and `scripts/eval_comparators.py`. Measured: structured has 0 false duplicates on
+  template and scope traps and on 2,704 WoW pairs (lexical: 565) but no paraphrase recall;
+  provider (Claude Opus, 27 live calls) had equivalence precision and recall 1.0 on both splits.
+  Tests: `tests/test_comparators.py`.
+
+- **Catalog review fixes (`store.py`, `catalog.py`, `participation.py`):** a complete final
+  line without its newline no longer corrupts the next append (blocker); writes are
+  transactions (state re-read under the lock, so concurrent imports of the same ids add once);
+  batches are single writes with batch ids, and an incomplete final batch is ignored and dropped;
+  tail repair is durable (`O_EXCL|O_NOFOLLOW` temp, file and directory fsync); idempotence
+  compares scrubbed content; orphan events are reported instead of breaking reads; symmetric
+  relationships share one key and keep review history; `catalog relate` defaults to a
+  `proposed` review by `cli`; exports are 0600, scrubbed and re-importable (JSON or JSONL);
+  `verify` reports corruption, the head digest and last sequence; one shared generation-credit
+  rule (`generated_by_provider`) and a normalization-hardened `claims_howldream` check, also
+  applied to `export_external` per-idea origins.
+
+- **Persistent discovery catalog (`store.py`, `catalog.py`, `howldream catalog`; backlog #8
+  foundation):** workspace catalogs stored as an append-only, hash-chained, fsynced JSONL event
+  log with `flock`-serialized writers and truncated-tail recovery. Idempotent imports, full
+  revision history, typed relationships with review state and referential integrity, status,
+  search/filter, JSON/JSONL export, chain verification. Discoveries are always UNVERIFIED and
+  carry per-discovery origin; external imports cannot claim HowlDream authorship.
+- **Per-idea origin in `cluster --external` (backlog #10):** each idea may carry its own
+  `origin`; units, participation records and `export` keep it.
+  Tests: `tests/test_discovery_catalog.py`, `tests/test_per_idea_origin.py`.
+
+- **Integration review follow-ups:** an unclassified provider failure resets the consecutive
+  rate-limit count; live runs record `call_count_basis: attempted_calls` (recovered runs
+  record `completed_calls_from_checkpoint`); `dev_env.py` reports a dangling `python`
+  symlink and probes imports before calling an existing venv healthy.
+
+- **Portable development environment (`scripts/dev_env.py`, issue #6 closed):** the
+  recurring "missing `howldream` entry point" and excluded quickstart test were a
+  non-relocatable venv used across mount paths, not a code defect. `dev_env.py check`
+  reports dead shebangs and editable paths with a repair command; `create` builds a
+  checkout-local venv (`--siblings` adds howlcreate/howlproof so cross-repo tests run).
+  Clean install from the pinned provider core: full suite with nothing deselected.
+  Tests: `tests/test_dev_env.py`.
+
+Claude Opus WoW Forever dogfood (`dogfood/wow-forever-claude-2026-12-02/`): native Claude
+Opus 5.5 dreaming through the existing `claude-json` command adapter; 26 structurally
+checked builds generated from one canonical JSON; cumulative discovery catalog; dogfood
+findings HDC-OBS-01..14 with the fixes below and backlog items #8–#14 in `issues.md`.
+
+- **`LedgerPriorArt` reports the closest known concept (`prior_art.py`):** an entry now
+  matches only when the idea shares at least two of its concept tokens covering half of it
+  (or names a one-token entry such as a tool), and the entry sharing the most tokens wins
+  instead of the first that passes. Measured against an independent curator on 65 Claude
+  Opus dream ideas and 78 historical concepts (ledger concept = race + class + defining
+  interaction; `dogfood/wow-forever-claude-2026-12-02/scripts/eval_ledger_prior_art.py`):
+  ideas judged new that were flagged fell from 13/13 to 1/13, and wrong-class matches from 58
+  to 2. The cost is recall: confirmed rediscoveries flagged fell from 28/28 to 17/28 (the old
+  rule flagged everything). Results depend on how ledger entries are written; matching stays
+  lexical. Independently reviewed. Tests: `tests/test_ledger_prior_art.py`.
+
+- **Stop on persistent rate limits (`engine.py`):** two consecutive `RATE_LIMIT` failures now
+  stop the run, keeping completed calls, instead of spending the remaining call budget on
+  immediate failures (seen in four Claude Opus mission runs, up to 3 failures in a row). An
+  isolated HTTP 429 still costs only one call. Every provider stop records
+  `stop_reason: PROVIDER_<CATEGORY>` and `--progress` prints a stopping line. Independently
+  reviewed (the review moved the rate-limit stop from the first to the second consecutive
+  failure). Tests: `tests/test_provider_stop.py`, mutation-checked.
+
+Clustering transparency (Claude Opus WoW Forever dogfooding):
+- **`merge_basis` and `CLUSTER_MERGES_PHRASE_LINK_ONLY` (`discovery.py`):** clusters are
+  unchanged, but every merged unit now records why it merged, discovery metrics report
+  `phrase_only_merge_ratio`, and a warning fires when phrase-only merges dominate. Evidence:
+  native clustering put 20 distinct priest builds in one cluster; an independent curator
+  judged 660 of 710 phrase-linked pairs to be different mechanisms. Two candidate fixes
+  (corpus-frequent token suppression; frequent-bigram suppression) and a Jaccard floor were
+  evaluated against two labeled sets and rejected: each helped one set and hurt the other.
+  The report prints the ratio. Tests: `tests/test_cluster_merge_basis.py` (mutation-checked).
+
+Interrupted-run recovery (Claude Opus WoW Forever dogfooding,
+`dogfood/wow-forever-claude-2026-12-02/`):
+- **No more lost generations (`engine.py`, `artifacts.py`):** `run()` used to keep every
+  generation in memory and write nothing until the end, so Ctrl-C, a terminal close, or a
+  crash during a long remote run lost every completed call (observed live: two Opus runs left
+  empty directories). Runs now append each completed call or provider error to a private
+  (`0600`, fsynced) `checkpoint.jsonl`. An in-process interruption persists a normal,
+  integrity-indexed `PARTIAL` run with `stop_reason: INTERRUPTED`, then re-raises. The
+  checkpoint is removed once the run is persisted and is never part of `file_hashes`.
+  Runs with text retention disabled are not checkpointed.
+- **`howldream recover RUN_DIR`:** rebuilds a `PARTIAL` run from the checkpoint a killed
+  process left, with `RECOVERED_FROM_CHECKPOINT` (and `RECOVERY_IMPLEMENTATION_CHANGED` when
+  the code changed). It recovers completed calls only, rejects foreign, symlinked, corrupt or
+  non-`NONE`-authority checkpoints, skips a truncated final line, and is idempotent on an
+  already persisted run.
+- **Per-call progress outcomes:** `--progress` now reports each call's result
+  (`call N ok in Ns (k IDEA lines)` or `call N failed: CATEGORY (retryable=...)`), so a timeout
+  is visible when it happens instead of after the run.
+- **Independent review hardening:** the CLI converts SIGTERM/SIGHUP into an interrupt for
+  `run`/`dream`/`nightmare`/`replay`/`explore` so those stops persist too; a failure while
+  persisting after an interrupt re-raises the interrupt (chained) and keeps the checkpoint;
+  the checkpoint is `flock`ed so `recover` refuses a live run; recovery keeps the redaction
+  signal, rebuilds `PRIOR_ART:` explored families, validates candidate trust and the header
+  against the run, drops unknown manifest keys, and only deletes the checkpoint after the
+  rebuilt run passes `load_run`; only an unterminated final line counts as truncation;
+  `recover .` resolves the path; JSON artifacts are written atomically; `recover` exits 1
+  for `PARTIAL`. `docs/trust_privacy.md` documents the checkpoint's plaintext lifetime.
+- Tests: `tests/test_run_checkpoint_recovery.py` (25 tests, including real SIGKILL, SIGTERM and
+  SIGHUP subprocess tests); each review fix was mutation-checked to fail without it.
+
 WoW Forever real-world dogfooding and engine/discovery/CLI hardening
 (`dogfood/wow-forever-2026-12-02/`):
 - **Command replay & override security (`cli.py`, `engine.py`):** Added `--command-config`

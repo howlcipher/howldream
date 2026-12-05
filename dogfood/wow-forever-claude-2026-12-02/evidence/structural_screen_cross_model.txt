@@ -1,0 +1,14 @@
+Mission I (AGY Hydrogen) full builds, screened with the verified Forever 1.60.1 talent data:
+  builds: 40
+  split_parsed: 40
+  with_unknown_talent_name: 9
+  with_unreachable_talent: 12
+  examples of unreachable talents:
+    H1-ROG-001 Non-Haste-Racial Venom/Shank Poison & Bl: ['Deflection (row 2, Combat 3)']
+    H1-ROG-006 Flash of Steel / Shank / Boot Knife Rapi: ['Boot Knife (row 6, Subtlety 20)', 'Hemorrhage (row 5, Subtlety 20)']
+    H1-ROG-009 Elune's Light + Combat-Shadowmeld Ambush: ['Venom (row 5, Assassination 20)']
+    H1-MAG-004 Tri-School Frostfire Crit Architect: ['Critical Mass (row 5, Fire 19)', 'Fingers of Frost (row 5, Frost 16)']
+    H1-SHA-004 Restoration Frontline Totem-Relay & Oil : ['Toughness (row 4, Enhancement 9)']
+    H1-SHA-005 Totemic Trap-Lure Quartermaster: ['Call of Thunder (row 5, Elemental 16)']
+    H1-WAR-001 Eureka! Rend-to-Overpower Bleed-Weaver: ['Flurry (row 6, Fury 20)']
+    H1-PAL-002 Intellect-Scaled 2H Holy Shock Inquisito: ['Unsealed Wrath (row 7, Retribution 30)']

@@ -1,0 +1,28 @@
+[howldream] call 1/4 baseline[0] (baseline)
+[howldream] call 2/4 candidates[0] (dream)
+[howldream] call 3/4 candidates[1] (dream)
+[howldream] call 4/4 candidates[2] (dream)
+	Command being timed: "scripts/hd.sh explore phase_c/requests/c2_night_elf_priest.json --output phase_c/runs --command-config operator/claude_opus_high.json --allow-remote --max-calls 4 --progress"
+	User time (seconds): 11.73
+	System time (seconds): 3.41
+	Percent of CPU this job got: 1%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 14:28.40
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 251024
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 55
+	Minor (reclaiming a frame) page faults: 226113
+	Voluntary context switches: 91071
+	Involuntary context switches: 2667
+	Swaps: 0
+	File system inputs: 160168
+	File system outputs: 6088
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+exit=0

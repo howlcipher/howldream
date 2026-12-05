@@ -1,0 +1,57 @@
+# Mage talents (WoW Forever 1.60.1; row N needs 5*(N-1) points in that tree)
+## Arcane
+- r1 Wand Specialization (max 2): Increases your damage with Wands by 25%.
+- r1 Improved Channeling (max 5): Gives your Arcane Missiles spell a 100% chance and your Arcane Blast and Arcane Wrath spells a 70% chance to not lose casting time when you take damage.
+- r1 Arcane Resilience (max 3): Increases your Armor by an amount equal to 75% of your Intellect.
+- r2 Arcane Subtlety (max 2): Reduces your target's resistance to all your spells by 15 and reduces the threat caused by your Arcane spells by 30%.
+- r2 Magic Absorption (max 2): Increases all your resistances by 10 and causes all spells you fully resist to restore 2% of your total mana. Cannot trigger more often than 1 time per sec.
+- r2 Arcane Concentration (max 5): Gives you a 10% chance of entering a Clearcasting state after any damage spell hits a target. The Clearcasting state reduces the mana cost of your next damage spell by 100%.
+- r2 Missile Barrage (max 2): Gives your Arcane Blast spell a 40% chance, and your Arcane Wrath, Fireball, Frostbolt, and Frostfire Bolt spells a 20% chance to reduce the channeled duration of your next Arcane Missiles spell by 50%, reduce the Mana cost by 100%, and missiles fire every 0.5
+- r3 Arcane Geometry (max 2): Increases the range of your Arcane spells by 6 yards.
+- r3 Arcane Impact (max 3): Increases the critical strike chance of your Arcane spells by 6%.
+- r3 Arcane Blast (max 1): Blasts the target with energy, dealing 34 to 38 Arcane damage. Each time you cast Arcane Blast, you gain 12% of your Intellect as Spell Damage and the mana cost of Arcane Blast is increased by 100%. Effect stacks up to 4 times and lasts 18 sec from time of ini
+- r4 Arcane Shielding (max 2): Decreases the Mana lost per point of damage taken when your Mana Shield spell is active by 33% and increases the resistances granted by your Mage Armor spell by 50%.
+- r4 Improved Counterspell (max 2): Your Counterspell also Silences the target for 4 sec.
+- r4 Arcane Meditation (max 3) [needs Arcane Concentration maxed]: Allows 50% of your Mana regeneration to continue while casting.
+- r4 Arcane Wrath (max 1) [needs Arcane Blast maxed]: Launches a projectile of pure Arcane energy at the enemy target, causing 122 to 146 Arcane damage. This spell gains additional Spell Damage equal to 5% of your maximum Mana.
+- r5 Presence of Mind (max 1): When activated, your next Mage spell with a casting time less than 10 sec becomes an instant cast spell.
+- r5 Arcane Mind (max 5): Increases your Intellect by 10% and increases the critical strike damage bonus of your Arcane spells by 100%.
+- r6 Arcane Instability (max 3): Increases the damage done by your spells by 3% and your critical strike chance by 3%.
+- r7 Arcane Power (max 1) [needs Presence of Mind maxed]: For the next 15 sec, your spells deal 30% more damage while costing 30% more mana to cast.
+## Fire
+- r1 Incineration (max 5): Increases the critical strike chance of your Fire Blast, Ice Lance, Arcane Blast, and Scorch spells by 10%.
+- r1 Accelerant (max 5): Reduces the casting time of your Fireball, Frostfire Bolt, and Arcane Wrath spells by 0.5 sec.
+- r2 Ignite (max 5): Your critical strikes from Fire damage spells cause the target to burn for an additional 40% of your spell's damage over 4 sec.
+- r2 Flame Throwing (max 2): Increases the range of your Fire spells by 6 yards.
+- r2 Impact (max 3): Gives your Fire spells a 10% chance to stun the target for 2 sec.
+- r3 Burning Soul (max 3): Gives your Fire spells a 70% chance to not lose casting time when you take damage and reduces the threat caused by your Fire spells by 30%.
+- r3 Improved Flamestrike (max 3): Increases the critical strike chance of your Flamestrike spell by 15%.
+- r3 Pyroblast (max 1): Hurls an immense fiery boulder that causes 101 to 131 Fire damage and an additional 44 Fire damage over 12 sec.
+- r3 Improved Fire Blast (max 2): Reduces the cooldown of your Fire Blast spell by 2 sec and increases its range by 15 yards.
+- r4 Improved Scorch (max 3): Your Scorch spell has a 100% chance to cause your target to be vulnerable to Fire damage. This vulnerability increases all Fire damage you deal to your target by 3% and lasts 30 sec, stacking up to 5 times.
+- r4 Improved Fire Ward (max 2): Causes your Fire Ward to have a 20% chance to reflect Fire spells while active.
+- r4 Heating Up (max 1) [needs Pyroblast maxed]: Non-periodic critical strikes with Fireball, Frostfire Bolt, Fire Blast, and Scorch reduce the cast time of your next Pyroblast cast within 20 sec by 25%, stacking up to 3 times. Fire Blast grants an additional stack every time it deals damage.
+- r4 Master of Elements (max 3): Your Fire and Frost critical strikes will refund 30% of their base mana cost.
+- r5 Critical Mass (max 3): Increases the critical strike chance of your Fire spells by 6%.
+- r5 Blast Wave (max 1): A wave of flame radiates outward from the caster, damaging all enemies caught within the blast for 154 to 184 Fire damage, and Dazing them for 50% reduced movement speed for 6 sec.
+- r6 Fire Power (max 3): Increases the damage done by your Fire spells by 3% per your Fire effects on the target, up to a maximum increase of 12%. Effects which mix multiple schools of magic do not qualify.
+- r7 Combustion (max 1) [needs Critical Mass maxed]: When activated, this spell causes each of your Fire damage spell hits to increase your critical strike chance with Fire damage spells by 10%. This effect lasts until you have caused 3 non-periodic critical strikes with Fire spells.
+## Frost
+- r1 Frost Warding (max 2): Increases the Armor and resistances granted by your Frost Armor and Ice Armor spells by 30%, gives your Frost Ward a 20% chance to negate the warded damage spell, and increases the amount absorbed by your Ice Barrier and Frost Ward by 20%.
+- r1 Improved Frostbolt (max 5): Reduces the casting time of your Frostbolt spell by 0.5 sec.
+- r1 Precision (max 3): Improves your chance to hit with all spells by 6%.
+- r2 Ice Shards (max 5): Increases the critical strike damage bonus of your Frost spells by 100%.
+- r2 Frostbite (max 3): Gives your Chill effects a 15% chance to Freeze the target for 5 sec.
+- r2 Improved Frost Nova (max 2): Reduces the cooldown of your Frost Nova spell by 4 sec.
+- r2 Permafrost (max 3): Increases the duration of your Chill effects by 33% and reduces the target's speed by an additional 10%.
+- r3 Frost Channeling (max 3): Reduces the mana cost of your Frost spells by 15% and reduces the threat caused by your Frost spells by 30%.
+- r3 Improved Blizzard (max 3): Adds a Chill effect to your Blizzard spell. This effect lowers the target's movement speed by 40% for 1.5 sec.
+- r3 Ice Lance (max 1): Deals 28 to 32 Frost damage to an enemy target. Deals 300% increased damage to Frozen targets.
+- r4 Arctic Reach (max 2): Increases the range of your Frostbolt, Ice Lance, and Blizzard spells and the radius of your Frost Nova and Cone of Cold spells by 20%.
+- r4 Ice Block (max 1): You become encased in a block of ice, protecting you from all physical attacks and spells for 10 sec, but during that time you cannot attack, move, or cast spells.
+- r4 Shatter (max 3): Increases the critical strike chance of all your spells against Frozen targets by 50%.
+- r5 Improved Cone of Cold (max 3): Increases the damage dealt by your Cone of Cold spell by 35%.
+- r5 Cold Snap (max 1): Finishes the remaining cooldown on all your other Frost spells.
+- r5 Fingers of Frost (max 2) [needs Ice Lance maxed]: Gives your Chill effects a 15% chance to grant you the Fingers of Frost effect, which treats your next 2 spells cast as if the target were Frozen. Lasts 15 sec.
+- r6 Winter's Chill (max 5): Gives your Frostbolt and Fingers of Frost empowered Ice Lance spells a 100% chance to apply Winter's Chill, increasing the target's damage taken from your next Cone of Cold by 20% and it gains an additional 7% of your spell damage, stacking up to 5 times.
+- r7 Ice Barrier (max 1) [needs Cold Snap maxed]: Shield yourself, absorbing 447 damage and increasing your Frost damage by 15% for 1 min. While shielded, your Frost damage is increased by an additional 5% and you do not lose casting time when you take damage.

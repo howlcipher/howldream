@@ -1,0 +1,35 @@
+{
+  "comparebench": {
+    "provider": {
+      "development": {
+        "pairs": 15,
+        "equivalence_precision": 1.0,
+        "equivalence_recall": 1.0,
+        "false_duplicates": 0,
+        "missed_equivalents": 0,
+        "label_accuracy": 0.933,
+        "trap_false_duplicates": "0/4",
+        "variants_preserved": "3/3",
+        "duplicate_vs_rediscovery_correct": "5/5",
+        "confusion": {
+          "new_discovery->related_but_distinct": 1
+        }
+      },
+      "held_out": {
+        "pairs": 12,
+        "equivalence_precision": 1.0,
+        "equivalence_recall": 1.0,
+        "false_duplicates": 0,
+        "missed_equivalents": 0,
+        "label_accuracy": 0.917,
+        "trap_false_duplicates": "0/4",
+        "variants_preserved": "2/2",
+        "duplicate_vs_rediscovery_correct": "4/4",
+        "confusion": {
+          "related_but_distinct->meaningful_variant": 1
+        }
+      }
+    }
+  },
+  "wow": {}
+}

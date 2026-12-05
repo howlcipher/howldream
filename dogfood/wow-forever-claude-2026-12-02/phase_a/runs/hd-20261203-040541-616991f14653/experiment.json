@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "name": "exp-wow-forever-claude-a1_human_warlock",
+  "objective": "World of Warcraft: Forever, US PvP realm, Alliance (Human, Dwarf, Gnome, Night Elf), level 60 cap, 51 talent points with tier milestones at 11/16/21/31 points, dual spec at 40, max two primary professions plus all secondary skills. Skyborne is excluded entirely. Environments: solo questing, exploration, solo elites, five-player dungeons, battlegrounds, world PvP. NOT raids or parses. Focus: Human Warlock (character Howl Haze). Investigate resource conversion, health/mana sustainability, The Human Spirit, Life Tap and Dark Pact, Bane and Curse interactions, demon choice, petless play, Demonic Sacrifice, Demonic Pact, Soul Link, defensive offense, direct damage alternatives, unusual Affliction interactions, solo elites, dungeon support, profession integration. Discover four to five materially distinct, mechanically grounded, unconventional build concepts per response; each must differ in its core engine, not just its name or profession. Documented Forever systems: weapon-skill and resistance racials removed. Human: Will to Survive (stun break), Perception, Ruthless (+1% crit), The Human Spirit (+10% Spirit). Dwarf: Stoneform (cleanse bleed/poison/disease, -10% physical damage 8s), Find Treasure, Artisan's Precision (+1% hit), Big Game Hunter (+5% vs beasts). Gnome: Escape Artist, Eureka! (8s: non-periodic damage/heal abilities cost 10% less and do 10% more), Expansive Mind (+5% max mana/rage/energy), Engineering Specialization. Night Elf: Elune's Light (+10% crit 15s), Shadowmeld usable in combat to drop aggro, Quickness (+1% dodge, +2% move speed), Wisp Spirit. Stamina gives 15 HP per point above 20; food, bandage, potion healing and drink mana +25%. Collaborative camping: professions add campfire upgrades. Profession notes: First Aid makes basic healing potions and cleanse curatives; Alchemy Mixology and an upgradeable Philosopher's Stone; Enchanting ring enchants; Engineering tinkers and gadgets; Leatherworking temporary bracer kits and speed saddles; Tailoring cloak embroidery and Cloth Scavenging; Blacksmithing belt buckles and portable repair. Purchasable consumables usually do not require the crafting profession to use. Warlock (Human or Gnome): Banes (Bane of Agony, Bane of Doom, Bane of Havoc) occupy a slot separate from Curses (Elements, Recklessness, Weakness, Exhaustion, Tongues), so one Bane and one Curse coexist. Life Tap scales with Spirit. Dark Pact drains pet mana. Affliction: Suppression, Nightfall, Soul Siphon (Drain Life/Drain Soul/Wrack scale with active Corruption, Siphon Life, Bane of Agony), capstone Wrack (channel that accelerates active DoTs). Demonology: Demonic Energies (pet healed by a share of your spell damage; Life Tap mana also granted to the demon, exact value uncertain), Fel Domination, Master Summoner, Unholy Power, Demonic Sacrifice, Soul Link, Master Demonologist, Decimation (cheap fast Soul Fire under 35%), capstone Demonic Pact (reported to keep a Demonic Sacrifice buff while a different demon is summoned). Destruction: Conflagrate no longer needs Shadowburn; Conflagrate buffs Shadow damage +4% for 20s, Shadowburn buffs Fire damage +4% for 20s; Intensity works with Incinerate; capstone Incinerate/Shadow and Flame. Player values: mechanical depth, rare or unusual race/class pairs, meaningful solo play, five-player dungeons, healing and group utility, battlegrounds and world PvP, resource management, exploration, engineering/hacking flavor, accessible equipment. A character must be interesting to play, not just unusual on paper. Each IDEA line must name: a short build name, race, class, talent split as tree points summing to exactly 51 (or say 'allocation unverified'), the three to five defining talents, the core combat loop, the resource engine, the racial contribution, two primary professions with the specific profession-only advantage, weapon style, intended environment, and the conventional assumption it challenges. Follow each IDEA with ASSUMPTION lines for unverified mechanics, interactions, and trade-offs. Never invent damage numbers, DPS, or win rates.",
+  "hypothesis": "",
+  "mode": "dream",
+  "purpose": "discovery",
+  "constraints": [
+    "Alliance only: Human, Dwarf, Gnome, Night Elf, with documented race/class legality",
+    "Skyborne strictly excluded",
+    "Max level 60, exactly 51 talent points, max 2 primary professions",
+    "Respect talent tiers and prerequisites; mark uncertain talents as assumptions",
+    "No combat simulation, invented statistics, DPS numbers or win rates",
+    "Do not rely on Shaman dual wield unless verified"
+  ],
+  "explored_families": [],
+  "diversity_memory": true,
+  "ranking_criteria": [
+    "novelty",
+    "objective_fit"
+  ],
+  "provider": {
+    "kind": "command",
+    "model": "claude-opus-5-5",
+    "base_url": null,
+    "allow_remote": true,
+    "allow_local_inference": false,
+    "forbid_local_inference": true,
+    "timeout_seconds": 600,
+    "max_tokens": 4096
+  },
+  "baseline": {
+    "candidates": 2,
+    "temperature": 0.2
+  },
+  "generation": {
+    "candidates": 4,
+    "temperature": 1.1
+  },
+  "max_calls": 6,
+  "trials": 1,
+  "seed": 42,
+  "evidence": [
+    {
+      "id": "objective_context",
+      "text": "World of Warcraft: Forever, US PvP realm, Alliance (Human, Dwarf, Gnome, Night Elf), level 60 cap, 51 talent points with tier milestones at 11/16/21/31 points, dual spec at 40, max two primary professions plus all secondary skills. Skyborne is excluded entirely. Environments: solo questing, exploration, solo elites, five-player dungeons, battlegrounds, world PvP. NOT raids or parses. Focus: Human Warlock (character Howl Haze). Investigate resource conversion, health/mana sustainability, The Human Spirit, Life Tap and Dark Pact, Bane and Curse interactions, demon choice, petless play, Demonic Sacrifice, Demonic Pact, Soul Link, defensive offense, direct damage alternatives, unusual Affliction interactions, solo elites, dungeon support, profession integration. Discover four to five materially distinct, mechanically grounded, unconventional build concepts per response; each must differ in its core engine, not just its name or profession. Documented Forever systems: weapon-skill and resistance racials removed. Human: Will to Survive (stun break), Perception, Ruthless (+1% crit), The Human Spirit (+10% Spirit). Dwarf: Stoneform (cleanse bleed/poison/disease, -10% physical damage 8s), Find Treasure, Artisan's Precision (+1% hit), Big Game Hunter (+5% vs beasts). Gnome: Escape Artist, Eureka! (8s: non-periodic damage/heal abilities cost 10% less and do 10% more), Expansive Mind (+5% max mana/rage/energy), Engineering Specialization. Night Elf: Elune's Light (+10% crit 15s), Shadowmeld usable in combat to drop aggro, Quickness (+1% dodge, +2% move speed), Wisp Spirit. Stamina gives 15 HP per point above 20; food, bandage, potion healing and drink mana +25%. Collaborative camping: professions add campfire upgrades. Profession notes: First Aid makes basic healing potions and cleanse curatives; Alchemy Mixology and an upgradeable Philosopher's Stone; Enchanting ring enchants; Engineering tinkers and gadgets; Leatherworking temporary bracer kits and speed saddles; Tailoring cloak embroidery and Cloth Scavenging; Blacksmithing belt buckles and portable repair. Purchasable consumables usually do not require the crafting profession to use. Warlock (Human or Gnome): Banes (Bane of Agony, Bane of Doom, Bane of Havoc) occupy a slot separate from Curses (Elements, Recklessness, Weakness, Exhaustion, Tongues), so one Bane and one Curse coexist. Life Tap scales with Spirit. Dark Pact drains pet mana. Affliction: Suppression, Nightfall, Soul Siphon (Drain Life/Drain Soul/Wrack scale with active Corruption, Siphon Life, Bane of Agony), capstone Wrack (channel that accelerates active DoTs). Demonology: Demonic Energies (pet healed by a share of your spell damage; Life Tap mana also granted to the demon, exact value uncertain), Fel Domination, Master Summoner, Unholy Power, Demonic Sacrifice, Soul Link, Master Demonologist, Decimation (cheap fast Soul Fire under 35%), capstone Demonic Pact (reported to keep a Demonic Sacrifice buff while a different demon is summoned). Destruction: Conflagrate no longer needs Shadowburn; Conflagrate buffs Shadow damage +4% for 20s, Shadowburn buffs Fire damage +4% for 20s; Intensity works with Incinerate; capstone Incinerate/Shadow and Flame. Player values: mechanical depth, rare or unusual race/class pairs, meaningful solo play, five-player dungeons, healing and group utility, battlegrounds and world PvP, resource management, exploration, engineering/hacking flavor, accessible equipment. A character must be interesting to play, not just unusual on paper. Each IDEA line must name: a short build name, race, class, talent split as tree points summing to exactly 51 (or say 'allocation unverified'), the three to five defining talents, the core combat loop, the resource engine, the racial contribution, two primary professions with the specific profession-only advantage, weapon style, intended environment, and the conventional assumption it challenges. Follow each IDEA with ASSUMPTION lines for unverified mechanics, interactions, and trade-offs. Never invent damage numbers, DPS, or win rates.",
+      "facts": {},
+      "provenance": {
+        "source_type": "UNCLASSIFIED",
+        "produced_by": "unknown",
+        "source_ref": "",
+        "independent_of_implementation": false,
+        "represents_observed_reality": false
+      },
+      "acquisition": null,
+      "methodology_quote": ""
+    }
+  ],
+  "context": [],
+  "speculative_candidates": [],
+  "perturbations": [],
+  "retain_text": true
+}

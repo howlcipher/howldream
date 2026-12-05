@@ -1,0 +1,326 @@
+{
+ "warlock": [
+  [
+   "Demonology",
+   "Fel Domination",
+   "ts desc differs ranks",
+   [
+    0
+   ]
+  ],
+  [
+   "Demonology",
+   "Demonic Brand",
+   "ts desc differs ranks",
+   [
+    0,
+    1,
+    2
+   ]
+  ],
+  [
+   "Destruction",
+   "Shadowburn",
+   "ts desc differs ranks",
+   [
+    0
+   ]
+  ],
+  [
+   "Destruction",
+   "Conflagrate",
+   "ts desc differs ranks",
+   [
+    0
+   ]
+  ],
+  [
+   "Destruction",
+   "Incinerate",
+   "ts desc differs ranks",
+   [
+    0
+   ]
+  ]
+ ],
+ "priest": [
+  [
+   "Discipline",
+   "Penance",
+   "ts desc differs ranks",
+   [
+    0
+   ]
+  ],
+  [
+   "Discipline",
+   "Divine Aegis",
+   "ts desc differs ranks",
+   [
+    0,
+    1,
+    2
+   ]
+  ],
+  [
+   "Holy",
+   "Holy Nova",
+   "ts desc differs ranks",
+   [
+    0
+   ]
+  ],
+  [
+   "Holy",
+   "Prayer of Mending",
+   "ts desc differs ranks",
+   [
+    0
+   ]
+  ],
+  [
+   "Shadow",
+   "Vampiric Embrace",
+   "ts desc differs ranks",
+   [
+    0
+   ]
+  ],
+  [
+   "Shadow",
+   "Vampiric Embrace",
+   "gcy desc",
+   "...",
+   "..."
+  ]
+ ],
+ "shaman": [
+  [
+   "Enhancement",
+   "Stormstrike",
+   "ts desc differs ranks",
+   [
+    0
+   ]
+  ],
+  [
+   "Enhancement",
+   "Maelstrom Weapon",
+   "ts desc differs ranks",
+   [
+    0,
+    1,
+    2,
+    3,
+    4
+   ]
+  ]
+ ],
+ "rogue": [
+  [
+   "Assassination",
+   "Mutilate",
+   "ts desc differs ranks",
+   [
+    0
+   ]
+  ],
+  [
+   "Subtlety",
+   "Master of Deception",
+   "ts desc differs ranks",
+   [
+    0
+   ]
+  ],
+  [
+   "Subtlety",
+   "Heightened Senses",
+   "ts desc differs ranks",
+   [
+    0
+   ]
+  ],
+  [
+   "Subtlety",
+   "Death Mark",
+   "ts desc differs ranks",
+   [
+    0
+   ]
+  ]
+ ],
+ "mage": [
+  [
+   "Frost",
+   "Ice Barrier",
+   "ts desc differs ranks",
+   [
+    0
+   ]
+  ]
+ ],
+ "druid": [
+  [
+   "Balance",
+   "Moonfury",
+   "only in gamingcy"
+  ],
+  [
+   "Balance",
+   "Improved Moonfire",
+   "only in gamingcy"
+  ],
+  [
+   "Balance",
+   "Improved Wrath",
+   "only in gamingcy"
+  ],
+  [
+   "Balance",
+   "Starlight Wrath",
+   "missing in gamingcy"
+  ],
+  [
+   "Balance",
+   "Moon and Stars",
+   "missing in gamingcy"
+  ],
+  [
+   "Balance",
+   "Vengeance",
+   "gcy req",
+   "Moon and Stars",
+   "Improved Moonfire"
+  ],
+  [
+   "Balance",
+   "Improved Starfire",
+   "gcy max",
+   2,
+   5
+  ],
+  [
+   "Balance",
+   "Improved Starfire",
+   "gcy desc",
+   "...",
+   "..."
+  ],
+  [
+   "Balance",
+   "Eclipse",
+   "gcy desc",
+   "...",
+   "..."
+  ],
+  [
+   "Balance",
+   "Dreamstate",
+   "missing in gamingcy"
+  ],
+  [
+   "Balance",
+   "Moonkin Form",
+   "gcy desc",
+   "...",
+   "..."
+  ],
+  [
+   "Feral Combat",
+   "Feral Instinct",
+   "ts desc differs ranks",
+   [
+    0
+   ]
+  ],
+  [
+   "Feral Combat",
+   "Thick Hide",
+   "ts desc differs ranks",
+   [
+    0,
+    1,
+    2
+   ]
+  ],
+  [
+   "Feral Combat",
+   "Feral Charge",
+   "ts desc differs ranks",
+   [
+    0
+   ]
+  ],
+  [
+   "Feral Combat",
+   "Shifting Power",
+   "ts desc differs ranks",
+   [
+    0
+   ]
+  ]
+ ],
+ "paladin": [
+  [
+   "Holy",
+   "Oath of Light",
+   "ts desc differs ranks",
+   [
+    0
+   ]
+  ],
+  [
+   "Holy",
+   "Oath of Light",
+   "gcy desc",
+   "...",
+   "..."
+  ],
+  [
+   "Holy",
+   "Light's Vigil",
+   "ts desc differs ranks",
+   [
+    0
+   ]
+  ],
+  [
+   "Retribution",
+   "Vindication",
+   "ts desc differs ranks",
+   [
+    0,
+    1,
+    2
+   ]
+  ],
+  [
+   "Retribution",
+   "Seal of Command",
+   "ts desc differs ranks",
+   [
+    0
+   ]
+  ]
+ ],
+ "hunter": [
+  [
+   "Beast Mastery",
+   "Summon Hawk",
+   "ts desc differs ranks",
+   [
+    0
+   ]
+  ],
+  [
+   "Survival",
+   "Counterattack",
+   "ts desc differs ranks",
+   [
+    0
+   ]
+  ]
+ ],
+ "warrior": []
+}

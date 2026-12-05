@@ -1,0 +1,7 @@
+{
+  "argv": ["/home/howlcipher/.local/bin/claude", "-p", "--model", "claude-opus-5-5", "--effort", "high", "--output-format", "json", "--tools", "", "--strict-mcp-config", "--setting-sources", "", "--no-session-persistence"],
+  "remote": true,
+  "model": "claude-opus-5-5",
+  "adapter": "claude-json",
+  "timeout_seconds": 600
+}

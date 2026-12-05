@@ -1,0 +1,1405 @@
+{
+ "class": "Warrior",
+ "source_urls": [
+  "https://talentsforever.com/export/warrior.json",
+  "https://talentsforever.com/",
+  "https://timesaver.gg/tools/wow-forever/talent-calculator/warrior",
+  "https://gamingcy.com/blog/assets/tools/wow-forever-talents.json",
+  "https://gamingcy.com/blog/wow-forever-talent-calculator"
+ ],
+ "retrieved": "2026-12-02",
+ "source_versions": {
+  "talentsforever": {
+   "generated": "2026-11-27",
+   "talents_source": "Talent trees and every rank's text from the WoW Forever client, build 1.60.1.70755. Some Warrior numbers follow Blizzard's development notes of 2 Nov 2026, ahead of any game data. The Warrior trees carry the server's hotfixes of 3 Nov 2026 over that build, read from the game's hotfix data and cross-checked with Blizzard's notes or Wowhead's tooltips; those are not in the client's files. The Warrior trees carry the server's hotfixes of 4 Nov 2026 over that build, read from the game's hotfix data and cross-checked with Blizzard's notes or Wowhead's tooltips; those are not in the client's files. The Warrior trees carry the server's hotfixes of 6 Nov 2026 over that build, read from the game's hotfix data and cross-checked with Blizzard's notes or Wowhead's tooltips; those are not in the client's files.",
+   "license": "CC BY 4.0, credit talentsforever.com"
+  },
+  "timesaver": "page states: Trees from the game client, checked 3 December 2026 (date as printed on page)",
+  "gamingcy": "data v2026-11-13, beta build 1.60.1, credits talentsforever.com export (not independent)"
+ },
+ "row_points_rule": "row N unlocks after 5*(N-1) points spent in that tree; 7 rows; row 7 (capstone) needs 30 points, so the capstone is the 31st point. Talent with prereq requires the prereq at full (max) rank. 51 points total (levels 10-60). Confirmed by gamingcy calculator code (PER_ROW=5, gate=(row-1)*5, prereq must be maxed) and timesaver text (each row unlocks after 5 more points; milestones at 11/16/21/31 points).",
+ "confidence_legend": {
+  "verified": "row, column, max_rank and prereq identical in talentsforever export and timesaver calculator data (both state they read the WoW Forever game client, so they may not be fully independent)",
+  "conflicting": "sources disagree on structure, or talent only in a superseded snapshot",
+  "single_source": "only one source had the talent",
+  "unknown": "not confirmable"
+ },
+ "counts": {
+  "verified": 53,
+  "conflicting": 0,
+  "single_source": 0,
+  "unknown": 0
+ },
+ "trees": {
+  "Arms": [
+   {
+    "name": "Improved Heroic Strike",
+    "row": 1,
+    "points_required": 0,
+    "column": 1,
+    "max_rank": 3,
+    "prereq": null,
+    "prereq_max_rank": null,
+    "effect": "R1: Reduces the cost of your Heroic Strike ability by 1 Rage. || R3: Reduces the cost of your Heroic Strike ability by 3 Rage.",
+    "effect_ranks": [
+     "Reduces the cost of your Heroic Strike ability by 1 Rage.",
+     "Reduces the cost of your Heroic Strike ability by 2 Rage.",
+     "Reduces the cost of your Heroic Strike ability by 3 Rage."
+    ],
+    "active_ability": false,
+    "cost": null,
+    "classic_status": "changed",
+    "hotfix_applied": null,
+    "confidence": "verified",
+    "source": [
+     "https://talentsforever.com/export/warrior.json",
+     "https://timesaver.gg/tools/wow-forever/talent-calculator/warrior"
+    ],
+    "conflicts": [],
+    "notes": []
+   },
+   {
+    "name": "Deflection",
+    "row": 1,
+    "points_required": 0,
+    "column": 2,
+    "max_rank": 5,
+    "prereq": null,
+    "prereq_max_rank": null,
+    "effect": "R1: Increases your Parry chance by 1%. || R5: Increases your Parry chance by 5%.",
+    "effect_ranks": [
+     "Increases your Parry chance by 1%.",
+     "Increases your Parry chance by 2%.",
+     "Increases your Parry chance by 3%.",
+     "Increases your Parry chance by 4%.",
+     "Increases your Parry chance by 5%."
+    ],
+    "active_ability": false,
+    "cost": null,
+    "classic_status": "same",
+    "hotfix_applied": null,
+    "confidence": "verified",
+    "source": [
+     "https://talentsforever.com/export/warrior.json",
+     "https://timesaver.gg/tools/wow-forever/talent-calculator/warrior"
+    ],
+    "conflicts": [],
+    "notes": []
+   },
+   {
+    "name": "Improved Rend",
+    "row": 1,
+    "points_required": 0,
+    "column": 3,
+    "max_rank": 3,
+    "prereq": null,
+    "prereq_max_rank": null,
+    "effect": "R1: Increases the Bleed damage done by your Rend ability by 12%. || R3: Increases the Bleed damage done by your Rend ability by 35%.",
+    "effect_ranks": [
+     "Increases the Bleed damage done by your Rend ability by 12%.",
+     "Increases the Bleed damage done by your Rend ability by 23%.",
+     "Increases the Bleed damage done by your Rend ability by 35%."
+    ],
+    "active_ability": false,
+    "cost": null,
+    "classic_status": "changed",
+    "hotfix_applied": null,
+    "confidence": "verified",
+    "source": [
+     "https://talentsforever.com/export/warrior.json",
+     "https://timesaver.gg/tools/wow-forever/talent-calculator/warrior"
+    ],
+    "conflicts": [],
+    "notes": []
+   },
+   {
+    "name": "Improved Charge",
+    "row": 2,
+    "points_required": 5,
+    "column": 1,
+    "max_rank": 2,
+    "prereq": null,
+    "prereq_max_rank": null,
+    "effect": "R1: Increases the Rage generated by your Charge ability by 3. || R2: Increases the Rage generated by your Charge ability by 6.",
+    "effect_ranks": [
+     "Increases the Rage generated by your Charge ability by 3.",
+     "Increases the Rage generated by your Charge ability by 6."
+    ],
+    "active_ability": false,
+    "cost": null,
+    "classic_status": "changed",
+    "hotfix_applied": null,
+    "confidence": "verified",
+    "source": [
+     "https://talentsforever.com/export/warrior.json",
+     "https://timesaver.gg/tools/wow-forever/talent-calculator/warrior"
+    ],
+    "conflicts": [],
+    "notes": []
+   },
+   {
+    "name": "Improved Tactical Mastery",
+    "row": 2,
+    "points_required": 5,
+    "column": 2,
+    "max_rank": 3,
+    "prereq": null,
+    "prereq_max_rank": null,
+    "effect": "R1: Tactical Mastery lets you retain up to an additional 5 Rage when you change stances. || R3: Tactical Mastery lets you retain up to an additional 15 Rage when you change stances.",
+    "effect_ranks": [
+     "Tactical Mastery lets you retain up to an additional 5 Rage when you change stances.",
+     "Tactical Mastery lets you retain up to an additional 10 Rage when you change stances.",
+     "Tactical Mastery lets you retain up to an additional 15 Rage when you change stances."
+    ],
+    "active_ability": false,
+    "cost": null,
+    "classic_status": "changed",
+    "hotfix_applied": "2026-11-03",
+    "confidence": "verified",
+    "source": [
+     "https://talentsforever.com/export/warrior.json",
+     "https://timesaver.gg/tools/wow-forever/talent-calculator/warrior"
+    ],
+    "conflicts": [],
+    "notes": []
+   },
+   {
+    "name": "Improved Overpower",
+    "row": 2,
+    "points_required": 5,
+    "column": 4,
+    "max_rank": 2,
+    "prereq": null,
+    "prereq_max_rank": null,
+    "effect": "R1: Increases the critical strike chance of your Overpower ability by 25%. || R2: Increases the critical strike chance of your Overpower ability by 50%.",
+    "effect_ranks": [
+     "Increases the critical strike chance of your Overpower ability by 25%.",
+     "Increases the critical strike chance of your Overpower ability by 50%."
+    ],
+    "active_ability": false,
+    "cost": null,
+    "classic_status": "moved",
+    "hotfix_applied": null,
+    "confidence": "verified",
+    "source": [
+     "https://talentsforever.com/export/warrior.json",
+     "https://timesaver.gg/tools/wow-forever/talent-calculator/warrior"
+    ],
+    "conflicts": [],
+    "notes": []
+   },
+   {
+    "name": "Anger Management",
+    "row": 3,
+    "points_required": 10,
+    "column": 2,
+    "max_rank": 1,
+    "prereq": "Improved Tactical Mastery",
+    "prereq_max_rank": 3,
+    "effect": "R1: Generates 1 Rage every 3 sec while in combat, and reduces Rage loss while out of combat by 30%.",
+    "effect_ranks": [
+     "Generates 1 Rage every 3 sec while in combat, and reduces Rage loss while out of combat by 30%."
+    ],
+    "active_ability": false,
+    "cost": null,
+    "classic_status": "changed",
+    "hotfix_applied": null,
+    "confidence": "verified",
+    "source": [
+     "https://talentsforever.com/export/warrior.json",
+     "https://timesaver.gg/tools/wow-forever/talent-calculator/warrior"
+    ],
+    "conflicts": [],
+    "notes": []
+   },
+   {
+    "name": "Deep Wounds",
+    "row": 3,
+    "points_required": 10,
+    "column": 3,
+    "max_rank": 3,
+    "prereq": "Improved Rend",
+    "prereq_max_rank": 3,
+    "effect": "R1: Your critical strikes cause your opponent to Bleed, dealing 20% of your melee weapon's average damage over 12 sec. || R3: Your critical strikes cause your opponent to Bleed, dealing 60% of your melee weapon's average damage over 12 sec.",
+    "effect_ranks": [
+     "Your critical strikes cause your opponent to Bleed, dealing 20% of your melee weapon's average damage over 12 sec.",
+     "Your critical strikes cause your opponent to Bleed, dealing 40% of your melee weapon's average damage over 12 sec.",
+     "Your critical strikes cause your opponent to Bleed, dealing 60% of your melee weapon's average damage over 12 sec."
+    ],
+    "active_ability": false,
+    "cost": null,
+    "classic_status": "changed",
+    "hotfix_applied": null,
+    "confidence": "verified",
+    "source": [
+     "https://talentsforever.com/export/warrior.json",
+     "https://timesaver.gg/tools/wow-forever/talent-calculator/warrior"
+    ],
+    "conflicts": [],
+    "notes": []
+   },
+   {
+    "name": "Spearing Strike",
+    "row": 4,
+    "points_required": 15,
+    "column": 1,
+    "max_rank": 1,
+    "prereq": null,
+    "prereq_max_rank": null,
+    "effect": "R1: A brutal attack that deals 75% weapon damage. Deals an additional 75% weapon damage against Giants, Dragonkin, and mounted targets. Mounted targets are dismounted.",
+    "effect_ranks": [
+     "A brutal attack that deals 75% weapon damage. Deals an additional 75% weapon damage against Giants, Dragonkin, and mounted targets. Mounted targets are dismounted."
+    ],
+    "active_ability": true,
+    "cost": "15 Rage | Melee Range | Instant | 20 sec cooldown | Requires Battle Stance",
+    "classic_status": "new",
+    "hotfix_applied": "2026-11-03",
+    "confidence": "verified",
+    "source": [
+     "https://talentsforever.com/export/warrior.json",
+     "https://timesaver.gg/tools/wow-forever/talent-calculator/warrior"
+    ],
+    "conflicts": [],
+    "notes": []
+   },
+   {
+    "name": "Two-Handed Weapon Specialization",
+    "row": 4,
+    "points_required": 15,
+    "column": 2,
+    "max_rank": 3,
+    "prereq": null,
+    "prereq_max_rank": null,
+    "effect": "R1: Increases the damage you deal with two-handed melee weapons by 2%. || R3: Increases the damage you deal with two-handed melee weapons by 6%.",
+    "effect_ranks": [
+     "Increases the damage you deal with two-handed melee weapons by 2%.",
+     "Increases the damage you deal with two-handed melee weapons by 4%.",
+     "Increases the damage you deal with two-handed melee weapons by 6%."
+    ],
+    "active_ability": false,
+    "cost": null,
+    "classic_status": "changed",
+    "hotfix_applied": "2026-11-03",
+    "confidence": "verified",
+    "source": [
+     "https://talentsforever.com/export/warrior.json",
+     "https://timesaver.gg/tools/wow-forever/talent-calculator/warrior"
+    ],
+    "conflicts": [],
+    "notes": []
+   },
+   {
+    "name": "Impale",
+    "row": 4,
+    "points_required": 15,
+    "column": 3,
+    "max_rank": 2,
+    "prereq": "Deep Wounds",
+    "prereq_max_rank": 3,
+    "effect": "R1: Increases the critical strike damage bonus of your abilities by 10%. || R2: Increases the critical strike damage bonus of your abilities by 20%.",
+    "effect_ranks": [
+     "Increases the critical strike damage bonus of your abilities by 10%.",
+     "Increases the critical strike damage bonus of your abilities by 20%."
+    ],
+    "active_ability": false,
+    "cost": null,
+    "classic_status": "changed",
+    "hotfix_applied": null,
+    "confidence": "verified",
+    "source": [
+     "https://talentsforever.com/export/warrior.json",
+     "https://timesaver.gg/tools/wow-forever/talent-calculator/warrior"
+    ],
+    "conflicts": [],
+    "notes": []
+   },
+   {
+    "name": "Bloodthrill",
+    "row": 5,
+    "points_required": 20,
+    "column": 1,
+    "max_rank": 2,
+    "prereq": null,
+    "prereq_max_rank": null,
+    "effect": "R1: Grants your Main Hand melee attacks against enemies afflicted by your Rend a 10% chance to allow an activation of Overpower. || R2: Grants your Main Hand melee attacks against enemies afflicted by your Rend a 20% chance to allow an activation of Overpower.",
+    "effect_ranks": [
+     "Grants your Main Hand melee attacks against enemies afflicted by your Rend a 10% chance to allow an activation of Overpower.",
+     "Grants your Main Hand melee attacks against enemies afflicted by your Rend a 20% chance to allow an activation of Overpower."
+    ],
+    "active_ability": false,
+    "cost": null,
+    "classic_status": "new",
+    "hotfix_applied": "2026-11-03",
+    "confidence": "verified",
+    "source": [
+     "https://talentsforever.com/export/warrior.json",
+     "https://timesaver.gg/tools/wow-forever/talent-calculator/warrior"
+    ],
+    "conflicts": [],
+    "notes": []
+   },
+   {
+    "name": "Sweeping Strikes",
+    "row": 5,
+    "points_required": 20,
+    "column": 2,
+    "max_rank": 1,
+    "prereq": null,
+    "prereq_max_rank": null,
+    "effect": "R1: Your next 5 melee attacks strike an additional nearby opponent.",
+    "effect_ranks": [
+     "Your next 5 melee attacks strike an additional nearby opponent."
+    ],
+    "active_ability": true,
+    "cost": "30 Rage | Instant | 30 sec cooldown | Requires Battle Stance",
+    "classic_status": "same",
+    "hotfix_applied": null,
+    "confidence": "verified",
+    "source": [
+     "https://talentsforever.com/export/warrior.json",
+     "https://timesaver.gg/tools/wow-forever/talent-calculator/warrior"
+    ],
+    "conflicts": [],
+    "notes": []
+   },
+   {
+    "name": "Weaponmaster",
+    "row": 5,
+    "points_required": 20,
+    "column": 3,
+    "max_rank": 5,
+    "prereq": null,
+    "prereq_max_rank": null,
+    "effect": "R1: Gives your melee weapon attacks a benefit depending on the weapon. Axe/Polearm: Increases your critical strike chance by 1%. Mace/Staff: Your attacks ignore 3% of your target's armor. Sword: Your successful melee attacks have a 1% chance to trigger an extra attack on the target. || R5: Gives your melee weapon attacks a benefit depending on the weapon. Axe/Polearm: Increases your critical strike chance by 5%. Mace/Staff: Your attacks ignore 15% of your target's armor. Sword: Your successful melee attacks have a 5% chance to trigger an extra attack on the target.",
+    "effect_ranks": [
+     "Gives your melee weapon attacks a benefit depending on the weapon. Axe/Polearm: Increases your critical strike chance by 1%. Mace/Staff: Your attacks ignore 3% of your target's armor. Sword: Your successful melee attacks have a 1% chance to trigger an extra attack on the target.",
+     "Gives your melee weapon attacks a benefit depending on the weapon. Axe/Polearm: Increases your critical strike chance by 2%. Mace/Staff: Your attacks ignore 6% of your target's armor. Sword: Your successful melee attacks have a 2% chance to trigger an extra attack on the target.",
+     "Gives your melee weapon attacks a benefit depending on the weapon. Axe/Polearm: Increases your critical strike chance by 3%. Mace/Staff: Your attacks ignore 9% of your target's armor. Sword: Your successful melee attacks have a 3% chance to trigger an extra attack on the target.",
+     "Gives your melee weapon attacks a benefit depending on the weapon. Axe/Polearm: Increases your critical strike chance by 4%. Mace/Staff: Your attacks ignore 12% of your target's armor. Sword: Your successful melee attacks have a 4% chance to trigger an extra attack on the target.",
+     "Gives your melee weapon attacks a benefit depending on the weapon. Axe/Polearm: Increases your critical strike chance by 5%. Mace/Staff: Your attacks ignore 15% of your target's armor. Sword: Your successful melee attacks have a 5% chance to trigger an extra attack on the target."
+    ],
+    "active_ability": false,
+    "cost": null,
+    "classic_status": "new",
+    "hotfix_applied": null,
+    "confidence": "verified",
+    "source": [
+     "https://talentsforever.com/export/warrior.json",
+     "https://timesaver.gg/tools/wow-forever/talent-calculator/warrior"
+    ],
+    "conflicts": [],
+    "notes": []
+   },
+   {
+    "name": "Improved Slam",
+    "row": 6,
+    "points_required": 25,
+    "column": 1,
+    "max_rank": 2,
+    "prereq": null,
+    "prereq_max_rank": null,
+    "effect": "R1: Reduces the cooldown of your Slam ability by 2.5 sec, the cast time and global cooldown by 0.25 sec, and Slam no longer interrupts or delays your melee swing. || R2: Reduces the cooldown of your Slam ability by 5.0 sec, the cast time and global cooldown by 0.50 sec, and Slam no longer interrupts or delays your melee swing.",
+    "effect_ranks": [
+     "Reduces the cooldown of your Slam ability by 2.5 sec, the cast time and global cooldown by 0.25 sec, and Slam no longer interrupts or delays your melee swing.",
+     "Reduces the cooldown of your Slam ability by 5.0 sec, the cast time and global cooldown by 0.50 sec, and Slam no longer interrupts or delays your melee swing."
+    ],
+    "active_ability": false,
+    "cost": null,
+    "classic_status": "changed",
+    "hotfix_applied": "2026-11-03",
+    "confidence": "verified",
+    "source": [
+     "https://talentsforever.com/export/warrior.json",
+     "https://timesaver.gg/tools/wow-forever/talent-calculator/warrior"
+    ],
+    "conflicts": [],
+    "notes": []
+   },
+   {
+    "name": "Improved Hamstring",
+    "row": 6,
+    "points_required": 25,
+    "column": 3,
+    "max_rank": 3,
+    "prereq": null,
+    "prereq_max_rank": null,
+    "effect": "R1: Gives your Hamstring ability a 5% chance to immobilize the target for 5 sec. || R3: Gives your Hamstring ability a 15% chance to immobilize the target for 5 sec.",
+    "effect_ranks": [
+     "Gives your Hamstring ability a 5% chance to immobilize the target for 5 sec.",
+     "Gives your Hamstring ability a 10% chance to immobilize the target for 5 sec.",
+     "Gives your Hamstring ability a 15% chance to immobilize the target for 5 sec."
+    ],
+    "active_ability": false,
+    "cost": null,
+    "classic_status": "same",
+    "hotfix_applied": null,
+    "confidence": "verified",
+    "source": [
+     "https://talentsforever.com/export/warrior.json",
+     "https://timesaver.gg/tools/wow-forever/talent-calculator/warrior"
+    ],
+    "conflicts": [],
+    "notes": []
+   },
+   {
+    "name": "Mortal Strike",
+    "row": 7,
+    "points_required": 30,
+    "column": 2,
+    "max_rank": 1,
+    "prereq": "Sweeping Strikes",
+    "prereq_max_rank": 1,
+    "effect": "R1: A vicious strike that deals weapon damage plus 85 and wounds the target, reducing the effectiveness of any healing by 50% for 10 sec.",
+    "effect_ranks": [
+     "A vicious strike that deals weapon damage plus 85 and wounds the target, reducing the effectiveness of any healing by 50% for 10 sec."
+    ],
+    "active_ability": true,
+    "cost": "30 Rage | Melee Range | Instant | 6 sec cooldown",
+    "classic_status": "same",
+    "hotfix_applied": null,
+    "confidence": "verified",
+    "source": [
+     "https://talentsforever.com/export/warrior.json",
+     "https://timesaver.gg/tools/wow-forever/talent-calculator/warrior"
+    ],
+    "conflicts": [],
+    "notes": []
+   }
+  ],
+  "Fury": [
+   {
+    "name": "Booming Voice",
+    "row": 1,
+    "points_required": 0,
+    "column": 2,
+    "max_rank": 5,
+    "prereq": null,
+    "prereq_max_rank": null,
+    "effect": "R1: Increases the area of effect of your Shouts by 10% and reduces the Rage cost by of your Shouts and Howls by 5%. || R5: Increases the area of effect of your Shouts by 50% and reduces the Rage cost by of your Shouts and Howls by 25%.",
+    "effect_ranks": [
+     "Increases the area of effect of your Shouts by 10% and reduces the Rage cost by of your Shouts and Howls by 5%.",
+     "Increases the area of effect of your Shouts by 20% and reduces the Rage cost by of your Shouts and Howls by 10%.",
+     "Increases the area of effect of your Shouts by 30% and reduces the Rage cost by of your Shouts and Howls by 15%.",
+     "Increases the area of effect of your Shouts by 40% and reduces the Rage cost by of your Shouts and Howls by 20%.",
+     "Increases the area of effect of your Shouts by 50% and reduces the Rage cost by of your Shouts and Howls by 25%."
+    ],
+    "active_ability": false,
+    "cost": null,
+    "classic_status": "changed",
+    "hotfix_applied": "2026-11-03",
+    "confidence": "verified",
+    "source": [
+     "https://talentsforever.com/export/warrior.json",
+     "https://timesaver.gg/tools/wow-forever/talent-calculator/warrior"
+    ],
+    "conflicts": [],
+    "notes": []
+   },
+   {
+    "name": "Cruelty",
+    "row": 1,
+    "points_required": 0,
+    "column": 3,
+    "max_rank": 5,
+    "prereq": null,
+    "prereq_max_rank": null,
+    "effect": "R1: Improves your chance to get a critical strike with melee attacks by 1%. || R5: Improves your chance to get a critical strike with melee attacks by 5%.",
+    "effect_ranks": [
+     "Improves your chance to get a critical strike with melee attacks by 1%.",
+     "Improves your chance to get a critical strike with melee attacks by 2%.",
+     "Improves your chance to get a critical strike with melee attacks by 3%.",
+     "Improves your chance to get a critical strike with melee attacks by 4%.",
+     "Improves your chance to get a critical strike with melee attacks by 5%."
+    ],
+    "active_ability": false,
+    "cost": null,
+    "classic_status": "changed",
+    "hotfix_applied": null,
+    "confidence": "verified",
+    "source": [
+     "https://talentsforever.com/export/warrior.json",
+     "https://timesaver.gg/tools/wow-forever/talent-calculator/warrior"
+    ],
+    "conflicts": [],
+    "notes": []
+   },
+   {
+    "name": "Lingering Rage",
+    "row": 2,
+    "points_required": 5,
+    "column": 2,
+    "max_rank": 5,
+    "prereq": null,
+    "prereq_max_rank": null,
+    "effect": "R1: Increases the time before your Rage begins to decay after leaving combat by 2 sec. || R5: Increases the time before your Rage begins to decay after leaving combat by 10 sec.",
+    "effect_ranks": [
+     "Increases the time before your Rage begins to decay after leaving combat by 2 sec.",
+     "Increases the time before your Rage begins to decay after leaving combat by 4 sec.",
+     "Increases the time before your Rage begins to decay after leaving combat by 6 sec.",
+     "Increases the time before your Rage begins to decay after leaving combat by 8 sec.",
+     "Increases the time before your Rage begins to decay after leaving combat by 10 sec."
+    ],
+    "active_ability": false,
+    "cost": null,
+    "classic_status": "new",
+    "hotfix_applied": null,
+    "confidence": "verified",
+    "source": [
+     "https://talentsforever.com/export/warrior.json",
+     "https://timesaver.gg/tools/wow-forever/talent-calculator/warrior"
+    ],
+    "conflicts": [],
+    "notes": []
+   },
+   {
+    "name": "Unbridled Wrath",
+    "row": 2,
+    "points_required": 5,
+    "column": 3,
+    "max_rank": 5,
+    "prereq": null,
+    "prereq_max_rank": null,
+    "effect": "R1: Gives you a 12% chance to generate 1 additional Rage when you deal melee damage with a weapon. || R5: Gives you a 60% chance to generate 1 additional Rage when you deal melee damage with a weapon.",
+    "effect_ranks": [
+     "Gives you a 12% chance to generate 1 additional Rage when you deal melee damage with a weapon.",
+     "Gives you a 24% chance to generate 1 additional Rage when you deal melee damage with a weapon.",
+     "Gives you a 36% chance to generate 1 additional Rage when you deal melee damage with a weapon.",
+     "Gives you a 48% chance to generate 1 additional Rage when you deal melee damage with a weapon.",
+     "Gives you a 60% chance to generate 1 additional Rage when you deal melee damage with a weapon."
+    ],
+    "active_ability": false,
+    "cost": null,
+    "classic_status": "changed",
+    "hotfix_applied": null,
+    "confidence": "verified",
+    "source": [
+     "https://talentsforever.com/export/warrior.json",
+     "https://timesaver.gg/tools/wow-forever/talent-calculator/warrior"
+    ],
+    "conflicts": [],
+    "notes": []
+   },
+   {
+    "name": "Furious Precision",
+    "row": 3,
+    "points_required": 10,
+    "column": 1,
+    "max_rank": 3,
+    "prereq": null,
+    "prereq_max_rank": null,
+    "effect": "R1: Increases your chance to hit with off-hand attacks by 4%. || R3: Increases your chance to hit with off-hand attacks by 10%.",
+    "effect_ranks": [
+     "Increases your chance to hit with off-hand attacks by 4%.",
+     "Increases your chance to hit with off-hand attacks by 7%.",
+     "Increases your chance to hit with off-hand attacks by 10%."
+    ],
+    "active_ability": false,
+    "cost": null,
+    "classic_status": "new",
+    "hotfix_applied": null,
+    "confidence": "verified",
+    "source": [
+     "https://talentsforever.com/export/warrior.json",
+     "https://timesaver.gg/tools/wow-forever/talent-calculator/warrior"
+    ],
+    "conflicts": [],
+    "notes": []
+   },
+   {
+    "name": "Piercing Howl",
+    "row": 3,
+    "points_required": 10,
+    "column": 2,
+    "max_rank": 1,
+    "prereq": null,
+    "prereq_max_rank": null,
+    "effect": "R1: Causes all enemies within 10 yds to be Dazed, reducing movement speed by 50% for 6 sec.",
+    "effect_ranks": [
+     "Causes all enemies within 10 yds to be Dazed, reducing movement speed by 50% for 6 sec."
+    ],
+    "active_ability": true,
+    "cost": "10 Rage | Instant",
+    "classic_status": "changed",
+    "hotfix_applied": null,
+    "confidence": "verified",
+    "source": [
+     "https://talentsforever.com/export/warrior.json",
+     "https://timesaver.gg/tools/wow-forever/talent-calculator/warrior"
+    ],
+    "conflicts": [],
+    "notes": []
+   },
+   {
+    "name": "Blood Craze",
+    "row": 3,
+    "points_required": 10,
+    "column": 3,
+    "max_rank": 3,
+    "prereq": null,
+    "prereq_max_rank": null,
+    "effect": "R1: Regenerates 1% of your total Health over 6 sec after being the victim of a critical strike or suffering more than 20% of your maximum Health from a single attack. || R3: Regenerates 3% of your total Health over 6 sec after being the victim of a critical strike or suffering more than 20% of your maximum Health from a single attack.",
+    "effect_ranks": [
+     "Regenerates 1% of your total Health over 6 sec after being the victim of a critical strike or suffering more than 20% of your maximum Health from a single attack.",
+     "Regenerates 2% of your total Health over 6 sec after being the victim of a critical strike or suffering more than 20% of your maximum Health from a single attack.",
+     "Regenerates 3% of your total Health over 6 sec after being the victim of a critical strike or suffering more than 20% of your maximum Health from a single attack."
+    ],
+    "active_ability": false,
+    "cost": null,
+    "classic_status": "changed",
+    "hotfix_applied": null,
+    "confidence": "verified",
+    "source": [
+     "https://talentsforever.com/export/warrior.json",
+     "https://timesaver.gg/tools/wow-forever/talent-calculator/warrior"
+    ],
+    "conflicts": [],
+    "notes": []
+   },
+   {
+    "name": "Enrage",
+    "row": 3,
+    "points_required": 10,
+    "column": 4,
+    "max_rank": 5,
+    "prereq": null,
+    "prereq_max_rank": null,
+    "effect": "R1: Gives you a 30% chance to deal 2% increased Physical damage for 12 sec after being the victim of any damaging attack. || R5: Gives you a 30% chance to deal 10% increased Physical damage for 12 sec after being the victim of any damaging attack.",
+    "effect_ranks": [
+     "Gives you a 30% chance to deal 2% increased Physical damage for 12 sec after being the victim of any damaging attack.",
+     "Gives you a 30% chance to deal 4% increased Physical damage for 12 sec after being the victim of any damaging attack.",
+     "Gives you a 30% chance to deal 6% increased Physical damage for 12 sec after being the victim of any damaging attack.",
+     "Gives you a 30% chance to deal 8% increased Physical damage for 12 sec after being the victim of any damaging attack.",
+     "Gives you a 30% chance to deal 10% increased Physical damage for 12 sec after being the victim of any damaging attack."
+    ],
+    "active_ability": false,
+    "cost": null,
+    "classic_status": "changed",
+    "hotfix_applied": "2026-11-03",
+    "confidence": "verified",
+    "source": [
+     "https://talentsforever.com/export/warrior.json",
+     "https://timesaver.gg/tools/wow-forever/talent-calculator/warrior"
+    ],
+    "conflicts": [],
+    "notes": []
+   },
+   {
+    "name": "Dual Wield Specialization",
+    "row": 4,
+    "points_required": 15,
+    "column": 1,
+    "max_rank": 5,
+    "prereq": null,
+    "prereq_max_rank": null,
+    "effect": "R1: Increases the damage done by your off-hand weapon by 5% and the Rage generated by your off-hand attacks by 10%. || R5: Increases the damage done by your off-hand weapon by 25% and the Rage generated by your off-hand attacks by 50%.",
+    "effect_ranks": [
+     "Increases the damage done by your off-hand weapon by 5% and the Rage generated by your off-hand attacks by 10%.",
+     "Increases the damage done by your off-hand weapon by 10% and the Rage generated by your off-hand attacks by 20%.",
+     "Increases the damage done by your off-hand weapon by 15% and the Rage generated by your off-hand attacks by 30%.",
+     "Increases the damage done by your off-hand weapon by 20% and the Rage generated by your off-hand attacks by 40%.",
+     "Increases the damage done by your off-hand weapon by 25% and the Rage generated by your off-hand attacks by 50%."
+    ],
+    "active_ability": false,
+    "cost": null,
+    "classic_status": "changed",
+    "hotfix_applied": null,
+    "confidence": "verified",
+    "source": [
+     "https://talentsforever.com/export/warrior.json",
+     "https://timesaver.gg/tools/wow-forever/talent-calculator/warrior"
+    ],
+    "conflicts": [],
+    "notes": []
+   },
+   {
+    "name": "Reckless Swings",
+    "row": 4,
+    "points_required": 15,
+    "column": 2,
+    "max_rank": 1,
+    "prereq": null,
+    "prereq_max_rank": null,
+    "effect": "R1: Your next 4 melee attacks generate 5 additional Rage. Lasts 8 sec.",
+    "effect_ranks": [
+     "Your next 4 melee attacks generate 5 additional Rage. Lasts 8 sec."
+    ],
+    "active_ability": true,
+    "cost": "Instant | 15 sec cooldown",
+    "classic_status": "new",
+    "hotfix_applied": "2026-11-03",
+    "confidence": "verified",
+    "source": [
+     "https://talentsforever.com/export/warrior.json",
+     "https://timesaver.gg/tools/wow-forever/talent-calculator/warrior"
+    ],
+    "conflicts": [],
+    "notes": []
+   },
+   {
+    "name": "Improved Execute",
+    "row": 4,
+    "points_required": 15,
+    "column": 4,
+    "max_rank": 2,
+    "prereq": null,
+    "prereq_max_rank": null,
+    "effect": "R1: Reduces the Rage cost of your Execute ability by 3. || R2: Reduces the Rage cost of your Execute ability by 5.",
+    "effect_ranks": [
+     "Reduces the Rage cost of your Execute ability by 3.",
+     "Reduces the Rage cost of your Execute ability by 5."
+    ],
+    "active_ability": false,
+    "cost": null,
+    "classic_status": "changed",
+    "hotfix_applied": null,
+    "confidence": "verified",
+    "source": [
+     "https://talentsforever.com/export/warrior.json",
+     "https://timesaver.gg/tools/wow-forever/talent-calculator/warrior"
+    ],
+    "conflicts": [],
+    "notes": []
+   },
+   {
+    "name": "Improved Berserker Rage",
+    "row": 5,
+    "points_required": 20,
+    "column": 1,
+    "max_rank": 2,
+    "prereq": null,
+    "prereq_max_rank": null,
+    "effect": "R1: Your Berserker Rage ability will instantly generate 5 Rage and has a 50% chance to remove all movement impairing effects when activated. || R2: Your Berserker Rage ability will instantly generate 10 Rage and has a 100% chance to remove all movement impairing effects when activated.",
+    "effect_ranks": [
+     "Your Berserker Rage ability will instantly generate 5 Rage and has a 50% chance to remove all movement impairing effects when activated.",
+     "Your Berserker Rage ability will instantly generate 10 Rage and has a 100% chance to remove all movement impairing effects when activated."
+    ],
+    "active_ability": false,
+    "cost": null,
+    "classic_status": "changed",
+    "hotfix_applied": null,
+    "confidence": "verified",
+    "source": [
+     "https://talentsforever.com/export/warrior.json",
+     "https://timesaver.gg/tools/wow-forever/talent-calculator/warrior"
+    ],
+    "conflicts": [],
+    "notes": []
+   },
+   {
+    "name": "Death Wish",
+    "row": 5,
+    "points_required": 20,
+    "column": 2,
+    "max_rank": 1,
+    "prereq": null,
+    "prereq_max_rank": null,
+    "effect": "R1: When activated, increases your Physical damage done by 20% and makes you immune to Fear effects, but increases all damage you take by 5%. Lasts 30 sec.",
+    "effect_ranks": [
+     "When activated, increases your Physical damage done by 20% and makes you immune to Fear effects, but increases all damage you take by 5%. Lasts 30 sec."
+    ],
+    "active_ability": true,
+    "cost": "10 Rage | Instant | 3 min cooldown",
+    "classic_status": "changed",
+    "hotfix_applied": null,
+    "confidence": "verified",
+    "source": [
+     "https://talentsforever.com/export/warrior.json",
+     "https://timesaver.gg/tools/wow-forever/talent-calculator/warrior"
+    ],
+    "conflicts": [],
+    "notes": []
+   },
+   {
+    "name": "Gore Drinker",
+    "row": 5,
+    "points_required": 20,
+    "column": 3,
+    "max_rank": 2,
+    "prereq": "Blood Craze",
+    "prereq_max_rank": 3,
+    "effect": "R1: Your Enrage, Berserker Rage, Bloodrage, Death Wish, Reckless Swings, and Bloodthirst abilities cause your next 3 melee attacks to restore 0.5% of your maximum Health. || R2: Your Enrage, Berserker Rage, Bloodrage, Death Wish, Reckless Swings, and Bloodthirst abilities cause your next 3 melee attacks to restore 1.0% of your maximum Health.",
+    "effect_ranks": [
+     "Your Enrage, Berserker Rage, Bloodrage, Death Wish, Reckless Swings, and Bloodthirst abilities cause your next 3 melee attacks to restore 0.5% of your maximum Health.",
+     "Your Enrage, Berserker Rage, Bloodrage, Death Wish, Reckless Swings, and Bloodthirst abilities cause your next 3 melee attacks to restore 1.0% of your maximum Health."
+    ],
+    "active_ability": false,
+    "cost": null,
+    "classic_status": "new",
+    "hotfix_applied": "2026-11-06",
+    "confidence": "verified",
+    "source": [
+     "https://talentsforever.com/export/warrior.json",
+     "https://timesaver.gg/tools/wow-forever/talent-calculator/warrior"
+    ],
+    "conflicts": [],
+    "notes": []
+   },
+   {
+    "name": "Improved Intercept",
+    "row": 5,
+    "points_required": 20,
+    "column": 4,
+    "max_rank": 2,
+    "prereq": null,
+    "prereq_max_rank": null,
+    "effect": "R1: Reduces the cooldown of your Intercept ability by 5 sec. || R2: Reduces the cooldown of your Intercept ability by 10 sec.",
+    "effect_ranks": [
+     "Reduces the cooldown of your Intercept ability by 5 sec.",
+     "Reduces the cooldown of your Intercept ability by 10 sec."
+    ],
+    "active_ability": false,
+    "cost": null,
+    "classic_status": "same",
+    "hotfix_applied": null,
+    "confidence": "verified",
+    "source": [
+     "https://talentsforever.com/export/warrior.json",
+     "https://timesaver.gg/tools/wow-forever/talent-calculator/warrior"
+    ],
+    "conflicts": [],
+    "notes": []
+   },
+   {
+    "name": "Improved Whirlwind",
+    "row": 6,
+    "points_required": 25,
+    "column": 1,
+    "max_rank": 2,
+    "prereq": null,
+    "prereq_max_rank": null,
+    "effect": "R1: Reduces the cooldown of your Whirlwind ability by 1 sec and increases the damage it deals to the closest enemy by 15%. || R2: Reduces the cooldown of your Whirlwind ability by 2 sec and increases the damage it deals to the closest enemy by 30%.",
+    "effect_ranks": [
+     "Reduces the cooldown of your Whirlwind ability by 1 sec and increases the damage it deals to the closest enemy by 15%.",
+     "Reduces the cooldown of your Whirlwind ability by 2 sec and increases the damage it deals to the closest enemy by 30%."
+    ],
+    "active_ability": false,
+    "cost": null,
+    "classic_status": "new",
+    "hotfix_applied": "2026-11-03",
+    "confidence": "verified",
+    "source": [
+     "https://talentsforever.com/export/warrior.json",
+     "https://timesaver.gg/tools/wow-forever/talent-calculator/warrior"
+    ],
+    "conflicts": [],
+    "notes": []
+   },
+   {
+    "name": "Flurry",
+    "row": 6,
+    "points_required": 25,
+    "column": 3,
+    "max_rank": 3,
+    "prereq": null,
+    "prereq_max_rank": null,
+    "effect": "R1: Increases your melee attack speed by 10% for your next 3 swings after dealing a melee critical strike. || R3: Increases your melee attack speed by 30% for your next 3 swings after dealing a melee critical strike.",
+    "effect_ranks": [
+     "Increases your melee attack speed by 10% for your next 3 swings after dealing a melee critical strike.",
+     "Increases your melee attack speed by 20% for your next 3 swings after dealing a melee critical strike.",
+     "Increases your melee attack speed by 30% for your next 3 swings after dealing a melee critical strike."
+    ],
+    "active_ability": false,
+    "cost": null,
+    "classic_status": "changed",
+    "hotfix_applied": "2026-11-03",
+    "confidence": "verified",
+    "source": [
+     "https://talentsforever.com/export/warrior.json",
+     "https://timesaver.gg/tools/wow-forever/talent-calculator/warrior"
+    ],
+    "conflicts": [],
+    "notes": []
+   },
+   {
+    "name": "Bloodthirst",
+    "row": 7,
+    "points_required": 30,
+    "column": 2,
+    "max_rank": 1,
+    "prereq": "Death Wish",
+    "prereq_max_rank": 1,
+    "effect": "R1: Instantly attack the target causing damage equal to 45% of your Attack Power plus 30 and increasing your movement speed by 10% for 10 sec.",
+    "effect_ranks": [
+     "Instantly attack the target causing damage equal to 45% of your Attack Power plus 30 and increasing your movement speed by 10% for 10 sec."
+    ],
+    "active_ability": true,
+    "cost": "30 Rage | Melee Range | Instant | 6 sec cooldown",
+    "classic_status": "changed",
+    "hotfix_applied": "2026-11-03",
+    "confidence": "verified",
+    "source": [
+     "https://talentsforever.com/export/warrior.json",
+     "https://timesaver.gg/tools/wow-forever/talent-calculator/warrior"
+    ],
+    "conflicts": [],
+    "notes": []
+   }
+  ],
+  "Protection": [
+   {
+    "name": "Improved Bloodrage",
+    "row": 1,
+    "points_required": 0,
+    "column": 1,
+    "max_rank": 2,
+    "prereq": null,
+    "prereq_max_rank": null,
+    "effect": "R1: Increases all the Rage generated by your Bloodrage ability by 25%. || R2: Increases all the Rage generated by your Bloodrage ability by 50%.",
+    "effect_ranks": [
+     "Increases all the Rage generated by your Bloodrage ability by 25%.",
+     "Increases all the Rage generated by your Bloodrage ability by 50%."
+    ],
+    "active_ability": false,
+    "cost": null,
+    "classic_status": "changed",
+    "hotfix_applied": null,
+    "confidence": "verified",
+    "source": [
+     "https://talentsforever.com/export/warrior.json",
+     "https://timesaver.gg/tools/wow-forever/talent-calculator/warrior"
+    ],
+    "conflicts": [],
+    "notes": []
+   },
+   {
+    "name": "Shield Specialization",
+    "row": 1,
+    "points_required": 0,
+    "column": 2,
+    "max_rank": 5,
+    "prereq": null,
+    "prereq_max_rank": null,
+    "effect": "R1: Increases your chance to Block attacks with your shield by 1% and grants you a 20% chance to generate 5 Rage when you Block. || R5: Increases your chance to Block attacks with your shield by 5% and grants you a 100% chance to generate 5 Rage when you Block.",
+    "effect_ranks": [
+     "Increases your chance to Block attacks with your shield by 1% and grants you a 20% chance to generate 5 Rage when you Block.",
+     "Increases your chance to Block attacks with your shield by 2% and grants you a 40% chance to generate 5 Rage when you Block.",
+     "Increases your chance to Block attacks with your shield by 3% and grants you a 60% chance to generate 5 Rage when you Block.",
+     "Increases your chance to Block attacks with your shield by 4% and grants you a 80% chance to generate 5 Rage when you Block.",
+     "Increases your chance to Block attacks with your shield by 5% and grants you a 100% chance to generate 5 Rage when you Block."
+    ],
+    "active_ability": false,
+    "cost": null,
+    "classic_status": "changed",
+    "hotfix_applied": null,
+    "confidence": "verified",
+    "source": [
+     "https://talentsforever.com/export/warrior.json",
+     "https://timesaver.gg/tools/wow-forever/talent-calculator/warrior"
+    ],
+    "conflicts": [],
+    "notes": []
+   },
+   {
+    "name": "Iron Will",
+    "row": 1,
+    "points_required": 0,
+    "column": 3,
+    "max_rank": 5,
+    "prereq": null,
+    "prereq_max_rank": null,
+    "effect": "R1: Reduces the duration of Stun and Fear effects inflicted on you by 3%. || R5: Reduces the duration of Stun and Fear effects inflicted on you by 15%.",
+    "effect_ranks": [
+     "Reduces the duration of Stun and Fear effects inflicted on you by 3%.",
+     "Reduces the duration of Stun and Fear effects inflicted on you by 6%.",
+     "Reduces the duration of Stun and Fear effects inflicted on you by 9%.",
+     "Reduces the duration of Stun and Fear effects inflicted on you by 12%.",
+     "Reduces the duration of Stun and Fear effects inflicted on you by 15%."
+    ],
+    "active_ability": false,
+    "cost": null,
+    "classic_status": "changed",
+    "hotfix_applied": null,
+    "confidence": "verified",
+    "source": [
+     "https://talentsforever.com/export/warrior.json",
+     "https://timesaver.gg/tools/wow-forever/talent-calculator/warrior"
+    ],
+    "conflicts": [],
+    "notes": []
+   },
+   {
+    "name": "Anticipation",
+    "row": 2,
+    "points_required": 5,
+    "column": 1,
+    "max_rank": 5,
+    "prereq": null,
+    "prereq_max_rank": null,
+    "effect": "R1: Increases your Defense Skill by 4. || R5: Increases your Defense Skill by 20.",
+    "effect_ranks": [
+     "Increases your Defense Skill by 4.",
+     "Increases your Defense Skill by 8.",
+     "Increases your Defense Skill by 12.",
+     "Increases your Defense Skill by 16.",
+     "Increases your Defense Skill by 20."
+    ],
+    "active_ability": false,
+    "cost": null,
+    "classic_status": "changed",
+    "hotfix_applied": null,
+    "confidence": "verified",
+    "source": [
+     "https://talentsforever.com/export/warrior.json",
+     "https://timesaver.gg/tools/wow-forever/talent-calculator/warrior"
+    ],
+    "conflicts": [],
+    "notes": []
+   },
+   {
+    "name": "Improved Revenge",
+    "row": 2,
+    "points_required": 5,
+    "column": 3,
+    "max_rank": 3,
+    "prereq": null,
+    "prereq_max_rank": null,
+    "effect": "R1: Increases damage dealt by your Revenge ability by 20%. || R3: Increases damage dealt by your Revenge ability by 60%.",
+    "effect_ranks": [
+     "Increases damage dealt by your Revenge ability by 20%.",
+     "Increases damage dealt by your Revenge ability by 40%.",
+     "Increases damage dealt by your Revenge ability by 60%."
+    ],
+    "active_ability": false,
+    "cost": null,
+    "classic_status": "changed",
+    "hotfix_applied": null,
+    "confidence": "verified",
+    "source": [
+     "https://talentsforever.com/export/warrior.json",
+     "https://timesaver.gg/tools/wow-forever/talent-calculator/warrior"
+    ],
+    "conflicts": [],
+    "notes": []
+   },
+   {
+    "name": "Improved Thunder Clap",
+    "row": 2,
+    "points_required": 5,
+    "column": 4,
+    "max_rank": 3,
+    "prereq": null,
+    "prereq_max_rank": null,
+    "effect": "R1: Reduces the Rage cost of your Thunder Clap ability by 2. || R3: Reduces the Rage cost of your Thunder Clap ability by 6.",
+    "effect_ranks": [
+     "Reduces the Rage cost of your Thunder Clap ability by 2.",
+     "Reduces the Rage cost of your Thunder Clap ability by 4.",
+     "Reduces the Rage cost of your Thunder Clap ability by 6."
+    ],
+    "active_ability": false,
+    "cost": null,
+    "classic_status": "changed",
+    "hotfix_applied": null,
+    "confidence": "verified",
+    "source": [
+     "https://talentsforever.com/export/warrior.json",
+     "https://timesaver.gg/tools/wow-forever/talent-calculator/warrior"
+    ],
+    "conflicts": [],
+    "notes": []
+   },
+   {
+    "name": "Last Stand",
+    "row": 3,
+    "points_required": 10,
+    "column": 1,
+    "max_rank": 1,
+    "prereq": null,
+    "prereq_max_rank": null,
+    "effect": "R1: When activated, this ability temporarily grants you 30% of your maximum health for 20 sec. After the effect expires, the health is lost.",
+    "effect_ranks": [
+     "When activated, this ability temporarily grants you 30% of your maximum health for 20 sec. After the effect expires, the health is lost."
+    ],
+    "active_ability": true,
+    "cost": "Instant | 3 min cooldown",
+    "classic_status": "changed",
+    "hotfix_applied": null,
+    "confidence": "verified",
+    "source": [
+     "https://talentsforever.com/export/warrior.json",
+     "https://timesaver.gg/tools/wow-forever/talent-calculator/warrior"
+    ],
+    "conflicts": [],
+    "notes": []
+   },
+   {
+    "name": "Master of Defense",
+    "row": 3,
+    "points_required": 10,
+    "column": 2,
+    "max_rank": 2,
+    "prereq": "Shield Specialization",
+    "prereq_max_rank": 5,
+    "effect": "R1: Grants you a 50% chance to generate 5 Rage when you Dodge or Parry while a shield is equipped. || R2: Grants you a 100% chance to generate 5 Rage when you Dodge or Parry while a shield is equipped.",
+    "effect_ranks": [
+     "Grants you a 50% chance to generate 5 Rage when you Dodge or Parry while a shield is equipped.",
+     "Grants you a 100% chance to generate 5 Rage when you Dodge or Parry while a shield is equipped."
+    ],
+    "active_ability": false,
+    "cost": null,
+    "classic_status": "new",
+    "hotfix_applied": null,
+    "confidence": "verified",
+    "source": [
+     "https://talentsforever.com/export/warrior.json",
+     "https://timesaver.gg/tools/wow-forever/talent-calculator/warrior"
+    ],
+    "conflicts": [],
+    "notes": []
+   },
+   {
+    "name": "Improved Disarm",
+    "row": 3,
+    "points_required": 10,
+    "column": 3,
+    "max_rank": 3,
+    "prereq": null,
+    "prereq_max_rank": null,
+    "effect": "R1: Reduces the cooldown of your Disarm ability by 7 secs. || R3: Reduces the cooldown of your Disarm ability by 20 secs.",
+    "effect_ranks": [
+     "Reduces the cooldown of your Disarm ability by 7 secs.",
+     "Reduces the cooldown of your Disarm ability by 13 secs.",
+     "Reduces the cooldown of your Disarm ability by 20 secs."
+    ],
+    "active_ability": false,
+    "cost": null,
+    "classic_status": "changed",
+    "hotfix_applied": null,
+    "confidence": "verified",
+    "source": [
+     "https://talentsforever.com/export/warrior.json",
+     "https://timesaver.gg/tools/wow-forever/talent-calculator/warrior"
+    ],
+    "conflicts": [],
+    "notes": []
+   },
+   {
+    "name": "Defiance",
+    "row": 3,
+    "points_required": 10,
+    "column": 4,
+    "max_rank": 3,
+    "prereq": null,
+    "prereq_max_rank": null,
+    "effect": "R1: Increases all threat generated in Defensive stance by an additional 7% while a shield is equipped. || R3: Increases all threat generated in Defensive stance by an additional 20% while a shield is equipped.",
+    "effect_ranks": [
+     "Increases all threat generated in Defensive stance by an additional 7% while a shield is equipped.",
+     "Increases all threat generated in Defensive stance by an additional 13% while a shield is equipped.",
+     "Increases all threat generated in Defensive stance by an additional 20% while a shield is equipped."
+    ],
+    "active_ability": false,
+    "cost": null,
+    "classic_status": "changed",
+    "hotfix_applied": "2026-11-04",
+    "confidence": "verified",
+    "source": [
+     "https://talentsforever.com/export/warrior.json",
+     "https://timesaver.gg/tools/wow-forever/talent-calculator/warrior"
+    ],
+    "conflicts": [],
+    "notes": []
+   },
+   {
+    "name": "Improved Sunder Armor",
+    "row": 4,
+    "points_required": 15,
+    "column": 1,
+    "max_rank": 3,
+    "prereq": null,
+    "prereq_max_rank": null,
+    "effect": "R1: Reduces the Rage cost of your Sunder Armor ability by 1. || R3: Reduces the Rage cost of your Sunder Armor ability by 3.",
+    "effect_ranks": [
+     "Reduces the Rage cost of your Sunder Armor ability by 1.",
+     "Reduces the Rage cost of your Sunder Armor ability by 2.",
+     "Reduces the Rage cost of your Sunder Armor ability by 3."
+    ],
+    "active_ability": false,
+    "cost": null,
+    "classic_status": "changed",
+    "hotfix_applied": null,
+    "confidence": "verified",
+    "source": [
+     "https://talentsforever.com/export/warrior.json",
+     "https://timesaver.gg/tools/wow-forever/talent-calculator/warrior"
+    ],
+    "conflicts": [],
+    "notes": []
+   },
+   {
+    "name": "Vanguard",
+    "row": 4,
+    "points_required": 15,
+    "column": 2,
+    "max_rank": 1,
+    "prereq": null,
+    "prereq_max_rank": null,
+    "effect": "R1: Your Charge ability is now usable while in Defensive Stance.",
+    "effect_ranks": [
+     "Your Charge ability is now usable while in Defensive Stance."
+    ],
+    "active_ability": false,
+    "cost": null,
+    "classic_status": "new",
+    "hotfix_applied": null,
+    "confidence": "verified",
+    "source": [
+     "https://talentsforever.com/export/warrior.json",
+     "https://timesaver.gg/tools/wow-forever/talent-calculator/warrior"
+    ],
+    "conflicts": [],
+    "notes": []
+   },
+   {
+    "name": "Improved Shield Bash",
+    "row": 4,
+    "points_required": 15,
+    "column": 3,
+    "max_rank": 2,
+    "prereq": null,
+    "prereq_max_rank": null,
+    "effect": "R1: Gives your Shield Bash ability a 50% chance to Silence the target for 3 sec. || R2: Gives your Shield Bash ability a 100% chance to Silence the target for 3 sec.",
+    "effect_ranks": [
+     "Gives your Shield Bash ability a 50% chance to Silence the target for 3 sec.",
+     "Gives your Shield Bash ability a 100% chance to Silence the target for 3 sec."
+    ],
+    "active_ability": false,
+    "cost": null,
+    "classic_status": "moved",
+    "hotfix_applied": null,
+    "confidence": "verified",
+    "source": [
+     "https://talentsforever.com/export/warrior.json",
+     "https://timesaver.gg/tools/wow-forever/talent-calculator/warrior"
+    ],
+    "conflicts": [],
+    "notes": []
+   },
+   {
+    "name": "Improved Shield Wall",
+    "row": 5,
+    "points_required": 20,
+    "column": 1,
+    "max_rank": 2,
+    "prereq": null,
+    "prereq_max_rank": null,
+    "effect": "R1: Reduces the cooldown of your Shield Wall ability by 5.5 min. || R2: Reduces the cooldown of your Shield Wall ability by 11.0 min.",
+    "effect_ranks": [
+     "Reduces the cooldown of your Shield Wall ability by 5.5 min.",
+     "Reduces the cooldown of your Shield Wall ability by 11.0 min."
+    ],
+    "active_ability": false,
+    "cost": null,
+    "classic_status": "changed",
+    "hotfix_applied": null,
+    "confidence": "verified",
+    "source": [
+     "https://talentsforever.com/export/warrior.json",
+     "https://timesaver.gg/tools/wow-forever/talent-calculator/warrior"
+    ],
+    "conflicts": [],
+    "notes": []
+   },
+   {
+    "name": "Concussion Blow",
+    "row": 5,
+    "points_required": 20,
+    "column": 2,
+    "max_rank": 1,
+    "prereq": null,
+    "prereq_max_rank": null,
+    "effect": "R1: Stuns the target for 5 sec.",
+    "effect_ranks": [
+     "Stuns the target for 5 sec."
+    ],
+    "active_ability": true,
+    "cost": "10 Rage | Melee Range | Instant | 45 sec cooldown",
+    "classic_status": "changed",
+    "hotfix_applied": null,
+    "confidence": "verified",
+    "source": [
+     "https://talentsforever.com/export/warrior.json",
+     "https://timesaver.gg/tools/wow-forever/talent-calculator/warrior"
+    ],
+    "conflicts": [],
+    "notes": []
+   },
+   {
+    "name": "Focused Rage",
+    "row": 5,
+    "points_required": 20,
+    "column": 3,
+    "max_rank": 3,
+    "prereq": null,
+    "prereq_max_rank": null,
+    "effect": "R1: Reduces the Rage cost of your offensive abilities by 1. || R3: Reduces the Rage cost of your offensive abilities by 3.",
+    "effect_ranks": [
+     "Reduces the Rage cost of your offensive abilities by 1.",
+     "Reduces the Rage cost of your offensive abilities by 2.",
+     "Reduces the Rage cost of your offensive abilities by 3."
+    ],
+    "active_ability": false,
+    "cost": null,
+    "classic_status": "new",
+    "hotfix_applied": null,
+    "confidence": "verified",
+    "source": [
+     "https://talentsforever.com/export/warrior.json",
+     "https://timesaver.gg/tools/wow-forever/talent-calculator/warrior"
+    ],
+    "conflicts": [],
+    "notes": []
+   },
+   {
+    "name": "Bastion",
+    "row": 6,
+    "points_required": 25,
+    "column": 3,
+    "max_rank": 5,
+    "prereq": null,
+    "prereq_max_rank": null,
+    "effect": "R1: Increases all damage you deal by 2% while a shield is equipped. || R5: Increases all damage you deal by 10% while a shield is equipped.",
+    "effect_ranks": [
+     "Increases all damage you deal by 2% while a shield is equipped.",
+     "Increases all damage you deal by 4% while a shield is equipped.",
+     "Increases all damage you deal by 6% while a shield is equipped.",
+     "Increases all damage you deal by 8% while a shield is equipped.",
+     "Increases all damage you deal by 10% while a shield is equipped."
+    ],
+    "active_ability": false,
+    "cost": null,
+    "classic_status": "changed",
+    "hotfix_applied": null,
+    "confidence": "verified",
+    "source": [
+     "https://talentsforever.com/export/warrior.json",
+     "https://timesaver.gg/tools/wow-forever/talent-calculator/warrior"
+    ],
+    "conflicts": [],
+    "notes": []
+   },
+   {
+    "name": "Shield Slam",
+    "row": 7,
+    "points_required": 30,
+    "column": 2,
+    "max_rank": 1,
+    "prereq": "Concussion Blow",
+    "prereq_max_rank": 1,
+    "effect": "R1: Slam the target with your shield, causing 421 to 439 damage, increased by your Block Value, and has a 50% chance of dispelling 1 magic effect on the target. Causes a very high amount of threat.",
+    "effect_ranks": [
+     "Slam the target with your shield, causing 421 to 439 damage, increased by your Block Value, and has a 50% chance of dispelling 1 magic effect on the target. Causes a very high amount of threat."
+    ],
+    "active_ability": true,
+    "cost": "20 Rage | Melee Range | Instant | 6 sec cooldown | Requires Shields",
+    "classic_status": "changed",
+    "hotfix_applied": null,
+    "confidence": "verified",
+    "source": [
+     "https://talentsforever.com/export/warrior.json",
+     "https://timesaver.gg/tools/wow-forever/talent-calculator/warrior"
+    ],
+    "conflicts": [],
+    "notes": []
+   }
+  ]
+ }
+}

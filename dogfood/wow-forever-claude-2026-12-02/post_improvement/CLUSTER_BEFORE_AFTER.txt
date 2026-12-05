@@ -1,0 +1,3 @@
+before: clusters 58 warnings [] has merge_basis False
+after:  clusters 58 warnings ['CLUSTER_MERGES_PHRASE_LINK_ONLY'] phrase_only_merge_ratio 1.0 Counter({'phrase_link': 86, None: 58})
+identical cluster membership: True

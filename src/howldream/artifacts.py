@@ -29,9 +29,16 @@ def digest(value: str) -> str:
     return hashlib.sha256(value.encode()).hexdigest()
 
 
+# Transient crash-recovery journal; removed once the run is persisted, never indexed.
+CHECKPOINT_FILE = "checkpoint.jsonl"
+
+
 def write_json(path: Path, value):
-    path.write_text(json.dumps(scrub(value), indent=2, ensure_ascii=False) + "\n")
-    path.chmod(0o600)
+    """Write atomically so an interruption never leaves a truncated JSON file."""
+    temporary = path.with_name(f".{path.name}.tmp")
+    temporary.write_text(json.dumps(scrub(value), indent=2, ensure_ascii=False) + "\n")
+    temporary.chmod(0o600)
+    os.replace(temporary, path)
 
 
 def save_run(path: Path, artifacts: dict):
@@ -45,7 +52,9 @@ def save_run(path: Path, artifacts: dict):
         else:
             write_json(path / f"{name}.json", value)
     artifacts["manifest"]["file_hashes"] = {
-        p.name: digest(p.read_text()) for p in sorted(path.iterdir()) if p.name != "manifest.json"
+        p.name: digest(p.read_text())
+        for p in sorted(path.iterdir())
+        if p.name not in {"manifest.json", CHECKPOINT_FILE} and not p.name.startswith(".")
     }
     write_json(path / "manifest.json", artifacts["manifest"])
 
@@ -92,11 +101,16 @@ def load_run(path: Path) -> dict:
             json.loads(line) for line in (path / f"{name}.jsonl").read_text().splitlines()
         ]
     for candidate in result["baseline"] + result["candidates"]:
-        if (
-            not isinstance(candidate, dict)
-            or candidate.get("trust") != "UNVERIFIED"
-            or not isinstance(candidate.get("text"), str)
-            or not isinstance(candidate.get("id"), str)
-        ):
-            raise ValueError("invalid candidate structure or trust state")
+        validate_candidate(candidate)
     return result
+
+
+def validate_candidate(candidate: object) -> None:
+    """Generated candidates are always UNVERIFIED data with an id and text."""
+    if (
+        not isinstance(candidate, dict)
+        or candidate.get("trust") != "UNVERIFIED"
+        or not isinstance(candidate.get("text"), str)
+        or not isinstance(candidate.get("id"), str)
+    ):
+        raise ValueError("invalid candidate structure or trust state")

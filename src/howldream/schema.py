@@ -1,7 +1,8 @@
 """Strict, bounded, versioned experiment input."""
 
+import json
 from pathlib import Path
-from typing import Literal
+from typing import Any, Literal
 
 import yaml
 from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
@@ -75,6 +76,9 @@ class Experiment(StrictModel):
     speculative_candidates: list[dict] = Field(default_factory=list, max_length=50)
     perturbations: list[Perturbation] = Field(default_factory=list, max_length=10)
     retain_text: bool = True
+    output_schema: dict[str, Any] | None = None
+    catalog_context: list[str] = Field(default_factory=list, max_length=60)
+    structured_repairs: int = Field(default=0, ge=0, le=1)
 
     @field_validator("schema_version", mode="before")
     @classmethod
@@ -89,13 +93,29 @@ class Experiment(StrictModel):
             raise ValueError(
                 "Discovery uses explored_families; selected candidates require development"
             )
-        if any(not c.strip() or len(c) > 2000 for c in self.constraints + self.explored_families):
+        if any(
+            not c.strip() or len(c) > 2000
+            for c in self.constraints + self.explored_families + self.catalog_context
+        ):
             raise ValueError("Control entries must be nonempty and at most 2000 characters")
         ids = [source.id for source in self.evidence]
         if len(ids) != len(set(ids)):
             raise ValueError("evidence IDs must be unique")
         if self.trials * (self.baseline.candidates + self.generation.candidates) > 500:
             raise ValueError("experiment budget exceeds 500 total generations")
+        if self.output_schema is not None:
+            from howldream.structured import MAX_SCHEMA_CHARS, check_schema
+
+            # Depth first: measuring the size of a hostile schema could itself recurse.
+            check_schema(self.output_schema)
+            try:
+                size = len(json.dumps(self.output_schema))
+            except RecursionError:
+                raise ValueError("output_schema is nested too deeply") from None
+            if size > MAX_SCHEMA_CHARS:
+                raise ValueError("output_schema is too large")
+        elif self.structured_repairs:
+            raise ValueError("structured_repairs requires output_schema")
         return self
 
 

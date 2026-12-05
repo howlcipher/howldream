@@ -1,0 +1,35 @@
+{
+  "schema_version": "howl.exploration/v1",
+  "request_id": "wow-forever-claude-a3_dwarf_shaman",
+  "objective": "World of Warcraft: Forever, US PvP realm, Alliance (Human, Dwarf, Gnome, Night Elf), level 60 cap, 51 talent points with tier milestones at 11/16/21/31 points, dual spec at 40, max two primary professions plus all secondary skills. Skyborne is excluded entirely. Environments: solo questing, exploration, solo elites, five-player dungeons, battlegrounds, world PvP. NOT raids or parses. Focus: Dwarf Shaman (character Howl Stray). Investigate Elemental/Restoration hybrids, Totemic Projection and Recall, Water Shield, mana sustainability, offensive healing, terrain control, weapon imbues, one-hand plus shield, two-handers, alternative melee/caster interactions, emergency group support, dungeon healing, battleground utility, solo elites, professions. Seek alternatives to repetitive conventional Enhancement. Discover four to five materially distinct, mechanically grounded, unconventional build concepts per response; each must differ in its core engine, not just its name or profession. Documented Forever systems: weapon-skill and resistance racials removed. Human: Will to Survive (stun break), Perception, Ruthless (+1% crit), The Human Spirit (+10% Spirit). Dwarf: Stoneform (cleanse bleed/poison/disease, -10% physical damage 8s), Find Treasure, Artisan's Precision (+1% hit), Big Game Hunter (+5% vs beasts). Gnome: Escape Artist, Eureka! (8s: non-periodic damage/heal abilities cost 10% less and do 10% more), Expansive Mind (+5% max mana/rage/energy), Engineering Specialization. Night Elf: Elune's Light (+10% crit 15s), Shadowmeld usable in combat to drop aggro, Quickness (+1% dodge, +2% move speed), Wisp Spirit. Stamina gives 15 HP per point above 20; food, bandage, potion healing and drink mana +25%. Collaborative camping: professions add campfire upgrades. Profession notes: First Aid makes basic healing potions and cleanse curatives; Alchemy Mixology and an upgradeable Philosopher's Stone; Enchanting ring enchants; Engineering tinkers and gadgets; Leatherworking temporary bracer kits and speed saddles; Tailoring cloak embroidery and Cloth Scavenging; Blacksmithing belt buckles and portable repair. Purchasable consumables usually do not require the crafting profession to use. Shaman (Dwarf only for Alliance): totems last 5 minutes with 1s GCD, Call of the Elements/Ancestors/Spirits at 20/30/40 drop four saved totems, Totemic Projection relocates totems 30 yards, Totemic Recall refunds mana; buff totems are raid-wide. Weapon imbues last 60 minutes and stack with sharpening stones and oils; personal Windfury stacks with Windfury Totem. Restoration: Water Shield (talent, about 10 points deep: globes restore 2% max mana when struck or when your spells crit), Earth Shield, Tidal Focus, Chain Heal, capstone Riptide (instant heal plus HoT that boosts the next Chain Heal 25%). Elemental: Call of Thunder, Lightning Overload, Lightning Mastery, Elemental Devastation (spell crits raise melee crit/attack speed), no Lava Burst. Enhancement: two-handers, Thundering Strikes, Toughness, Stormstrike, Spirit Weapons, Rage of the Farseer, Maelstrom Weapon (melee hits stack; reduces Lightning Bolt cast time and mana cost; exact affected spell list must be verified), Rockbiter shield off-tanking in dungeons. Shaman dual wield availability in Forever is unverified: do not rely on it. Player values: mechanical depth, rare or unusual race/class pairs, meaningful solo play, five-player dungeons, healing and group utility, battlegrounds and world PvP, resource management, exploration, engineering/hacking flavor, accessible equipment. A character must be interesting to play, not just unusual on paper. Each IDEA line must name: a short build name, race, class, talent split as tree points summing to exactly 51 (or say 'allocation unverified'), the three to five defining talents, the core combat loop, the resource engine, the racial contribution, two primary professions with the specific profession-only advantage, weapon style, intended environment, and the conventional assumption it challenges. Follow each IDEA with ASSUMPTION lines for unverified mechanics, interactions, and trade-offs. Never invent damage numbers, DPS, or win rates.",
+  "originating_component": "howldream-dogfood-claude-mission",
+  "requested_mode": "dream",
+  "purpose": "discovery",
+  "diversity_memory": true,
+  "ranking_criteria": [
+    "novelty",
+    "objective_fit"
+  ],
+  "constraints": [
+    "Alliance only: Human, Dwarf, Gnome, Night Elf, with documented race/class legality",
+    "Skyborne strictly excluded",
+    "Max level 60, exactly 51 talent points, max 2 primary professions",
+    "Respect talent tiers and prerequisites; mark uncertain talents as assumptions",
+    "No combat simulation, invented statistics, DPS numbers or win rates",
+    "Do not rely on Shaman dual wield unless verified"
+  ],
+  "explored_families": [],
+  "budget": {
+    "max_calls": 6,
+    "max_candidates": 4,
+    "max_trials": 1,
+    "max_tokens": 4096,
+    "max_duration_seconds": 600,
+    "provider_allowlist": [
+      "command"
+    ],
+    "local_only": false,
+    "forbid_local_inference": true
+  },
+  "evidence_refs": []
+}

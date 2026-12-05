@@ -1,0 +1,30 @@
+[howldream] call 1/6 baseline[0] (baseline)
+[howldream] call 2/6 baseline[1] (baseline)
+[howldream] call 3/6 candidates[0] (dream)
+[howldream] call 4/6 candidates[1] (dream)
+[howldream] call 5/6 candidates[2] (dream)
+[howldream] call 6/6 candidates[3] (dream)
+	Command being timed: "dogfood/wow-forever-claude-2026-12-02/scripts/hd.sh explore dogfood/wow-forever-claude-2026-12-02/phase_a/requests/a2_night_elf_priest.json --output dogfood/wow-forever-claude-2026-12-02/phase_a/runs --command-config dogfood/wow-forever-claude-2026-12-02/operator/claude_opus_high.json --allow-remote --max-calls 6 --progress"
+	User time (seconds): 10.89
+	System time (seconds): 4.02
+	Percent of CPU this job got: 2%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 8:18.02
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 236256
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 2
+	Minor (reclaiming a frame) page faults: 278812
+	Voluntary context switches: 82545
+	Involuntary context switches: 1899
+	Swaps: 0
+	File system inputs: 2552
+	File system outputs: 5584
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+exit=0

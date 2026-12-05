@@ -1,0 +1,301 @@
+{
+  "context_echo_ratio": 1.0,
+  "evidence_echo_ratio": 1.0,
+  "novel_concept_ratio": 0.0,
+  "repeated_family_ratio": 0.9166666666666666,
+  "idea_count": 12,
+  "cluster_count": 1,
+  "units": [
+    {
+      "id": "hd-20261203-153441-b0c533034ee9/candidates/0/0/idea/1",
+      "candidate_id": "hd-20261203-153441-b0c533034ee9/candidates/0/0",
+      "text": "IDEA: Lantern Bearer | Human Warlock (Howl Haze) | Affliction 21: Suppression 5/5, Improved Life Tap 2/2, Improved Corruption 2/5, Grim Reach 2/2, Improved Drains 3/3, Fel Concentration 3/3, Amplify Curse 1/1, Curse of Exhaustion 1/1, Nightfall 2/2 | Demonology 30: Improved Health Funnel 2/2, Demonic Embrace 5/5, Unholy Power 4/5, Demonic Aegis 2/2, Improved Voidwalker 3/3, Fel Vitality 3/3, Master Summoner 2/2, Fel Domination 1/1, Demonic Knowledge 3/3, Master Demonologist 5/5 | Destruction 0 | core loop: on escort quests or when protecting a fragile healer, the Voidwalker uses Torment to take every attacker off the escort, the warlock spends their own health into the Voidwalker with zero-threat Health Funnel, Suppression keeps warlock threat below the pet's, Amplified Curse of Exhaustion slows runners heading for the escort, and Fel Concentration-protected Drain Life refills the warlock's health between Funnels | resource engine: the warlock's large health pool, from Demonic Embrace and the documented Stamina-to-HP rule, acts as the Voidwalker's spendable reserve; health is budgeted between Health Funnel, Life Tap and Drain Life refills | racial: Perception spots stealthed ambushers on escort routes, Will to Survive breaks stuns that would interrupt the Funnel, The Human Spirit supports out-of-combat recovery | professions: Tailoring (Cloth Scavenging from humanoid ambushers supplies First Aid bandages and curatives; cloak embroidery) + Enchanting (ring enchants) | weapon: Stamina-weighted staff, wand for safe finishing | environment: solo questing escorts, five-player dungeons (healer protection), battleground flag-carrier support | challenges: the idea that a warlock protects others only by killing quickly, and that Health Funnel is a panic button rather than a main tool | closest explored family: Linked Bulwark / Bulwark Covenant (Voidwalker as a health buffer); differs because it takes no Soul Link, Demonic Sacrifice or Demonic Energies, and health moves from warlock to pet on purpose while threat is managed for a third party",
+      "source_span": [
+        94,
+        2161
+      ],
+      "source_hash": "b11af4ed4cb42e646b5ab50d7066820fbb6dbb99949bb3edc1bd98afd8037413",
+      "cluster": "cluster-1",
+      "representative": "hd-20261203-153441-b0c533034ee9/candidates/0/0/idea/1",
+      "similar_to": null,
+      "similarity_to_representative": 1.0,
+      "evidence_token_overlap": 0.31901840490797545,
+      "context_token_overlap": 0.7914110429447853,
+      "evidence_family_echo": true,
+      "context_family_echo": true
+    },
+    {
+      "id": "hd-20261203-153441-b0c533034ee9/candidates/0/0/idea/2",
+      "candidate_id": "hd-20261203-153441-b0c533034ee9/candidates/0/0",
+      "text": "IDEA: Harvest Tempo | Human Warlock | Affliction 30: Suppression 5/5, Improved Corruption 5/5, Soul Harvest 2/2, Improved Drains 3/3, Grim Reach 2/2, Fel Concentration 3/3, Pandemic 3/3, Malevolence 5/5, Nightfall 2/2 | Demonology 0 | Destruction 21: Improved Shadow Bolt 5/5, Bane 5/5, Cataclysm 3/3, Molten Skin 5/5, Ruin 2/5, Shadowburn 1/1 | core loop: every pull is planned to end with Drain Soul on the dying target so Soul Harvest triggers, and the following regen window (doubled mana regen that continues while casting) pays for the next pull's Corruption and Shadow Bolts; Pandemic turns Drain Soul and Corruption crits into burst; Grim Reach keeps a fleeing or kited target inside Drain Soul range; Shadowburn is the fallback shard source when Drain Soul cannot finish | resource engine: kill tempo; mana comes from correctly timed kills instead of Life Tap or drinking, and the resulting Soul Shard surplus funds Healthstones, a Soulstone and Ritual of Summoning for the group | racial: The Human Spirit raises Spirit, which Soul Harvest's regen window multiplies; Ruthless adds crit for Pandemic and Ruin; Perception | professions: Skinning + Leatherworking (speed saddles to move between packs, temporary bracer kits); First Aid secondary | weapon: Spirit/Shadow staff plus wand | environment: solo questing, exploration, five-player dungeon trash, where the shard surplus becomes party Healthstones | challenges: the idea that Life Tap is the warlock's only real mana engine and that Drain Soul only farms shards | closest explored family: Spirit Furnace (Human Spirit funding solo chaining) and Shard Foundry (Drain Soul shard banking); differs because there is no Life Tap or Soul Siphon/Wrack loop and no Decimation Soul Fire, since mana comes from kill-timing windows and shards go to the support economy rather than burst",
+      "source_span": [
+        3004,
+        4845
+      ],
+      "source_hash": "b11af4ed4cb42e646b5ab50d7066820fbb6dbb99949bb3edc1bd98afd8037413",
+      "cluster": "cluster-1",
+      "representative": "hd-20261203-153441-b0c533034ee9/candidates/0/0/idea/1",
+      "similar_to": "hd-20261203-153441-b0c533034ee9/candidates/0/0/idea/1",
+      "similarity_to_representative": 0.5,
+      "evidence_token_overlap": 0.31333333333333335,
+      "context_token_overlap": 0.8333333333333334,
+      "evidence_family_echo": true,
+      "context_family_echo": true
+    },
+    {
+      "id": "hd-20261203-153441-b0c533034ee9/candidates/0/0/idea/3",
+      "candidate_id": "hd-20261203-153441-b0c533034ee9/candidates/0/0",
+      "text": "IDEA: Brand Warden | Human Warlock | Affliction 0 | Demonology 21: Demonic Embrace 5/5, Unholy Power 5/5, Improved Voidwalker 3/3, Fel Vitality 2/3, Master Summoner 2/2, Demonic Brand 3/3, Fel Domination 1/1 | Destruction 30: Destructive Reach 2/2, Bane 5/5, Improved Shadow Bolt 1/5, Cataclysm 3/3, Molten Skin 5/5, Ruin 5/5, Shadowburn 1/1, Intensity 3/3, Agonizing Flames 3/3, Pyroclasm 2/2 | core loop: Searing Pain acts as a \"send the pet\" command; when a mob breaks onto the healer or an escort, a reduced-threat Searing Pain brands it, the Voidwalker's next branded attacks generate high threat and pull it back, Agonizing Flames and Ruin make Searing Pain a crit-heavy filler, and Pyroclasm on Hellfire or Soul Fire supplies stun peels when a pack collapses on a weak ally | resource engine: threat as a resource the warlock directs to the pet through Searing Pain casts; Cataclysm lowers the mana cost of spamming Destruction spells | racial: Ruthless adds Searing Pain crit, Will to Survive keeps the peel rotation alive through stuns, Perception catches stealthed openers on the protected ally | professions: Engineering (gadgets and tinkers as extra peel tools; hacking flavor) + Mining | weapon: dagger plus caster off-hand with spell crit, or staff | environment: five-player dungeons as an off-tank and healer guard, battleground node defense | challenges: the idea that Searing Pain is a dead low-tier spell and that warlock threat tools only reduce threat | closest explored family: Bulwark Covenant (Voidwalker off-tank); differs because threat is transferred by brand rather than damage shared by Soul Link, there is no Demonic Energies pet healing, and the crit engine is Agonizing Flames and Ruin on Searing Pain rather than a Decimation execute",
+      "source_span": [
+        5466,
+        7232
+      ],
+      "source_hash": "b11af4ed4cb42e646b5ab50d7066820fbb6dbb99949bb3edc1bd98afd8037413",
+      "cluster": "cluster-1",
+      "representative": "hd-20261203-153441-b0c533034ee9/candidates/0/0/idea/1",
+      "similar_to": "hd-20261203-153441-b0c533034ee9/candidates/0/0/idea/1",
+      "similarity_to_representative": 0.5,
+      "evidence_token_overlap": 0.410958904109589,
+      "context_token_overlap": 0.8493150684931506,
+      "evidence_family_echo": true,
+      "context_family_echo": true
+    },
+    {
+      "id": "hd-20261203-153441-b0c533034ee9/candidates/0/0/idea/4",
+      "candidate_id": "hd-20261203-153441-b0c533034ee9/candidates/0/0",
+      "text": "IDEA: Velvet Leash | Human Warlock | Affliction 20: Suppression 5/5, Improved Corruption 3/5, Grim Reach 2/2, Improved Drains 3/3, Fel Concentration 3/3, Amplify Curse 1/1, Nightfall 2/2, Malevolence 1/5 | Demonology 16: Demonic Embrace 5/5, Fel Vitality 3/3, Demonic Aegis 2/2, Improved Sayaad 3/3, Master Summoner 2/2, Fel Domination 1/1 | Destruction 15: Destructive Reach 2/2, Bane 3/5, Molten Skin 5/5, Cataclysm 3/3, Shadowburn 1/1, Ruin 1/5 | core loop: in world PvP, Eye of Kilrogg scouts a target group, the Succubus or Incubus approaches under extended Lesser Invisibility, an extended Seduction removes the healer or second attacker, and the warlock fights the remaining target from maximum Grim Reach and Destructive Reach range using Corruption, an Amplified Curse of Weakness against melee, and Fel Concentration-protected Drain Life when caught | resource engine: crowd-control time; Improved Sayaad extends each Seduction, and the plan is built around how many seconds of one-on-one each Seduction buys | racial: Will to Survive breaks the stun that ends a Seduction plan, Perception counters stealth ambushes while the Eye is out | professions: Engineering (gadgets to add control after Seduction ends) + Leatherworking (speed saddles for roaming, temporary bracer kits) | weapon: dagger plus off-hand, Stamina-weighted, wand | environment: world PvP, battlegrounds, exploration scouting | challenges: the idea that the Succubus is a raid-irrelevant damage pet and that a warlock's PvP control is only Fear | closest explored family: Hollow Throne (PvP pet control) and Exhaustion Tide (petless kiting); differs because there is no sacrifice or Demonic Pact, no snare-based kiting, and the engine is Sayaad crowd-control duration plus range rather than distance through slows",
+      "source_span": [
+        7831,
+        9623
+      ],
+      "source_hash": "b11af4ed4cb42e646b5ab50d7066820fbb6dbb99949bb3edc1bd98afd8037413",
+      "cluster": "cluster-1",
+      "representative": "hd-20261203-153441-b0c533034ee9/candidates/0/0/idea/1",
+      "similar_to": "hd-20261203-153441-b0c533034ee9/candidates/0/0/idea/1",
+      "similarity_to_representative": 0.5,
+      "evidence_token_overlap": 0.4161073825503356,
+      "context_token_overlap": 0.8322147651006712,
+      "evidence_family_echo": true,
+      "context_family_echo": true
+    },
+    {
+      "id": "hd-20261203-153441-b0c533034ee9/candidates/0/1/idea/1",
+      "candidate_id": "hd-20261203-153441-b0c533034ee9/candidates/0/1",
+      "text": "IDEA: Build \"Fracture Ledger\" | Human Warlock (Howl Haze) | Affliction 32 / Demonology 0 / Destruction 19: Suppression 5/5, Improved Corruption 5/5, Soul Harvest 2/2, Improved Drains 3/3, Fel Concentration 3/3, Pandemic 3/3, Malevolence 5/5, Siphon Life 1/1, Shadow Mastery 5/5, Improved Shadow Bolt 5/5, Cataclysm 3/3, Molten Skin 3/5, Ruin 5/5, Intensity 3/3 | core loop: apply Corruption and Siphon Life, then hard-cast Shadow Bolt until a crit applies the Improved Shadow Bolt debuff, use that 12 sec window for Drain Life and DoT ticks whose crits carry Pandemic's doubled bonus, and end every kill inside Drain Soul to trigger Soul Harvest | resource engine: kills instead of Life Tap (Improved Life Tap 0/2), because Soul Harvest's 10 sec of doubled regeneration continues while casting and refills mana during the next pull's opener, while Fel Concentration and Intensity protect both halves of the loop from pushback | racial: Ruthless (+1% crit) feeds Pandemic and Ruin from one crit pool, The Human Spirit (+10% Spirit) raises the regeneration Soul Harvest unlocks rather than Life Tap output, and Will to Survive breaks elite stuns mid-channel | professions: Enchanting (enchanter-only ring enchants toward crit) + Leatherworking (temporary bracer kits) | weapons: staff, or dagger + off-hand, plus a wand | environment: solo questing, solo elites, exploration | challenges the assumption that Affliction scales through tick count and Destruction through crit, since Pandemic and Ruin make both trees crit-damage multipliers | closest explored: Siphon Warden / Spirit Furnace and the \"harvest, tempo\" fragment; it differs by using no Wrack, no Soul Siphon and no Life Tap health-to-mana conversion, with damage coming from crit multiplication and mana from kill windows",
+      "source_span": [
+        0,
+        1781
+      ],
+      "source_hash": "23b391c15615c77cc30fc424932cabe0507e1a5c52e788f71522ad2753860d9f",
+      "cluster": "cluster-1",
+      "representative": "hd-20261203-153441-b0c533034ee9/candidates/0/0/idea/1",
+      "similar_to": "hd-20261203-153441-b0c533034ee9/candidates/0/0/idea/1",
+      "similarity_to_representative": 0.5,
+      "evidence_token_overlap": 0.31386861313868614,
+      "context_token_overlap": 0.8467153284671532,
+      "evidence_family_echo": true,
+      "context_family_echo": true
+    },
+    {
+      "id": "hd-20261203-153441-b0c533034ee9/candidates/0/1/idea/2",
+      "candidate_id": "hd-20261203-153441-b0c533034ee9/candidates/0/1",
+      "text": "IDEA: Build \"Waylight Shepherd\" | Human Warlock (Howl Haze) | Affliction 19 / Demonology 32 / Destruction 0: Suppression 5/5, Improved Corruption 2/5, Grim Reach 2/2, Improved Drains 3/3, Fel Concentration 3/3, Amplify Curse 1/1, Improved Bane of Agony 2/2, Curse of Exhaustion 1/1, Improved Health Funnel 2/2, Demonic Embrace 5/5, Unholy Power 3/5, Improved Voidwalker 3/3, Fel Vitality 3/3, Demonic Aegis 2/2, Master Summoner 2/2, Fel Domination 1/1, Demonic Brand 3/3, Demonic Knowledge 3/3, Master Demonologist 5/5 | core loop: the Voidwalker acts as a bodyguard for an escort NPC, a lower-level friend or a healer; when an enemy breaks toward the protected target, the warlock tags it with Searing Pain (Demonic Brand halves the warlock's own threat and arms the Voidwalker's next 6 attacks with high-threat Shadow damage), slows it with an Amplified Curse of Exhaustion at Grim Reach range, and Banishes demons or elementals that cannot be peeled | resource engine: health as a transfer currency, where Improved Health Funnel pours cheap, zero-threat health into the Voidwalker regardless of its health while Improved Drains and Fel Concentration refill the warlock between Funnels; Suppression keeps the warlock off the threat table | racial: Perception spots stealthed ambushers on escort routes, and Will to Survive breaks the stun that would otherwise let an attacker reach the protected target | professions: Alchemy (Mixology for longer elixirs, upgradeable Philosopher's Stone) + Blacksmithing (portable repair for long escort chains, belt buckles) | weapons: Stamina-weighted staff | environment: solo escort quests, world PvP protection of gatherers and lower-level players, five-player dungeon healer protection | challenges the assumption that a Warlock pet protects only its master, and that Searing Pain is a threat liability rather than a threat-routing tool | closest explored: Linked Bulwark / Bulwark Covenant (Voidwalker tanking), and possibly the \"brand, warden\" fragment; it differs by using no Soul Link, Demonic Sacrifice or Demonic Energies and by protecting a third party through actively routed threat rather than passive damage sharing",
+      "source_span": [
+        2666,
+        4833
+      ],
+      "source_hash": "23b391c15615c77cc30fc424932cabe0507e1a5c52e788f71522ad2753860d9f",
+      "cluster": "cluster-1",
+      "representative": "hd-20261203-153441-b0c533034ee9/candidates/0/0/idea/1",
+      "similar_to": "hd-20261203-153441-b0c533034ee9/candidates/0/0/idea/1",
+      "similarity_to_representative": 0.5,
+      "evidence_token_overlap": 0.3619631901840491,
+      "context_token_overlap": 0.7975460122699386,
+      "evidence_family_echo": true,
+      "context_family_echo": true
+    },
+    {
+      "id": "hd-20261203-153441-b0c533034ee9/candidates/0/1/idea/3",
+      "candidate_id": "hd-20261203-153441-b0c533034ee9/candidates/0/1",
+      "text": "IDEA: Build \"Kilrogg Picket\" | Human Warlock (Howl Haze) | Affliction 13 / Demonology 10 / Destruction 28: Suppression 5/5, Grim Reach 2/2, Improved Drains 3/3, Fel Concentration 3/3, Demonic Embrace 5/5, Demonic Aegis 2/2, Fel Vitality 3/3, Destructive Reach 2/2, Bane 5/5, Molten Skin 5/5, Cataclysm 3/3, Ruin 5/5, Intensity 3/3, Agonizing Flames 3/3, Pyroclasm 2/2 | core loop: watch a battleground node, flag route or world PvP choke with Eye of Kilrogg, then open from extended range (Destructive Reach and Grim Reach together cover both damage trees) with a Bane-shortened Soul Fire that carries Pyroclasm's stun chance and Ruin's doubled crit bonus, follow with Searing Pain (Agonizing Flames crit) and Corruption, and use Ritual of Summoning to bring allies to a scouted world PvP target | resource engine: information and soul shards, where Soul Fire's shard and cooldown make each engagement a single committed opener, and Drain Soul kills plus Cataclysm-reduced costs refill the picket between contacts | racial: Perception detects stealthed attackers approaching the picket, and Ruthless (+1% crit) feeds Ruin on Soul Fire and Searing Pain | professions: Engineering (engineer-only gadgets and tinkers for hacking-flavored detection and escape) + Alchemy (Mixology for longer elixir uptime while holding a post) | weapons: wand plus dagger + off-hand, Stamina and Fire damage | environment: battlegrounds (base and flag defense), world PvP, exploration | challenges the assumption that Soul Fire is only an execute and that Warlock range talents are filler | closest explored: Eureka Executioner / Shard Foundry (Soul Fire); it differs by taking no Decimation, so Soul Fire is a long-range stun-chance opener on cooldown rather than a sub-35% execute chain, and by building around scouting",
+      "source_span": [
+        5505,
+        7306
+      ],
+      "source_hash": "23b391c15615c77cc30fc424932cabe0507e1a5c52e788f71522ad2753860d9f",
+      "cluster": "cluster-1",
+      "representative": "hd-20261203-153441-b0c533034ee9/candidates/0/0/idea/1",
+      "similar_to": "hd-20261203-153441-b0c533034ee9/candidates/0/0/idea/1",
+      "similarity_to_representative": 0.5,
+      "evidence_token_overlap": 0.3691275167785235,
+      "context_token_overlap": 0.7986577181208053,
+      "evidence_family_echo": true,
+      "context_family_echo": true
+    },
+    {
+      "id": "hd-20261203-153441-b0c533034ee9/candidates/0/1/idea/4",
+      "candidate_id": "hd-20261203-153441-b0c533034ee9/candidates/0/1",
+      "text": "IDEA: Build \"Cinder Bastion\" | Human Warlock (Howl Haze) | Affliction 13 / Demonology 16 / Destruction 22: Improved Corruption 5/5, Improved Drains 3/3, Soul Harvest 2/2, Fel Concentration 3/3, Demonic Embrace 5/5, Demonic Aegis 2/2, Fel Vitality 3/3, Improved Voidwalker 3/3, Master Summoner 2/2, Fel Domination 1/1, Bane 5/5, Molten Skin 5/5, Cataclysm 3/3, Ruin 2/5, Intensity 3/3, Agonizing Flames 3/3, Bane of Havoc 1/1 | core loop: the warlock tanks: Searing Pain holds the primary target, Bane of Havoc goes on the enemy most likely to hit the healer so that part of the warlock's damage reaches it as a threat tether, Molten Skin, Aegis-boosted Demon Armor and Demonic Embrace absorb hits, Intensity keeps Searing Pain casts going under melee, and the Voidwalker's Sacrifice shield is the emergency cooldown, with Fel Domination resummoning the Voidwalker afterward | resource engine: a health pool fed by Drain Life (Improved Drains, Fel Concentration) between threat casts, Healthstones as self-tank cooldowns, a Soulstone on the healer as wipe insurance, and Drain Soul trash kills triggering Soul Harvest so mana recovers during the next pull | racial: Will to Survive breaks stuns while holding threat, Ruthless adds Searing Pain crit, and The Human Spirit raises Soul Harvest regeneration | professions: Blacksmithing (portable repair for tank durability, belt buckles) + Tailoring (cloak embroidery, Cloth Scavenging from humanoid packs) | weapons: Stamina-weighted staff | environment: solo elites, five-player dungeons as an emergency or off-tank, protecting a weaker healer | challenges the assumption that Bane of Havoc is a damage tool and that a cloth caster cannot hold a mob | closest explored: Havoc Relay (Bane of Havoc) and Bulwark Covenant (defensive offense); it differs by using Havoc for threat routing rather than damage, by having the warlock rather than the pet tank, and by using no Soul Link, Demonic Energies or Life Tap engine",
+      "source_span": [
+        7932,
+        9895
+      ],
+      "source_hash": "23b391c15615c77cc30fc424932cabe0507e1a5c52e788f71522ad2753860d9f",
+      "cluster": "cluster-1",
+      "representative": "hd-20261203-153441-b0c533034ee9/candidates/0/0/idea/1",
+      "similar_to": "hd-20261203-153441-b0c533034ee9/candidates/0/0/idea/1",
+      "similarity_to_representative": 0.5,
+      "evidence_token_overlap": 0.36774193548387096,
+      "context_token_overlap": 0.8516129032258064,
+      "evidence_family_echo": true,
+      "context_family_echo": true
+    },
+    {
+      "id": "hd-20261203-153441-b0c533034ee9/candidates/0/2/idea/1",
+      "candidate_id": "hd-20261203-153441-b0c533034ee9/candidates/0/2",
+      "text": "IDEA: \"Critline Mortgage\" | Human Warlock (Howl Haze) | Affliction 31: Suppression 5/5, Improved Corruption 5/5, Grim Reach 2/2, Improved Drains 3/3, Pandemic 3/3, Improved Bane of Agony 2/2, Malevolence 5/5, Siphon Life 1/1, Shadow Mastery 5/5; Demonology 0; Destruction 20: Improved Shadow Bolt 5/5, Bane 5/5, Cataclysm 3/3, Molten Skin 2/5, Ruin 5/5 | core loop: open with a Bane-shortened Shadow Bolt to fish for a crit; a crit applies Improved Shadow Bolt's Shadow-damage-taken debuff for 12 sec, and Corruption, Bane of Agony, Siphon Life and Drain Life go out inside that window so their ticks, including Pandemic-enlarged tick crits, land under it; keep casting Shadow Bolt to re-roll the window, with Drain Life as the low-mana filler | resource engine: crit chance as a scheduled resource, where each Shadow Bolt is both damage and a roll for the amplification window, and Cataclysm keeps that roll cheap | racial: Ruthless adds to Malevolence crit odds; Will to Survive breaks elite stuns mid-cast | professions: Enchanting (enchanter-only ring enchants for self) + Tailoring (cloak embroidery, Cloth Scavenging from humanoid dungeon trash) | weapons: staff, or dagger + off-hand; wand finisher | environment: solo elites, five-player dungeons | challenges: that DoTs are flat ticks indifferent to crit, and that Ruin and Improved Shadow Bolt belong only to Destruction burst | closest explored: Siphon Warden / Wrack Clock; differs because it takes no Wrack, Soul Siphon or Nightfall, DoT count is not the scaler, and the multiplier comes from crit-gated debuff windows plus Pandemic crit size",
+      "source_span": [
+        1117,
+        2722
+      ],
+      "source_hash": "0f5aaeb7634625a27c6b9b879e5adb6b5543879e7026d93279a8e6bd19143bbe",
+      "cluster": "cluster-1",
+      "representative": "hd-20261203-153441-b0c533034ee9/candidates/0/0/idea/1",
+      "similar_to": "hd-20261203-153441-b0c533034ee9/candidates/0/0/idea/1",
+      "similarity_to_representative": 0.5,
+      "evidence_token_overlap": 0.3014705882352941,
+      "context_token_overlap": 0.8235294117647058,
+      "evidence_family_echo": true,
+      "context_family_echo": true
+    },
+    {
+      "id": "hd-20261203-153441-b0c533034ee9/candidates/0/2/idea/2",
+      "candidate_id": "hd-20261203-153441-b0c533034ee9/candidates/0/2",
+      "text": "IDEA: \"Funnel Relay Warden\" | Human Warlock (Howl Haze) | Affliction 25: Improved Life Tap 2/2, Suppression 5/5, Improved Corruption 5/5, Improved Drains 3/3, Grim Reach 2/2, Fel Concentration 3/3, Amplify Curse 1/1, Improved Bane of Agony 1/2, Curse of Exhaustion 1/1, Malevolence 1/5, Siphon Life 1/1; Demonology 26: Improved Health Funnel 2/2, Demonic Embrace 5/5, Unholy Power 5/5, Fel Vitality 3/3, Improved Voidwalker 3/3, Demonic Aegis 2/2, Master Summoner 2/2, Fel Domination 1/1, Demonic Knowledge 3/3; Destruction 0 | core loop: the Voidwalker bodyguards a weaker party (escort NPC, lower-level friend, dungeon healer, flag carrier) with Torment; the warlock stands back at Grim Reach range and channels Drain Life on whatever is hitting the protected target, with Fel Concentration holding the channel under hits; it then switches to Improved Health Funnel into the Voidwalker (no threat, lower health cost, usable at any demon health); Amplify Curse into Curse of Exhaustion goes on the add that peels toward the escort; Life Tap fixes mana when health is in surplus | resource engine: three-hop health routing (enemy → warlock → demon), with Fel Vitality enlarging the demon buffer and warlock mana pool, and Suppression plus the threat-free funnel keeping aggro on the Voidwalker | racial: Perception spots stealthed ambushers on escort routes; Will to Survive breaks the stun that would cut a channel | professions: Leatherworking (temporary bracer kits, speed saddles to keep pace with mounted escorts) + Skinning; secondary First Aid curatives cleanse the protected target | weapons: Stamina staff, wand | environment: escort quests, protecting a lower-level party, five-player dungeon healer guard, battleground flag-carrier escort | challenges: that Health Funnel is an emergency pet heal and that warlock healing is self-only, since here the funnel is the main throughput lane and Drain Life is the intake | closest explored: Linked Bulwark / Bulwark Covenant; differs because it takes no Soul Link, Demonic Energies or Sacrifice, the transfer is active, targeted and threat-free, and the pet protects a third party rather than buffering the warlock",
+      "source_span": [
+        3626,
+        5795
+      ],
+      "source_hash": "0f5aaeb7634625a27c6b9b879e5adb6b5543879e7026d93279a8e6bd19143bbe",
+      "cluster": "cluster-1",
+      "representative": "hd-20261203-153441-b0c533034ee9/candidates/0/0/idea/1",
+      "similar_to": "hd-20261203-153441-b0c533034ee9/candidates/0/0/idea/1",
+      "similarity_to_representative": 0.5,
+      "evidence_token_overlap": 0.35714285714285715,
+      "context_token_overlap": 0.7916666666666666,
+      "evidence_family_echo": true,
+      "context_family_echo": true
+    },
+    {
+      "id": "hd-20261203-153441-b0c533034ee9/candidates/0/2/idea/3",
+      "candidate_id": "hd-20261203-153441-b0c533034ee9/candidates/0/2",
+      "text": "IDEA: \"Thrall Hijack\" | Human Warlock (Howl Haze) | Affliction 21: Suppression 5/5, Improved Corruption 5/5, Improved Drains 3/3, Grim Reach 2/2, Fel Concentration 3/3, Amplify Curse 1/1, Improved Bane of Agony 1/2, Malevolence 1/5; Demonology 10: Improved Health Funnel 2/2, Demonic Embrace 3/5, Demonic Aegis 2/2, Fel Vitality 3/3; Destruction 20: Destructive Reach 2/2, Bane 5/5, Improved Shadow Bolt 3/5, Molten Skin 5/5, Shadowburn 1/1, Ruin 4/5 | core loop: in demon-populated zones and dungeons, bank shards with Drain Soul (Fel Concentration holds it under attack) and Shadowburn kills; Enslave the hardest-hitting demon in a pack and send it into its packmates; Banish one to split the pack; put an Amplify Curse–boosted Curse of Weakness on the most dangerous remaining demon; Health Funnel the thrall with no threat so the pack stays on it; DoT and Shadow Bolt from extended range (Grim Reach, Destructive Reach); when the thrall is spent, Banish it at break or Shadowburn it for a shard refund | resource engine: Soul Shards as recruitment currency and enemy demons as disposable bodyguards, flowing shard in → thrall out → possible shard back | racial: Will to Survive covers a thrall breaking early; Perception | professions: Engineering (engineer-only tinkers and gadgets as the emergency kit when an enslave breaks, fitting the hijack/hacking flavor) + Mining | weapons: dagger + off-hand, wand | environment: solo questing and exploration in demon zones, solo elites, five-player dungeons with demon trash | challenges: that a warlock's only combat demons are its own summons and that hostile demons are obstacles rather than resources | closest explored: Hollow Throne / Dual-Demon Pact Weaver; differs because the second body is borrowed from the enemy, temporary, zone-locked and shard-priced, with no Sacrifice or Pact",
+      "source_span": [
+        6681,
+        8520
+      ],
+      "source_hash": "0f5aaeb7634625a27c6b9b879e5adb6b5543879e7026d93279a8e6bd19143bbe",
+      "cluster": "cluster-1",
+      "representative": "hd-20261203-153441-b0c533034ee9/candidates/0/0/idea/1",
+      "similar_to": "hd-20261203-153441-b0c533034ee9/candidates/0/0/idea/1",
+      "similarity_to_representative": 0.5,
+      "evidence_token_overlap": 0.32432432432432434,
+      "context_token_overlap": 0.7635135135135135,
+      "evidence_family_echo": true,
+      "context_family_echo": true
+    },
+    {
+      "id": "hd-20261203-153441-b0c533034ee9/candidates/0/2/idea/4",
+      "candidate_id": "hd-20261203-153441-b0c533034ee9/candidates/0/2",
+      "text": "IDEA: \"Ember Turnstile\" | Human Warlock (Howl Haze) | Affliction 0; Demonology 21: Improved Imp 3/3, Demonic Embrace 5/5, Unholy Power 5/5, Demonic Aegis 2/2, Fel Vitality 3/3, Master Summoner 2/2, Fel Domination 1/1; Destruction 30: Destructive Reach 2/2, Bane 5/5, Molten Skin 5/5, Cataclysm 3/3, Aftermath 5/5, Shadowburn 1/1, Intensity 3/3, Agonizing Flames 3/3, Conflagrate 1/1, Pyroclasm 2/2 | core loop: anchor a choke (battleground flag room or node ramp, a world PvP bridge, the doorway behind a dungeon tank, an escort's path) with Rain of Fire placed at Destructive Reach range so Pyroclasm stun rolls hit whoever crosses; when melee arrives, use Hellfire, with Molten Skin and Demonic Aegis Demon Armor offsetting the self-damage; the attacker that breaks through takes Immolate → Conflagrate (Aftermath daze) and a Bane-shortened Soul Fire with its own Pyroclasm stun roll; Agonizing Flames Searing Pain finishes; Improved Imp Fire Shield goes on the protected ally | resource engine: mana per area denied, with Cataclysm cutting Destruction costs, Fel Vitality enlarging the pool, Fel Domination + Master Summoner for fast Imp resummons in battlegrounds, and Healthstones paying for Hellfire | racial: Will to Survive resumes a channel after a stun; Perception reveals stealthed flag runners before they reach the zone; Ruthless adds to Searing Pain crit | professions: Engineering (engineer-only gadgets that extend area denial) + Alchemy (Mixology elixir duration, Philosopher's Stone) | weapons: Stamina staff, wand | environment: battleground flag and node defense, world PvP chokes, five-player dungeon trash while protecting the healer, escort waves | challenges: that warlock AoE is only a farming tool and that chance-based stuns cannot anchor a build | closest explored: Havoc Relay / Sacrificial Shadowbolter; differs because it takes no Havoc, Shadow and Flame, Sacrifice or execute, its value is area denial and stun probability over time, and the pet is a support caster rather than a damage source",
+      "source_span": [
+        9411,
+        11436
+      ],
+      "source_hash": "0f5aaeb7634625a27c6b9b879e5adb6b5543879e7026d93279a8e6bd19143bbe",
+      "cluster": "cluster-1",
+      "representative": "hd-20261203-153441-b0c533034ee9/candidates/0/0/idea/1",
+      "similar_to": "hd-20261203-153441-b0c533034ee9/candidates/0/0/idea/1",
+      "similarity_to_representative": 0.5,
+      "evidence_token_overlap": 0.375,
+      "context_token_overlap": 0.7727272727272727,
+      "evidence_family_echo": true,
+      "context_family_echo": true
+    }
+  ],
+  "clusters": [
+    {
+      "id": "cluster-1",
+      "representative": "hd-20261203-153441-b0c533034ee9/candidates/0/0/idea/1",
+      "representative_text": "IDEA: Lantern Bearer | Human Warlock (Howl Haze) | Affliction 21: Suppression 5/5, Improved Life Tap 2/2, Improved Corruption 2/5, Grim Reach 2/2, Improved Drains 3/3, Fel Concentration 3/3, Amplify Curse 1/1, Curse of Exhaustion 1/1, Nightfall 2/2 | Demonology 30: Improved Health Funnel 2/2, Demonic Embrace 5/5, Unholy Power 4/5, Demonic Aegis 2/2, Improved Voidwalker 3/3, Fel Vitality 3/3, Master Summoner 2/2, Fel Domination 1/1, Demonic Knowledge 3/3, Master Demonologist 5/5 | Destruction 0 | core loop: on escort quests or when protecting a fragile healer, the Voidwalker uses Torment to take every attacker off the escort, the warlock spends their own health into the Voidwalker with zero-threat Health Funnel, Suppression keeps warlock threat below the pet's, Amplified Curse of Exhaustion slows runners heading for the escort, and Fel Concentration-protected Drain Life refills the warlock's health between Funnels | resource engine: the warlock's large health pool, from Demonic Embrace and the documented Stamina-to-HP rule, acts as the Voidwalker's spendable reserve; health is budgeted between Health Funnel, Life Tap and Drain Life refills | racial: Perception spots stealthed ambushers on escort routes, Will to Survive breaks stuns that would interrupt the Funnel, The Human Spirit supports out-of-combat recovery | professions: Tailoring (Cloth Scavenging from humanoid ambushers supplies First Aid bandages and curatives; cloak embroidery) + Enchanting (ring enchants) | weapon: Stamina-weighted staff, wand for safe finishing | environment: solo questing escorts, five-player dungeons (healer protection), battleground flag-carrier support | challenges: the idea that a warlock protects others only by killing quickly, and that Health Funnel is a panic button rather than a main tool | closest explored family: Linked Bulwark / Bulwark Covenant (Voidwalker as a health buffer); differs because it takes no Soul Link, Demonic Sacrifice or Demonic Energies, and health moves from warlock to pet on purpose while threat is managed for a third party",
+      "label": "lantern, bearer, human, warlock, howl, haze, affliction, suppression",
+      "members": [
+        "hd-20261203-153441-b0c533034ee9/candidates/0/0/idea/1",
+        "hd-20261203-153441-b0c533034ee9/candidates/0/0/idea/2",
+        "hd-20261203-153441-b0c533034ee9/candidates/0/0/idea/3",
+        "hd-20261203-153441-b0c533034ee9/candidates/0/0/idea/4",
+        "hd-20261203-153441-b0c533034ee9/candidates/0/1/idea/1",
+        "hd-20261203-153441-b0c533034ee9/candidates/0/1/idea/2",
+        "hd-20261203-153441-b0c533034ee9/candidates/0/1/idea/3",
+        "hd-20261203-153441-b0c533034ee9/candidates/0/1/idea/4",
+        "hd-20261203-153441-b0c533034ee9/candidates/0/2/idea/1",
+        "hd-20261203-153441-b0c533034ee9/candidates/0/2/idea/2",
+        "hd-20261203-153441-b0c533034ee9/candidates/0/2/idea/3",
+        "hd-20261203-153441-b0c533034ee9/candidates/0/2/idea/4"
+      ]
+    }
+  ],
+  "ranking": [
+    {
+      "cluster": "cluster-1",
+      "representative": "hd-20261203-153441-b0c533034ee9/candidates/0/0/idea/1",
+      "score": 0.4697558058558149,
+      "criteria": {
+        "novelty": 0.7904290429042904,
+        "objective_fit": 0.14908256880733944
+      },
+      "rationale": "Equal-weight concept-token overlap/distance; no execution authority"
+    }
+  ],
+  "warnings": [
+    "DISCOVERY_ANCHORING_HIGH"
+  ],
+  "explored_families": [
+    "lantern, bearer, human, warlock, howl, haze, affliction, suppression"
+  ],
+  "method": "concept_tokens_and_leading_phrases/v3; Jaccard cluster threshold 0.5 or first-8-content-word phrase link; echo coverage 0.6 or first-16-word phrase link",
+  "measurement_type": "ADVISORY_HEURISTIC",
+  "limitations": "Not semantic equivalence, calibrated novelty, entailment or usefulness",
+  "participation": [
+    {
+      "operation": "GENERATED",
+      "transforming_component": "howldream",
+      "origin_component": "howldream",
+      "origin_provider": "claude",
+      "origin_model": "claude-opus-5-5",
+      "subject_count": 3,
+      "inference_occurred": true,
+      "note": "Dream prompted the provider; the provider authored the text."
+    },
+    {
+      "operation": "CLUSTERED",
+      "transforming_component": "howldream",
+      "origin_component": "howldream",
+      "origin_provider": null,
+      "origin_model": null,
+      "subject_count": 12,
+      "inference_occurred": false,
+      "note": "Deterministic concept-token clustering; no inference."
+    },
+    {
+      "operation": "RANKED",
+      "transforming_component": "howldream",
+      "origin_component": "howldream",
+      "origin_provider": null,
+      "origin_model": null,
+      "subject_count": 1,
+      "inference_occurred": false,
+      "note": "Advisory heuristic ranking; no execution authority."
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+# Hunter talents (WoW Forever 1.60.1; row N needs 5*(N-1) points in that tree)
+## Beast Mastery
+- r1 Deadly Aspects (max 5): While Aspect of the Hawk is active, Auto Shot has a 10% chance of increasing ranged attack speed by 30% for 12 sec. While Aspect of the Beast is active, all melee auto attacks have a 10% chance of increasing melee attack speed by 30% for 12 sec.
+- r1 Endurance Training (max 5): Increases the Health and Armor of your pets by 15%.
+- r2 Focused Fire (max 2): Increases all damage you and your pet deal by 2% while your pet is active.
+- r2 Improved Aspect of the Monkey (max 3): Increases the Dodge bonus of your Aspect of the Monkey by 6%. Additionally, your pet gains 50% of the effect of your Aspect of the Monkey ability.
+- r2 Improved Revive Pet (max 2): Revive Pet's casting time is reduced by 6 sec, mana cost is reduced by 40%, and increases the health your pet returns with by an additional 30%.
+- r3 Pathfinding (max 2): Increases the speed bonus of your Aspect of the Cheetah and Aspect of the Pack by 6%.
+- r3 Bestial Swiftness (max 1): Increases the movement speed of your pets by 30%.
+- r3 Unleashed Fury (max 5): Increases the damage done by your pets and hawks by 15%.
+- r4 Improved Mend Pet (max 2): Gives your Mend Pet spell a 50% chance of cleansing 1 Curse, Disease, Magic, or Poison effect from your pet each time it heals and reduces the Mana cost by 20%.
+- r4 Ferocity (max 5): Increases the critical strike chance of your pets and hawks by 10%.
+- r4 Summon Hawk (max 1): Command a hawk to dive-bomb your targeted enemy, dealing 32 plus 5% of your Ranged Attack Power Physical damage and continuing its assault for 18 sec. Only 2 hawks can be active at once. Summon Hawk shares its cooldown with Arcane Shot.
+- r5 Spirit Bond (max 2): While your pet is active, you and your pet will regenerate 1% of total health every 5 sec.
+- r5 Intimidation (max 1) [needs Bestial Swiftness maxed]: Command your pet to Stun the target for 3 sec on its next successful attack, which also gains 100% increased critical strike chance. Generates high threat.
+- r5 Bestial Discipline (max 2): Increases the Focus regeneration of your pets by 20% and allows 50% of your Mana regeneration to continue while casting.
+- r6 Frenzy (max 5) [needs Ferocity maxed]: Gives your pet a 100% chance to gain a 30% attack speed increase for 8 sec after dealing a critical strike.
+- r7 Bestial Wrath (max 1) [needs Intimidation maxed]: Send your pet into a rage causing 50% additional damage for 18 sec. While enraged, the beast does not feel pity or remorse or fear and it cannot be stopped unless killed.
+## Marksmanship
+- r1 Hawk Eye (max 3): Increases the range of your ranged weapons by 6 yards.
+- r1 Improved Concussive Shot (max 5): Gives your Concussive Shot a 20% chance to stun the target for 3 sec.
+- r1 Lethal Attacks (max 5): Increases your critical strike chance with all attacks by 5%.
+- r2 Improved Stings (max 3): Increases the damage of your Serpent Sting ability by 20%, reduces the cooldown of your Viper Sting ability by 6 sec, and increases the duration of your Scorpid Sting ability by 45 sec.
+- r2 Efficiency (max 5): Reduces the Mana cost of your Shots, Stings, and melee abilities by 15%.
+- r2 Careful Aim (max 5): Increases your Attack Power by 100% of your Intellect.
+- r3 Rapid Killing (max 2): Reduces the cooldown on your Rapid Fire ability by 2 min. In addition, when you kill a non-trivial enemy or it dies while afflicted by your Serpent Sting, you gain Rapid Killing, increasing the damage of your next Shot ability within 20 sec by 20%.
+- r3 Improved Arcane Shot (max 5): Reduces the cooldown of your Arcane Shot by 1.5 sec. Does not affect the cooldown of abilities which share a cooldown with Arcane Shot.
+- r3 Lone Wolf (max 1): You deal 20% increased damage with all attacks while you do not have an active pet.
+- r4 Trueshot Aura (max 1): Increases the Ranged Attack Power of party or raid members within 45 yds by 20.
+- r4 Mortal Shots (max 5) [needs Careful Aim maxed]: Increases the critical strike damage bonus on all ranged abilities by 30%.
+- r5 Rapid Recuperation (max 2) [needs Rapid Killing maxed]: Afflicting a target with Serpent Sting allows 50% of your Mana Regeneration to continue while casting for 15 sec, increased to 100% when Rapid Killing is consumed.
+- r5 Barrage (max 3): Increases the damage done by your Multi-Shot, Aimed Shot, and Volley abilities by 15%.
+- r5 Scatter Shot (max 1): A short-range shot that deals 50% weapon damage and disorients the target for 4 sec. Any damage caused will remove the effect. Turns off your attack when used.
+- r6 Ranged Weapon Specialization (max 5): Increases the damage you deal with ranged weapons by 5%.
+- r7 Sniper Shot (max 1) [needs Trueshot Aura maxed]: A long-range shot that deals ranged damage plus 320 and increases the range of your next 3 Shots by 10 yards for 10 sec.
+## Survival
+- r1 Improved Tracking (max 5): While tracking Beasts, Demons, Dragonkin, Elementals, Giants, Humanoids, or Undead, all damage you deal to the tracked creature type is increased by 5%.
+- r1 Deflection (max 5): Increases your Parry chance by 5%.
+- r2 Entrapment (max 5): When your traps are triggered, all affected targets are Entrapped, preventing them from moving for 5 sec.
+- r2 Savage Strikes (max 2): Increases the critical strike chance of all your melee abilities by 4%.
+- r2 Survivalist (max 5): Increases your total Health by 10%.
+- r2 Improved Wing Clip (max 3): Gives your Wing Clip ability a 20% chance to immobilize the target for 5 sec.
+- r3 Clever Traps (max 2): Increases the duration of Freezing and Frost trap effects by 30% and the damage of Immolation and Explosive trap effects by 30%.
+- r3 Surefooted (max 3): Increases your hit chance by 3% and reduces the duration of movement impairing effects on you by 30%.
+- r3 Deterrence (max 1): When activated, increases your Dodge and Parry chance by 25% for 10 sec.
+- r4 Survival Tactics (max 2): Increases your chance to hit with your Trap and Feign Death abilities by 10%.
+- r4 Predator's Edge (max 5): Increases your melee ability critical strike damage by 30% and your Off Hand weapon damage by 50%.
+- r4 Counterattack (max 1) [needs Deterrence maxed]: A strike that becomes active after parrying an opponent's attack. This attack deals 50% weapon damage plus 13 and immobilizes the target for 5 sec. Counterattack cannot be blocked, dodged, or parried.
+- r5 Resourcefulness (max 2): Reduces the Mana cost of your Trap and melee abilities by 60%, and grants your melee and ranged ability Critical Strikes a 100% chance to allow 50% of your Mana Regeneration to continue while casting for 30 sec.
+- r5 Expose Prey (max 2): Grants your melee and ranged attacks against enemies afflicted by Hunter's Mark a 10% chance to allow an activation of Mongoose Bite. Lasts 10 sec.
+- r5 Survivalist's Discipline (max 2): Reduces the cooldown of your Trap and Deterrence abilities by 40%.
+- r5 Strider Kick (max 1): A powerful kick that deals 100% melee weapon damage and increases movement speed by 30% for 3 sec.
+- r6 Lightning Reflexes (max 5): Increases your Agility by 15%.
+- r7 Lacerating Strikes (max 1) [needs Expose Prey maxed]: Your Mongoose Bite also causes the target to Bleed for damage equal to 40% of the damage done by Mongoose Bite over 21 sec

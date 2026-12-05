@@ -1,0 +1,6 @@
+LedgerPriorArt vs independent curator on 65 Claude Phase A dream units (78 historical concepts):
+  genuine_new_discovery        flagged as prior art:  13 / 13
+  independent_rediscovery      flagged as prior art:  28 / 28
+  meaningful_variant           flagged as prior art:  23 / 23
+  substantial_evolution        flagged as prior art:   1 / 1
+  matches pointing at a concept of a DIFFERENT class: 58

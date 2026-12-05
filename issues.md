@@ -16,8 +16,19 @@ against the live repos before starting — this audit is a point-in-time snapsho
 | 3 | [Merge the HowlFrame candidate_evaluator branch](#3-merge-the-howlframe-candidate_evaluator-branch) | Closed (2026-09-11) | howlframe |
 | 4 | [Replace the one-off dogfood run with a repeatable, path-agnostic reproduction](#4-replace-the-one-off-dogfood-run-with-a-repeatable-path-agnostic-reproduction) | Open | howldream |
 | 5 | [Sibling `howl-provider-core` CLI adapter & timeout classification gaps](#5-sibling-howl-provider-core-cli-adapter--timeout-classification-gaps-from-2026-12-02-dogfooding) | Closed locally (`howl-provider-core@4931128`, unpushed) | howl-provider-core |
-| 6 | [Local environment `.venv` mount drift, dependency CVEs, & Playwright revision](#6-local-environment-venv-mount-drift-dependency-cves--playwright-revision-from-2026-12-02-dogfooding) | Partial (CVEs & Chromium fixed; container/host mount drift host-side) | local env |
+| 6 | [Local environment `.venv` mount drift, dependency CVEs, & Playwright revision](#6-local-environment-venv-mount-drift-dependency-cves--playwright-revision-from-2026-12-02-dogfooding) | Closed (2026-12-03: root cause documented, `scripts/dev_env.py check/create`) | local env |
 | 7 | [Optional `explore --from-candidate` + request-file config merging](#7-optional-explore---from-candidate--request-file-config-merging) | Open | howldream |
+| 8 | [Persistent cross-session discovery catalog](#8-persistent-cross-session-discovery-catalog) | Closed (2026-12-05, `feat/discovery-catalog`: `catalog`, `explore --catalog --novelty-policy`) | howldream |
+| 9 | [Pluggable semantic/fingerprint comparator for clustering and dedup](#9-pluggable-semanticfingerprint-comparator-for-clustering-and-dedup) | Partially implemented (comparators and comparebench landed; F1 above lexical on WoW labels and a CI benchmark are not met) | howldream |
+| 10 | [Per-idea origin in `cluster --external`](#10-per-idea-origin-in-cluster---external) | Closed (2026-12-05, per-idea origin in `cluster --external`) | howldream |
+| 11 | [Evidence freshness and supersession](#11-evidence-freshness-and-supersession) | Closed (2026-12-05, `evidence` registry; run warnings name the superseding version) | howldream |
+| 12 | [Structured candidate output mode](#12-structured-candidate-output-mode) | Closed (2026-12-05, `output_schema`, repairs, validators, exports) | howldream |
+| 13 | [Provider subprocess orphaned on hard kill; per-call cap and limit message](#13-provider-subprocess-orphaned-on-hard-kill-per-call-cap-and-limit-message) | Closed locally (`howl-provider-core` `fix/child-lifecycle` at `0836f02`; unmerged, unreleased; HowlDream pins v0.2.1) | howl-provider-core |
+| 14 | [Resume a run from its checkpoint](#14-resume-a-run-from-its-checkpoint) | Closed (2026-12-05, `howldream resume`) | howldream |
+| 15 | [Single call ledger and slot runner in the engine](#15-single-call-ledger-and-slot-runner-in-the-engine) | Open (P2) | howldream |
+| 16 | [Cap command calls at the exploration budget](#16-cap-command-calls-at-the-exploration-budget) | Open (P2) | howldream, howl-provider-core |
+| 17 | [Prompt template version guard](#17-prompt-template-version-guard) | Closed (2026-12-05, `tests/test_template_version.py`) | howldream |
+| 18 | [Minimum judged candidates before novelty trends](#18-minimum-judged-candidates-before-novelty-trends) | Open (P3) | howldream |
 
 ## Details
 
@@ -198,6 +209,16 @@ shebangs and editable `.pth` files pointed at `/run/media/howlcipher/tallgeese/d
 overwriting them for the container `/run/host/...` mount; run `test_quickstart.py` on the host
 or via `python -m howldream` in the container.
 
+**Resolved (2026-12-03):** root cause is that virtual environments are not relocatable.
+The shared `.venv` was created at `/var/home/howlcipher/howldream/.venv` and used from
+`/run/media/howlcipher/...`; inside the container the same checkout is
+`/run/host/run/media/system/...`, so every shebang and editable path is dead. No repository
+code was at fault, and `test_quickstart` is correct. Fix: `scripts/dev_env.py check` detects
+the drift and `create` builds a checkout-local venv (`--siblings` adds howlcreate and
+howlproof). A clean install from the pinned `howl-provider-core@v0.2.1` passes the full suite
+with nothing deselected (398 passed, 0 skipped with siblings). The host `.venv` was left
+untouched because it is valid on the host.
+
 ### 7. Optional `explore --from-candidate` + request-file config merging
 
 **Symptom:** `cli.py` enforces `bool(args.target) == bool(args.from_candidate)`, preventing CLI
@@ -206,3 +227,122 @@ directly with `--from-candidate candidate.json`.
 
 **Fix:** Allow optional request JSON template flags alongside `--from-candidate` in a follow-up
 UX refinement while preserving candidate source-reference provenance.
+
+## Claude Opus WoW Forever dogfooding (2026-12-03)
+
+Evidence for items 8 to 14 lives in `dogfood/wow-forever-claude-2026-12-02/`
+(`HOWLDREAM_CLAUDE_DOGFOOD.md`, `HOWLDREAM_CLAUDE_IMPROVEMENTS.md`, `evidence/`). Fixed in
+the same mission: interrupted-run data loss and `howldream recover` (184dbdf), cluster merge
+basis (f8a6401), rate-limit stop (e92d273), `LedgerPriorArt` matching (bce9b80).
+
+### 8. Persistent cross-session discovery catalog
+
+**Evidence:** every mission rebuilds `explored_families` by hand; Hydrogen's Mission II
+repeated 6 of its first 9 concepts from Mission I with no dedup. Claude Code supplied the
+catalog externally (`historical/historical_catalog.json`, `wow_forever_discovery_catalog.json`).
+**Impact:** duplicate dreaming, manual curation, lost provenance. **Direction:** a versioned
+catalog artifact (`howldream catalog add|list|families`) fed by run discovery units and
+`cluster --external`, each concept with origin (component, provider, model, run), and an
+`explore --catalog` option that seeds `explored_families` and a `LedgerPriorArt`.
+**Depends on:** 9 for useful matching, 10 for provenance. **Done when:** a second mission
+can seed its request from the first mission's catalog with one flag, and every catalog
+entry names its generating model and run.
+
+### 9. Pluggable semantic/fingerprint comparator for clustering and dedup
+
+**Evidence:** `evidence/CLUSTERING_EVALUATION.md`: on 105 curator-labeled units, pairwise
+precision 0.058; three lexical fixes each helped one label set and hurt the other.
+`LedgerPriorArt` best Jaccard overlaps between new ideas (0.07–0.13) and rediscoveries
+(0.08–0.20). **Impact:** clusters and prior-art flags cannot be trusted for mechanical
+dedup on long, templated text. **Direction:** a comparator protocol (lexical default;
+operator-configured command or embedding comparator; domain fingerprint extractor), with
+the two label sets as a regression benchmark. **Done when:** pairwise F1 on both label sets
+beats the lexical baseline and the benchmark runs in CI with the default comparator.
+
+### 10. Per-idea origin in `cluster --external`
+
+**Evidence:** clustering Claude and Hydrogen ideas together forced `origin.model: "mixed"`.
+**Direction:** optional `origin` per idea, falling back to the batch origin; participation
+records per origin. **Done when:** a mixed batch records each unit's provider and model and
+existing single-origin payloads behave as before.
+
+### 11. Evidence freshness and supersession
+
+**Evidence:** Mission I grounding (Dark Pact, Earth Shield, Totemic Projection relocation)
+propagated into new dreams; 5 Phase A units were invalid and Binding Heal appeared in 6.
+**Direction:** evidence records carry `retrieved` and optional `supersedes`/`superseded_by`;
+WAKE flags claims that rely on superseded evidence. **Done when:** a request mixing old and
+corrected evidence warns and the report names the superseded record.
+
+### 12. Structured candidate output mode
+
+**Evidence:** `line_experiment/v2` cannot carry a 51-rank allocation or effectiveness table;
+long-form builds were produced by external agents and validated by mission scripts.
+**Direction:** an opt-in template that asks for a JSON object per candidate against a
+request-supplied JSON Schema, validated before scoring; invalid output kept as a failure
+record. **Done when:** a run with a schema yields schema-valid candidates or explicit
+validation failures, never silent truncation.
+
+### 13. Provider subprocess orphaned on hard kill; per-call cap and limit message
+
+**Evidence:** SIGKILL of the harness left the in-flight `claude -p` running under the
+container subreaper (killed manually). Max-effort Opus calls exceeded the fixed 600 s cap;
+`command timeout/output limit out of range` does not state the range. **Direction
+(howl-provider-core):** `PR_SET_PDEATHSIG` (Linux) or a watchdog for command children; an
+operator-reviewed higher cap; print the allowed ranges. **Done when:** killing the parent
+ends the child within a second and the limit error names its bounds.
+
+### 14. Resume a run from its checkpoint
+
+**Evidence:** recovery now preserves completed calls, but finishing an interrupted run means
+starting a new one. **Direction:** `howldream resume RUN_DIR` continues remaining slots with
+the recorded experiment, linking `parent_run`. **Done when:** resume after an interrupt
+yields the remaining candidates with identical configuration and honest call accounting.
+
+### 9 status note (2026-12-05)
+
+Landed: `comparators.py` (lexical, structured, provider), the comparebench fixture with a
+held-out split, and `scripts/eval_comparators.py`. Measured
+(`dogfood/engineering-cumulative-2026-12-04/HOWLDREAM_COMPARATOR_EVALUATION.md`):
+- The provider comparator scored equivalence precision and recall of 1.0 on comparebench.
+- The structured comparator made no false duplicates but has no recall. On WoW its F1 is 0,
+  below lexical (0.09 dev, 0.19 held-out).
+- The provider comparator was not run on the WoW labels.
+
+Still needed to close: provider or embedding F1 on both WoW label sets, and a comparator
+benchmark job in CI.
+
+## Cumulative creative intelligence mission (2026-12-04)
+
+Evidence: `dogfood/engineering-cumulative-2026-12-04/` (architecture audit in
+`HOWLDREAM_ARCHITECTURE.md`).
+
+### 15. Single call ledger and slot runner in the engine
+
+**Evidence:** call counts are derived three ways (live loop, `recover_run`, `resume_run`).
+The resume review found four accounting defects (R1–R4) and its verification found two more.
+**Direction:** a `CallLedger` (attempted, completed, possibly completed, carried) shared by
+run, recover and resume, and a `SlotRunner` for one slot's generate, prior-art, accept and
+repair steps. **Done when:** all three paths read counts from the ledger and the
+resume/recovery suites pass unchanged.
+
+### 16. Cap command calls at the exploration budget
+
+**Evidence:** `ExplorationBudget.max_duration_seconds` (≤600) is not applied to command
+calls. The operator profile timeout (now ≤3600 in provider-core) wins, and the manifest only
+discloses it (`budget_enforcement`). **Direction:** a per-call timeout argument in
+provider-core, with HowlDream passing `min(profile, budget)`. **Done when:**
+`budget_enforcement.per_call_timeout_seconds.limit` never exceeds the request budget.
+
+### 17. Prompt template version guard
+
+**Evidence:** the instruction text changed and `TEMPLATE_VERSION` stayed `v2` until a reviewer
+noticed. **Direction:** a test pinning the template hash to the version. **Done when:** a
+template change without a version bump fails CI.
+
+### 18. Minimum judged candidates before novelty trends
+
+**Evidence:** after unresolved comparisons are excluded, `new_share` can rest on one judged
+candidate. **Direction:** report `judged` and suppress trend advice below a minimum.
+**Done when:** a cycle with fewer than N judged candidates is reported but not trended.
+

@@ -39,6 +39,10 @@ howldream benchmark run dreambench --split development
 howldream evaluate dreamvalue
 ```
 
+If an existing `.venv` reports `howldream` or `howl_provider_core` as missing, it was
+probably created under another path; run `python3 scripts/dev_env.py check` (see
+[CONTRIBUTING](CONTRIBUTING.md#development-environment)).
+
 No credentials or network inference are needed for the deterministic demo. Its
 authored catalog is clearly labeled, not presented as AI discovery. Optional
 Ollama and compatible HTTP providers support actual model experiments.
@@ -314,6 +318,173 @@ Provider artifacts use shared credential redaction, including bearer-prefixed
 assignments and hyphenated GitHub token bodies. Synthetic persistence regressions
 cover unknown provider echoes as well as configured secrets.
 
+### Persistent discovery catalog
+
+A catalog keeps a workspace's discoveries across sessions, models and tools. It is an
+append-only, hash-chained event log (`howldream.store`), so imports are idempotent,
+revisions and relationship reviews never overwrite history, and concurrent writers are
+serialized with a file lock. Discoveries are always `UNVERIFIED` creative data, never
+evidence, and each records its own origin (component, provider, requested and observed
+model, run, candidate, import source).
+
+```bash
+howldream catalog init cat/ --workspace cache-design
+howldream catalog import-run cat/ .howldream/runs/hd-... --domain software
+howldream catalog add cat/ --file external_ideas.json      # per-idea origin required
+howldream catalog relate cat/ B variant_of A --rationale "same idea, write path"
+howldream catalog list cat/ --query prefetch --model claude-opus-5-5
+howldream catalog export cat/ --format jsonl --out cat.jsonl
+howldream catalog verify cat/
+```
+
+Compare new ideas with the catalog before accepting them. Results are proposals: candidates
+are always kept, and `--record` stores them with `proposed` relationships for review.
+
+```bash
+howldream catalog compare cat/ --file new_ideas.json --scope-key system --record
+howldream catalog compare cat/ --run .howldream/runs/hd-... --comparator provider \
+  --provider-command-config reviewed_profile.json --allow-remote
+```
+
+`structured` (default, offline, deterministic) compares mechanism and entities only, never
+calls ideas equivalent across a `--scope-key`, and tells same-source duplicates from
+independent rediscoveries by origin. In evaluation it never proposed a false
+equivalence and preserved every variant, but it also never recognized a paraphrase
+(0 true and 0 false equivalences), so it is a safe default, not a deduplicator.
+`provider` asks a configured model for a validated verdict (after a structured prefilter)
+for semantic recall, behind a `--max-calls` budget checked before any call; code, not the
+model, decides exact duplicates, origin and scope. `lexical` is the legacy whole-text
+similarity. Without `--scope-key` the output warns `NO_SCOPE_KEY`. Re-running `--record`
+never re-proposes an existing relationship, so human reviews are not overwritten. See
+`dogfood/engineering-cumulative-2026-12-04/HOWLDREAM_COMPARATOR_EVALUATION.md`.
+
+External ideas in `cluster --external` may also carry their own `origin`, so mixed-provider
+batches keep per-idea provenance through clustering and export.
+
+### Novelty-directed dreaming
+
+`explore --catalog cat/ --novelty-policy POLICY` steers generation with what the workspace
+already knows. `independent` injects nothing (compare afterwards, to preserve independent
+reasoning); `catalog-aware` adds compact, most recent summaries of explored discoveries to
+`explored_families` (bounded, never the whole portfolio); `gap-directed` also adds
+constraints toward thinly covered regions of a declared space (`--dimension class=A,B,C`)
+and recorded open questions. The applied policy is recorded in the exploration envelope
+(`provenance.request_provenance.novelty`).
+
+```bash
+howldream catalog gaps cat/ --domain wow --dimension class=Warlock,Priest,Shaman
+howldream explore req.json --catalog cat/ --novelty-policy gap-directed --catalog-domain wow \
+  --dimension class=Warlock,Priest,Shaman
+howldream catalog compare cat/ --run .howldream/runs/hd-... --scope-key class --cycle cycle-2
+howldream catalog cycles cat/          # new-idea share per cycle, diminishing-returns advice
+```
+
+Structured item fields are stored under `metadata.item`. To use one as a scope key,
+dimension or filter, promote it on import: `catalog import-run ... --promote class` or
+`catalog compare --run ... --promote class`. Only scalar values are copied, and the reserved
+keys (`item`, `condition`, `domain_validation`) are never overwritten.
+
+`--catalog-filter class=Warlock` (explore) or `--filter` (`catalog families`, `catalog gaps`)
+limits the catalog to discoveries whose metadata matches, so a focused exploration is steered
+by its own history rather than the most recent families of the whole domain.
+
+Novelty is feedback, not the goal: a falling share of new ideas suggests changing method,
+perspective or provider, and useful refinements remain valuable.
+
+### Structured candidates
+
+Add `output_schema` (a bounded JSON Schema subset: `type`, `properties`, `required`,
+`additionalProperties`, `items`, `enum`, numeric bounds, lengths) to an experiment or
+exploration request. Dream asks for one fenced JSON array beside the usual `IDEA:` lines, so
+line-based analysis is unchanged, and records each candidate's `structured` result: valid
+items, invalid items with their structural errors (never dropped), and parse errors.
+`structured_repairs: 1` allows one repair call within the call budget; original and repaired
+texts are both kept, and values are never invented. Unsupported schema keywords are rejected
+rather than ignored.
+
+```bash
+howldream run experiment.yaml --structured-validator "python3 my_rules.py"   # domain checks
+howldream structured export .howldream/runs/hd-... --format md --template card.md --out ideas.md
+howldream catalog import-run cat/ .howldream/runs/hd-...                      # items -> discoveries
+```
+
+The validator is an operator-supplied command (item JSON on stdin, `{"valid": bool,
+"errors": [...]}` on stdout); its verdicts are recorded beside items and never change them.
+Templates fill `{field}` placeholders only. Structural validity is not factual validity.
+
+### Versioned evidence and stale grounding
+
+An evidence registry records each version of a piece of evidence (`id@hash`, with its text
+snapshot so old runs stay replayable unless redaction changed it), explicit supersession and conflicts, and a per-record
+freshness policy (`none`, `until_superseded`, `max_age_days`). Newer evidence is never
+assumed to be more authoritative, and conflicts are kept side by side.
+
+```bash
+howldream evidence init reg/ --workspace wow
+howldream evidence register reg/ --file evidence_records.json
+howldream evidence supersede reg/ talents@1a2b3c4d talents@9f8e7d6c --reason "patch 1.60.1"
+howldream evidence snapshot reg/ talents --out ledger.json      # Evidence list for experiments
+howldream run experiment.yaml --evidence-registry reg/          # EVIDENCE_SUPERSEDED:... warnings
+howldream evidence affected reg/ cat/                           # discoveries to revisit
+```
+
+Runs only *report* the status of the evidence they are given (`manifest.evidence_status` and
+warnings); they never swap or edit it, and affected discoveries are listed, not changed.
+A discovery-purpose prompt sends no evidence, so its manifest records
+`evidence_status_scope: supplied_not_sent_discovery_purpose` and adds no warnings.
+`retrieved_at` must be ISO 8601 (no timezone means UTC), and `max_age_days` is required with,
+and only with, that policy. "Latest" means most recently *registered*. Superseding a version
+twice, or into a cycle, is refused. If secret scrubbing changes a record's text (for example
+prose containing "password: ..."), the version is marked `redacted`: its stored text no longer
+matches its hash, and `snapshot` refuses it rather than writing evidence a run could not
+reproduce. A discovery's `evidence_refs[].content_hash` must be the registry's content hash
+(the hex part of `id@hash`). A link without a hash is checked against the latest version.
+
+### Interrupted runs and recovery
+
+Long remote runs write each completed provider call to a private `checkpoint.jsonl` in the
+run directory. If the process is interrupted (Ctrl-C, or SIGTERM/SIGHUP to the CLI, for
+example a supervisor stop or a closed terminal), Dream still persists a `PARTIAL` run
+with `stop_reason: INTERRUPTED` before exiting. If it is killed outright (SIGKILL, power
+loss), rebuild the run from the checkpoint:
+
+```bash
+howldream recover .howldream/runs/hd-YYYYMMDD-HHMMSS-xxxxxxxxxxxx
+```
+
+Only completed calls are recovered; a call in flight is lost. Recovery refuses while the
+run's own process is still alive, validates the checkpoint like any stored run, keeps the
+redaction signal (replay stays unavailable when output was redacted), is idempotent, and
+never overwrites a persisted run. Like `run`, it exits 1 because the result is `PARTIAL`.
+To continue rather than just preserve, resume the PARTIAL run in a child run:
+
+```bash
+howldream resume .howldream/runs/hd-... --max-calls 4 [--command-config profile.json --allow-remote]
+```
+
+Completed slots are carried over (`carried_from`), never replayed; only missing slots are
+generated. The default budget is the parent's budget minus its *attempted* calls, because a call
+in flight at an interrupt may have completed (and cost money) remotely; the child reports it
+as `possibly_completed_remotely` and makes no exactly-once claim. For a parent recovered after
+a hard kill, the unrecorded in-flight call is also counted as spent. A carried record keeps its
+original `carried_from`; a record carried twice adds `carried_via`. Resume refuses when the
+implementation changed (unless `--allow-changed`, which is recorded), when retention was
+disabled, when nothing is missing, while another resume of the same run is running (the lock
+sits in the output root, so the parent directory is never modified), and when the parent was
+already resumed into the same output root (resume that child instead, or pass
+`--allow-repeat`, which subtracts the earlier children's calls from the default budget).
+A provider override that changes the stored provider config is listed in `resume.changed`.
+Run-time options are not stored in the parent and are not carried, as `resume.not_carried`
+records: new slots get no prior-art check, structured validator or evidence-registry
+freshness check, and an `explore` parent's envelope is not re-emitted. A slot interrupted
+during its structured repair keeps its unrepaired first pass.
+
+Runs with text retention disabled are not checkpointed.
+`--progress` prints each call's outcome, including failure category and retryability.
+A run stops at the first authentication, session-limit, cancellation or budget-exhausted
+failure, or after two consecutive rate limits, and records `stop_reason: PROVIDER_<CATEGORY>`;
+completed calls are kept (see [providers](docs/providers.md)).
+
 ### Improvement advisories
 
 With HowlLoop installed in the same Python environment, run
@@ -340,3 +511,10 @@ improved HowlDream's practical usability while keeping non-authority guarantees 
   unrelated builds, ignore withheld `discovery`-mode evidence and `objective_context` echoes,
   and normalize `IDEA:` prefixes across `cluster --external`, `export`, and multi-`IDEA`
   prior-art research (`MockPriorArt`, `LedgerPriorArt`, `CommandPriorArt`, `WebSearchPriorArt`).
+- Each merged discovery unit records `merge_basis` (`token_overlap`, `containment` or
+  `phrase_link`); `phrase_only_merge_ratio` and the `CLUSTER_MERGES_PHRASE_LINK_ONLY`
+  warning flag batches whose clusters rest only on shared opening phrases, which joins
+  distinct ideas in templated output. See [discovery validation](docs/discovery_validation.md).
+- `LedgerPriorArt` matches an idea to a ledger entry it mostly contains (at least two shared
+  concept tokens covering half the entry, or a named one-token entry) and reports the entry
+  sharing the most tokens. Matching is lexical; how entries are worded changes the result.

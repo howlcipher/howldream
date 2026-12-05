@@ -41,5 +41,25 @@ and verifier notes. Hashes, aggregate scores, configuration metadata, and IDs re
 Replay and re-verification from those artifacts are unavailable. Input redaction also
 disables original configuration replay. Hashes are provenance aids, not anonymization.
 
+While a run with retained text is generating, each completed call's prompt and output
+is also appended (redacted, 0600, fsynced) to `checkpoint.jsonl` in the run directory.
+It is deleted once the run is persisted. If the process is killed outright, it stays on
+disk as plaintext until `howldream recover RUN_DIR` rebuilds the run or you delete it.
+Runs with `retain_text: false` never write a checkpoint.
+
+Structured candidates: model JSON is untrusted data. Items nested deeper than 32 levels,
+blocks over 200,000 characters and non-standard constants (NaN, Infinity) are recorded as
+rejected without storing their bodies. A repair call's text (`repaired_text`) is persisted and
+checkpointed like any output. `--structured-validator` runs an operator-supplied command per
+item with a minimal environment (PATH, HOME, LANG, LC_ALL, PYTHONPATH; no API keys), a 30 s
+timeout and a 100 KB output cap; a nonzero exit or malformed verdict counts as invalid, and
+verdicts never change items. Experiments and exploration requests cannot name a validator.
+Discovery catalogs and evidence registries are plaintext 0600 event logs; exports are 0600.
+
+`explore --catalog` puts catalog summaries into the prompt (explored families) and, for
+`gap-directed`, unresolved questions into an `unverified_catalog_context` field marked as
+untrusted data. With a remote provider that catalog text leaves the machine. Catalog text
+never enters `constraints`; only operator-declared dimension values do.
+
 Report security issues privately through the repository's GitHub security reporting
 mechanism when available. Do not put secrets into public issues.

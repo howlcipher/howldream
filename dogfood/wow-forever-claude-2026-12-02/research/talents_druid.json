@@ -1,0 +1,1505 @@
+{
+ "class": "Druid",
+ "source_urls": [
+  "https://talentsforever.com/export/druid.json",
+  "https://talentsforever.com/",
+  "https://timesaver.gg/tools/wow-forever/talent-calculator/druid",
+  "https://gamingcy.com/blog/assets/tools/wow-forever-talents.json",
+  "https://gamingcy.com/blog/wow-forever-talent-calculator"
+ ],
+ "retrieved": "2026-12-02",
+ "source_versions": {
+  "talentsforever": {
+   "generated": "2026-11-27",
+   "talents_source": "Talent trees and every rank's text from the WoW Forever client, build 1.60.1.70755. Some Druid numbers follow Blizzard's development notes of 2 Nov 2026, ahead of any game data. The Druid trees carry the server's hotfixes of 3 Nov 2026 over that build, read from the game's hotfix data and cross-checked with Blizzard's notes or Wowhead's tooltips; those are not in the client's files. The Druid trees carry the server's hotfixes of 6 Nov 2026 over that build, read from the game's hotfix data and cross-checked with Blizzard's notes or Wowhead's tooltips; those are not in the client's files. The Druid trees carry the server's hotfixes of 25 Nov 2026 over that build, read from the game's hotfix data and cross-checked with Blizzard's notes or Wowhead's tooltips; those are not in the client's files.",
+   "license": "CC BY 4.0, credit talentsforever.com"
+  },
+  "timesaver": "page states: Trees from the game client, checked 3 December 2026 (date as printed on page)",
+  "gamingcy": "data v2026-11-13, beta build 1.60.1, credits talentsforever.com export (not independent)"
+ },
+ "row_points_rule": "row N unlocks after 5*(N-1) points spent in that tree; 7 rows; row 7 (capstone) needs 30 points, so the capstone is the 31st point. Talent with prereq requires the prereq at full (max) rank. 51 points total (levels 10-60). Confirmed by gamingcy calculator code (PER_ROW=5, gate=(row-1)*5, prereq must be maxed) and timesaver text (each row unlocks after 5 more points; milestones at 11/16/21/31 points).",
+ "confidence_legend": {
+  "verified": "row, column, max_rank and prereq identical in talentsforever export and timesaver calculator data (both state they read the WoW Forever game client, so they may not be fully independent)",
+  "conflicting": "sources disagree on structure, or talent only in a superseded snapshot",
+  "single_source": "only one source had the talent",
+  "unknown": "not confirmable"
+ },
+ "counts": {
+  "verified": 52,
+  "conflicting": 0,
+  "single_source": 0,
+  "unknown": 0
+ },
+ "trees": {
+  "Balance": [
+   {
+    "name": "Starlight Wrath",
+    "row": 1,
+    "points_required": 0,
+    "column": 2,
+    "max_rank": 5,
+    "prereq": null,
+    "prereq_max_rank": null,
+    "effect": "R1: Reduces the cast time of your Wrath and Starfire spells by 0.1 sec and the Mana cost of your Wrath spell by 10%. || R5: Reduces the cast time of your Wrath and Starfire spells by 0.5 sec and the Mana cost of your Wrath spell by 50%.",
+    "effect_ranks": [
+     "Reduces the cast time of your Wrath and Starfire spells by 0.1 sec and the Mana cost of your Wrath spell by 10%.",
+     "Reduces the cast time of your Wrath and Starfire spells by 0.2 sec and the Mana cost of your Wrath spell by 20%.",
+     "Reduces the cast time of your Wrath and Starfire spells by 0.3 sec and the Mana cost of your Wrath spell by 30%.",
+     "Reduces the cast time of your Wrath and Starfire spells by 0.4 sec and the Mana cost of your Wrath spell by 40%.",
+     "Reduces the cast time of your Wrath and Starfire spells by 0.5 sec and the Mana cost of your Wrath spell by 50%."
+    ],
+    "active_ability": false,
+    "cost": null,
+    "classic_status": "changed",
+    "hotfix_applied": "2026-11-25",
+    "confidence": "verified",
+    "source": [
+     "https://talentsforever.com/export/druid.json",
+     "https://timesaver.gg/tools/wow-forever/talent-calculator/druid"
+    ],
+    "conflicts": [],
+    "notes": [
+     "absent from gamingcy snapshot v2026-11-13 (predates later hotfix/rework)"
+    ]
+   },
+   {
+    "name": "Genesis",
+    "row": 1,
+    "points_required": 0,
+    "column": 3,
+    "max_rank": 5,
+    "prereq": null,
+    "prereq_max_rank": null,
+    "effect": "R1: Increases the periodic damage and healing done by your spells and abilities by 2%. || R5: Increases the periodic damage and healing done by your spells and abilities by 10%.",
+    "effect_ranks": [
+     "Increases the periodic damage and healing done by your spells and abilities by 2%.",
+     "Increases the periodic damage and healing done by your spells and abilities by 4%.",
+     "Increases the periodic damage and healing done by your spells and abilities by 6%.",
+     "Increases the periodic damage and healing done by your spells and abilities by 8%.",
+     "Increases the periodic damage and healing done by your spells and abilities by 10%."
+    ],
+    "active_ability": false,
+    "cost": null,
+    "classic_status": "new",
+    "hotfix_applied": null,
+    "confidence": "verified",
+    "source": [
+     "https://talentsforever.com/export/druid.json",
+     "https://timesaver.gg/tools/wow-forever/talent-calculator/druid"
+    ],
+    "conflicts": [],
+    "notes": []
+   },
+   {
+    "name": "Moonglow",
+    "row": 2,
+    "points_required": 5,
+    "column": 1,
+    "max_rank": 3,
+    "prereq": null,
+    "prereq_max_rank": null,
+    "effect": "R1: Reduces the Mana cost of your damaging spells by 8%. || R3: Reduces the Mana cost of your damaging spells by 25%.",
+    "effect_ranks": [
+     "Reduces the Mana cost of your damaging spells by 8%.",
+     "Reduces the Mana cost of your damaging spells by 17%.",
+     "Reduces the Mana cost of your damaging spells by 25%."
+    ],
+    "active_ability": false,
+    "cost": null,
+    "classic_status": "changed",
+    "hotfix_applied": null,
+    "confidence": "verified",
+    "source": [
+     "https://talentsforever.com/export/druid.json",
+     "https://timesaver.gg/tools/wow-forever/talent-calculator/druid"
+    ],
+    "conflicts": [],
+    "notes": []
+   },
+   {
+    "name": "Moon and Stars",
+    "row": 2,
+    "points_required": 5,
+    "column": 2,
+    "max_rank": 2,
+    "prereq": null,
+    "prereq_max_rank": null,
+    "effect": "R1: Increases the damage and critical strike chance of your Moonfire spell by 5% and gives your Starfire spell a 50% chance not to lose casting time from taking damage. || R2: Increases the damage and critical strike chance of your Moonfire spell by 10% and gives your Starfire spell a 100% chance not to lose casting time from taking damage.",
+    "effect_ranks": [
+     "Increases the damage and critical strike chance of your Moonfire spell by 5% and gives your Starfire spell a 50% chance not to lose casting time from taking damage.",
+     "Increases the damage and critical strike chance of your Moonfire spell by 10% and gives your Starfire spell a 100% chance not to lose casting time from taking damage."
+    ],
+    "active_ability": false,
+    "cost": null,
+    "classic_status": "changed",
+    "hotfix_applied": "2026-11-25",
+    "confidence": "verified",
+    "source": [
+     "https://talentsforever.com/export/druid.json",
+     "https://timesaver.gg/tools/wow-forever/talent-calculator/druid"
+    ],
+    "conflicts": [],
+    "notes": [
+     "absent from gamingcy snapshot v2026-11-13 (predates later hotfix/rework)"
+    ]
+   },
+   {
+    "name": "Nature's Majesty",
+    "row": 2,
+    "points_required": 5,
+    "column": 3,
+    "max_rank": 2,
+    "prereq": null,
+    "prereq_max_rank": null,
+    "effect": "R1: Increases your critical strike chance with spells and melee attacks by 2%. || R2: Increases your critical strike chance with spells and melee attacks by 4%.",
+    "effect_ranks": [
+     "Increases your critical strike chance with spells and melee attacks by 2%.",
+     "Increases your critical strike chance with spells and melee attacks by 4%."
+    ],
+    "active_ability": false,
+    "cost": null,
+    "classic_status": "new",
+    "hotfix_applied": null,
+    "confidence": "verified",
+    "source": [
+     "https://talentsforever.com/export/druid.json",
+     "https://timesaver.gg/tools/wow-forever/talent-calculator/druid"
+    ],
+    "conflicts": [],
+    "notes": []
+   },
+   {
+    "name": "Nature's Reach",
+    "row": 2,
+    "points_required": 5,
+    "column": 4,
+    "max_rank": 2,
+    "prereq": null,
+    "prereq_max_rank": null,
+    "effect": "R1: Increases the range of your offensive Balance spells by 10% and improves your chance to hit by 2%. || R2: Increases the range of your offensive Balance spells by 20% and improves your chance to hit by 4%.",
+    "effect_ranks": [
+     "Increases the range of your offensive Balance spells by 10% and improves your chance to hit by 2%.",
+     "Increases the range of your offensive Balance spells by 20% and improves your chance to hit by 4%."
+    ],
+    "active_ability": false,
+    "cost": null,
+    "classic_status": "changed",
+    "hotfix_applied": null,
+    "confidence": "verified",
+    "source": [
+     "https://talentsforever.com/export/druid.json",
+     "https://timesaver.gg/tools/wow-forever/talent-calculator/druid"
+    ],
+    "conflicts": [],
+    "notes": []
+   },
+   {
+    "name": "Improved Entangling Roots",
+    "row": 3,
+    "points_required": 10,
+    "column": 1,
+    "max_rank": 3,
+    "prereq": null,
+    "prereq_max_rank": null,
+    "effect": "R1: Increases the damage done by your Entangling Roots spell by 25%, and its victims can take up to 25% more damage without interrupting the effect. || R3: Increases the damage done by your Entangling Roots spell by 75%, and its victims can take up to 75% more damage without interrupting the effect.",
+    "effect_ranks": [
+     "Increases the damage done by your Entangling Roots spell by 25%, and its victims can take up to 25% more damage without interrupting the effect.",
+     "Increases the damage done by your Entangling Roots spell by 50%, and its victims can take up to 50% more damage without interrupting the effect.",
+     "Increases the damage done by your Entangling Roots spell by 75%, and its victims can take up to 75% more damage without interrupting the effect."
+    ],
+    "active_ability": false,
+    "cost": null,
+    "classic_status": "changed",
+    "hotfix_applied": null,
+    "confidence": "verified",
+    "source": [
+     "https://talentsforever.com/export/druid.json",
+     "https://timesaver.gg/tools/wow-forever/talent-calculator/druid"
+    ],
+    "conflicts": [],
+    "notes": []
+   },
+   {
+    "name": "Nature's Splendor",
+    "row": 3,
+    "points_required": 10,
+    "column": 3,
+    "max_rank": 1,
+    "prereq": "Nature's Majesty",
+    "prereq_max_rank": 2,
+    "effect": "R1: Increases the duration of your Moonfire and Rejuvenation spells by 3 sec, your Regrowth spell by 6 sec, and your Insect Swarm spell by 2 sec.",
+    "effect_ranks": [
+     "Increases the duration of your Moonfire and Rejuvenation spells by 3 sec, your Regrowth spell by 6 sec, and your Insect Swarm spell by 2 sec."
+    ],
+    "active_ability": false,
+    "cost": null,
+    "classic_status": "new",
+    "hotfix_applied": null,
+    "confidence": "verified",
+    "source": [
+     "https://talentsforever.com/export/druid.json",
+     "https://timesaver.gg/tools/wow-forever/talent-calculator/druid"
+    ],
+    "conflicts": [],
+    "notes": []
+   },
+   {
+    "name": "Insect Swarm",
+    "row": 4,
+    "points_required": 15,
+    "column": 1,
+    "max_rank": 1,
+    "prereq": null,
+    "prereq_max_rank": null,
+    "effect": "R1: The enemy target is swarmed by insects, decreasing their chance to hit with attacks by 2% and causing 48 Nature damage over 12 sec.",
+    "effect_ranks": [
+     "The enemy target is swarmed by insects, decreasing their chance to hit with attacks by 2% and causing 48 Nature damage over 12 sec."
+    ],
+    "active_ability": true,
+    "cost": "45 Mana | 30 yd range | Instant",
+    "classic_status": "changed",
+    "hotfix_applied": null,
+    "confidence": "verified",
+    "source": [
+     "https://talentsforever.com/export/druid.json",
+     "https://timesaver.gg/tools/wow-forever/talent-calculator/druid"
+    ],
+    "conflicts": [],
+    "notes": []
+   },
+   {
+    "name": "Vengeance",
+    "row": 4,
+    "points_required": 15,
+    "column": 2,
+    "max_rank": 5,
+    "prereq": "Moon and Stars",
+    "prereq_max_rank": 2,
+    "effect": "R1: Increases the critical strike damage bonus of your Arcane and Nature spells by 20%. || R5: Increases the critical strike damage bonus of your Arcane and Nature spells by 100%.",
+    "effect_ranks": [
+     "Increases the critical strike damage bonus of your Arcane and Nature spells by 20%.",
+     "Increases the critical strike damage bonus of your Arcane and Nature spells by 40%.",
+     "Increases the critical strike damage bonus of your Arcane and Nature spells by 60%.",
+     "Increases the critical strike damage bonus of your Arcane and Nature spells by 80%.",
+     "Increases the critical strike damage bonus of your Arcane and Nature spells by 100%."
+    ],
+    "active_ability": false,
+    "cost": null,
+    "classic_status": "changed",
+    "hotfix_applied": null,
+    "confidence": "verified",
+    "source": [
+     "https://talentsforever.com/export/druid.json",
+     "https://timesaver.gg/tools/wow-forever/talent-calculator/druid"
+    ],
+    "conflicts": [
+     {
+      "source": "https://gamingcy.com/blog/assets/tools/wow-forever-talents.json (data v2026-11-13, derived from talentsforever export; older snapshot)",
+      "row": 4,
+      "column": 2,
+      "max_rank": 5,
+      "prereq": "Improved Moonfire"
+     }
+    ],
+    "notes": []
+   },
+   {
+    "name": "Improved Starfire",
+    "row": 4,
+    "points_required": 15,
+    "column": 3,
+    "max_rank": 2,
+    "prereq": null,
+    "prereq_max_rank": null,
+    "effect": "R1: Your Starfire spell has a 8% chance to stun its target for 3 sec. || R2: Your Starfire spell has a 15% chance to stun its target for 3 sec.",
+    "effect_ranks": [
+     "Your Starfire spell has a 8% chance to stun its target for 3 sec.",
+     "Your Starfire spell has a 15% chance to stun its target for 3 sec."
+    ],
+    "active_ability": false,
+    "cost": null,
+    "classic_status": "changed",
+    "hotfix_applied": "2026-11-25",
+    "confidence": "verified",
+    "source": [
+     "https://talentsforever.com/export/druid.json",
+     "https://timesaver.gg/tools/wow-forever/talent-calculator/druid"
+    ],
+    "conflicts": [
+     {
+      "source": "https://gamingcy.com/blog/assets/tools/wow-forever-talents.json (data v2026-11-13, derived from talentsforever export; older snapshot)",
+      "row": 4,
+      "column": 3,
+      "max_rank": 5,
+      "prereq": null
+     }
+    ],
+    "notes": []
+   },
+   {
+    "name": "Overgrowth",
+    "row": 5,
+    "points_required": 20,
+    "column": 1,
+    "max_rank": 2,
+    "prereq": null,
+    "prereq_max_rank": null,
+    "effect": "R1: Increases the maximum number of targets you may have affected by Entangling Roots by 1. || R2: Increases the maximum number of targets you may have affected by Entangling Roots by 2.",
+    "effect_ranks": [
+     "Increases the maximum number of targets you may have affected by Entangling Roots by 1.",
+     "Increases the maximum number of targets you may have affected by Entangling Roots by 2."
+    ],
+    "active_ability": false,
+    "cost": null,
+    "classic_status": "new",
+    "hotfix_applied": null,
+    "confidence": "verified",
+    "source": [
+     "https://talentsforever.com/export/druid.json",
+     "https://timesaver.gg/tools/wow-forever/talent-calculator/druid"
+    ],
+    "conflicts": [],
+    "notes": []
+   },
+   {
+    "name": "Nature's Grace",
+    "row": 5,
+    "points_required": 20,
+    "column": 2,
+    "max_rank": 1,
+    "prereq": null,
+    "prereq_max_rank": null,
+    "effect": "R1: All non-periodic spell criticals grace you with a blessing of nature, increasing your spellcasting speed and reducing your global cooldown by 10% for 3 sec.",
+    "effect_ranks": [
+     "All non-periodic spell criticals grace you with a blessing of nature, increasing your spellcasting speed and reducing your global cooldown by 10% for 3 sec."
+    ],
+    "active_ability": false,
+    "cost": null,
+    "classic_status": "changed",
+    "hotfix_applied": null,
+    "confidence": "verified",
+    "source": [
+     "https://talentsforever.com/export/druid.json",
+     "https://timesaver.gg/tools/wow-forever/talent-calculator/druid"
+    ],
+    "conflicts": [],
+    "notes": []
+   },
+   {
+    "name": "Eclipse",
+    "row": 5,
+    "points_required": 20,
+    "column": 3,
+    "max_rank": 3,
+    "prereq": null,
+    "prereq_max_rank": null,
+    "effect": "R1: Increases the critical strike chance of your Wrath spell by 7%, and your Wrath spell reduces the cast time of your next 2 Starfire spells by 0.17 sec. Stores up to 4 charges. Lasts 15 sec. || R3: Increases the critical strike chance of your Wrath spell by 20%, and your Wrath spell reduces the cast time of your next 2 Starfire spells by 0.50 sec. Stores up to 4 charges. Lasts 15 sec.",
+    "effect_ranks": [
+     "Increases the critical strike chance of your Wrath spell by 7%, and your Wrath spell reduces the cast time of your next 2 Starfire spells by 0.17 sec. Stores up to 4 charges. Lasts 15 sec.",
+     "Increases the critical strike chance of your Wrath spell by 13%, and your Wrath spell reduces the cast time of your next 2 Starfire spells by 0.33 sec. Stores up to 4 charges. Lasts 15 sec.",
+     "Increases the critical strike chance of your Wrath spell by 20%, and your Wrath spell reduces the cast time of your next 2 Starfire spells by 0.50 sec. Stores up to 4 charges. Lasts 15 sec."
+    ],
+    "active_ability": false,
+    "cost": null,
+    "classic_status": "new",
+    "hotfix_applied": "2026-11-25",
+    "confidence": "verified",
+    "source": [
+     "https://talentsforever.com/export/druid.json",
+     "https://timesaver.gg/tools/wow-forever/talent-calculator/druid"
+    ],
+    "conflicts": [],
+    "notes": []
+   },
+   {
+    "name": "Dreamstate",
+    "row": 6,
+    "points_required": 25,
+    "column": 2,
+    "max_rank": 5,
+    "prereq": null,
+    "prereq_max_rank": null,
+    "effect": "R1: When you cast Innervate on a target other than yourself, you gain 20% of the effect as well. || R5: When you cast Innervate on a target other than yourself, you gain 100% of the effect as well.",
+    "effect_ranks": [
+     "When you cast Innervate on a target other than yourself, you gain 20% of the effect as well.",
+     "When you cast Innervate on a target other than yourself, you gain 40% of the effect as well.",
+     "When you cast Innervate on a target other than yourself, you gain 60% of the effect as well.",
+     "When you cast Innervate on a target other than yourself, you gain 80% of the effect as well.",
+     "When you cast Innervate on a target other than yourself, you gain 100% of the effect as well."
+    ],
+    "active_ability": false,
+    "cost": null,
+    "classic_status": "new",
+    "hotfix_applied": "2026-11-25",
+    "confidence": "verified",
+    "source": [
+     "https://talentsforever.com/export/druid.json",
+     "https://timesaver.gg/tools/wow-forever/talent-calculator/druid"
+    ],
+    "conflicts": [],
+    "notes": [
+     "absent from gamingcy snapshot v2026-11-13 (predates later hotfix/rework)"
+    ]
+   },
+   {
+    "name": "Moonkin Form",
+    "row": 7,
+    "points_required": 30,
+    "column": 2,
+    "max_rank": 1,
+    "prereq": null,
+    "prereq_max_rank": null,
+    "effect": "R1: Shapeshift into Moonkin Form, increasing Arcane and Nature damage done by 10%, Omen of Clarity's chance to trigger by 100%, Armor contribution from items by 360%, and all party or raid members within 45 yards have their Critical Strike chance increased by 3%. Also protects the caster from Polymorph effects and prevents the use of healing spells. The act of shapeshifting frees the caster of Polymorph and Movement Impairing effects.",
+    "effect_ranks": [
+     "Shapeshift into Moonkin Form, increasing Arcane and Nature damage done by 10%, Omen of Clarity's chance to trigger by 100%, Armor contribution from items by 360%, and all party or raid members within 45 yards have their Critical Strike chance increased by 3%. Also protects the caster from Polymorph effects and prevents the use of healing spells. The act of shapeshifting frees the caster of Polymorph and Movement Impairing effects."
+    ],
+    "active_ability": true,
+    "cost": "35% of base mana | Instant",
+    "classic_status": "changed",
+    "hotfix_applied": "2026-11-25",
+    "confidence": "verified",
+    "source": [
+     "https://talentsforever.com/export/druid.json",
+     "https://timesaver.gg/tools/wow-forever/talent-calculator/druid"
+    ],
+    "conflicts": [],
+    "notes": []
+   },
+   {
+    "name": "Improved Wrath",
+    "row": 1,
+    "points_required": 0,
+    "column": 2,
+    "max_rank": 5,
+    "prereq": null,
+    "prereq_max_rank": null,
+    "effect": "not reproduced: superseded gamingcy-only entry (local copy only)",
+    "effect_ranks": [],
+    "confidence": "conflicting",
+    "source": [
+     "https://gamingcy.com/blog/assets/tools/wow-forever-talents.json"
+    ],
+    "conflicts": [],
+    "notes": [
+     "SUPERSEDED: present only in gamingcy snapshot v2026-11-13; absent from talentsforever (2026-11-27) and timesaver (checked 2026-12-03). Do NOT treat as a legal current talent."
+    ],
+    "superseded": true
+   },
+   {
+    "name": "Improved Moonfire",
+    "row": 2,
+    "points_required": 5,
+    "column": 2,
+    "max_rank": 2,
+    "prereq": null,
+    "prereq_max_rank": null,
+    "effect": "not reproduced: superseded gamingcy-only entry (local copy only)",
+    "effect_ranks": [],
+    "confidence": "conflicting",
+    "source": [
+     "https://gamingcy.com/blog/assets/tools/wow-forever-talents.json"
+    ],
+    "conflicts": [],
+    "notes": [
+     "SUPERSEDED: present only in gamingcy snapshot v2026-11-13; absent from talentsforever (2026-11-27) and timesaver (checked 2026-12-03). Do NOT treat as a legal current talent."
+    ],
+    "superseded": true
+   },
+   {
+    "name": "Moonfury",
+    "row": 6,
+    "points_required": 25,
+    "column": 2,
+    "max_rank": 5,
+    "prereq": null,
+    "prereq_max_rank": null,
+    "effect": "not reproduced: superseded gamingcy-only entry (local copy only)",
+    "effect_ranks": [],
+    "confidence": "conflicting",
+    "source": [
+     "https://gamingcy.com/blog/assets/tools/wow-forever-talents.json"
+    ],
+    "conflicts": [],
+    "notes": [
+     "SUPERSEDED: present only in gamingcy snapshot v2026-11-13; absent from talentsforever (2026-11-27) and timesaver (checked 2026-12-03). Do NOT treat as a legal current talent."
+    ],
+    "superseded": true
+   }
+  ],
+  "Feral Combat": [
+   {
+    "name": "Ferocity",
+    "row": 1,
+    "points_required": 0,
+    "column": 2,
+    "max_rank": 5,
+    "prereq": null,
+    "prereq_max_rank": null,
+    "effect": "R1: Reduces the cost of your Maul, Primal Bite, Swipe, Claw, and Rake abilities by 1 Rage or Energy. || R5: Reduces the cost of your Maul, Primal Bite, Swipe, Claw, and Rake abilities by 5 Rage or Energy.",
+    "effect_ranks": [
+     "Reduces the cost of your Maul, Primal Bite, Swipe, Claw, and Rake abilities by 1 Rage or Energy.",
+     "Reduces the cost of your Maul, Primal Bite, Swipe, Claw, and Rake abilities by 2 Rage or Energy.",
+     "Reduces the cost of your Maul, Primal Bite, Swipe, Claw, and Rake abilities by 3 Rage or Energy.",
+     "Reduces the cost of your Maul, Primal Bite, Swipe, Claw, and Rake abilities by 4 Rage or Energy.",
+     "Reduces the cost of your Maul, Primal Bite, Swipe, Claw, and Rake abilities by 5 Rage or Energy."
+    ],
+    "active_ability": false,
+    "cost": null,
+    "classic_status": "changed",
+    "hotfix_applied": null,
+    "confidence": "verified",
+    "source": [
+     "https://talentsforever.com/export/druid.json",
+     "https://timesaver.gg/tools/wow-forever/talent-calculator/druid"
+    ],
+    "conflicts": [],
+    "notes": []
+   },
+   {
+    "name": "Furor",
+    "row": 1,
+    "points_required": 0,
+    "column": 3,
+    "max_rank": 5,
+    "prereq": null,
+    "prereq_max_rank": null,
+    "effect": "R1: Gives you a 20% chance to gain 10 Rage when shapeshifting into Bear Form or Dire Bear Form. Shapeshifting into Cat Form restores 20% of the Energy you had when last in Cat Form, plus 2 Energy per second spent outside Bear Form or Dire Bear Form, up to 20 Energy. || R5: Gives you a 100% chance to gain 10 Rage when shapeshifting into Bear Form or Dire Bear Form. Shapeshifting into Cat Form restores 100% of the Energy you had when last in Cat Form, plus 10 Energy per second spent outside Bear Form or Dire Bear Form, up to 100 Energy.",
+    "effect_ranks": [
+     "Gives you a 20% chance to gain 10 Rage when shapeshifting into Bear Form or Dire Bear Form. Shapeshifting into Cat Form restores 20% of the Energy you had when last in Cat Form, plus 2 Energy per second spent outside Bear Form or Dire Bear Form, up to 20 Energy.",
+     "Gives you a 40% chance to gain 10 Rage when shapeshifting into Bear Form or Dire Bear Form. Shapeshifting into Cat Form restores 40% of the Energy you had when last in Cat Form, plus 4 Energy per second spent outside Bear Form or Dire Bear Form, up to 40 Energy.",
+     "Gives you a 60% chance to gain 10 Rage when shapeshifting into Bear Form or Dire Bear Form. Shapeshifting into Cat Form restores 60% of the Energy you had when last in Cat Form, plus 6 Energy per second spent outside Bear Form or Dire Bear Form, up to 60 Energy.",
+     "Gives you a 80% chance to gain 10 Rage when shapeshifting into Bear Form or Dire Bear Form. Shapeshifting into Cat Form restores 80% of the Energy you had when last in Cat Form, plus 8 Energy per second spent outside Bear Form or Dire Bear Form, up to 80 Energy.",
+     "Gives you a 100% chance to gain 10 Rage when shapeshifting into Bear Form or Dire Bear Form. Shapeshifting into Cat Form restores 100% of the Energy you had when last in Cat Form, plus 10 Energy per second spent outside Bear Form or Dire Bear Form, up to 100 Energy."
+    ],
+    "active_ability": false,
+    "cost": null,
+    "classic_status": "changed",
+    "hotfix_applied": null,
+    "confidence": "verified",
+    "source": [
+     "https://talentsforever.com/export/druid.json",
+     "https://timesaver.gg/tools/wow-forever/talent-calculator/druid"
+    ],
+    "conflicts": [],
+    "notes": []
+   },
+   {
+    "name": "Feral Swiftness",
+    "row": 2,
+    "points_required": 5,
+    "column": 1,
+    "max_rank": 2,
+    "prereq": null,
+    "prereq_max_rank": null,
+    "effect": "R1: Increases your movement speed while in Cat Form by 15%, and increases your chance to Dodge by 2%. || R2: Increases your movement speed while in Cat Form by 30%, and increases your chance to Dodge by 4%.",
+    "effect_ranks": [
+     "Increases your movement speed while in Cat Form by 15%, and increases your chance to Dodge by 2%.",
+     "Increases your movement speed while in Cat Form by 30%, and increases your chance to Dodge by 4%."
+    ],
+    "active_ability": false,
+    "cost": null,
+    "classic_status": "changed",
+    "hotfix_applied": null,
+    "confidence": "verified",
+    "source": [
+     "https://talentsforever.com/export/druid.json",
+     "https://timesaver.gg/tools/wow-forever/talent-calculator/druid"
+    ],
+    "conflicts": [],
+    "notes": []
+   },
+   {
+    "name": "Feral Instinct",
+    "row": 2,
+    "points_required": 5,
+    "column": 2,
+    "max_rank": 3,
+    "prereq": null,
+    "prereq_max_rank": null,
+    "effect": "R1: Increases damage done by your Swipe ability by 10% and reduces the chance enemies have to detect you while Prowling as if you were 1 level higher. || R3: Increases damage done by your Swipe ability by 30% and reduces the chance enemies have to detect you while Prowling as if you were 3 levels higher.",
+    "effect_ranks": [
+     "Increases damage done by your Swipe ability by 10% and reduces the chance enemies have to detect you while Prowling as if you were 1 level higher.",
+     "Increases damage done by your Swipe ability by 20% and reduces the chance enemies have to detect you while Prowling as if you were 2 levels higher.",
+     "Increases damage done by your Swipe ability by 30% and reduces the chance enemies have to detect you while Prowling as if you were 3 levels higher."
+    ],
+    "active_ability": false,
+    "cost": null,
+    "classic_status": "changed",
+    "hotfix_applied": null,
+    "confidence": "verified",
+    "source": [
+     "https://talentsforever.com/export/druid.json",
+     "https://timesaver.gg/tools/wow-forever/talent-calculator/druid"
+    ],
+    "conflicts": [
+     {
+      "source": "https://timesaver.gg/tools/wow-forever/talent-calculator/druid",
+      "field": "effect_text",
+      "note": "tooltip wording/number differs; structure agrees",
+      "differing_ranks": [
+       1
+      ],
+      "text": "not reproduced: no known redistribution license (local copy only)"
+     }
+    ],
+    "notes": []
+   },
+   {
+    "name": "Brutal Impact",
+    "row": 2,
+    "points_required": 5,
+    "column": 3,
+    "max_rank": 2,
+    "prereq": null,
+    "prereq_max_rank": null,
+    "effect": "R1: Increases the stun duration of your Bash and Pounce abilities by 0.5 sec and reduces the cooldown of Bash by 15 sec. || R2: Increases the stun duration of your Bash and Pounce abilities by 1 sec and reduces the cooldown of Bash by 30 sec.",
+    "effect_ranks": [
+     "Increases the stun duration of your Bash and Pounce abilities by 0.5 sec and reduces the cooldown of Bash by 15 sec.",
+     "Increases the stun duration of your Bash and Pounce abilities by 1 sec and reduces the cooldown of Bash by 30 sec."
+    ],
+    "active_ability": false,
+    "cost": null,
+    "classic_status": "changed",
+    "hotfix_applied": null,
+    "confidence": "verified",
+    "source": [
+     "https://talentsforever.com/export/druid.json",
+     "https://timesaver.gg/tools/wow-forever/talent-calculator/druid"
+    ],
+    "conflicts": [],
+    "notes": []
+   },
+   {
+    "name": "Thick Hide",
+    "row": 2,
+    "points_required": 5,
+    "column": 4,
+    "max_rank": 3,
+    "prereq": null,
+    "prereq_max_rank": null,
+    "effect": "R1: While in Bear Form, Cat Form, Dire Bear Form, or Moonkin Form, you gain 1 additional base Armor per level and another 0.67 base Armor for each point of defense skill beyond five times your level. This amount can be further increased by multipliers from those forms. || R3: While in Bear Form, Cat Form, Dire Bear Form, or Moonkin Form, you gain 3 additional base Armor per level and another 2.00 base Armor for each point of defense skill beyond five times your level. This amount can be further increased by multipliers from those forms.",
+    "effect_ranks": [
+     "While in Bear Form, Cat Form, Dire Bear Form, or Moonkin Form, you gain 1 additional base Armor per level and another 0.67 base Armor for each point of defense skill beyond five times your level. This amount can be further increased by multipliers from those forms.",
+     "While in Bear Form, Cat Form, Dire Bear Form, or Moonkin Form, you gain 2 additional base Armor per level and another 1.33 base Armor for each point of defense skill beyond five times your level. This amount can be further increased by multipliers from those forms.",
+     "While in Bear Form, Cat Form, Dire Bear Form, or Moonkin Form, you gain 3 additional base Armor per level and another 2.00 base Armor for each point of defense skill beyond five times your level. This amount can be further increased by multipliers from those forms."
+    ],
+    "active_ability": false,
+    "cost": null,
+    "classic_status": "changed",
+    "hotfix_applied": null,
+    "confidence": "verified",
+    "source": [
+     "https://talentsforever.com/export/druid.json",
+     "https://timesaver.gg/tools/wow-forever/talent-calculator/druid"
+    ],
+    "conflicts": [
+     {
+      "source": "https://timesaver.gg/tools/wow-forever/talent-calculator/druid",
+      "field": "effect_text",
+      "note": "tooltip wording/number differs; structure agrees",
+      "differing_ranks": [
+       1,
+       2,
+       3
+      ],
+      "text": "not reproduced: no known redistribution license (local copy only)"
+     }
+    ],
+    "notes": []
+   },
+   {
+    "name": "Shredding Attacks",
+    "row": 3,
+    "points_required": 10,
+    "column": 1,
+    "max_rank": 3,
+    "prereq": null,
+    "prereq_max_rank": null,
+    "effect": "R1: Reduces the Energy cost of your Shred ability by 6 and reduces the Rage cost of your Lacerate ability by 1. || R3: Reduces the Energy cost of your Shred ability by 18 and reduces the Rage cost of your Lacerate ability by 3.",
+    "effect_ranks": [
+     "Reduces the Energy cost of your Shred ability by 6 and reduces the Rage cost of your Lacerate ability by 1.",
+     "Reduces the Energy cost of your Shred ability by 12 and reduces the Rage cost of your Lacerate ability by 2.",
+     "Reduces the Energy cost of your Shred ability by 18 and reduces the Rage cost of your Lacerate ability by 3."
+    ],
+    "active_ability": false,
+    "cost": null,
+    "classic_status": "changed",
+    "hotfix_applied": null,
+    "confidence": "verified",
+    "source": [
+     "https://talentsforever.com/export/druid.json",
+     "https://timesaver.gg/tools/wow-forever/talent-calculator/druid"
+    ],
+    "conflicts": [],
+    "notes": []
+   },
+   {
+    "name": "Savage Fury",
+    "row": 3,
+    "points_required": 10,
+    "column": 2,
+    "max_rank": 2,
+    "prereq": null,
+    "prereq_max_rank": null,
+    "effect": "R1: Increases the damage caused by your Claw, Rake, Shred, Maul, and Swipe abilities by 5%. || R2: Increases the damage caused by your Claw, Rake, Shred, Maul, and Swipe abilities by 10%.",
+    "effect_ranks": [
+     "Increases the damage caused by your Claw, Rake, Shred, Maul, and Swipe abilities by 5%.",
+     "Increases the damage caused by your Claw, Rake, Shred, Maul, and Swipe abilities by 10%."
+    ],
+    "active_ability": false,
+    "cost": null,
+    "classic_status": "changed",
+    "hotfix_applied": null,
+    "confidence": "verified",
+    "source": [
+     "https://talentsforever.com/export/druid.json",
+     "https://timesaver.gg/tools/wow-forever/talent-calculator/druid"
+    ],
+    "conflicts": [],
+    "notes": []
+   },
+   {
+    "name": "Feral Charge",
+    "row": 3,
+    "points_required": 10,
+    "column": 3,
+    "max_rank": 1,
+    "prereq": null,
+    "prereq_max_rank": null,
+    "effect": "R1: Charge an enemy, immobilizing them and interrupting any spell they are casting for 4 sec. Feral Charge (Cat): 8-25 yd range, Instant, 30 sec cooldown, Requires Cat Form. Leap behind an enemy.",
+    "effect_ranks": [
+     "Charge an enemy, immobilizing them and interrupting any spell they are casting for 4 sec. Feral Charge (Cat): 8-25 yd range, Instant, 30 sec cooldown, Requires Cat Form. Leap behind an enemy."
+    ],
+    "active_ability": true,
+    "cost": "5 Rage | 8-25 yd range | Instant | 15 sec cooldown | Requires Bear Form, Dire Bear Form",
+    "classic_status": "changed",
+    "hotfix_applied": null,
+    "confidence": "verified",
+    "source": [
+     "https://talentsforever.com/export/druid.json",
+     "https://timesaver.gg/tools/wow-forever/talent-calculator/druid"
+    ],
+    "conflicts": [
+     {
+      "source": "https://timesaver.gg/tools/wow-forever/talent-calculator/druid",
+      "field": "effect_text",
+      "note": "tooltip wording/number differs; structure agrees",
+      "differing_ranks": [
+       1
+      ],
+      "text": "not reproduced: no known redistribution license (local copy only)"
+     }
+    ],
+    "notes": []
+   },
+   {
+    "name": "Sharpened Claws",
+    "row": 3,
+    "points_required": 10,
+    "column": 4,
+    "max_rank": 2,
+    "prereq": null,
+    "prereq_max_rank": null,
+    "effect": "R1: Increases your critical strike chance while in Bear Form, Dire Bear Form, or Cat Form by 3%. || R2: Increases your critical strike chance while in Bear Form, Dire Bear Form, or Cat Form by 6%.",
+    "effect_ranks": [
+     "Increases your critical strike chance while in Bear Form, Dire Bear Form, or Cat Form by 3%.",
+     "Increases your critical strike chance while in Bear Form, Dire Bear Form, or Cat Form by 6%."
+    ],
+    "active_ability": false,
+    "cost": null,
+    "classic_status": "changed",
+    "hotfix_applied": null,
+    "confidence": "verified",
+    "source": [
+     "https://talentsforever.com/export/druid.json",
+     "https://timesaver.gg/tools/wow-forever/talent-calculator/druid"
+    ],
+    "conflicts": [],
+    "notes": []
+   },
+   {
+    "name": "Predatory Strikes",
+    "row": 4,
+    "points_required": 15,
+    "column": 1,
+    "max_rank": 3,
+    "prereq": null,
+    "prereq_max_rank": null,
+    "effect": "R1: Increases your melee Attack Power in Cat Form, Bear Form, and Dire Bear Form by 50% of your level. || R3: Increases your melee Attack Power in Cat Form, Bear Form, and Dire Bear Form by 150% of your level.",
+    "effect_ranks": [
+     "Increases your melee Attack Power in Cat Form, Bear Form, and Dire Bear Form by 50% of your level.",
+     "Increases your melee Attack Power in Cat Form, Bear Form, and Dire Bear Form by 100% of your level.",
+     "Increases your melee Attack Power in Cat Form, Bear Form, and Dire Bear Form by 150% of your level."
+    ],
+    "active_ability": false,
+    "cost": null,
+    "classic_status": "changed",
+    "hotfix_applied": null,
+    "confidence": "verified",
+    "source": [
+     "https://talentsforever.com/export/druid.json",
+     "https://timesaver.gg/tools/wow-forever/talent-calculator/druid"
+    ],
+    "conflicts": [],
+    "notes": []
+   },
+   {
+    "name": "Lacerate",
+    "row": 4,
+    "points_required": 15,
+    "column": 2,
+    "max_rank": 1,
+    "prereq": "Savage Fury",
+    "prereq_max_rank": 2,
+    "effect": "R1: Lacerates the enemy target, making them bleed for 20 damage over 15 sec plus 10% weapon damage per existing application of Lacerate on the target. Causes a high amount of threat. This effect stacks up to 5 times on the same target.",
+    "effect_ranks": [
+     "Lacerates the enemy target, making them bleed for 20 damage over 15 sec plus 10% weapon damage per existing application of Lacerate on the target. Causes a high amount of threat. This effect stacks up to 5 times on the same target."
+    ],
+    "active_ability": true,
+    "cost": "15 Rage | Melee Range | Instant | Requires Bear Form, Dire Bear Form",
+    "classic_status": "new",
+    "hotfix_applied": null,
+    "confidence": "verified",
+    "source": [
+     "https://talentsforever.com/export/druid.json",
+     "https://timesaver.gg/tools/wow-forever/talent-calculator/druid"
+    ],
+    "conflicts": [],
+    "notes": []
+   },
+   {
+    "name": "Predatory Discipline",
+    "row": 4,
+    "points_required": 15,
+    "column": 3,
+    "max_rank": 1,
+    "prereq": null,
+    "prereq_max_rank": null,
+    "effect": "R1: Your Ferocious Bite ability no longer converts extra Energy into damage, but still deals extra damage based on your excess Energy.",
+    "effect_ranks": [
+     "Your Ferocious Bite ability no longer converts extra Energy into damage, but still deals extra damage based on your excess Energy."
+    ],
+    "active_ability": false,
+    "cost": null,
+    "classic_status": "new",
+    "hotfix_applied": null,
+    "confidence": "verified",
+    "source": [
+     "https://talentsforever.com/export/druid.json",
+     "https://timesaver.gg/tools/wow-forever/talent-calculator/druid"
+    ],
+    "conflicts": [],
+    "notes": []
+   },
+   {
+    "name": "Blood Frenzy",
+    "row": 4,
+    "points_required": 15,
+    "column": 4,
+    "max_rank": 2,
+    "prereq": "Sharpened Claws",
+    "prereq_max_rank": 2,
+    "effect": "R1: Gives you a 50% chance to gain an additional 5 Rage any time you get a critical strike while in Bear Form or Dire Bear Form. In addition, your non-periodic critical strikes from Cat Form abilities that generate Combo Points have a 50% chance to add an additional Combo Point. || R2: Gives you a 100% chance to gain an additional 5 Rage any time you get a critical strike while in Bear Form or Dire Bear Form. In addition, your non-periodic critical strikes from Cat Form abilities that generate Combo Points have a 100% chance to add an additional Combo Point.",
+    "effect_ranks": [
+     "Gives you a 50% chance to gain an additional 5 Rage any time you get a critical strike while in Bear Form or Dire Bear Form. In addition, your non-periodic critical strikes from Cat Form abilities that generate Combo Points have a 50% chance to add an additional Combo Point.",
+     "Gives you a 100% chance to gain an additional 5 Rage any time you get a critical strike while in Bear Form or Dire Bear Form. In addition, your non-periodic critical strikes from Cat Form abilities that generate Combo Points have a 100% chance to add an additional Combo Point."
+    ],
+    "active_ability": false,
+    "cost": null,
+    "classic_status": "changed",
+    "hotfix_applied": null,
+    "confidence": "verified",
+    "source": [
+     "https://talentsforever.com/export/druid.json",
+     "https://timesaver.gg/tools/wow-forever/talent-calculator/druid"
+    ],
+    "conflicts": [],
+    "notes": []
+   },
+   {
+    "name": "Leader of the Pack",
+    "row": 5,
+    "points_required": 20,
+    "column": 2,
+    "max_rank": 1,
+    "prereq": null,
+    "prereq_max_rank": null,
+    "effect": "R1: While in Cat Form, Bear Form, or Dire Bear Form, the Leader of the Pack increases the Critical Strike chance of all party or raid members within 45 yards by 3%.",
+    "effect_ranks": [
+     "While in Cat Form, Bear Form, or Dire Bear Form, the Leader of the Pack increases the Critical Strike chance of all party or raid members within 45 yards by 3%."
+    ],
+    "active_ability": false,
+    "cost": null,
+    "classic_status": "changed",
+    "hotfix_applied": null,
+    "confidence": "verified",
+    "source": [
+     "https://talentsforever.com/export/druid.json",
+     "https://timesaver.gg/tools/wow-forever/talent-calculator/druid"
+    ],
+    "conflicts": [],
+    "notes": []
+   },
+   {
+    "name": "Natural Instinct",
+    "row": 5,
+    "points_required": 20,
+    "column": 4,
+    "max_rank": 2,
+    "prereq": null,
+    "prereq_max_rank": null,
+    "effect": "R1: Increases the critical strike damage bonus of your melee abilities by 10% and increases your spell healing by 12% of your Intellect. || R2: Increases the critical strike damage bonus of your melee abilities by 20% and increases your spell healing by 25% of your Intellect.",
+    "effect_ranks": [
+     "Increases the critical strike damage bonus of your melee abilities by 10% and increases your spell healing by 12% of your Intellect.",
+     "Increases the critical strike damage bonus of your melee abilities by 20% and increases your spell healing by 25% of your Intellect."
+    ],
+    "active_ability": false,
+    "cost": null,
+    "classic_status": "new",
+    "hotfix_applied": null,
+    "confidence": "verified",
+    "source": [
+     "https://talentsforever.com/export/druid.json",
+     "https://timesaver.gg/tools/wow-forever/talent-calculator/druid"
+    ],
+    "conflicts": [],
+    "notes": []
+   },
+   {
+    "name": "Rend and Tear",
+    "row": 6,
+    "points_required": 25,
+    "column": 1,
+    "max_rank": 5,
+    "prereq": "Predatory Strikes",
+    "prereq_max_rank": 3,
+    "effect": "R1: Increases damage done by your melee abilities on Bleeding targets by 3%. || R5: Increases damage done by your melee abilities on Bleeding targets by 15%.",
+    "effect_ranks": [
+     "Increases damage done by your melee abilities on Bleeding targets by 3%.",
+     "Increases damage done by your melee abilities on Bleeding targets by 6%.",
+     "Increases damage done by your melee abilities on Bleeding targets by 9%.",
+     "Increases damage done by your melee abilities on Bleeding targets by 12%.",
+     "Increases damage done by your melee abilities on Bleeding targets by 15%."
+    ],
+    "active_ability": false,
+    "cost": null,
+    "classic_status": "new",
+    "hotfix_applied": "2026-11-03",
+    "confidence": "verified",
+    "source": [
+     "https://talentsforever.com/export/druid.json",
+     "https://timesaver.gg/tools/wow-forever/talent-calculator/druid"
+    ],
+    "conflicts": [],
+    "notes": []
+   },
+   {
+    "name": "Natural Reaction",
+    "row": 6,
+    "points_required": 25,
+    "column": 4,
+    "max_rank": 5,
+    "prereq": null,
+    "prereq_max_rank": null,
+    "effect": "R1: Increases your dodge chance by 1%, and gives you a 20% chance to gain 5 Rage each time you dodge. || R5: Increases your dodge chance by 5%, and gives you a 100% chance to gain 5 Rage each time you dodge.",
+    "effect_ranks": [
+     "Increases your dodge chance by 1%, and gives you a 20% chance to gain 5 Rage each time you dodge.",
+     "Increases your dodge chance by 2%, and gives you a 40% chance to gain 5 Rage each time you dodge.",
+     "Increases your dodge chance by 3%, and gives you a 60% chance to gain 5 Rage each time you dodge.",
+     "Increases your dodge chance by 4%, and gives you a 80% chance to gain 5 Rage each time you dodge.",
+     "Increases your dodge chance by 5%, and gives you a 100% chance to gain 5 Rage each time you dodge."
+    ],
+    "active_ability": false,
+    "cost": null,
+    "classic_status": "new",
+    "hotfix_applied": null,
+    "confidence": "verified",
+    "source": [
+     "https://talentsforever.com/export/druid.json",
+     "https://timesaver.gg/tools/wow-forever/talent-calculator/druid"
+    ],
+    "conflicts": [],
+    "notes": []
+   },
+   {
+    "name": "Primal Bite",
+    "row": 7,
+    "points_required": 30,
+    "column": 2,
+    "max_rank": 1,
+    "prereq": "Leader of the Pack",
+    "prereq_max_rank": 1,
+    "effect": "R1: Bite the target, dealing 100% normal damage plus 42 and generating a high amount of threat.",
+    "effect_ranks": [
+     "Bite the target, dealing 100% normal damage plus 42 and generating a high amount of threat."
+    ],
+    "active_ability": true,
+    "cost": "20 Rage | Melee Range | Instant | 6 sec cooldown | Requires Bear Form, Dire Bear Form",
+    "classic_status": "new",
+    "hotfix_applied": null,
+    "confidence": "verified",
+    "source": [
+     "https://talentsforever.com/export/druid.json",
+     "https://timesaver.gg/tools/wow-forever/talent-calculator/druid"
+    ],
+    "conflicts": [],
+    "notes": []
+   },
+   {
+    "name": "Shifting Power",
+    "row": 7,
+    "points_required": 30,
+    "column": 3,
+    "max_rank": 1,
+    "prereq": "Predatory Discipline",
+    "prereq_max_rank": 1,
+    "effect": "R1: Instantly convert 55% of base Mana into 40 Energy. Shifting Power's cost is reduced by effects that reduce the cost of Shapeshifting.",
+    "effect_ranks": [
+     "Instantly convert 55% of base Mana into 40 Energy. Shifting Power's cost is reduced by effects that reduce the cost of Shapeshifting."
+    ],
+    "active_ability": true,
+    "cost": "55% of base mana | Instant | 8 sec cooldown | Requires Cat Form",
+    "classic_status": "new",
+    "hotfix_applied": null,
+    "confidence": "verified",
+    "source": [
+     "https://talentsforever.com/export/druid.json",
+     "https://timesaver.gg/tools/wow-forever/talent-calculator/druid"
+    ],
+    "conflicts": [
+     {
+      "source": "https://timesaver.gg/tools/wow-forever/talent-calculator/druid",
+      "field": "effect_text",
+      "note": "tooltip wording/number differs; structure agrees",
+      "differing_ranks": [
+       1
+      ],
+      "text": "not reproduced: no known redistribution license (local copy only)"
+     }
+    ],
+    "notes": []
+   }
+  ],
+  "Restoration": [
+   {
+    "name": "Nature's Focus",
+    "row": 1,
+    "points_required": 0,
+    "column": 2,
+    "max_rank": 5,
+    "prereq": null,
+    "prereq_max_rank": null,
+    "effect": "R1: Gives your Arcane and Nature spells a 14% chance to not lose casting time when you take damage. || R5: Gives your Arcane and Nature spells a 70% chance to not lose casting time when you take damage.",
+    "effect_ranks": [
+     "Gives your Arcane and Nature spells a 14% chance to not lose casting time when you take damage.",
+     "Gives your Arcane and Nature spells a 28% chance to not lose casting time when you take damage.",
+     "Gives your Arcane and Nature spells a 42% chance to not lose casting time when you take damage.",
+     "Gives your Arcane and Nature spells a 56% chance to not lose casting time when you take damage.",
+     "Gives your Arcane and Nature spells a 70% chance to not lose casting time when you take damage."
+    ],
+    "active_ability": false,
+    "cost": null,
+    "classic_status": "changed",
+    "hotfix_applied": null,
+    "confidence": "verified",
+    "source": [
+     "https://talentsforever.com/export/druid.json",
+     "https://timesaver.gg/tools/wow-forever/talent-calculator/druid"
+    ],
+    "conflicts": [],
+    "notes": []
+   },
+   {
+    "name": "Heart of the Wild",
+    "row": 1,
+    "points_required": 0,
+    "column": 3,
+    "max_rank": 5,
+    "prereq": null,
+    "prereq_max_rank": null,
+    "effect": "R1: Increases your Intellect by 2%. In addition, while in Bear Form or Dire Bear Form your Stamina is increased by 4% and while in Cat Form your Strength is increased by 2%. || R5: Increases your Intellect by 10%. In addition, while in Bear Form or Dire Bear Form your Stamina is increased by 20% and while in Cat Form your Strength is increased by 10%.",
+    "effect_ranks": [
+     "Increases your Intellect by 2%. In addition, while in Bear Form or Dire Bear Form your Stamina is increased by 4% and while in Cat Form your Strength is increased by 2%.",
+     "Increases your Intellect by 4%. In addition, while in Bear Form or Dire Bear Form your Stamina is increased by 8% and while in Cat Form your Strength is increased by 4%.",
+     "Increases your Intellect by 6%. In addition, while in Bear Form or Dire Bear Form your Stamina is increased by 12% and while in Cat Form your Strength is increased by 6%.",
+     "Increases your Intellect by 8%. In addition, while in Bear Form or Dire Bear Form your Stamina is increased by 16% and while in Cat Form your Strength is increased by 8%.",
+     "Increases your Intellect by 10%. In addition, while in Bear Form or Dire Bear Form your Stamina is increased by 20% and while in Cat Form your Strength is increased by 10%."
+    ],
+    "active_ability": false,
+    "cost": null,
+    "classic_status": "changed",
+    "hotfix_applied": null,
+    "confidence": "verified",
+    "source": [
+     "https://talentsforever.com/export/druid.json",
+     "https://timesaver.gg/tools/wow-forever/talent-calculator/druid"
+    ],
+    "conflicts": [],
+    "notes": []
+   },
+   {
+    "name": "Naturalist",
+    "row": 2,
+    "points_required": 5,
+    "column": 1,
+    "max_rank": 5,
+    "prereq": null,
+    "prereq_max_rank": null,
+    "effect": "R1: Reduces the cast time of your Healing Touch and Wild Growth spells by 0.1 sec and increases all damage you deal by 2%. || R5: Reduces the cast time of your Healing Touch and Wild Growth spells by 0.5 sec and increases all damage you deal by 10%.",
+    "effect_ranks": [
+     "Reduces the cast time of your Healing Touch and Wild Growth spells by 0.1 sec and increases all damage you deal by 2%.",
+     "Reduces the cast time of your Healing Touch and Wild Growth spells by 0.2 sec and increases all damage you deal by 4%.",
+     "Reduces the cast time of your Healing Touch and Wild Growth spells by 0.3 sec and increases all damage you deal by 6%.",
+     "Reduces the cast time of your Healing Touch and Wild Growth spells by 0.4 sec and increases all damage you deal by 8%.",
+     "Reduces the cast time of your Healing Touch and Wild Growth spells by 0.5 sec and increases all damage you deal by 10%."
+    ],
+    "active_ability": false,
+    "cost": null,
+    "classic_status": "changed",
+    "hotfix_applied": null,
+    "confidence": "verified",
+    "source": [
+     "https://talentsforever.com/export/druid.json",
+     "https://timesaver.gg/tools/wow-forever/talent-calculator/druid"
+    ],
+    "conflicts": [],
+    "notes": []
+   },
+   {
+    "name": "Reflection",
+    "row": 2,
+    "points_required": 5,
+    "column": 2,
+    "max_rank": 3,
+    "prereq": null,
+    "prereq_max_rank": null,
+    "effect": "R1: Allows 17% of your Mana regeneration to continue while casting. || R3: Allows 50% of your Mana regeneration to continue while casting.",
+    "effect_ranks": [
+     "Allows 17% of your Mana regeneration to continue while casting.",
+     "Allows 33% of your Mana regeneration to continue while casting.",
+     "Allows 50% of your Mana regeneration to continue while casting."
+    ],
+    "active_ability": false,
+    "cost": null,
+    "classic_status": "changed",
+    "hotfix_applied": null,
+    "confidence": "verified",
+    "source": [
+     "https://talentsforever.com/export/druid.json",
+     "https://timesaver.gg/tools/wow-forever/talent-calculator/druid"
+    ],
+    "conflicts": [],
+    "notes": []
+   },
+   {
+    "name": "Natural Shapeshifter",
+    "row": 2,
+    "points_required": 5,
+    "column": 3,
+    "max_rank": 3,
+    "prereq": null,
+    "prereq_max_rank": null,
+    "effect": "R1: Reduces the mana cost of all shapeshifting by 10%. || R3: Reduces the mana cost of all shapeshifting by 30%.",
+    "effect_ranks": [
+     "Reduces the mana cost of all shapeshifting by 10%.",
+     "Reduces the mana cost of all shapeshifting by 20%.",
+     "Reduces the mana cost of all shapeshifting by 30%."
+    ],
+    "active_ability": false,
+    "cost": null,
+    "classic_status": "moved",
+    "hotfix_applied": null,
+    "confidence": "verified",
+    "source": [
+     "https://talentsforever.com/export/druid.json",
+     "https://timesaver.gg/tools/wow-forever/talent-calculator/druid"
+    ],
+    "conflicts": [],
+    "notes": []
+   },
+   {
+    "name": "Subtlety",
+    "row": 3,
+    "points_required": 10,
+    "column": 2,
+    "max_rank": 3,
+    "prereq": null,
+    "prereq_max_rank": null,
+    "effect": "R1: Reduces the threat generated by your Nature and Arcane spells by 10%. || R3: Reduces the threat generated by your Nature and Arcane spells by 30%.",
+    "effect_ranks": [
+     "Reduces the threat generated by your Nature and Arcane spells by 10%.",
+     "Reduces the threat generated by your Nature and Arcane spells by 20%.",
+     "Reduces the threat generated by your Nature and Arcane spells by 30%."
+    ],
+    "active_ability": false,
+    "cost": null,
+    "classic_status": "changed",
+    "hotfix_applied": null,
+    "confidence": "verified",
+    "source": [
+     "https://talentsforever.com/export/druid.json",
+     "https://timesaver.gg/tools/wow-forever/talent-calculator/druid"
+    ],
+    "conflicts": [],
+    "notes": []
+   },
+   {
+    "name": "Gift of Nature",
+    "row": 3,
+    "points_required": 10,
+    "column": 3,
+    "max_rank": 5,
+    "prereq": null,
+    "prereq_max_rank": null,
+    "effect": "R1: Increases the effect of all your healing spells by 2%. || R5: Increases the effect of all your healing spells by 10%.",
+    "effect_ranks": [
+     "Increases the effect of all your healing spells by 2%.",
+     "Increases the effect of all your healing spells by 4%.",
+     "Increases the effect of all your healing spells by 6%.",
+     "Increases the effect of all your healing spells by 8%.",
+     "Increases the effect of all your healing spells by 10%."
+    ],
+    "active_ability": false,
+    "cost": null,
+    "classic_status": "changed",
+    "hotfix_applied": null,
+    "confidence": "verified",
+    "source": [
+     "https://talentsforever.com/export/druid.json",
+     "https://timesaver.gg/tools/wow-forever/talent-calculator/druid"
+    ],
+    "conflicts": [],
+    "notes": []
+   },
+   {
+    "name": "Bloom",
+    "row": 3,
+    "points_required": 10,
+    "column": 4,
+    "max_rank": 1,
+    "prereq": null,
+    "prereq_max_rank": null,
+    "effect": "R1: When your Rejuvenation or Regrowth spell expires due to its duration, the target is instantly healed for an amount equal to 100% of your Spirit. If either spell expires due to being dispelled, the target is healed for 50% of your Spirit instead.",
+    "effect_ranks": [
+     "When your Rejuvenation or Regrowth spell expires due to its duration, the target is instantly healed for an amount equal to 100% of your Spirit. If either spell expires due to being dispelled, the target is healed for 50% of your Spirit instead."
+    ],
+    "active_ability": false,
+    "cost": null,
+    "classic_status": "new",
+    "hotfix_applied": null,
+    "confidence": "verified",
+    "source": [
+     "https://talentsforever.com/export/druid.json",
+     "https://timesaver.gg/tools/wow-forever/talent-calculator/druid"
+    ],
+    "conflicts": [],
+    "notes": []
+   },
+   {
+    "name": "Tranquil Spirit",
+    "row": 4,
+    "points_required": 15,
+    "column": 2,
+    "max_rank": 5,
+    "prereq": null,
+    "prereq_max_rank": null,
+    "effect": "R1: Reduces the mana cost of your Healing Touch and Tranquility spells by 2%. || R5: Reduces the mana cost of your Healing Touch and Tranquility spells by 10%.",
+    "effect_ranks": [
+     "Reduces the mana cost of your Healing Touch and Tranquility spells by 2%.",
+     "Reduces the mana cost of your Healing Touch and Tranquility spells by 4%.",
+     "Reduces the mana cost of your Healing Touch and Tranquility spells by 6%.",
+     "Reduces the mana cost of your Healing Touch and Tranquility spells by 8%.",
+     "Reduces the mana cost of your Healing Touch and Tranquility spells by 10%."
+    ],
+    "active_ability": false,
+    "cost": null,
+    "classic_status": "same",
+    "hotfix_applied": null,
+    "confidence": "verified",
+    "source": [
+     "https://talentsforever.com/export/druid.json",
+     "https://timesaver.gg/tools/wow-forever/talent-calculator/druid"
+    ],
+    "conflicts": [],
+    "notes": []
+   },
+   {
+    "name": "Improved Rejuvenation",
+    "row": 4,
+    "points_required": 15,
+    "column": 3,
+    "max_rank": 3,
+    "prereq": null,
+    "prereq_max_rank": null,
+    "effect": "R1: Increases the effect of your Rejuvenation spell by 5%. || R3: Increases the effect of your Rejuvenation spell by 15%.",
+    "effect_ranks": [
+     "Increases the effect of your Rejuvenation spell by 5%.",
+     "Increases the effect of your Rejuvenation spell by 10%.",
+     "Increases the effect of your Rejuvenation spell by 15%."
+    ],
+    "active_ability": false,
+    "cost": null,
+    "classic_status": "moved",
+    "hotfix_applied": null,
+    "confidence": "verified",
+    "source": [
+     "https://talentsforever.com/export/druid.json",
+     "https://timesaver.gg/tools/wow-forever/talent-calculator/druid"
+    ],
+    "conflicts": [],
+    "notes": []
+   },
+   {
+    "name": "Swiftmend",
+    "row": 4,
+    "points_required": 15,
+    "column": 4,
+    "max_rank": 1,
+    "prereq": null,
+    "prereq_max_rank": null,
+    "effect": "R1: Instantly heals a target with your active Rejuvenation or Regrowth effect for an amount equal to the full duration of the periodic effect.",
+    "effect_ranks": [
+     "Instantly heals a target with your active Rejuvenation or Regrowth effect for an amount equal to the full duration of the periodic effect."
+    ],
+    "active_ability": true,
+    "cost": "20% of base mana | 40 yd range | Instant | 15 sec cooldown",
+    "classic_status": "changed",
+    "hotfix_applied": "2026-11-06",
+    "confidence": "verified",
+    "source": [
+     "https://talentsforever.com/export/druid.json",
+     "https://timesaver.gg/tools/wow-forever/talent-calculator/druid"
+    ],
+    "conflicts": [],
+    "notes": []
+   },
+   {
+    "name": "Nature's Swiftness",
+    "row": 5,
+    "points_required": 20,
+    "column": 1,
+    "max_rank": 1,
+    "prereq": "Naturalist",
+    "prereq_max_rank": 5,
+    "effect": "R1: When activated, your next Nature spell becomes an instant cast spell.",
+    "effect_ranks": [
+     "When activated, your next Nature spell becomes an instant cast spell."
+    ],
+    "active_ability": true,
+    "cost": "Instant | 3 min cooldown",
+    "classic_status": "same",
+    "hotfix_applied": null,
+    "confidence": "verified",
+    "source": [
+     "https://talentsforever.com/export/druid.json",
+     "https://timesaver.gg/tools/wow-forever/talent-calculator/druid"
+    ],
+    "conflicts": [],
+    "notes": []
+   },
+   {
+    "name": "Living Spirit",
+    "row": 5,
+    "points_required": 20,
+    "column": 2,
+    "max_rank": 3,
+    "prereq": null,
+    "prereq_max_rank": null,
+    "effect": "R1: Increases your Spirit by 5%. || R3: Increases your Spirit by 15%.",
+    "effect_ranks": [
+     "Increases your Spirit by 5%.",
+     "Increases your Spirit by 10%.",
+     "Increases your Spirit by 15%."
+    ],
+    "active_ability": false,
+    "cost": null,
+    "classic_status": "new",
+    "hotfix_applied": null,
+    "confidence": "verified",
+    "source": [
+     "https://talentsforever.com/export/druid.json",
+     "https://timesaver.gg/tools/wow-forever/talent-calculator/druid"
+    ],
+    "conflicts": [],
+    "notes": []
+   },
+   {
+    "name": "Improved Tranquility",
+    "row": 5,
+    "points_required": 20,
+    "column": 4,
+    "max_rank": 2,
+    "prereq": null,
+    "prereq_max_rank": null,
+    "effect": "R1: Reduces threat caused by Tranquility by 50% and its cooldown by 30%. || R2: Reduces threat caused by Tranquility by 100% and its cooldown by 60%.",
+    "effect_ranks": [
+     "Reduces threat caused by Tranquility by 50% and its cooldown by 30%.",
+     "Reduces threat caused by Tranquility by 100% and its cooldown by 60%."
+    ],
+    "active_ability": false,
+    "cost": null,
+    "classic_status": "changed",
+    "hotfix_applied": null,
+    "confidence": "verified",
+    "source": [
+     "https://talentsforever.com/export/druid.json",
+     "https://timesaver.gg/tools/wow-forever/talent-calculator/druid"
+    ],
+    "conflicts": [],
+    "notes": []
+   },
+   {
+    "name": "Improved Regrowth",
+    "row": 6,
+    "points_required": 25,
+    "column": 3,
+    "max_rank": 5,
+    "prereq": "Improved Rejuvenation",
+    "prereq_max_rank": 3,
+    "effect": "R1: Increases the critical effect chance of your Regrowth spell by 10%. || R5: Increases the critical effect chance of your Regrowth spell by 50%.",
+    "effect_ranks": [
+     "Increases the critical effect chance of your Regrowth spell by 10%.",
+     "Increases the critical effect chance of your Regrowth spell by 20%.",
+     "Increases the critical effect chance of your Regrowth spell by 30%.",
+     "Increases the critical effect chance of your Regrowth spell by 40%.",
+     "Increases the critical effect chance of your Regrowth spell by 50%."
+    ],
+    "active_ability": false,
+    "cost": null,
+    "classic_status": "changed",
+    "hotfix_applied": null,
+    "confidence": "verified",
+    "source": [
+     "https://talentsforever.com/export/druid.json",
+     "https://timesaver.gg/tools/wow-forever/talent-calculator/druid"
+    ],
+    "conflicts": [],
+    "notes": []
+   },
+   {
+    "name": "Wild Growth",
+    "row": 7,
+    "points_required": 30,
+    "column": 2,
+    "max_rank": 1,
+    "prereq": "Living Spirit",
+    "prereq_max_rank": 3,
+    "effect": "R1: Heals the target and their party for 336 over 7 sec. Party members must be within 43.5 yards of target. The amount healed is applied quickly at first, and slows down as Wild Growth reaches its full duration.",
+    "effect_ranks": [
+     "Heals the target and their party for 336 over 7 sec. Party members must be within 43.5 yards of target. The amount healed is applied quickly at first, and slows down as Wild Growth reaches its full duration."
+    ],
+    "active_ability": true,
+    "cost": "550 Mana | 40 yd range | 3 sec cast | 6 sec cooldown",
+    "classic_status": "new",
+    "hotfix_applied": null,
+    "confidence": "verified",
+    "source": [
+     "https://talentsforever.com/export/druid.json",
+     "https://timesaver.gg/tools/wow-forever/talent-calculator/druid"
+    ],
+    "conflicts": [],
+    "notes": []
+   }
+  ]
+ }
+}

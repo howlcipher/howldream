@@ -1,0 +1,8 @@
+{
+  "argv": ["/home/howlcipher/.local/bin/agy", "-p", "{prompt}", "--model", "gemini-4-hydrogen-medium", "--output-format", "json", "--disable-slash-commands", "--mode", "plan"],
+  "prompt_mode": "argv",
+  "remote": true,
+  "model": "gemini-4-hydrogen-medium",
+  "adapter": "agy-json",
+  "timeout_seconds": 300
+}

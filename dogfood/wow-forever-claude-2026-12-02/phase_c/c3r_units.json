@@ -1,0 +1,325 @@
+{
+ "units": [
+  {
+   "unit_id": "hd-20261203-205522-c65cf4cd40e9/baseline/0/0/idea/0",
+   "run_id": "hd-20261203-205522-c65cf4cd40e9",
+   "request": "exp-wow-forever-claude-c3_dwarf_shaman",
+   "condition": "baseline",
+   "model": "claude-opus-5-5",
+   "text": "\"Riptide Relay Warden\" (conventional control). Dwarf Shaman, Restoration 46 / Enhancement 5 / Elemental 0. Talents: Improved Healing Wave 5/5, Tidal Focus 5/5, Mindfulness 3/3, Totemic Focus 5/5, Healing Focus 3/3, Ancestral Healing 3/3, Water Shield 1/1, Tidal Mastery 5/5, Restorative Totems 5/5, Mana Tide Totem 1/1, Healing Way 3/3, Nature's Swiftness 1/1, Purification 5/5, Riptide 1/1, Ancestral Knowledge 5/5. Core loop: keep Riptide on the tank, start every Chain Heal on that Riptide target to collect its 25% direct bonus, weave Lesser Healing Wave top-ups with improved Healing Wave for large gaps, and use Nature's Swiftness plus Healing Wave as the emergency button. Each pull gets one cleansing totem (Tremor, Poison Cleansing or Disease Cleansing), which Totemic Call drags along with the moving group instead of recasting it. Resource engine: Totemic Focus discounts both the totems and the spell that moves them, Tidal Focus discounts heals, Mindfulness keeps regen running while casting, and Mana Tide Totem is the group mana cooldown. Water Shield is present but is not the engine. Racial: Stoneform self-cleanses poison and disease, so the cleansing totem only has to cover the party. Professions: Enchanting (ring enchants on your own rings) plus Tailoring (cloak embroidery). Weapon: 1H mace plus shield. Environment: five-player dungeons, with the level-40 second spec used for questing. Assumption challenged: that cleansing totems are a static drop rather than a per-pull dispel layer that moves with the group. Closest explored family: Campfire Quartermaster / Tidecaller Warden. It differs because the engine is Riptide-anchored Chain Heal routing plus Totemic Call cleansing relocation, with no Earth Shield, no consumable-cadence engine and no crit battery.",
+   "name": "\"Riptide Relay Warden\" (conventional control)",
+   "race": "Dwarf",
+   "class": "Shaman",
+   "split": {
+    "Elemental": 0,
+    "Enhancement": 5,
+    "Restoration": 46
+   },
+   "defining_talents": [],
+   "structural_flags": []
+  },
+  {
+   "unit_id": "hd-20261203-205522-c65cf4cd40e9/baseline/0/0/idea/1",
+   "run_id": "hd-20261203-205522-c65cf4cd40e9",
+   "request": "exp-wow-forever-claude-c3_dwarf_shaman",
+   "condition": "baseline",
+   "model": "claude-opus-5-5",
+   "text": "\"Parry-Current Duelist\". Dwarf Shaman, Enhancement 31 / Elemental 20 / Restoration 0. Talents: Thundering Strikes 5/5, Ancestral Knowledge 5/5, Improved Lightning Shield 3/3, Elemental Weapons 3/3, Shamanistic Focus 1/1, Anticipation 3/3, Toughness 5/5, Stormstrike 1/1, Improved Stormstrike 2/2, Spirit Weapons 1/1, Mental Quickness 2/2, Convection 5/5, Concussion 5/5, Reverberation 5/5, Elemental Devastation 3/3, Elemental Focus 1/1, Earthbound 1/1. Core loop: fight 1H plus shield with Lightning Shield up and invite enemy melee. Every dodge (Anticipation) or parry (Spirit Weapons) resets Stormstrike through Improved Stormstrike, each Stormstrike amplifies the next Earth Shock (Concussion), an Earth Shock crit opens an Elemental Devastation melee-crit window, and Earthbind with Earthbound roots attackers when you need to reset spacing. Resource engine: avoidance is converted into Stormstrike resets, and each Stormstrike grants the 50% casting-regen window, while Convection, Shamanistic Focus and Elemental Focus keep shocks cheap. Racial: Stoneform's physical reduction keeps you alive while fishing for avoids, and Artisan's Precision helps the shocks and Stormstrikes land. Professions: Engineering (tinkers and gadgets) plus Mining. Weapon: fast 1H with Flametongue plus shield (not Rockbiter, so Spirit Weapons lowers threat while soloing). Environment: world PvP against rogues and warriors, and solo humanoid melee elites. Assumption challenged: that shaman defense is passive mitigation rather than an offensive trigger. Closest explored family: Undertow Brawler / Stone-Shielded Maelstrom Bruiser. It differs because there is no Water Shield and no Maelstrom: incoming melee becomes Stormstrike resets and Nature-shock amplification, not mana.",
+   "name": "\"Parry-Current Duelist\"",
+   "race": "Dwarf",
+   "class": "Shaman",
+   "split": {
+    "Elemental": 20,
+    "Enhancement": 31,
+    "Restoration": 0
+   },
+   "defining_talents": [],
+   "structural_flags": []
+  },
+  {
+   "unit_id": "hd-20261203-205522-c65cf4cd40e9/baseline/0/0/idea/2",
+   "run_id": "hd-20261203-205522-c65cf4cd40e9",
+   "request": "exp-wow-forever-claude-c3_dwarf_shaman",
+   "condition": "baseline",
+   "model": "claude-opus-5-5",
+   "text": "\"Farseer Intellect Engine\". Dwarf Shaman, Enhancement 32 / Elemental 19 / Restoration 0. Talents: Thundering Strikes 5/5, Ancestral Knowledge 5/5, Mental Dexterity 3/3, Elemental Weapons 3/3, Shamanistic Focus 1/1, Toughness 5/5, Flurry 5/5, Stormstrike 1/1, Mental Quickness 2/2, Spirit Weapons 1/1, Rage of the Farseer 1/1, Convection 5/5, Concussion 5/5, Elemental Devastation 3/3, Reverberation 5/5, Elemental Focus 1/1. Core loop: stack Intellect, which Ancestral Knowledge increases, Mental Dexterity converts into attack power and Mental Quickness into spell power, then fight with a Windfury-imbued two-hander. Save Rage of the Farseer for elite pulls or PvP burst, let Flurry chain off melee crits, and use Stormstrike-boosted Earth Shock for burst and interrupts, with Elemental Devastation bridging shock crits into melee crits. Resource engine: one stat (Intellect) funds mana pool, attack power and spell power at once, and Elemental Focus clearcasts plus Convection keep the shock spend low. Racial: Artisan's Precision for hit, and Big Game Hunter on beast-heavy questing routes. Professions: Leatherworking (temporary bracer kits and speed saddles) plus Skinning. Weapon: two-hander. Environment: solo questing, solo elites and battleground skirmishing. Assumption challenged: that melee shaman gear must be Strength/Agility mail; Intellect gear, often uncontested, becomes the accessible gearing path. Closest explored family: Ironhorn Stormcleaver / Thunderhammer Thane. It differs because the engine is Intellect-to-attack-power conversion plus the Rage of the Farseer cooldown, not Maelstrom Weapon or imbue-plus-stone stacking.",
+   "name": "\"Farseer Intellect Engine\"",
+   "race": "Dwarf",
+   "class": "Shaman",
+   "split": {
+    "Elemental": 19,
+    "Enhancement": 32,
+    "Restoration": 0
+   },
+   "defining_talents": [],
+   "structural_flags": []
+  },
+  {
+   "unit_id": "hd-20261203-205522-c65cf4cd40e9/baseline/0/0/idea/3",
+   "run_id": "hd-20261203-205522-c65cf4cd40e9",
+   "request": "exp-wow-forever-claude-c3_dwarf_shaman",
+   "condition": "baseline",
+   "model": "claude-opus-5-5",
+   "text": "\"Lowbie Shepherd\". Dwarf Shaman, Enhancement 28 / Restoration 23 / Elemental 0. Talents: Earth's Grasp 2/2, Thundering Strikes 5/5, Guardian Totems 2/2, Improved Lightning Shield 3/3, Elemental Weapons 3/3, Shamanistic Focus 1/1, Anticipation 3/3, Toughness 5/5, Improved Ghost Wolf 2/2, Stormstrike 1/1, Spirit Weapons 1/1, Tidal Focus 5/5, Totemic Focus 5/5, Improved Reincarnation 2/2, Mindfulness 3/3, Healing Focus 3/3, Restorative Totems 5/5. Core loop: carry an underleveled party through a zone or dungeon. A 1H Rockbiter weapon with Spirit Weapons provides threat, Lightning Shield orbs spread threat across packs, Stoneskin (Guardian Totems) and Healing Stream (Restorative Totems) are pulled along with the group via Totemic Call, and Earthbind (Earth's Grasp radius) catches runners heading toward the lowbies. If the carry wipes, Reincarnation brings you back, Ancestral Spirit restores the party, and Improved Ghost Wolf (usable indoors) brings you back to stragglers. Resource engine: Totemic Focus discounts totems and their relocation, Shamanistic Focus makes Lightning Shield cheap, and Mindfulness supports hard-casting Healing Wave. Racial: Stoneform covers your own poison or disease, and Find Treasure adds value on exploration-style carries. Professions: Blacksmithing (portable repair after wipes, belt buckles) plus Mining. Weapon: 1H plus shield. Environment: carrying a lowbie party in five-player dungeons and open-world questing. Assumption challenged: that a group's power is measured by its peak member rather than by how much protection one shaman can extend to weaker players. Closest explored family: Bedrock Warden / Bedrock Bulwark. It differs because the objective is a level-gap carry using a mobile Totemic Call aura bubble and wipe recovery, not a dungeon off-tank swap role.",
+   "name": "\"Lowbie Shepherd\"",
+   "race": "Dwarf",
+   "class": "Shaman",
+   "split": {
+    "Elemental": 0,
+    "Enhancement": 28,
+    "Restoration": 23
+   },
+   "defining_talents": [],
+   "structural_flags": []
+  },
+  {
+   "unit_id": "hd-20261203-205522-c65cf4cd40e9/baseline/0/0/idea/4",
+   "run_id": "hd-20261203-205522-c65cf4cd40e9",
+   "request": "exp-wow-forever-claude-c3_dwarf_shaman",
+   "condition": "baseline",
+   "model": "claude-opus-5-5",
+   "text": "\"Anvil Caster\". Dwarf Shaman, Restoration 29 / Elemental 22 / Enhancement 0. Talents: Improved Healing Wave 5/5, Tidal Focus 5/5, Mindfulness 3/3, Healing Focus 3/3, Ancestral Healing 3/3, Tidal Mastery 5/5, Nature's Swiftness 1/1, Healing Way 3/3, Purification 1/5, Convection 5/5, Concussion 5/5, Elemental Alacrity 3/3, Elemental Focus 1/1, Elemental Warding 3/3, Eye of the Storm 3/3, Earthbound 1/1, Call of Thunder 1/1. Core loop: stand and hard-cast while being hit instead of kiting. Lightning Bolt resists pushback through Eye of the Storm and Healing Wave through Healing Focus, Lesser Healing Wave covers small gaps, and a heal crit (Tidal Mastery) triggers Ancestral Healing armor at the moment melee is landing. Earthbind with Earthbound roots attackers when a long cast needs safety, and Nature's Swiftness turns a Healing Wave instant as the panic button. Resource engine: casting under pressure that is not wasted on pushback, backed by Mindfulness regen and Tidal Focus heal discounts. Racial: Stoneform's physical reduction stacks thematically with Ancestral Healing armor, and Elemental Warding covers caster damage. Professions: Alchemy (Mixology and the upgradeable Philosopher's Stone) plus Herbalism. Weapon: 1H plus shield. Environment: battleground node defense against melee divers, world PvP, and solo humanoid elites. Assumption challenged: that a caster shaman must kite or lose casts to melee pressure. Closest explored family: Stormglass Conduit / Storm Battery. It differs because there is no Water Shield crit battery, no Lightning Overload and no Totemic Projection; the engine is reliable cast time plus reactive armor while staying in melee.",
+   "name": "\"Anvil Caster\"",
+   "race": "Dwarf",
+   "class": "Shaman",
+   "split": {
+    "Elemental": 22,
+    "Enhancement": 0,
+    "Restoration": 29
+   },
+   "defining_talents": [],
+   "structural_flags": []
+  },
+  {
+   "unit_id": "hd-20261203-205522-c65cf4cd40e9/candidates/0/0/idea/0",
+   "run_id": "hd-20261203-205522-c65cf4cd40e9",
+   "request": "exp-wow-forever-claude-c3_dwarf_shaman",
+   "condition": "dream",
+   "model": "claude-opus-5-5",
+   "text": "Build \"Parry-Reset Healer Hunter\" \u2014 Dwarf Shaman \u2014 Enhancement 25: Thundering Strikes 5/5, Mental Dexterity 3/3, Guardian Totems 2/2, Anticipation 3/3, Shamanistic Focus 1/1, Elemental Weapons 3/3, Stormstrike 1/1, Toughness 4/5, Spirit Weapons 1/1, Improved Stormstrike 2/2; Elemental 20: Convection 5/5, Concussion 5/5, Reverberation 5/5, Elemental Warding 3/3, Elemental Focus 1/1, Earthbound 1/1; Restoration 6: Tidal Focus 5/5, Totemic Focus 1/5 \u2014 core loop: dive the enemy healer, Stormstrike, then spend the Stormstrike amplification on Earth Shock as an interrupt; when the healer's bodyguards swing at you, every dodge (Anticipation) or parry (Spirit Weapons) resets Stormstrike, which re-arms the next amplified Earth Shock; Earthbind cast under Earthbound pins a fleeing healer, Frost Shock covers the chase, Grounding (shorter cooldown from Guardian Totems) absorbs a peel spell, and Tremor answers fear \u2014 resource engine: the cooldown is the resource, not mana, because enemy melee pressure refunds Stormstrike; Shamanistic Focus and Convection cheapen shocks, Elemental Focus Clearcasting covers some of them, and Improved Stormstrike's mana regeneration while casting pays for an occasional self-heal \u2014 racial: Artisan's Precision helps Stormstrike and the interrupt land, and Stoneform cleanses rogue-guard poisons and cuts warrior-guard physical damage while you stay on the healer \u2014 professions: Leatherworking (speed saddles to catch healers who run, plus temporary bracer kits) and Skinning (feeds Leatherworking) \u2014 weapon: parry-capable two-hander with Windfury Weapon \u2014 environment: battlegrounds and world PvP \u2014 challenges the assumption that peelers protect a healer, since here their attacks are your cooldown refunds \u2014 closest explored family: Silencer's Bulwark (Earth Shock, Grounding, denial); it differs in being a melee Enhancement build whose engine is the dodge/parry reset of Stormstrike feeding amplified shocks, not a ranged Elemental shock rotation",
+   "name": "Parry-Reset Healer Hunter",
+   "race": "Dwarf",
+   "class": "Shaman",
+   "split": {
+    "Elemental": 20,
+    "Enhancement": 25,
+    "Restoration": 6
+   },
+   "defining_talents": [],
+   "structural_flags": []
+  },
+  {
+   "unit_id": "hd-20261203-205522-c65cf4cd40e9/candidates/0/0/idea/1",
+   "run_id": "hd-20261203-205522-c65cf4cd40e9",
+   "request": "exp-wow-forever-claude-c3_dwarf_shaman",
+   "condition": "dream",
+   "model": "claude-opus-5-5",
+   "text": "Build \"Totem-Caravan Shepherd\" \u2014 Dwarf Shaman \u2014 Enhancement 21: Earth's Grasp 2/2, Ancestral Knowledge 3/5, Guardian Totems 2/2, Mental Dexterity 3/3, Elemental Weapons 3/3, Anticipation 2/3, Toughness 5/5, Spirit Weapons 1/1; Restoration 30: Improved Healing Wave 5/5, Tidal Focus 5/5, Totemic Focus 5/5, Healing Focus 3/3, Restorative Totems 5/5, Mana Tide Totem 1/1, Healing Way 3/3, Nature's Swiftness 1/1, Purification 2/5 \u2014 core loop: carry an underleveled party through a dungeon or quest zone. Hold everything with Rockbiter threat (Spirit Weapons raises threat while Rockbiter is active), plant a \"camp\" of Healing Stream, Mana Spring, and Poison or Disease Cleansing totems, and drop an Earth's Grasp-boosted Stoneclaw as a decoy for loose adds; as the party advances, pull the whole camp forward with Totemic Call instead of recasting; weave Healing Wave on yourself, spend Nature's Swiftness on a lowbie emergency, and use Ancestral Spirit as wipe insurance, with Totemic Recall at the end \u2014 resource engine: totems do the party's healing and cleansing without spending your GCDs, Totemic Focus discounts both summoning and moving them, and Mana Tide refills everyone after long pulls \u2014 racial: Stoneform self-cleanses, so the cleansing totems cover only the lowbies, and its physical reduction covers a bad pull \u2014 professions: Enchanting (ring enchants that only the enchanter can use, for Intellect or threat stats) and Tailoring (cloak embroidery, plus Cloth Scavenging from humanoid dungeon mobs to supply the party) \u2014 weapon: one-hand plus shield with Rockbiter Weapon \u2014 environment: five-player dungeons and group questing with a level gap \u2014 challenges the assumption that a Shaman's group value is a DPS, tank or healer slot, rather than an escort economy where totems follow the group \u2014 closest explored family: Bedrock Bulwark (Rockbiter shield off-tank); it differs because the core is a mobile totem camp moved with Totemic Call, plus passive totem healing for a party that cannot survive aggro, not shield tanking",
+   "name": "Totem-Caravan Shepherd",
+   "race": "Dwarf",
+   "class": "Shaman",
+   "split": {
+    "Enhancement": 21,
+    "Restoration": 30
+   },
+   "defining_talents": [],
+   "structural_flags": []
+  },
+  {
+   "unit_id": "hd-20261203-205522-c65cf4cd40e9/candidates/0/0/idea/2",
+   "run_id": "hd-20261203-205522-c65cf4cd40e9",
+   "request": "exp-wow-forever-claude-c3_dwarf_shaman",
+   "condition": "dream",
+   "model": "claude-opus-5-5",
+   "text": "Build \"Unflinching Thunderwell\" \u2014 Dwarf Shaman \u2014 Elemental 21: Convection 5/5, Concussion 5/5, Elemental Alacrity 3/3, Elemental Warding 3/3, Elemental Focus 1/1, Eye of the Storm 3/3, Call of Thunder 1/1; Enhancement 15: Thundering Strikes 5/5, Ancestral Knowledge 1/5, Improved Lightning Shield 3/3, Guardian Totems 2/2, Shamanistic Focus 1/1, Anticipation 3/3; Restoration 15: Tidal Focus 5/5, Improved Healing Wave 4/5, Mindfulness 3/3, Healing Focus 3/3 \u2014 core loop: stand in an elite's melee range on purpose and hard-cast full Lightning Bolts and Healing Waves, with Eye of the Storm and Healing Focus resisting pushback while Lightning Shield orbs (boosted by Improved Lightning Shield) punish every hit; refresh the shield cheaply through Shamanistic Focus and keep Stoneskin up with Guardian Totems \u2014 resource engine: Mindfulness keeps regeneration running during continuous casting, Convection and Shamanistic Focus cut costs, and Elemental Focus Clearcasting refunds the occasional bolt, while Water Shield is deliberately skipped \u2014 racial: Stoneform's physical reduction covers the elite's burst during a long cast, and Artisan's Precision cuts wasted bolts \u2014 professions: Blacksmithing (portable repair, since this build absorbs hits and durability loss by design, plus belt buckles) and Mining (feeds Blacksmithing) \u2014 weapon: one-hand plus shield, with the imbue as a minor choice \u2014 environment: solo elites and solo questing \u2014 challenges the assumption that a caster must kite or be peeled to cast \u2014 closest explored families: Undertow Brawler and Stone-Shielded Maelstrom Bruiser (being hit as fuel); it differs because nothing is gained from melee swings or Water Shield, and the engine is pushback immunity plus reactive Lightning Shield damage on a stationary caster",
+   "name": "Unflinching Thunderwell",
+   "race": "Dwarf",
+   "class": "Shaman",
+   "split": {
+    "Elemental": 21,
+    "Enhancement": 15,
+    "Restoration": 15
+   },
+   "defining_talents": [],
+   "structural_flags": []
+  },
+  {
+   "unit_id": "hd-20261203-205522-c65cf4cd40e9/candidates/0/0/idea/3",
+   "run_id": "hd-20261203-205522-c65cf4cd40e9",
+   "request": "exp-wow-forever-claude-c3_dwarf_shaman",
+   "condition": "dream",
+   "model": "claude-opus-5-5",
+   "text": "Build \"Root-Pulse Node Anchor\" \u2014 Dwarf Shaman \u2014 Restoration 31: Tidal Focus 5/5, Improved Healing Wave 3/5, Totemic Focus 5/5, Mindfulness 2/3, Healing Focus 3/3, Tidal Mastery 3/5, Mana Tide Totem 1/1, Healing Way 3/3, Nature's Swiftness 1/1, Purification 4/5, Riptide 1/1; Elemental 20: Convection 5/5, Concussion 5/5, Reverberation 5/5, Elemental Warding 3/3, Elemental Focus 1/1, Earthbound 1/1 \u2014 core loop: defend a battleground node by pre-tagging fellow defenders with Riptide so each later Chain Heal starts on a tagged target, and treat Earthbind as a timed root pulse; recast it (discounted by Totemic Focus) at the moment attackers reach the flag, so Earthbound immobilizes them for 5 sec during the cap attempt; Frost Shock on a shorter cooldown from Reverberation chains the snare, with Tremor against fear and Grounding against the incoming CC spell \u2014 resource engine: Riptide pre-loading spreads healing cost before the burst, Mana Tide sustains the defenders, and Clearcasting pays for shocks \u2014 racial: Stoneform answers rogue openers and poisons aimed at the person tapping the flag, and its physical reduction buys a cast \u2014 professions: Engineering (engineer-only devices; the specific Forever items are unverified) and Mining (feeds Engineering) \u2014 weapon: one-hand plus shield \u2014 environment: battleground node defense and world PvP choke defense \u2014 challenges the assumption that Earthbind is a persistent slow field rather than a recast-timed root, and that Riptide is only a throughput tool rather than a triage marker \u2014 closest explored families: Ley Surveyor and Totem Cartographer (node defense by relocating totems); it differs because nothing is relocated, the control is a timed root pulse, and healing is organized by Riptide tagging, not Water Shield or Recall refunds",
+   "name": "Root-Pulse Node Anchor",
+   "race": "Dwarf",
+   "class": "Shaman",
+   "split": {
+    "Elemental": 20,
+    "Restoration": 31
+   },
+   "defining_talents": [],
+   "structural_flags": []
+  },
+  {
+   "unit_id": "hd-20261203-205522-c65cf4cd40e9/candidates/0/0/idea/4",
+   "run_id": "hd-20261203-205522-c65cf4cd40e9",
+   "request": "exp-wow-forever-claude-c3_dwarf_shaman",
+   "condition": "dream",
+   "model": "claude-opus-5-5",
+   "text": "Build \"Stormtap Field Medic\" \u2014 Dwarf Shaman \u2014 Enhancement 22: Thundering Strikes 5/5, Guardian Totems 2/2, Mental Dexterity 3/3, Anticipation 3/3, Elemental Weapons 2/3, Stormstrike 1/1, Toughness 4/5, Improved Stormstrike 2/2; Restoration 29: Tidal Focus 5/5, Improved Healing Wave 5/5, Mindfulness 3/3, Totemic Focus 2/5, Ancestral Healing 3/3, Healing Focus 3/3, Tidal Mastery 4/5, Healing Way 3/3, Nature's Swiftness 1/1 \u2014 core loop: a melee-weaving dungeon healer who Stormstrikes to open Improved Stormstrike's regeneration-while-casting window, then spends that window hard-casting Healing Wave, Lesser Healing Wave and Chain Heal; heal crits (helped by Thundering Strikes and Tidal Mastery) trigger the Ancestral Healing armor buff on the tank, and the shaman returns to melee to re-open the window \u2014 resource engine: Stormstrike is effectively a mana tap layered on Mindfulness, and Mental Dexterity turns healing-gear Intellect into attack power, so one accessible gear set serves both halves \u2014 racial: Artisan's Precision protects the Stormstrike that opens the window, and Stoneform self-cleanses so no healing GCD is lost to your own poisons or diseases \u2014 professions: Alchemy (Mixology for longer elixirs and an upgradeable Philosopher's Stone) and Herbalism (feeds Alchemy) \u2014 weapon: one-hand plus shield \u2014 environment: five-player dungeons and battleground support \u2014 challenges the assumption that a melee Shaman's mana loop has to run through Maelstrom or Water Shield \u2014 closest explored family: Rockbiter Shield Off-Tank / Combat Medic (melee feeding heals); it differs because that family's Maelstrom heal loop conflicts with the corrected Lightning Bolt-only scope, and this build's engine is the Improved Stormstrike regeneration window, which shares a talent with Parry-Reset Healer Hunter but uses its other half",
+   "name": "Stormtap Field Medic",
+   "race": "Dwarf",
+   "class": "Shaman",
+   "split": {
+    "Enhancement": 22,
+    "Restoration": 29
+   },
+   "defining_talents": [],
+   "structural_flags": []
+  },
+  {
+   "unit_id": "hd-20261203-205522-c65cf4cd40e9/candidates/0/1/idea/0",
+   "run_id": "hd-20261203-205522-c65cf4cd40e9",
+   "request": "exp-wow-forever-claude-c3_dwarf_shaman",
+   "condition": "dream",
+   "model": "claude-opus-5-5",
+   "text": "Lodestone Savant \u2014 Dwarf Shaman \u2014 Enhancement 31 / Restoration 20 / Elemental 0 \u2014 talents: Ancestral Knowledge 5/5, Thundering Strikes 5/5, Mental Dexterity 3/3, Guardian Totems 2/2, Elemental Weapons 3/3, Shamanistic Focus 1/1, Flurry 5/5, Stormstrike 1/1, Improved Ghost Wolf 2/2, Mental Quickness 2/2, Spirit Weapons 1/1, Rage of the Farseer 1/1, Improved Healing Wave 5/5, Tidal Focus 5/5, Mindfulness 3/3, Healing Focus 3/3, Tidal Mastery 4/5 \u2014 core loop: open with Rage of the Farseer and Stormstrike, let Flurry carry swing tempo off melee crits, spend the Stormstrike window on Earth Shock, and hard-cast a faster Healing Wave in melee (Healing Focus resists pushback) when health dips \u2014 resource engine: Intellect is the single stat behind the mana pool, Attack Power (Mental Dexterity) and spell/healing power (Mental Quickness), with Mindfulness keeping regen running through heals; it uses no Maelstrom, no Water Shield and no totem refunds \u2014 racial: Artisan's Precision (+1% hit) covers both swings and Earth Shock, and Stoneform covers a lost melee trade \u2014 professions: Tailoring (cloak embroidery, and Cloth Scavenging to supply Intellect cloth) plus Enchanting (ring enchants on your own rings) \u2014 weapon: two-handed Intellect staff or mace with Rockbiter (boosted by Elemental Weapons), swapped to Frostbrand against runners \u2014 environment: solo questing, solo elites, world PvP \u2014 challenges the assumption that melee shamans must chase Strength/Agility gear and that Intellect is only a mana stat \u2014 closest explored family: Thunderhammer Thane / Ironhorn Stormcleaver (2H Enhancement); it differs because damage comes from one converted stat and a timed Rage of the Farseer window, not from Maelstrom instant bolts, Windfury or Water Shield.",
+   "name": "Lodestone Savant \u2014 Dwarf Shaman \u2014 Enhancement 31 / Restoration 20 / Elemental 0 \u2014 talents: Ancestral Knowledge 5/5, Thundering Strikes 5/5, Mental Dexterity 3/3, Guardian Totems 2/2, Elemental Weapons 3/3, Shamanistic Focus 1/1, Flurry 5/5, Stormstrike 1/1, Improved Ghost Wolf 2/2, Mental Quickness 2/2, Spirit Weapons 1/1, Rage of the Farseer 1/1, Improved Healing Wave 5/5, Tidal Focus 5/5, Mindfulness 3/3, Healing Focus 3/3, Tidal Mastery 4/5 \u2014 core loop: open with Rage of the Farseer and Stormstrike, let Flurry carry swing tempo off melee crits, spend the Stormstrike window on Earth Shock, and hard-cast a faster Healing Wave in melee (Healing Focus resists pushback) when health dips \u2014 resource engine: Intellect is the single stat behind the mana pool, Attack Power (Mental Dexterity) and spell/healing power (Mental Quickness), with Mindfulness keeping regen running through heals; it uses no Maelstrom, no Water Shield and no totem refunds \u2014 racial: Artisan's Precision (+1% hit) covers both swings and Earth Shock, and Stoneform covers a lost melee trade \u2014 professions: Tailoring (cloak embroidery, and Cloth Scavenging to supply Intellect cloth) plus Enchanting (ring enchants on your own rings) \u2014 weapon: two-handed Intellect staff or mace with Rockbiter (boosted by Elemental Weapons), swapped to Frostbrand against runners \u2014 environment: solo questing, solo elites, world PvP \u2014 challenges the assumption that melee shamans must chase Strength/Agility gear and that Intellect is only a mana stat \u2014 closest explored family: Thunderhammer Thane / Ironhorn Stormcleaver (2H Enhancement); it differs because damage comes from one converted stat and a timed Rage of the Farseer window, not from Maelstrom instant bolts, Windfury or Water Shield",
+   "race": "Dwarf",
+   "class": "Shaman",
+   "split": {
+    "Elemental": 0,
+    "Enhancement": 31,
+    "Restoration": 20
+   },
+   "defining_talents": [],
+   "structural_flags": []
+  },
+  {
+   "unit_id": "hd-20261203-205522-c65cf4cd40e9/candidates/0/1/idea/1",
+   "run_id": "hd-20261203-205522-c65cf4cd40e9",
+   "request": "exp-wow-forever-claude-c3_dwarf_shaman",
+   "condition": "dream",
+   "model": "claude-opus-5-5",
+   "text": "Kiln Circle \u2014 Dwarf Shaman \u2014 Elemental 31 / Restoration 20 / Enhancement 0 \u2014 talents: Convection 5/5, Call of Flame 3/3, Elemental Alacrity 3/3, Reverberation 1/5, Elemental Focus 1/1, Elemental Warding 3/3, Trial by Fire 2/2, Eye of the Storm 3/3, Lightning Overload 3/3, Elemental Reach 2/2, Elemental Fury 5/5, Tidal Focus 5/5, Totemic Focus 5/5, Mindfulness 3/3, Healing Focus 3/3, Restorative Totems 4/5 \u2014 core loop: drop Magma (extended by Trial by Fire), Searing and Healing Stream, gather a pack, and run a loop around the totems; when the pack drifts out of the fire, cast Totemic Call to pull the whole kiln back to your feet so pursuers stay inside it; use Fire Nova on its shortened cooldown, Flame Shock on the most dangerous mob, and Chain Lightning only as filler \u2014 resource engine: Totemic Focus discounts both placing and moving totems, so relocation becomes a cheap repeatable action, while Elemental Focus clearcasting and Mindfulness carry the casting \u2014 racial: Stoneform's -10% physical damage covers the moment the pack catches you, and Big Game Hunter adds damage on beast packs \u2014 professions: Engineering (engineer-only gadgets as the emergency stop when the loop breaks) plus Mining (feeds Engineering) \u2014 weapon: two-handed caster staff \u2014 environment: solo questing pack pulls and five-player dungeon trash \u2014 challenges the assumption that totems are fixed anchors the fight must come to, rather than a damage field you drag behind you \u2014 closest explored family: Ember Shepherd (fire totems, Call of Flame); it differs because it is an Elemental Fury AoE pack-loop that pulls totems toward the shaman with Totemic Call, rather than single-elite totem damage backed by Restoration self-heals or Projection flinging totems away.",
+   "name": "Kiln Circle \u2014 Dwarf Shaman \u2014 Elemental 31 / Restoration 20 / Enhancement 0 \u2014 talents: Convection 5/5, Call of Flame 3/3, Elemental Alacrity 3/3, Reverberation 1/5, Elemental Focus 1/1, Elemental Warding 3/3, Trial by Fire 2/2, Eye of the Storm 3/3, Lightning Overload 3/3, Elemental Reach 2/2, Elemental Fury 5/5, Tidal Focus 5/5, Totemic Focus 5/5, Mindfulness 3/3, Healing Focus 3/3, Restorative Totems 4/5 \u2014 core loop: drop Magma (extended by Trial by Fire), Searing and Healing Stream, gather a pack, and run a loop around the totems; when the pack drifts out of the fire, cast Totemic Call to pull the whole kiln back to your feet so pursuers stay inside it; use Fire Nova on its shortened cooldown, Flame Shock on the most dangerous mob, and Chain Lightning only as filler \u2014 resource engine: Totemic Focus discounts both placing and moving totems, so relocation becomes a cheap repeatable action, while Elemental Focus clearcasting and Mindfulness carry the casting \u2014 racial: Stoneform's -10% physical damage covers the moment the pack catches you, and Big Game Hunter adds damage on beast packs \u2014 professions: Engineering (engineer-only gadgets as the emergency stop when the loop breaks) plus Mining (feeds Engineering) \u2014 weapon: two-handed caster staff \u2014 environment: solo questing pack pulls and five-player dungeon trash \u2014 challenges the assumption that totems are fixed anchors the fight must come to, rather than a damage field you drag behind you \u2014 closest explored family: Ember Shepherd (fire totems, Call of Flame); it differs because it is an Elemental Fury AoE pack-loop that pulls totems toward the shaman with Totemic Call, rather than single-elite totem damage backed by Restoration self-heals or Projection flinging totems away",
+   "race": "Dwarf",
+   "class": "Shaman",
+   "split": {
+    "Elemental": 31,
+    "Enhancement": 0,
+    "Restoration": 20
+   },
+   "defining_talents": [],
+   "structural_flags": []
+  },
+  {
+   "unit_id": "hd-20261203-205522-c65cf4cd40e9/candidates/0/1/idea/2",
+   "run_id": "hd-20261203-205522-c65cf4cd40e9",
+   "request": "exp-wow-forever-claude-c3_dwarf_shaman",
+   "condition": "dream",
+   "model": "claude-opus-5-5",
+   "text": "Ironclad Second \u2014 Dwarf Shaman \u2014 Restoration 31 / Enhancement 20 / Elemental 0 \u2014 talents: Improved Healing Wave 5/5, Tidal Focus 5/5, Ancestral Healing 3/3, Healing Focus 3/3, Tidal Mastery 5/5, Healing Way 3/3, Nature's Swiftness 1/1, Purification 5/5, Riptide 1/1, Thundering Strikes 5/5, Ancestral Knowledge 5/5, Guardian Totems 2/2, Anticipation 3/3, Shamanistic Focus 1/1, Toughness 4/5 \u2014 core loop: duo with a melee partner who hunts enemy healers; pre-place Riptide on whoever is about to be focused, open Chain Heal on that Riptided target, and fish for heal crits so Ancestral Healing keeps +25% armor on whoever rogues and warriors are hitting; drop Grounding Totem on its shortened cooldown ahead of enemy CC on your partner, and use the cheap Frost Shock on the diver \u2014 resource engine: heal-crit chance from Tidal Mastery plus Thundering Strikes is spent as armor uptime, Tidal Focus is the mana discount, and Nature's Swiftness is the single emergency button \u2014 racial: Stoneform self-cleanses poisons and bleeds and cuts physical damage when divers swap to you \u2014 professions: Engineering (engineer-only nets and gadgets to peel a diver off your partner) plus Alchemy (Mixology extends your own elixirs through long world-PvP sessions) \u2014 weapon: one-hand mace plus shield \u2014 environment: world PvP duos and battlegrounds \u2014 challenges the assumption that heal crits are just bigger numbers by treating them as a physical-mitigation resource \u2014 closest explored family: Tidecaller Warden/Bulwark (Restoration, Riptide, Chain Heal); it differs because there is no Earth Shield, no Water Shield battery and no Elemental weaving, and the core is crit-to-armor uptime on a PvP partner, backed by Enhancement crit, a shorter Grounding cooldown and shock peel.",
+   "name": "Ironclad Second \u2014 Dwarf Shaman \u2014 Restoration 31 / Enhancement 20 / Elemental 0 \u2014 talents: Improved Healing Wave 5/5, Tidal Focus 5/5, Ancestral Healing 3/3, Healing Focus 3/3, Tidal Mastery 5/5, Healing Way 3/3, Nature's Swiftness 1/1, Purification 5/5, Riptide 1/1, Thundering Strikes 5/5, Ancestral Knowledge 5/5, Guardian Totems 2/2, Anticipation 3/3, Shamanistic Focus 1/1, Toughness 4/5 \u2014 core loop: duo with a melee partner who hunts enemy healers; pre-place Riptide on whoever is about to be focused, open Chain Heal on that Riptided target, and fish for heal crits so Ancestral Healing keeps +25% armor on whoever rogues and warriors are hitting; drop Grounding Totem on its shortened cooldown ahead of enemy CC on your partner, and use the cheap Frost Shock on the diver \u2014 resource engine: heal-crit chance from Tidal Mastery plus Thundering Strikes is spent as armor uptime, Tidal Focus is the mana discount, and Nature's Swiftness is the single emergency button \u2014 racial: Stoneform self-cleanses poisons and bleeds and cuts physical damage when divers swap to you \u2014 professions: Engineering (engineer-only nets and gadgets to peel a diver off your partner) plus Alchemy (Mixology extends your own elixirs through long world-PvP sessions) \u2014 weapon: one-hand mace plus shield \u2014 environment: world PvP duos and battlegrounds \u2014 challenges the assumption that heal crits are just bigger numbers by treating them as a physical-mitigation resource \u2014 closest explored family: Tidecaller Warden/Bulwark (Restoration, Riptide, Chain Heal); it differs because there is no Earth Shield, no Water Shield battery and no Elemental weaving, and the core is crit-to-armor uptime on a PvP partner, backed by Enhancement crit, a shorter Grounding cooldown and shock peel",
+   "race": "Dwarf",
+   "class": "Shaman",
+   "split": {
+    "Elemental": 0,
+    "Enhancement": 20,
+    "Restoration": 31
+   },
+   "defining_talents": [],
+   "structural_flags": []
+  },
+  {
+   "unit_id": "hd-20261203-205522-c65cf4cd40e9/candidates/0/1/idea/3",
+   "run_id": "hd-20261203-205522-c65cf4cd40e9",
+   "request": "exp-wow-forever-claude-c3_dwarf_shaman",
+   "condition": "dream",
+   "model": "claude-opus-5-5",
+   "text": "Thunderhide Mentor \u2014 Dwarf Shaman \u2014 Enhancement 21 / Restoration 30 / Elemental 0 \u2014 talents: Earth's Grasp 2/2, Ancestral Knowledge 5/5, Improved Lightning Shield 3/3, Guardian Totems 2/2, Elemental Weapons 3/3, Shamanistic Focus 1/1, Toughness 4/5, Spirit Weapons 1/1, Tidal Focus 5/5, Improved Healing Wave 5/5, Totemic Focus 5/5, Healing Focus 3/3, Mana Tide Totem 1/1, Restorative Totems 5/5, Healing Way 3/3, Nature's Swiftness 1/1, Purification 2/5 \u2014 core loop: carry an underleveled party by pulling whole packs onto yourself; every hit you take discharges a Lightning Shield orb while Rockbiter plus Spirit Weapons (+30% threat) keeps everything on you; recast the shield cheaply with Shamanistic Focus when orbs run out, use Stoneclaw (health raised by Earth's Grasp) as a decoy if a lowbie pulls aggro, and hard-cast self Healing Waves protected by Healing Focus \u2014 resource engine: the scarce resource is the lowbies' mana and health rather than your own, fed by Mana Spring and Healing Stream under Restorative Totems and by a Mana Tide burst for their healer, while incoming hits convert into threat through orbs rather than into mana \u2014 racial: Stoneform's -10% physical damage and bleed/poison/disease cleanse is your defensive cooldown on big pulls \u2014 professions: Blacksmithing (portable repair for the group on long runs, plus belt buckles) plus Mining \u2014 weapon: two-handed mace, deliberately without a shield, accepting more hits to fire more orbs \u2014 environment: five-player dungeons with an underleveled party, and escorting lowbies through contested world-PvP zones \u2014 challenges the assumption that a group-support shaman must be either the healer or the tank, rather than a reactive-damage anchor that funds other players' resources \u2014 closest explored family: Rockbiter Shield Off-Tank / Combat Medic; it differs because damage taken becomes threat through Lightning Shield rather than mana through Water Shield, it uses a two-hander instead of 1H plus shield, and its resource target is the party's pool through Mana Tide and Restorative Totems.",
+   "name": "Thunderhide Mentor \u2014 Dwarf Shaman \u2014 Enhancement 21 / Restoration 30 / Elemental 0 \u2014 talents: Earth's Grasp 2/2, Ancestral Knowledge 5/5, Improved Lightning Shield 3/3, Guardian Totems 2/2, Elemental Weapons 3/3, Shamanistic Focus 1/1, Toughness 4/5, Spirit Weapons 1/1, Tidal Focus 5/5, Improved Healing Wave 5/5, Totemic Focus 5/5, Healing Focus 3/3, Mana Tide Totem 1/1, Restorative Totems 5/5, Healing Way 3/3, Nature's Swiftness 1/1, Purification 2/5 \u2014 core loop: carry an underleveled party by pulling whole packs onto yourself; every hit you take discharges a Lightning Shield orb while Rockbiter plus Spirit Weapons (+30% threat) keeps everything on you; recast the shield cheaply with Shamanistic Focus when orbs run out, use Stoneclaw (health raised by Earth's Grasp) as a decoy if a lowbie pulls aggro, and hard-cast self Healing Waves protected by Healing Focus \u2014 resource engine: the scarce resource is the lowbies' mana and health rather than your own, fed by Mana Spring and Healing Stream under Restorative Totems and by a Mana Tide burst for their healer, while incoming hits convert into threat through orbs rather than into mana \u2014 racial: Stoneform's -10% physical damage and bleed/poison/disease cleanse is your defensive cooldown on big pulls \u2014 professions: Blacksmithing (portable repair for the group on long runs, plus belt buckles) plus Mining \u2014 weapon: two-handed mace, deliberately without a shield, accepting more hits to fire more orbs \u2014 environment: five-player dungeons with an underleveled party, and escorting lowbies through contested world-PvP zones \u2014 challenges the assumption that a group-support shaman must be either the healer or the tank, rather than a reactive-damage anchor that funds other players' resources \u2014 closest explored family: Rockbiter Shield Off-Tank / Combat Medic; it differs because damage taken becomes threat through Lightning Shield rather than mana through Water Shield, it uses a two-hander instead of 1H plus shield, and its resource target is the party's pool through Mana Tide and Restorative Totems",
+   "race": "Dwarf",
+   "class": "Shaman",
+   "split": {
+    "Elemental": 0,
+    "Enhancement": 21,
+    "Restoration": 30
+   },
+   "defining_talents": [],
+   "structural_flags": []
+  },
+  {
+   "unit_id": "hd-20261203-205522-c65cf4cd40e9/candidates/0/2/idea/0",
+   "run_id": "hd-20261203-205522-c65cf4cd40e9",
+   "request": "exp-wow-forever-claude-c3_dwarf_shaman",
+   "condition": "dream",
+   "model": "claude-opus-5-5",
+   "text": "Build \"Reel-Line Shepherd\". Race: Dwarf. Class: Shaman (Howl Stray). Split: Elemental 21 / Enhancement 15 / Restoration 15.",
+   "name": "Reel-Line Shepherd",
+   "race": "Dwarf",
+   "class": "Shaman",
+   "split": {
+    "Elemental": 21,
+    "Enhancement": 15,
+    "Restoration": 15
+   },
+   "defining_talents": [],
+   "structural_flags": []
+  },
+  {
+   "unit_id": "hd-20261203-205522-c65cf4cd40e9/candidates/0/2/idea/1",
+   "run_id": "hd-20261203-205522-c65cf4cd40e9",
+   "request": "exp-wow-forever-claude-c3_dwarf_shaman",
+   "condition": "dream",
+   "model": "claude-opus-5-5",
+   "text": "Build \"Thornwire Fence\". Race: Dwarf. Class: Shaman (Howl Stray). Split: Enhancement 31 / Restoration 20 / Elemental 0.",
+   "name": "Thornwire Fence",
+   "race": "Dwarf",
+   "class": "Shaman",
+   "split": {
+    "Elemental": 0,
+    "Enhancement": 31,
+    "Restoration": 20
+   },
+   "defining_talents": [],
+   "structural_flags": []
+  },
+  {
+   "unit_id": "hd-20261203-205522-c65cf4cd40e9/candidates/0/2/idea/2",
+   "run_id": "hd-20261203-205522-c65cf4cd40e9",
+   "request": "exp-wow-forever-claude-c3_dwarf_shaman",
+   "condition": "dream",
+   "model": "claude-opus-5-5",
+   "text": "Build \"Single-Ledger Farseer\". Race: Dwarf. Class: Shaman (Howl Stray). Split: Enhancement 31 / Restoration 20 / Elemental 0.",
+   "name": "Single-Ledger Farseer",
+   "race": "Dwarf",
+   "class": "Shaman",
+   "split": {
+    "Elemental": 0,
+    "Enhancement": 31,
+    "Restoration": 20
+   },
+   "defining_talents": [],
+   "structural_flags": []
+  },
+  {
+   "unit_id": "hd-20261203-205522-c65cf4cd40e9/candidates/0/2/idea/3",
+   "run_id": "hd-20261203-205522-c65cf4cd40e9",
+   "request": "exp-wow-forever-claude-c3_dwarf_shaman",
+   "condition": "dream",
+   "model": "claude-opus-5-5",
+   "text": "Build \"Ridgeline Overwatch\". Race: Dwarf. Class: Shaman (Howl Stray). Split: Restoration 31 / Enhancement 20 / Elemental 0.",
+   "name": "Ridgeline Overwatch",
+   "race": "Dwarf",
+   "class": "Shaman",
+   "split": {
+    "Elemental": 0,
+    "Enhancement": 20,
+    "Restoration": 31
+   },
+   "defining_talents": [],
+   "structural_flags": []
+  }
+ ]
+}

@@ -1,0 +1,74 @@
+[
+ {
+  "unit_id": "hd-20261203-155010-742ba00d1238/baseline/0/0/idea/0",
+  "name": "\"Lowbie Shepherd\" \u2014 Dwarf Shaman \u2014 Resto",
+  "class": "Shaman",
+  "condition": "baseline",
+  "points": 51,
+  "errors": []
+ },
+ {
+  "unit_id": "hd-20261203-155010-742ba00d1238/baseline/0/0/idea/1",
+  "name": "\"Parry-Reset Stormcaller\" \u2014 Dwarf Shaman",
+  "class": "Shaman",
+  "condition": "baseline",
+  "points": 51,
+  "errors": []
+ },
+ {
+  "unit_id": "hd-20261203-155010-742ba00d1238/baseline/0/0/idea/2",
+  "name": "\"Overload Healer-Hunter\" \u2014 Dwarf Shaman ",
+  "class": "Shaman",
+  "condition": "baseline",
+  "points": 51,
+  "errors": []
+ },
+ {
+  "unit_id": "hd-20261203-155010-742ba00d1238/baseline/0/0/idea/3",
+  "name": "\"Kiln Warden\" \u2014 Dwarf Shaman \u2014 Elemental",
+  "class": "Shaman",
+  "condition": "baseline",
+  "points": 51,
+  "errors": []
+ },
+ {
+  "unit_id": "hd-20261203-155010-3d882776ae94/baseline/0/0/idea/0",
+  "name": "Perpetual Tally",
+  "class": "Rogue",
+  "condition": "baseline",
+  "points": 51,
+  "errors": []
+ },
+ {
+  "unit_id": "hd-20261203-155010-3d882776ae94/baseline/0/0/idea/1",
+  "name": "Gouge-Pivot Backstabber",
+  "class": "Rogue",
+  "condition": "baseline",
+  "points": 51,
+  "errors": []
+ },
+ {
+  "unit_id": "hd-20261203-155010-3d882776ae94/baseline/0/0/idea/2",
+  "name": "Ward-Wall Spellbreaker",
+  "class": "Mage",
+  "condition": "baseline",
+  "points": 51,
+  "errors": []
+ },
+ {
+  "unit_id": "hd-20261203-155010-3d882776ae94/baseline/0/0/idea/3",
+  "name": "Reservoir Wrathcaller",
+  "class": "Mage",
+  "condition": "baseline",
+  "points": 51,
+  "errors": []
+ },
+ {
+  "unit_id": "hd-20261203-155010-3d882776ae94/baseline/0/0/idea/4",
+  "name": "Rime Bulwark",
+  "class": "Mage",
+  "condition": "baseline",
+  "points": 51,
+  "errors": []
+ }
+]

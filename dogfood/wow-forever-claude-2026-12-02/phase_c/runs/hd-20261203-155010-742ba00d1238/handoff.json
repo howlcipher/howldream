@@ -1,0 +1,10 @@
+{
+  "schema": "howldream.handoff/v1",
+  "authority": "NONE",
+  "run_id": "hd-20261203-155010-742ba00d1238",
+  "outcome": "DEFER",
+  "outcome_namespace": "howldream.advisory",
+  "confidence": null,
+  "candidates": [],
+  "verification_status": "REQUIRES_DOWNSTREAM_REVIEW"
+}

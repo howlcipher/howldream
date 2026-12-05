@@ -2,6 +2,7 @@
 
 import argparse
 import json
+import signal
 import sys
 from pathlib import Path
 
@@ -43,6 +44,37 @@ def build_parser() -> argparse.ArgumentParser:
             "--output", type=Path, default=Path(".howldream/runs"), help="artifact storage root"
         )
     commands.add_parser("advise-improvement").add_argument("target", type=Path)
+    commands.add_parser(
+        "recover", help="rebuild a PARTIAL run from the checkpoint an interrupted run left"
+    ).add_argument("target", type=Path)
+    resume_parser = commands.add_parser(
+        "resume", help="continue a PARTIAL run in a child run without replaying completed calls"
+    )
+    resume_parser.add_argument("target", type=Path)
+    resume_parser.add_argument("--output", type=Path, default=Path(".howldream/runs"))
+    resume_parser.add_argument("--command-config", type=Path)
+    resume_parser.add_argument("--allow-remote", action="store_true")
+    resume_parser.add_argument("--max-calls", type=int)
+    resume_parser.add_argument("--allow-changed", action="store_true")
+    resume_parser.add_argument(
+        "--allow-repeat",
+        action="store_true",
+        help="resume a parent that was already resumed (earlier children's calls are subtracted)",
+    )
+    resume_parser.add_argument("--progress", action="store_true")
+    from howldream.catalog import add_cli as add_catalog_cli
+
+    add_catalog_cli(commands)
+    structured_parser = commands.add_parser("structured", help="structured candidate exports")
+    structured_actions = structured_parser.add_subparsers(dest="structured_action", required=True)
+    structured_export = structured_actions.add_parser("export")
+    structured_export.add_argument("run_dir", type=Path)
+    structured_export.add_argument("--format", choices=("json", "jsonl", "md"), default="json")
+    structured_export.add_argument("--template", type=Path, help="Markdown template with {field}")
+    structured_export.add_argument("--out", type=Path)
+    from howldream.evidence_registry import add_cli as add_evidence_cli
+
+    add_evidence_cli(commands)
     benchmark_parser = commands.add_parser("benchmark")
     benchmark_parser.add_argument(
         "action", nargs="?", choices=["list", "run", "report", "dreambench"]
@@ -84,6 +116,22 @@ def build_parser() -> argparse.ArgumentParser:
     explore_parser.add_argument(
         "--prior-art-command",
         help="command template for researching prior art, e.g. 'search_tool {query}'",
+    )
+    explore_parser.add_argument("--catalog", type=Path, help="discovery catalog to steer by")
+    explore_parser.add_argument(
+        "--novelty-policy", choices=("independent", "catalog-aware", "gap-directed")
+    )
+    explore_parser.add_argument(
+        "--catalog-domain", help="only use catalog discoveries in this domain"
+    )
+    explore_parser.add_argument(
+        "--dimension", action="append", default=[], help="declared space for gaps: key=v1,v2"
+    )
+    explore_parser.add_argument(
+        "--catalog-filter",
+        action="append",
+        default=[],
+        help="only use catalog discoveries whose metadata matches: key=v1,v2",
     )
     claim_audit = commands.add_parser("audit-report")
     claim_audit.add_argument("target", type=Path)
@@ -144,6 +192,15 @@ def build_parser() -> argparse.ArgumentParser:
         commands.choices[name].add_argument(
             "--progress", action="store_true", help="print per-call progress to stderr"
         )
+        commands.choices[name].add_argument(
+            "--structured-validator",
+            help="operator-reviewed command that checks each structured item (JSON on stdin)",
+        )
+        commands.choices[name].add_argument(
+            "--evidence-registry",
+            type=Path,
+            help="report superseded, stale, conflicted or unregistered evidence in the manifest",
+        )
     commands.choices["replay"].add_argument("--command-config", type=Path)
     commands.choices["replay"].add_argument(
         "--progress", action="store_true", help="print per-call progress to stderr"
@@ -151,9 +208,31 @@ def build_parser() -> argparse.ArgumentParser:
     return parser
 
 
+def _validator(args):
+    template = getattr(args, "structured_validator", None)
+    if not template:
+        return None
+    from howldream.structured import CommandValidator
+
+    return CommandValidator(template)
+
+
+def _exit_on_signal(signum, _frame):
+    # Raise instead of dying silently, so an interrupted run persists its completed calls.
+    raise SystemExit(128 + signum)
+
+
+def _install_termination_handlers() -> None:
+    for name in ("SIGTERM", "SIGHUP"):
+        if hasattr(signal, name):
+            signal.signal(getattr(signal, name), _exit_on_signal)
+
+
 def main() -> int:
     parser = build_parser()
     args = parser.parse_args()
+    if args.command in {"run", "dream", "nightmare", "replay", "explore"}:
+        _install_termination_handlers()
     if args.command == "interop":
         print(json.dumps(describe(build_parser()), indent=2))
         return 0
@@ -169,6 +248,74 @@ def main() -> int:
             if not args.allow_remote:
                 raise ValueError("command requires --allow-remote after reviewing the profile")
             provider_override = RemoteCommandProvider(CommandConfig.read(args.command_config))
+        if args.command == "structured":
+            from howldream.store import write_private
+            from howldream.structured import collect
+            from howldream.structured import export as structured_export_text
+
+            rows = collect(args.run_dir)
+            template = args.template.read_text() if args.template else None
+            text = structured_export_text(rows, args.format, template)
+            if args.out:
+                write_private(args.out, scrub(text))
+                print(json.dumps({"out": str(args.out), "items": len(rows)}))
+            else:
+                print(scrub(text), end="")
+            return 0
+        if args.command == "evidence":
+            from howldream.evidence_registry import run_cli as run_evidence_cli
+
+            evidence_result, code = run_evidence_cli(args)
+            print(json.dumps(scrub(evidence_result), indent=2))
+            return code
+        if args.command == "catalog":
+            from howldream.catalog import run_cli as run_catalog_cli
+
+            catalog_result, code = run_catalog_cli(args)
+            print(json.dumps(scrub(catalog_result), indent=2))
+            return code
+        if args.command == "resume":
+            from howldream.engine import resume_run
+
+            _install_termination_handlers()
+            child = resume_run(
+                args.target,
+                args.output,
+                provider_override=provider_override,
+                allow_remote=args.allow_remote,
+                max_calls=args.max_calls,
+                allow_changed=args.allow_changed,
+                progress=args.progress,
+                allow_repeat=args.allow_repeat,
+            )
+            resumed = load_run(child)["manifest"]
+            print(
+                json.dumps(
+                    {
+                        "run_id": child.name,
+                        "path": str(child),
+                        "status": resumed["status"],
+                        "resume": resumed["resume"],
+                    }
+                )
+            )
+            return 1 if resumed["status"] == "PARTIAL" else 0
+        if args.command == "recover":
+            from howldream.engine import recover_run
+
+            recovered = load_run(recover_run(args.target))
+            print(
+                json.dumps(
+                    {
+                        "run": str(args.target),
+                        "status": recovered["manifest"]["status"],
+                        "recovered_generations": len(recovered["baseline"])
+                        + len(recovered["candidates"]),
+                        "call_count": recovered["manifest"]["call_count"],
+                    }
+                )
+            )
+            return 1 if recovered["manifest"]["status"] == "PARTIAL" else 0
         if args.command == "validate":
             from howldream.validation import validate_artifact
 
@@ -303,6 +450,24 @@ def main() -> int:
             if args.max_calls is not None:
                 req.budget.max_calls = args.max_calls
                 req = ExplorationRequest.model_validate(req.model_dump())
+            if args.catalog or args.novelty_policy:
+                if not (args.catalog and args.novelty_policy):
+                    raise ValueError("--catalog and --novelty-policy must be used together")
+                from howldream.catalog import DiscoveryCatalog
+                from howldream.novelty import apply_policy, parse_dimensions
+
+                injected = apply_policy(
+                    req,
+                    DiscoveryCatalog.open(args.catalog),
+                    args.novelty_policy,
+                    args.catalog_domain,
+                    parse_dimensions(args.dimension),
+                    parse_dimensions(args.catalog_filter),
+                )
+                req.provenance = req.provenance.model_copy(update={"novelty": injected})
+                for warning in injected["warnings"]:
+                    print(json.dumps({"warning": warning}), file=sys.stderr)
+                req = ExplorationRequest.model_validate(req.model_dump())
             if provider_override:
                 if req.budget.local_only or "command" not in req.budget.provider_allowlist:
                     raise ValueError(
@@ -324,6 +489,8 @@ def main() -> int:
                 provider_override=provider_override,
                 prior_art_researcher=prior_art_researcher,
                 progress=bool(getattr(args, "progress", False)),
+                evidence_registry=getattr(args, "evidence_registry", None),
+                structured_validator=_validator(args),
             )
             print(exp_res.model_dump_json(indent=2))
             return 1 if load_run(_run_dir)["manifest"]["status"] == "PARTIAL" else 0
@@ -420,6 +587,8 @@ def main() -> int:
                     wake_now=args.command == "run",
                     provider_override=provider_override,
                     progress=bool(getattr(args, "progress", False)),
+                    evidence_registry=getattr(args, "evidence_registry", None),
+                    structured_validator=_validator(args),
                 )
             artifacts = load_run(path)
             result = {
@@ -449,6 +618,12 @@ def main() -> int:
             else "experiment"
         )
         print(json.dumps({"error": f"invalid {artifact}", "details": details}), file=sys.stderr)
+    except (KeyboardInterrupt, SystemExit) as stop:
+        # Signal exits print nothing by default; surface where the partial run was kept.
+        notes = getattr(stop, "__notes__", None)
+        if notes:
+            print(json.dumps({"interrupted": True, "notes": scrub(notes)}), file=sys.stderr)
+        raise
     except (OSError, YAMLError, ValueError, KeyError, TypeError) as error:
         message = (
             str(error)

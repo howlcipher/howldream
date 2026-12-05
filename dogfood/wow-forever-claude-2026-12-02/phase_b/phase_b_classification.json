@@ -1,0 +1,2339 @@
+{
+ "schema": "howldream.wow.phase_b/v1",
+ "generated": "2026-12-03T15:43:23Z",
+ "curator_model": "claude-opus-5-5",
+ "notes": "Novelty labels: exact_duplicate and mechanical_duplicate are unused because Phase A never saw the historical catalog; close matches are independent_rediscovery. 'not_applicable' marks the one non-idea unit. Eureka! (cost-reduction window) is treated as a distinct resource engine; Elune's Light (crit-only window) is folded into the base loop.",
+ "groups": [
+  {
+   "concept_group": "PRI-DISC-SMITE",
+   "class": "Priest",
+   "engine_signature": "Holy Fire/SW:P primes Power in Light; Smite + offensive Penance burst, wand finish; mana in short bursts with Spirit/drink regen",
+   "unit_ids": [
+    "hd-20261203-035407-2a8488211977/baseline/0/0/idea/0",
+    "hd-20261203-035407-2a8488211977/baseline/0/1/idea/0",
+    "hd-20261203-035407-2a8488211977/candidates/0/0/idea/0",
+    "hd-20261203-035407-2a8488211977/candidates/0/3/idea/3"
+   ]
+  },
+  {
+   "concept_group": "PRI-EUREKA-PENANCE",
+   "class": "Priest",
+   "engine_signature": "Gnome Eureka! 8s window packed with non-periodic Penance/Mind Blast/Smite (or heals); DoT+wand outside window; Expansive Mind pool",
+   "unit_ids": [
+    "hd-20261203-035407-2a8488211977/baseline/0/0/idea/3",
+    "hd-20261203-035407-2a8488211977/baseline/0/1/idea/4"
+   ]
+  },
+  {
+   "concept_group": "PRI-LITANY",
+   "class": "Priest",
+   "engine_signature": "Alternate different heals every cast so Litany of Light refunds base mana; Holy Nova/Searing Light filler damage",
+   "unit_ids": [
+    "hd-20261203-035407-2a8488211977/baseline/0/0/idea/1",
+    "hd-20261203-035407-2a8488211977/baseline/0/1/idea/2",
+    "hd-20261203-035407-2a8488211977/candidates/0/0/idea/1"
+   ]
+  },
+  {
+   "concept_group": "PRI-SHADOW-CRIT",
+   "class": "Priest",
+   "engine_signature": "Shadowform DoTs + Mind Blast/Flay with Elune's Light crit window stacked on Shadowform's +100% crit bonus; Starshards Arcane opener",
+   "unit_ids": [
+    "hd-20261203-035407-2a8488211977/baseline/0/0/idea/2",
+    "hd-20261203-035407-2a8488211977/baseline/0/1/idea/1",
+    "hd-20261203-035407-2a8488211977/candidates/0/0/idea/2"
+   ]
+  },
+  {
+   "concept_group": "PRI-PARTY-SPIRIT",
+   "class": "Priest",
+   "engine_signature": "Shadow DPS whose Mind Blast/full Mind Flay grant party Spirit via Dark Inspiration; the priest is the group's mana engine",
+   "unit_ids": [
+    "hd-20261203-035407-2a8488211977/baseline/0/0/idea/4",
+    "hd-20261203-035407-2a8488211977/candidates/0/1/idea/2",
+    "hd-20261203-035407-2a8488211977/candidates/0/3/idea/2"
+   ]
+  },
+  {
+   "concept_group": "PRI-HOLY-NOVA-MELEE",
+   "class": "Priest",
+   "engine_signature": "Melee-range Holy Nova (Searing Light free procs) damages enemies and heals allies at once; batched AoE pulls",
+   "unit_ids": [
+    "hd-20261203-035407-2a8488211977/baseline/0/1/idea/3",
+    "hd-20261203-035407-2a8488211977/candidates/0/1/idea/3"
+   ]
+  },
+  {
+   "concept_group": "PRI-WAND-SPIRITTAP",
+   "class": "Priest",
+   "engine_signature": "SW:P + shield then Wand Specialization wanding outside five-second rule; Spirit Tap on kill chains regen into next pull",
+   "unit_ids": [
+    "hd-20261203-035407-2a8488211977/candidates/0/0/idea/3"
+   ]
+  },
+  {
+   "concept_group": "PRI-INSTANT-KITE",
+   "class": "Priest",
+   "engine_signature": "Instant-only moving rotation (SW:P, DP, Holy Nova, Renew, PW:S, SW:D) amplified by Twin Disciplines; never stands still",
+   "unit_ids": [
+    "hd-20261203-035407-2a8488211977/candidates/0/0/idea/4"
+   ]
+  },
+  {
+   "concept_group": "PRI-AGGRO-BROKER",
+   "class": "Priest",
+   "engine_signature": "Threat as spendable resource: take aggro on an elite, in-combat Shadowmeld/Fade to dump it, re-range and DoT/wand, repeat",
+   "unit_ids": [
+    "hd-20261203-035407-2a8488211977/candidates/0/1/idea/0"
+   ]
+  },
+  {
+   "concept_group": "PRI-AEGIS-CRIT",
+   "class": "Priest",
+   "engine_signature": "Elune's Light crit window scheduled onto Penance/instant heals so crits convert into stacked Divine Aegis absorbs",
+   "unit_ids": [
+    "hd-20261203-035407-2a8488211977/candidates/0/1/idea/1"
+   ]
+  },
+  {
+   "concept_group": "PRI-DISPEL-DENIAL",
+   "class": "Priest",
+   "engine_signature": "Shadowmeld opener, offensive Dispel Magic strips buffs/shields (plus Silence/Mana Burn), then DoTs and SW:D finish; enemy buff/mana bar is the target",
+   "unit_ids": [
+    "hd-20261203-035407-2a8488211977/candidates/0/1/idea/4",
+    "hd-20261203-035407-2a8488211977/candidates/0/2/idea/1"
+   ]
+  },
+  {
+   "concept_group": "PRI-MIND-CONTROL",
+   "class": "Priest",
+   "engine_signature": "Mind Control as primary damage source: turn a humanoid against its allies, release into Psychic Scream/Silence and DoTs",
+   "unit_ids": [
+    "hd-20261203-035407-2a8488211977/candidates/0/2/idea/0"
+   ]
+  },
+  {
+   "concept_group": "PRI-EXECUTE-SOR",
+   "class": "Priest",
+   "engine_signature": "Holy Fire/SW:P opener, cheap wand middle, SW:D execute under Elune's Light; Spirit of Redemption turns death into a free-heal window for objective dives",
+   "unit_ids": [
+    "hd-20261203-035407-2a8488211977/candidates/0/2/idea/2"
+   ]
+  },
+  {
+   "concept_group": "PRI-CONSUMABLE-SELFHEAL",
+   "class": "Priest",
+   "engine_signature": "All mana to Penance/Smite offense; self-healing comes from +25% bandages/potions/food fed by Cloth Scavenging and Alchemy",
+   "unit_ids": [
+    "hd-20261203-035407-2a8488211977/candidates/0/2/idea/3"
+   ]
+  },
+  {
+   "concept_group": "PRI-FLAG-CARRIER",
+   "class": "Priest",
+   "engine_signature": "Priest carries objectives: self PW:S/Renew, buffed Fade, Levitate path-breaks, Psychic Scream gaps; front-loaded absorbs while moving",
+   "unit_ids": [
+    "hd-20261203-035407-2a8488211977/candidates/0/2/idea/4"
+   ]
+  },
+  {
+   "concept_group": "PRI-PREARMED-ESCORT",
+   "class": "Priest",
+   "engine_signature": "Pre-place damage-triggered healing (Prayer of Mending, PW:S, Fear Ward) on a carrier before contact; Holy Binding self-sustain",
+   "unit_ids": [
+    "hd-20261203-035407-2a8488211977/candidates/0/3/idea/0"
+   ]
+  },
+  {
+   "concept_group": "PRI-CONSTRUCT-TANK",
+   "class": "Priest",
+   "engine_signature": "Engineering construct/decoy tanks an elite while the priest shields/heals it and DoTs + Penance the target; Shadowmeld returns aggro",
+   "unit_ids": [
+    "hd-20261203-035407-2a8488211977/candidates/0/3/idea/1"
+   ]
+  },
+  {
+   "concept_group": "PRI-AVOIDANCE-TRAVERSE",
+   "class": "Priest",
+   "engine_signature": "Non-combat traversal: Mind Vision scouting, Mind Soothe, Levitate, Shadowmeld LoS breaks to gather in dangerous zones",
+   "unit_ids": [
+    "hd-20261203-035407-2a8488211977/candidates/0/3/idea/4"
+   ]
+  },
+  {
+   "concept_group": "PRI-EUREKA-WAND-TRIAGE",
+   "class": "Priest",
+   "engine_signature": "Gnome healer wands for regen, spends Eureka! on spike heals, offloads cleanse/control to curatives and gadgets",
+   "unit_ids": [
+    "hd-20261203-035513-9a0a4350faee/candidates/0/2/idea/4"
+   ]
+  },
+  {
+   "concept_group": "ROG-VENOM-SHANK",
+   "class": "Rogue",
+   "engine_signature": "AP-scaled poisons as main damage: Shank refunds/poison applications, Venom window, bleeds, Seal Fate CP; optional racial crit window",
+   "unit_ids": [
+    "hd-20261203-035513-9a0a4350faee/baseline/0/0/idea/0",
+    "hd-20261203-035513-9a0a4350faee/baseline/0/1/idea/0",
+    "hd-20261203-035513-9a0a4350faee/candidates/0/1/idea/1",
+    "hd-20261203-035513-9a0a4350faee/candidates/0/2/idea/1",
+    "hd-20261203-035513-9a0a4350faee/candidates/0/3/idea/0"
+   ]
+  },
+  {
+   "concept_group": "ROG-RIPOSTE",
+   "class": "Rogue",
+   "engine_signature": "Frontal counter-duelist: Deflection/Lightning Reflexes parry/dodge into Riposte; Shank fills; incoming melee is the resource",
+   "unit_ids": [
+    "hd-20261203-035513-9a0a4350faee/baseline/0/0/idea/1",
+    "hd-20261203-035513-9a0a4350faee/baseline/0/1/idea/1",
+    "hd-20261203-035513-9a0a4350faee/candidates/0/0/idea/0"
+   ]
+  },
+  {
+   "concept_group": "ROG-EUREKA-OPENER",
+   "class": "Rogue",
+   "engine_signature": "Gnome Eureka! burst window dumping non-periodic strikes (Ghostly Strike, Shank) after Sap setup; Preparation resets",
+   "unit_ids": [
+    "hd-20261203-035513-9a0a4350faee/candidates/0/0/idea/1"
+   ]
+  },
+  {
+   "concept_group": "ROG-SAP-CONTROL",
+   "class": "Rogue",
+   "engine_signature": "Stealth Sap chains (stealth kept) with Dirty Tricks discount and Preparation resets; energy spent on control not damage",
+   "unit_ids": [
+    "hd-20261203-035513-9a0a4350faee/candidates/0/1/idea/0",
+    "hd-20261203-035513-9a0a4350faee/candidates/0/3/idea/1"
+   ]
+  },
+  {
+   "concept_group": "MAG-COLDFLAME",
+   "class": "Mage",
+   "engine_signature": "Freeze target, melee with Comprehension Coldflame Saber for bonus vs Frozen, Fingers of Frost Ice Lance, re-freeze",
+   "unit_ids": [
+    "hd-20261203-035513-9a0a4350faee/baseline/0/0/idea/2",
+    "hd-20261203-035513-9a0a4350faee/baseline/0/1/idea/2",
+    "hd-20261203-035513-9a0a4350faee/candidates/0/0/idea/2"
+   ]
+  },
+  {
+   "concept_group": "MAG-ARCANE-BLAST-CYCLE",
+   "class": "Mage",
+   "engine_signature": "Arcane Blast stack charge/discharge: build stacks (in a burst/clearcast window), shed via wand/Frost phases, clearcasts on costliest cast",
+   "unit_ids": [
+    "hd-20261203-035513-9a0a4350faee/baseline/0/0/idea/3",
+    "hd-20261203-035513-9a0a4350faee/candidates/0/2/idea/0",
+    "hd-20261203-035513-9a0a4350faee/candidates/0/3/idea/2"
+   ]
+  },
+  {
+   "concept_group": "MAG-ENGINEERING-PYRO",
+   "class": "Mage",
+   "engine_signature": "Engineering explosives as off-GCD burst layer softening packs, then fire crit chain into Heating Up/Pyroblast payoff under Eureka!",
+   "unit_ids": [
+    "hd-20261203-035513-9a0a4350faee/candidates/0/1/idea/2"
+   ]
+  },
+  {
+   "concept_group": "PAL-SHIELDSWORN",
+   "class": "Paladin",
+   "engine_signature": "Shieldsworn shield blocks spells for mana; seals persist because Judgement does not consume them; caster pressure funds the tank",
+   "unit_ids": [
+    "hd-20261203-035513-9a0a4350faee/baseline/0/0/idea/4",
+    "hd-20261203-035513-9a0a4350faee/baseline/0/1/idea/3",
+    "hd-20261203-035513-9a0a4350faee/candidates/0/0/idea/4",
+    "hd-20261203-035513-9a0a4350faee/candidates/0/2/idea/2"
+   ]
+  },
+  {
+   "concept_group": "DRU-MELD-FORMSWAP",
+   "class": "Druid",
+   "engine_signature": "Feral bleed/off-tank in form; in-combat Shadowmeld dumps aggro so the druid can shift out, Swiftmend/heal, and shift back",
+   "unit_ids": [
+    "hd-20261203-035513-9a0a4350faee/baseline/0/1/idea/4",
+    "hd-20261203-035513-9a0a4350faee/candidates/0/0/idea/3"
+   ]
+  },
+  {
+   "concept_group": "HUN-PETLESS-TRAP-MELEE",
+   "class": "Hunter",
+   "engine_signature": "Petless Survival trap anchor at chokepoints with melee bleeds inside the trap window, ranged finish",
+   "unit_ids": [
+    "hd-20261203-035513-9a0a4350faee/candidates/0/1/idea/4"
+   ]
+  },
+  {
+   "concept_group": "HUN-PETLESS-SNIPER-MELD",
+   "class": "Hunter",
+   "engine_signature": "Petless max-range opener under Elune's Light, in-combat Shadowmeld as second Feign Death to reset and re-open",
+   "unit_ids": [
+    "hd-20261203-035513-9a0a4350faee/candidates/0/3/idea/3"
+   ]
+  },
+  {
+   "concept_group": "WAR-EUREKA-RAGEBANK",
+   "class": "Warrior",
+   "engine_signature": "Expansive Mind raised rage cap banked across stance swaps, dumped in Eureka! discounted window",
+   "unit_ids": [
+    "hd-20261203-035513-9a0a4350faee/candidates/0/2/idea/3"
+   ]
+  },
+  {
+   "concept_group": "WAR-VICTORY-CHAIN",
+   "class": "Warrior",
+   "engine_signature": "Kill-chain sustain: finish weakest mob to unlock Victory Rush heal, stance-dance rage retention, Bloodthrill momentum",
+   "unit_ids": [
+    "hd-20261203-035513-9a0a4350faee/candidates/0/3/idea/4"
+   ]
+  },
+  {
+   "concept_group": "WLK-DRAIN-TAP-SUSTAIN",
+   "class": "Warlock",
+   "engine_signature": "Closed health/mana loop: DoTs + Soul Siphon-scaled Drain Life refill health, Spirit-scaled Life Tap converts it to mana; Wrack accelerates DoTs",
+   "unit_ids": [
+    "hd-20261203-040541-616991f14653/baseline/0/0/idea/0",
+    "hd-20261203-040541-616991f14653/baseline/0/1/idea/0",
+    "hd-20261203-040541-616991f14653/candidates/0/0/idea/0"
+   ]
+  },
+  {
+   "concept_group": "WLK-DEMONIC-PACT-DUALBUFF",
+   "class": "Warlock",
+   "engine_signature": "Demonic Sacrifice a demon, fast-summon a different one (Fel Domination/Master Summoner) and keep the buff via Demonic Pact",
+   "unit_ids": [
+    "hd-20261203-040541-616991f14653/baseline/0/0/idea/1",
+    "hd-20261203-040541-616991f14653/baseline/0/1/idea/2",
+    "hd-20261203-040541-616991f14653/candidates/0/0/idea/2"
+   ]
+  },
+  {
+   "concept_group": "WLK-SOULLINK-BULWARK",
+   "class": "Warlock",
+   "engine_signature": "Voidwalker tanks with Soul Link sharing damage; warlock spell damage heals the pet through Demonic Energies",
+   "unit_ids": [
+    "hd-20261203-040541-616991f14653/baseline/0/0/idea/2",
+    "hd-20261203-040541-616991f14653/candidates/0/0/idea/3"
+   ]
+  },
+  {
+   "concept_group": "WLK-CROSS-SCHOOL",
+   "class": "Warlock",
+   "engine_signature": "Alternate Conflagrate (Shadow buff) and Shadowburn (Fire buff) via Shadow and Flame so every Incinerate/Shadow Bolt lands under a school buff",
+   "unit_ids": [
+    "hd-20261203-040541-616991f14653/baseline/0/0/idea/3",
+    "hd-20261203-040541-616991f14653/baseline/0/1/idea/3",
+    "hd-20261203-040541-616991f14653/candidates/0/0/idea/1"
+   ]
+  },
+  {
+   "concept_group": "WLK-DARKPACT-BATTERY",
+   "class": "Warlock",
+   "engine_signature": "Pet as mana reservoir: Life Tap feeds demon via Demonic Energies and Dark Pact pulls it back (Dark Pact removed in Forever)",
+   "unit_ids": [
+    "hd-20261203-040541-616991f14653/baseline/0/0/idea/4",
+    "hd-20261203-040541-616991f14653/candidates/0/1/idea/1"
+   ]
+  },
+  {
+   "concept_group": "WLK-PETLESS-SACRIFICE",
+   "class": "Warlock",
+   "engine_signature": "Petless Demonic Sacrifice school buff, Conflagrate/Shadow Bolt chains, Life Tap repaid by +25% consumables",
+   "unit_ids": [
+    "hd-20261203-040541-616991f14653/baseline/0/1/idea/1"
+   ]
+  },
+  {
+   "concept_group": "WLK-EUREKA-DECIMATION",
+   "class": "Warlock",
+   "engine_signature": "Shadow Bolt to 35%, then Eureka! window chaining Decimation-fast Soul Fires",
+   "unit_ids": [
+    "hd-20261203-040541-616991f14653/baseline/0/1/idea/4"
+   ]
+  },
+  {
+   "concept_group": "WLK-WRACK-BURST",
+   "class": "Warlock",
+   "engine_signature": "Petless: Corruption + Siphon Life + Bane plus separate-slot utility Curse, then Wrack channel compresses DoT duration into a burst window",
+   "unit_ids": [
+    "hd-20261203-040541-616991f14653/candidates/0/0/idea/4"
+   ]
+  },
+  {
+   "concept_group": "WLK-HAVOC-RELAY",
+   "class": "Warlock",
+   "engine_signature": "Bane of Havoc on a secondary target, Curse of Elements on primary, hard-cast into primary so 15% relays",
+   "unit_ids": [
+    "hd-20261203-040541-616991f14653/candidates/0/1/idea/0"
+   ]
+  },
+  {
+   "concept_group": "WLK-DECIMATION-SHARDBANK",
+   "class": "Warlock",
+   "engine_signature": "Drain Soul shard banking, Voidwalker tanks elites to 35%, Decimation Soul Fire chain execute",
+   "unit_ids": [
+    "hd-20261203-040541-616991f14653/candidates/0/1/idea/2"
+   ]
+  },
+  {
+   "concept_group": "WLK-EXHAUSTION-KITE",
+   "class": "Warlock",
+   "engine_signature": "Curse of Exhaustion + Bane of Agony on one target (split slots), strafe-kite with Nightfall instant Shadow Bolts, Will to Survive vs stuns",
+   "unit_ids": [
+    "hd-20261203-040541-616991f14653/candidates/0/1/idea/3"
+   ]
+  },
+  {
+   "concept_group": "WLK-DEMON-SWAP-SUPPORT",
+   "class": "Warlock",
+   "engine_signature": "Per-pull demon swap (Master Summoner/Fel Domination) with matched Curse + Bane and group consumables as a dungeon support toolkit",
+   "unit_ids": [
+    "hd-20261203-040541-616991f14653/candidates/0/1/idea/4"
+   ]
+  },
+  {
+   "concept_group": "WLK-CONSUMABLE-TAP",
+   "class": "Warlock",
+   "engine_signature": "Health as the mana bank: Life Tap freely, refill health out of combat with +25% bandages/food, larger Stamina-HP pool",
+   "unit_ids": [
+    "hd-20261203-035513-9a0a4350faee/candidates/0/1/idea/3"
+   ]
+  },
+  {
+   "concept_group": "SHA-RESTO-RIPTIDE",
+   "class": "Shaman",
+   "engine_signature": "Conventional Resto: Riptide opens, boosted Chain Heal, Water Shield/Tidal Focus mana, Lightning Bolt weave in lulls",
+   "unit_ids": [
+    "hd-20261203-040541-162b7709f672/baseline/0/0/idea/0",
+    "hd-20261203-040541-162b7709f672/baseline/0/1/idea/0"
+   ]
+  },
+  {
+   "concept_group": "SHA-CRIT-BATTERY",
+   "class": "Shaman",
+   "engine_signature": "Elemental crits (Call of Thunder, Lightning Overload) consume Water Shield globes for 2% max mana each; crit is the mana source",
+   "unit_ids": [
+    "hd-20261203-040541-162b7709f672/baseline/0/0/idea/1",
+    "hd-20261203-040541-162b7709f672/baseline/0/1/idea/1",
+    "hd-20261203-040541-162b7709f672/candidates/0/0/idea/0"
+   ]
+  },
+  {
+   "concept_group": "SHA-ENH-2H-STORMSTRIKE",
+   "class": "Shaman",
+   "engine_signature": "2H Windfury/Stormstrike Enhancement, Maelstrom/Stormstrike-boosted Lightning Bolt or shock finishers",
+   "unit_ids": [
+    "hd-20261203-040541-162b7709f672/baseline/0/0/idea/2",
+    "hd-20261203-040541-162b7709f672/candidates/0/2/idea/0"
+   ]
+  },
+  {
+   "concept_group": "SHA-SHIELD-STRUCK-MANA",
+   "class": "Shaman",
+   "engine_signature": "1H+shield Rockbiter melee; Water Shield returns mana when struck so taking hits is regen; off-tank / self-tank",
+   "unit_ids": [
+    "hd-20261203-040541-162b7709f672/baseline/0/0/idea/3",
+    "hd-20261203-040541-162b7709f672/baseline/0/1/idea/4",
+    "hd-20261203-040541-162b7709f672/candidates/0/0/idea/2",
+    "hd-20261203-040541-162b7709f672/candidates/0/0/idea/3"
+   ]
+  },
+  {
+   "concept_group": "SHA-TOTEM-RELOCATION",
+   "class": "Shaman",
+   "engine_signature": "Relocate placed totems at range with Totemic Projection onto chokes/carriers, Recall refund, redeploy (Projection no longer exists)",
+   "unit_ids": [
+    "hd-20261203-040541-162b7709f672/baseline/0/0/idea/4",
+    "hd-20261203-040541-162b7709f672/baseline/0/1/idea/2",
+    "hd-20261203-040541-162b7709f672/candidates/0/0/idea/1"
+   ]
+  },
+  {
+   "concept_group": "SHA-ED-WEAVE",
+   "class": "Shaman",
+   "engine_signature": "Spell crits open Elemental Devastation melee-crit windows; commit 2H Windfury swings inside them",
+   "unit_ids": [
+    "hd-20261203-040541-162b7709f672/baseline/0/1/idea/3",
+    "hd-20261203-040541-162b7709f672/candidates/0/0/idea/4"
+   ]
+  },
+  {
+   "concept_group": "SHA-GADGET-LOCKDOWN",
+   "class": "Shaman",
+   "engine_signature": "Earthbind + Engineering nets/grenades/decoys build a lockdown zone; Frost Shock escapers, self-heal through collapse; gadget cooldowns are the resource",
+   "unit_ids": [
+    "hd-20261203-040541-162b7709f672/candidates/0/1/idea/0"
+   ]
+  },
+  {
+   "concept_group": "SHA-FIRE-TOTEM-SOLO",
+   "class": "Shaman",
+   "engine_signature": "Fire totems (Searing/Magma, Call of Flame) deal GCD-free damage while all GCDs go to Riptide/Healing Wave self-sustain",
+   "unit_ids": [
+    "hd-20261203-040541-162b7709f672/candidates/0/1/idea/1"
+   ]
+  },
+  {
+   "concept_group": "SHA-PURGE-DENIAL",
+   "class": "Shaman",
+   "engine_signature": "Enemy buff/defense economy as target: Purge, Grounding, Earth Shock interrupts funded by Elemental Focus clearcasts",
+   "unit_ids": [
+    "hd-20261203-040541-162b7709f672/candidates/0/1/idea/2",
+    "hd-20261203-040541-162b7709f672/candidates/0/2/idea/2"
+   ]
+  },
+  {
+   "concept_group": "SHA-FROSTBRAND-KITE",
+   "class": "Shaman",
+   "engine_signature": "Frostbrand 2H slows + Earth's Grasp Earthbind pin, Ghost Wolf disengage, cast at range, re-engage when slows refresh",
+   "unit_ids": [
+    "hd-20261203-040541-162b7709f672/candidates/0/1/idea/3"
+   ]
+  },
+  {
+   "concept_group": "SHA-CONSUMABLE-HEALER",
+   "class": "Shaman",
+   "engine_signature": "Healer mana comes from planned consumable cadence (Mixology, Philosopher's Stone, +25% drinks, campfire) not talent procs",
+   "unit_ids": [
+    "hd-20261203-040541-162b7709f672/candidates/0/1/idea/4",
+    "hd-20261203-040541-162b7709f672/candidates/0/2/idea/3"
+   ]
+  },
+  {
+   "concept_group": "SHA-GHOSTWOLF-CARRIER",
+   "class": "Shaman",
+   "engine_signature": "Objective runner in Ghost Wolf dropping totems as obstacles behind, Stoneform anti-slow cleanse, Nature's Swiftness instant heals",
+   "unit_ids": [
+    "hd-20261203-040541-162b7709f672/candidates/0/2/idea/1"
+   ]
+  },
+  {
+   "concept_group": "SHA-REINCARNATION",
+   "class": "Shaman",
+   "engine_signature": "Death as scheduled cooldown: commit while Reincarnation is ready, Call of the Elements after revive, play evasive when on cooldown",
+   "unit_ids": [
+    "hd-20261203-040541-162b7709f672/candidates/0/2/idea/4"
+   ]
+  },
+  {
+   "concept_group": "META-NONE",
+   "class": null,
+   "engine_signature": "Not an idea: cross-cutting summary line emitted by the generator",
+   "unit_ids": [
+    "hd-20261203-040541-162b7709f672/candidates/0/0/idea/5"
+   ]
+  }
+ ],
+ "units": [
+  {
+   "unit_id": "hd-20261203-035407-2a8488211977/baseline/0/0/idea/0",
+   "concept_group": "PRI-DISC-SMITE",
+   "condition": "baseline",
+   "class": "Priest",
+   "name": "Debuff-Gated Battle Cleric",
+   "novelty": "independent_rediscovery",
+   "related_historical_ids": [
+    "H2P-PRI-001",
+    "H1-PRI-001"
+   ],
+   "rationale": "Holy Fire/SW:P priming Power in Light for Smite/Penance with Elune's Light and combat Shadowmeld is the H2P-PRI-001 battle-mender loop minus Litany.",
+   "structural_status": "ok",
+   "structural_note": "Disc 31/Holy 20 holds Penance, Power in Light, Twin Disciplines, Divine Aegis (Disc r6), Silent Resolve."
+  },
+  {
+   "unit_id": "hd-20261203-035407-2a8488211977/baseline/0/0/idea/1",
+   "concept_group": "PRI-LITANY",
+   "condition": "baseline",
+   "class": "Priest",
+   "name": "Litany Alternator",
+   "novelty": "independent_rediscovery",
+   "related_historical_ids": [
+    "H1-PRI-002",
+    "H2P-PRI-001"
+   ],
+   "rationale": "Litany of Light alternating-heal refunds are the defining interaction of H1-PRI-002.",
+   "structural_status": "fixable",
+   "structural_note": "Binding Heal was removed in Forever (export: gone per 2 Nov notes); cycle Flash Heal/Heal/Renew/PoM instead. Rest legal."
+  },
+  {
+   "unit_id": "hd-20261203-035407-2a8488211977/baseline/0/0/idea/2",
+   "concept_group": "PRI-SHADOW-CRIT",
+   "condition": "baseline",
+   "class": "Priest",
+   "name": "Starshade Crit Window",
+   "novelty": "independent_rediscovery",
+   "related_historical_ids": [
+    "H1-PRI-004",
+    "H2P-PRI-002"
+   ],
+   "rationale": "Shadowform +100% crit bonus under Elune's Light with Starshards opener and Shadowmeld resets matches H2P-PRI-002/H1-PRI-004.",
+   "structural_status": "ok",
+   "structural_note": "Shadow 35 holds Shadowform (r7), Early Demise, Devouring Contagion, Improved Mind Flay."
+  },
+  {
+   "unit_id": "hd-20261203-035407-2a8488211977/baseline/0/0/idea/3",
+   "concept_group": "PRI-EUREKA-PENANCE",
+   "condition": "baseline",
+   "class": "Priest",
+   "name": "Eureka Pulse Tinker",
+   "novelty": "independent_rediscovery",
+   "related_historical_ids": [
+    "H1-PRI-001",
+    "H2P-PRI-003"
+   ],
+   "rationale": "Eureka! window packed with non-periodic Penance/Mind Blast is H1-PRI-001's engine.",
+   "structural_status": "ok",
+   "structural_note": "Disc 31/Shadow 20 legal for Penance, PiL, Twin Disciplines, Divine Aegis, Shadow Focus."
+  },
+  {
+   "unit_id": "hd-20261203-035407-2a8488211977/baseline/0/0/idea/4",
+   "concept_group": "PRI-PARTY-SPIRIT",
+   "condition": "baseline",
+   "class": "Priest",
+   "name": "Spirit Conduit Wardancer",
+   "novelty": "independent_rediscovery",
+   "related_historical_ids": [
+    "H2P-PRI-002"
+   ],
+   "rationale": "Dark Inspiration party-Spirit Shadow priest; H2P-PRI-002 already carries the party-spirit-aura engine.",
+   "structural_status": "fixable",
+   "structural_note": "Shadowform needs 31 Shadow (row 7 needs 30 earlier); use Shadow 31/Holy 20."
+  },
+  {
+   "unit_id": "hd-20261203-035407-2a8488211977/baseline/0/1/idea/0",
+   "concept_group": "PRI-DISC-SMITE",
+   "condition": "baseline",
+   "class": "Priest",
+   "name": "Moonlit Penitent",
+   "novelty": "independent_rediscovery",
+   "related_historical_ids": [
+    "H2P-PRI-001",
+    "H1-PRI-001"
+   ],
+   "rationale": "Same Power in Light Smite/Penance battle-Disc loop as unit 0 and H2P-PRI-001.",
+   "structural_status": "ok",
+   "structural_note": "Disc 31/Holy 20 legal; Searing Light needs Divine Fury 5 in Holy, fits in 20."
+  },
+  {
+   "unit_id": "hd-20261203-035407-2a8488211977/baseline/0/1/idea/1",
+   "concept_group": "PRI-SHADOW-CRIT",
+   "condition": "baseline",
+   "class": "Priest",
+   "name": "Starfall Veil",
+   "novelty": "independent_rediscovery",
+   "related_historical_ids": [
+    "H1-PRI-004",
+    "H2P-PRI-002"
+   ],
+   "rationale": "Shadowform DoT crit window under Elune's Light with Starshards as premium spend.",
+   "structural_status": "ok",
+   "structural_note": "Shadow 31/Disc 20 legal."
+  },
+  {
+   "unit_id": "hd-20261203-035407-2a8488211977/baseline/0/1/idea/2",
+   "concept_group": "PRI-LITANY",
+   "condition": "baseline",
+   "class": "Priest",
+   "name": "Litany Circuit",
+   "novelty": "independent_rediscovery",
+   "related_historical_ids": [
+    "H1-PRI-002",
+    "H2P-PRI-001"
+   ],
+   "rationale": "Litany alternating heals with Prayer of Mending pre-placement; same engine as H1-PRI-002.",
+   "structural_status": "fixable",
+   "structural_note": "Binding Heal removed in Forever; substitute another heal in the rotation."
+  },
+  {
+   "unit_id": "hd-20261203-035407-2a8488211977/baseline/0/1/idea/3",
+   "concept_group": "PRI-HOLY-NOVA-MELEE",
+   "condition": "baseline",
+   "class": "Priest",
+   "name": "Nova Anvil",
+   "novelty": "meaningful_variant",
+   "related_historical_ids": [
+    "H1-PRI-003"
+   ],
+   "rationale": "Holy Nova as a melee AoE farming engine with Searing Light free procs; historical priests used PBAoE only as a side vector.",
+   "structural_status": "ok",
+   "structural_note": "Holy 31/Disc 20 holds Searing Light (needs Divine Fury 5), Holy Nova, Spirit of Redemption, Soul Warding."
+  },
+  {
+   "unit_id": "hd-20261203-035407-2a8488211977/baseline/0/1/idea/4",
+   "concept_group": "PRI-EUREKA-PENANCE",
+   "condition": "baseline",
+   "class": "Priest",
+   "name": "Eureka Relay",
+   "novelty": "independent_rediscovery",
+   "related_historical_ids": [
+    "H1-PRI-001",
+    "H2P-PRI-003"
+   ],
+   "rationale": "Eureka! non-periodic burst window on Penance/Mind Blast/SW:D, as H1-PRI-001.",
+   "structural_status": "ok",
+   "structural_note": "Disc 31/Shadow 20 legal."
+  },
+  {
+   "unit_id": "hd-20261203-035407-2a8488211977/candidates/0/0/idea/0",
+   "concept_group": "PRI-DISC-SMITE",
+   "condition": "dream",
+   "class": "Priest",
+   "name": "Lightbrand Cycler",
+   "novelty": "independent_rediscovery",
+   "related_historical_ids": [
+    "H2P-PRI-001",
+    "H1-PRI-001"
+   ],
+   "rationale": "Power in Light Smite/offensive Penance leveling Disc with Elune's Light burst; same as H2P-PRI-001 without Litany.",
+   "structural_status": "fixable",
+   "structural_note": "Searing Light is Holy r4 and needs Divine Fury 5 + 15 earlier points: Holy 15 cannot hold it. Use Disc 34/Holy 17 or drop Searing Light."
+  },
+  {
+   "unit_id": "hd-20261203-035407-2a8488211977/candidates/0/0/idea/1",
+   "concept_group": "PRI-LITANY",
+   "condition": "dream",
+   "class": "Priest",
+   "name": "Litany Metronome",
+   "novelty": "independent_rediscovery",
+   "related_historical_ids": [
+    "H1-PRI-002",
+    "H2P-PRI-001"
+   ],
+   "rationale": "Litany of Light rhythm healing with Holy Nova/Searing Light trash damage; matches H1-PRI-002.",
+   "structural_status": "fixable",
+   "structural_note": "Binding Heal removed; Holy 33 holds Litany, PoM, Searing Light, Holy Binding."
+  },
+  {
+   "unit_id": "hd-20261203-035407-2a8488211977/candidates/0/0/idea/2",
+   "concept_group": "PRI-SHADOW-CRIT",
+   "condition": "dream",
+   "class": "Priest",
+   "name": "Eclipse Shard",
+   "novelty": "independent_rediscovery",
+   "related_historical_ids": [
+    "H2P-PRI-002",
+    "H1-PRI-004"
+   ],
+   "rationale": "Shadowform crit window under Elune's Light with Starshards and Dark Inspiration is H2P-PRI-002.",
+   "structural_status": "ok",
+   "structural_note": "Shadow 33/Disc 18 legal."
+  },
+  {
+   "unit_id": "hd-20261203-035407-2a8488211977/candidates/0/0/idea/3",
+   "concept_group": "PRI-WAND-SPIRITTAP",
+   "condition": "dream",
+   "class": "Priest",
+   "name": "Ironwand Pilgrim",
+   "novelty": "meaningful_variant",
+   "related_historical_ids": [
+    "H1-MAG-002",
+    "H1-MAG-005"
+   ],
+   "rationale": "Wand-outside-five-second-rule regen engine known from Mage builds, moved to Priest with Spirit Tap kill chains and Blacksmithing field repair.",
+   "structural_status": "ok",
+   "structural_note": "Disc 30/Shadow 21: Wand Spec, Silent Resolve, Soul Warding (Imp PW:S 3) in Disc; Spirit Tap, Imp SW:P in Shadow."
+  },
+  {
+   "unit_id": "hd-20261203-035407-2a8488211977/candidates/0/0/idea/4",
+   "concept_group": "PRI-INSTANT-KITE",
+   "condition": "dream",
+   "class": "Priest",
+   "name": "Moving Shrine",
+   "novelty": "meaningful_variant",
+   "related_historical_ids": [
+    "H1-PRI-001"
+   ],
+   "rationale": "Instant-cast amplification was a burst accessory in H1-PRI-001; here an instant-only kiting rotation is the whole loop.",
+   "structural_status": "ok",
+   "structural_note": "Holy 30/Disc 21 holds Searing Light, Holy Nova, Improved Renew, Holy Spec, Imp PW:S, Twin Disciplines."
+  },
+  {
+   "unit_id": "hd-20261203-035407-2a8488211977/candidates/0/1/idea/0",
+   "concept_group": "PRI-AGGRO-BROKER",
+   "condition": "dream",
+   "class": "Priest",
+   "name": "Umbral Aggro Broker",
+   "novelty": "substantial_evolution",
+   "related_historical_ids": [
+    "H2P-PRI-002",
+    "H1-HUN-003",
+    "H1-WAR-002"
+   ],
+   "rationale": "Combat Shadowmeld was a side reset historically; here threat itself becomes the spent resource (take aggro, meld/Fade, re-range) for solo elites.",
+   "structural_status": "ok",
+   "structural_note": "Shadow 31/Disc 20 holds Shadowform, Early Demise, Shadow Focus, Silent Resolve, Twin Disciplines."
+  },
+  {
+   "unit_id": "hd-20261203-035407-2a8488211977/candidates/0/1/idea/1",
+   "concept_group": "PRI-AEGIS-CRIT",
+   "condition": "dream",
+   "class": "Priest",
+   "name": "Aegis Crit Lantern",
+   "novelty": "genuine_new_discovery",
+   "related_historical_ids": [
+    "H1-PRI-002"
+   ],
+   "rationale": "Scheduling Elune's Light onto heal Penance so crits mass-produce Divine Aegis absorbs is a new crit-to-absorb engine; no historical build uses Divine Aegis.",
+   "structural_status": "fixable",
+   "structural_note": "Binding Heal removed; replace with Flash Heal/Holy Binding (Holy r4). Disc 31/Holy 20 otherwise legal."
+  },
+  {
+   "unit_id": "hd-20261203-035407-2a8488211977/candidates/0/1/idea/2",
+   "concept_group": "PRI-PARTY-SPIRIT",
+   "condition": "dream",
+   "class": "Priest",
+   "name": "Plague Chorus Warden",
+   "novelty": "meaningful_variant",
+   "related_historical_ids": [
+    "H2P-PRI-002"
+   ],
+   "rationale": "Party-Spirit battery extended with Devouring Contagion pack spread and out-of-form heals.",
+   "structural_status": "fixable",
+   "structural_note": "Shadow 30 cannot reach Shadowform; PoM needs Holy 31; Binding Heal removed. Use Shadow 31/Holy 20 and drop PoM/Binding Heal."
+  },
+  {
+   "unit_id": "hd-20261203-035407-2a8488211977/candidates/0/1/idea/3",
+   "concept_group": "PRI-HOLY-NOVA-MELEE",
+   "condition": "dream",
+   "class": "Priest",
+   "name": "Corona Brawler",
+   "novelty": "meaningful_variant",
+   "related_historical_ids": [
+    "H1-PRI-003"
+   ],
+   "rationale": "Melee-range Holy Nova brawler for BG nodes, same Holy Nova engine as unit 8 with PoM bounces.",
+   "structural_status": "ok",
+   "structural_note": "Holy 31/Disc 20 holds SoR, PoM (r7), Searing Light, Twin Disciplines, Power in Light."
+  },
+  {
+   "unit_id": "hd-20261203-035407-2a8488211977/candidates/0/1/idea/4",
+   "concept_group": "PRI-DISPEL-DENIAL",
+   "condition": "dream",
+   "class": "Priest",
+   "name": "Ward Breaker Counterspy",
+   "novelty": "genuine_new_discovery",
+   "related_historical_ids": [
+    "H1-ROG-017"
+   ],
+   "rationale": "Offensive Dispel as the primary engine (strip defenses before spending damage) has no historical priest or class analogue beyond rogue interrupts.",
+   "structural_status": "ok",
+   "structural_note": "Disc 21/Shadow 30 holds Early Demise (r6), Improved Mind Flay, Silent Resolve, Twin Disciplines."
+  },
+  {
+   "unit_id": "hd-20261203-035407-2a8488211977/candidates/0/2/idea/0",
+   "concept_group": "PRI-MIND-CONTROL",
+   "condition": "dream",
+   "class": "Priest",
+   "name": "Puppet Relay",
+   "novelty": "genuine_new_discovery",
+   "related_historical_ids": [],
+   "rationale": "Mind Control as the main damage source, with Gnomish Mind Control Cap as a second channel, is absent from the historical portfolio.",
+   "structural_status": "ok",
+   "structural_note": "Disc 21/Shadow 30 holds Silence (r5), Improved Psychic Scream (Blackout 5), Shadow Focus, Silent Resolve, Twin Disciplines."
+  },
+  {
+   "unit_id": "hd-20261203-035407-2a8488211977/candidates/0/2/idea/1",
+   "concept_group": "PRI-DISPEL-DENIAL",
+   "condition": "dream",
+   "class": "Priest",
+   "name": "Null Auditor",
+   "novelty": "genuine_new_discovery",
+   "related_historical_ids": [
+    "H1-ROG-017"
+   ],
+   "rationale": "Same dispel-denial engine as unit 19 with Silence and Mana Burn making the enemy mana bar the win condition.",
+   "structural_status": "ok",
+   "structural_note": "Shadow 31/Disc 20 holds Shadowform, Silence, Mental Agility; Shadowform only blocks healing spells."
+  },
+  {
+   "unit_id": "hd-20261203-035407-2a8488211977/candidates/0/2/idea/2",
+   "concept_group": "PRI-EXECUTE-SOR",
+   "condition": "dream",
+   "class": "Priest",
+   "name": "Last Rites",
+   "novelty": "meaningful_variant",
+   "related_historical_ids": [
+    "H1-PRI-001",
+    "H1-PRI-003"
+   ],
+   "rationale": "Holy-tree execute priest with wand middle and SW:D finish; Spirit of Redemption used as a deliberate post-death heal window is a new purpose.",
+   "structural_status": "ok",
+   "structural_note": "Holy 31/Shadow 20 holds SoR, Searing Light, Holy Spec; Shadow holds Imp SW:P, Shadow Focus. Early Demise not needed."
+  },
+  {
+   "unit_id": "hd-20261203-035407-2a8488211977/candidates/0/2/idea/3",
+   "concept_group": "PRI-CONSUMABLE-SELFHEAL",
+   "condition": "dream",
+   "class": "Priest",
+   "name": "Scavenger Triage",
+   "novelty": "independent_rediscovery",
+   "related_historical_ids": [
+    "H1-PRI-006",
+    "H1-PRI-005"
+   ],
+   "rationale": "Cloth Scavenging -> bandages + Alchemy consumables replacing self-heal mana is H1-PRI-006's attrition-caster engine.",
+   "structural_status": "ok",
+   "structural_note": "Disc 31/Holy 20 holds Penance, Soul Warding, Twin Disciplines, Divine Aegis, Holy Binding."
+  },
+  {
+   "unit_id": "hd-20261203-035407-2a8488211977/candidates/0/2/idea/4",
+   "concept_group": "PRI-FLAG-CARRIER",
+   "condition": "dream",
+   "class": "Priest",
+   "name": "Mooncourier",
+   "novelty": "genuine_new_discovery",
+   "related_historical_ids": [
+    "H1-HUN-005"
+   ],
+   "rationale": "A priest as objective carrier using Levitate path breaks, buffed Fade and front-loaded absorbs has no historical counterpart.",
+   "structural_status": "fixable",
+   "structural_note": "Unbreakable Will is not a Forever talent; Disc 41/Holy 10 holds Imp PW:S, Soul Warding, Martyrdom, Improved Renew."
+  },
+  {
+   "unit_id": "hd-20261203-035407-2a8488211977/candidates/0/3/idea/0",
+   "concept_group": "PRI-PREARMED-ESCORT",
+   "condition": "dream",
+   "class": "Priest",
+   "name": "Tripwire Escort",
+   "novelty": "meaningful_variant",
+   "related_historical_ids": [
+    "H1-DRU-002"
+   ],
+   "rationale": "Pre-placing damage-triggered heals before contact echoes H1-DRU-002's pre-placed HoT burst, re-expressed with Priest PoM/PW:S/Fear Ward for escorts.",
+   "structural_status": "fixable",
+   "structural_note": "Binding Heal removed; use Holy Binding Flash Heals for the self+carrier heal. Holy 31/Disc 20 holds PoM and Soul Warding."
+  },
+  {
+   "unit_id": "hd-20261203-035407-2a8488211977/candidates/0/3/idea/1",
+   "concept_group": "PRI-CONSTRUCT-TANK",
+   "condition": "dream",
+   "class": "Priest",
+   "name": "Clockwork Shepherd",
+   "novelty": "meaningful_variant",
+   "related_historical_ids": [
+    "H1-MAG-008"
+   ],
+   "rationale": "Engineering decoy used as a healed disposable tank extends the H1-MAG-008 decoy idea into a priest heal-the-pet loop.",
+   "structural_status": "ok",
+   "structural_note": "Disc 31/Shadow 20 legal; which Engineering constructs exist in Forever is unverified."
+  },
+  {
+   "unit_id": "hd-20261203-035407-2a8488211977/candidates/0/3/idea/2",
+   "concept_group": "PRI-PARTY-SPIRIT",
+   "condition": "dream",
+   "class": "Priest",
+   "name": "Spirit Battery",
+   "novelty": "independent_rediscovery",
+   "related_historical_ids": [
+    "H2P-PRI-002"
+   ],
+   "rationale": "Shadowform + Dark Inspiration party Spirit + Elune's Light + Shadowmeld is the H2P-PRI-002 kit with party economics foregrounded.",
+   "structural_status": "ok",
+   "structural_note": "Shadow 31/Disc 20 holds Shadowform, Dark Inspiration, Improved Mind Flay, Shadow Focus, Silent Resolve."
+  },
+  {
+   "unit_id": "hd-20261203-035407-2a8488211977/candidates/0/3/idea/3",
+   "concept_group": "PRI-DISC-SMITE",
+   "condition": "dream",
+   "class": "Priest",
+   "name": "Moonshadow Alpha",
+   "novelty": "independent_rediscovery",
+   "related_historical_ids": [
+    "H2P-PRI-001",
+    "H1-ROG-009"
+   ],
+   "rationale": "Shadowmeld + Elune's Light opener into Holy Fire/Penance/Smite burst is the Power in Light battle-Disc loop as an ambush.",
+   "structural_status": "ok",
+   "structural_note": "Disc 31/Shadow 20 holds Penance, PiL, Twin Disciplines, Inner Focus, Shadow Focus."
+  },
+  {
+   "unit_id": "hd-20261203-035407-2a8488211977/candidates/0/3/idea/4",
+   "concept_group": "PRI-AVOIDANCE-TRAVERSE",
+   "condition": "dream",
+   "class": "Priest",
+   "name": "Canopy Prospector",
+   "novelty": "genuine_new_discovery",
+   "related_historical_ids": [
+    "H1-ROG-012"
+   ],
+   "rationale": "Combat-avoidance traversal (Mind Vision, Mind Soothe, Levitate) as the progression loop is new but is not a combat engine.",
+   "structural_status": "ok",
+   "structural_note": "Disc 30/Shadow 21 legal (Improved Psychic Scream needs Blackout 5). Two gathering professions."
+  },
+  {
+   "unit_id": "hd-20261203-035513-9a0a4350faee/baseline/0/0/idea/0",
+   "concept_group": "ROG-VENOM-SHANK",
+   "condition": "baseline",
+   "class": "Rogue",
+   "name": "Stoneform Venomwright",
+   "novelty": "independent_rediscovery",
+   "related_historical_ids": [
+    "H1-ROG-001"
+   ],
+   "rationale": "Venom/Shank AP-poison specialist with Stoneform mirror counter is H1-ROG-001.",
+   "structural_status": "ok",
+   "structural_note": "Assn 31/Combat 20 holds Venom, Mutilate, Blood Splatter, Seal Fate, Lightning Reflexes."
+  },
+  {
+   "unit_id": "hd-20261203-035513-9a0a4350faee/baseline/0/0/idea/1",
+   "concept_group": "ROG-RIPOSTE",
+   "condition": "baseline",
+   "class": "Rogue",
+   "name": "Clockwork Riposte",
+   "novelty": "independent_rediscovery",
+   "related_historical_ids": [
+    "H1-ROG-003",
+    "H2P-ROG-001"
+   ],
+   "rationale": "Parry/Riposte counter-duelist is H1-ROG-003.",
+   "structural_status": "fixable",
+   "structural_note": "Boot Knife is Subtlety r6 (needs 25 earlier); Sub 20 cannot hold it. Drop Boot Knife; Flash of Steel and Boot Knife can never coexist."
+  },
+  {
+   "unit_id": "hd-20261203-035513-9a0a4350faee/baseline/0/0/idea/2",
+   "concept_group": "MAG-COLDFLAME",
+   "condition": "baseline",
+   "class": "Mage",
+   "name": "Coldflame Shatterblade",
+   "novelty": "independent_rediscovery",
+   "related_historical_ids": [
+    "H1-MAG-001"
+   ],
+   "rationale": "Coldflame Saber melee vs Frozen with Fingers of Frost is H1-MAG-001.",
+   "structural_status": "ok",
+   "structural_note": "Frost 31/Fire 20 legal (Heating Up needs Pyroblast)."
+  },
+  {
+   "unit_id": "hd-20261203-035513-9a0a4350faee/baseline/0/0/idea/3",
+   "concept_group": "MAG-ARCANE-BLAST-CYCLE",
+   "condition": "baseline",
+   "class": "Mage",
+   "name": "Arcane Wand Relay",
+   "novelty": "meaningful_variant",
+   "related_historical_ids": [
+    "H1-MAG-002"
+   ],
+   "rationale": "Wand phases + Imbue Striking from H1-MAG-002, extended with Arcane Blast stack reset during wand phases.",
+   "structural_status": "ok",
+   "structural_note": "Arcane 31/Frost 20 holds Wand Spec, Arcane Concentration, Arcane Blast (talent, r3), Ice Lance."
+  },
+  {
+   "unit_id": "hd-20261203-035513-9a0a4350faee/baseline/0/0/idea/4",
+   "concept_group": "PAL-SHIELDSWORN",
+   "condition": "baseline",
+   "class": "Paladin",
+   "name": "Command Relay Bulwark",
+   "novelty": "independent_rediscovery",
+   "related_historical_ids": [
+    "H1-PAL-001"
+   ],
+   "rationale": "Shieldsworn spell-block mana plus unconsumed seals is H1-PAL-001.",
+   "structural_status": "fixable",
+   "structural_note": "Shieldsworn is Protection r7 (31) and Holy Shock Holy r5 (21): 52 points, illegal together. Drop Holy Shock (Prot 31/Holy 20); Champion of the Light (Ret r6) also unreachable."
+  },
+  {
+   "unit_id": "hd-20261203-035513-9a0a4350faee/baseline/0/1/idea/0",
+   "concept_group": "ROG-VENOM-SHANK",
+   "condition": "baseline",
+   "class": "Rogue",
+   "name": "Venom Ledger",
+   "novelty": "independent_rediscovery",
+   "related_historical_ids": [
+    "H1-ROG-001"
+   ],
+   "rationale": "Venom/Mutilate/Seal Fate poison channel with Shank refunds, as H1-ROG-001.",
+   "structural_status": "ok",
+   "structural_note": "Assn 31/Combat 20 legal."
+  },
+  {
+   "unit_id": "hd-20261203-035513-9a0a4350faee/baseline/0/1/idea/1",
+   "concept_group": "ROG-RIPOSTE",
+   "condition": "baseline",
+   "class": "Rogue",
+   "name": "Counterweight Gearhead",
+   "novelty": "independent_rediscovery",
+   "related_historical_ids": [
+    "H1-ROG-003",
+    "H1-ROG-007"
+   ],
+   "rationale": "Deflection/Riposte frontal duelist with Hack and Slash axes and Eureka.",
+   "structural_status": "ok",
+   "structural_note": "Combat 31/Sub 20 holds Deflection, Riposte, Lightning Reflexes, Hack and Slash, Adrenaline Rush (needs Blade Flurry)."
+  },
+  {
+   "unit_id": "hd-20261203-035513-9a0a4350faee/baseline/0/1/idea/2",
+   "concept_group": "MAG-COLDFLAME",
+   "condition": "baseline",
+   "class": "Mage",
+   "name": "Coldflame Tinker-Blade",
+   "novelty": "independent_rediscovery",
+   "related_historical_ids": [
+    "H1-MAG-001"
+   ],
+   "rationale": "Coldflame Saber frozen-target melee payoff, as H1-MAG-001.",
+   "structural_status": "ok",
+   "structural_note": "Frost 31/Arcane 20 legal."
+  },
+  {
+   "unit_id": "hd-20261203-035513-9a0a4350faee/baseline/0/1/idea/3",
+   "concept_group": "PAL-SHIELDSWORN",
+   "condition": "baseline",
+   "class": "Paladin",
+   "name": "Bulwark Verdict",
+   "novelty": "independent_rediscovery",
+   "related_historical_ids": [
+    "H1-PAL-001"
+   ],
+   "rationale": "Shieldsworn spell blocks fund the tank; seals persist through Judgement.",
+   "structural_status": "fixable",
+   "structural_note": "Champion of the Light is Retribution r6 (needs 25 earlier); Ret 20 cannot hold it. Drop it. Holy Strike/Seal of Fury are baseline spells."
+  },
+  {
+   "unit_id": "hd-20261203-035513-9a0a4350faee/baseline/0/1/idea/4",
+   "concept_group": "DRU-MELD-FORMSWAP",
+   "condition": "baseline",
+   "class": "Druid",
+   "name": "Moonshadow Mender",
+   "novelty": "meaningful_variant",
+   "related_historical_ids": [
+    "H1-DRU-001",
+    "H1-DRU-003"
+   ],
+   "rationale": "In-combat Shadowmeld as the aggro bridge for feral-to-caster heal swaps; historical druids used Shifting Power or hit-and-run meld.",
+   "structural_status": "fixable",
+   "structural_note": "Split omits Feral. Primal Bite and Shifting Power are both Feral r7 (need Feral 32); Overgrowth is Balance r5 (Balance 0). Feral 32/Resto 19 keeps Swiftmend."
+  },
+  {
+   "unit_id": "hd-20261203-035513-9a0a4350faee/candidates/0/0/idea/0",
+   "concept_group": "ROG-RIPOSTE",
+   "condition": "dream",
+   "class": "Rogue",
+   "name": "Stoneblood Riposte",
+   "novelty": "independent_rediscovery",
+   "related_historical_ids": [
+    "H1-ROG-003"
+   ],
+   "rationale": "Parry-fishing Riposte with Stoneform as a stand-and-parry window; H1-ROG-003 has the same tags.",
+   "structural_status": "fixable",
+   "structural_note": "Venom needs Assn 21; use Assn 21/Combat 30 (Riposte is Combat r3)."
+  },
+  {
+   "unit_id": "hd-20261203-035513-9a0a4350faee/candidates/0/0/idea/1",
+   "concept_group": "ROG-EUREKA-OPENER",
+   "condition": "dream",
+   "class": "Rogue",
+   "name": "Eureka Shinobi",
+   "novelty": "independent_rediscovery",
+   "related_historical_ids": [
+    "H1-ROG-005",
+    "H1-ROG-002"
+   ],
+   "rationale": "Eureka! as a rogue burst clock after Sap setup is H1-ROG-005's window on a Subtlety chassis.",
+   "structural_status": "ok",
+   "structural_note": "Sub 31 holds Setup, Dirty Tricks, Ghostly Strike, Preparation, Boot Knife."
+  },
+  {
+   "unit_id": "hd-20261203-035513-9a0a4350faee/candidates/0/0/idea/2",
+   "concept_group": "MAG-COLDFLAME",
+   "condition": "dream",
+   "class": "Mage",
+   "name": "Coldflame Wandblade",
+   "novelty": "independent_rediscovery",
+   "related_historical_ids": [
+    "H1-MAG-001",
+    "H1-MAG-002"
+   ],
+   "rationale": "Coldflame Saber freeze-melee plus wand fallback, H1-MAG-001 with H1-MAG-002 wand.",
+   "structural_status": "ok",
+   "structural_note": "Arcane 11/Fire 9/Frost 31 legal."
+  },
+  {
+   "unit_id": "hd-20261203-035513-9a0a4350faee/candidates/0/0/idea/3",
+   "concept_group": "DRU-MELD-FORMSWAP",
+   "condition": "dream",
+   "class": "Druid",
+   "name": "Moonshadow Switchblade",
+   "novelty": "meaningful_variant",
+   "related_historical_ids": [
+    "H1-DRU-001",
+    "H1-DRU-003"
+   ],
+   "rationale": "Same Shadowmeld form-swap flex tank/healer as unit 39.",
+   "structural_status": "fixable",
+   "structural_note": "Feral 30 cannot reach Primal Bite or Shifting Power (r7); use Feral 32/Resto 19 (Swiftmend r4, Bloom r3)."
+  },
+  {
+   "unit_id": "hd-20261203-035513-9a0a4350faee/candidates/0/0/idea/4",
+   "concept_group": "PAL-SHIELDSWORN",
+   "condition": "dream",
+   "class": "Paladin",
+   "name": "Anvil of Command",
+   "novelty": "independent_rediscovery",
+   "related_historical_ids": [
+    "H1-PAL-001"
+   ],
+   "rationale": "Shieldsworn spell-block mana tank vs casters.",
+   "structural_status": "fixable",
+   "structural_note": "Shieldsworn (Prot 31) + Holy Shock (Holy 21) = 52, illegal; Champion of the Light (Ret r6) unreachable. Drop Holy Shock/CotL. Judgement of Command not found in export."
+  },
+  {
+   "unit_id": "hd-20261203-035513-9a0a4350faee/candidates/0/1/idea/0",
+   "concept_group": "ROG-SAP-CONTROL",
+   "condition": "dream",
+   "class": "Rogue",
+   "name": "Lockpick Cartographer",
+   "novelty": "meaningful_variant",
+   "related_historical_ids": [
+    "H1-ROG-012",
+    "H1-ROG-019",
+    "H1-ROG-014"
+   ],
+   "rationale": "Sap-isolation control with Dirty Tricks discounts used as an exploration/chest economy rather than ganking.",
+   "structural_status": "fixable",
+   "structural_note": "Venom needs Assn 21; Hemorrhage needs Serrated Blades. Sub 30/Assn 21 or drop Venom."
+  },
+  {
+   "unit_id": "hd-20261203-035513-9a0a4350faee/candidates/0/1/idea/1",
+   "concept_group": "ROG-VENOM-SHANK",
+   "condition": "dream",
+   "class": "Rogue",
+   "name": "Gearshank Venomist",
+   "novelty": "independent_rediscovery",
+   "related_historical_ids": [
+    "H1-ROG-001",
+    "H1-ROG-004"
+   ],
+   "rationale": "Shank as high-frequency poison applicator on an axe/dagger pair; H1-ROG-001 plus H1-ROG-004's Hack and Slash axes.",
+   "structural_status": "fixable",
+   "structural_note": "Hack and Slash is Combat r5 (needs 21); Combat 20 cannot hold it. Assn 30/Combat 21."
+  },
+  {
+   "unit_id": "hd-20261203-035513-9a0a4350faee/candidates/0/1/idea/2",
+   "concept_group": "MAG-ENGINEERING-PYRO",
+   "condition": "dream",
+   "class": "Mage",
+   "name": "Sapper Pyromancer",
+   "novelty": "meaningful_variant",
+   "related_historical_ids": [
+    "H1-MAG-004",
+    "H1-MAG-003"
+   ],
+   "rationale": "Engineering explosives as an off-GCD burst layer feeding a Heating Up payoff.",
+   "structural_status": "ok",
+   "structural_note": "Fire 31/Arcane 20 holds Heating Up (needs Pyroblast), Master of Elements, Arcane Concentration."
+  },
+  {
+   "unit_id": "hd-20261203-035513-9a0a4350faee/candidates/0/1/idea/3",
+   "concept_group": "WLK-CONSUMABLE-TAP",
+   "condition": "dream",
+   "class": "Warlock",
+   "name": "Ledger Warlock",
+   "novelty": "meaningful_variant",
+   "related_historical_ids": [
+    "H1-WLK-006",
+    "H1-WLK-001"
+   ],
+   "rationale": "Life Tap health bank refilled by consumables out of combat rather than by Drain Life.",
+   "structural_status": "unverified",
+   "structural_note": "No allocation or talent names given."
+  },
+  {
+   "unit_id": "hd-20261203-035513-9a0a4350faee/candidates/0/1/idea/4",
+   "concept_group": "HUN-PETLESS-TRAP-MELEE",
+   "condition": "dream",
+   "class": "Hunter",
+   "name": "Snare Warden",
+   "novelty": "independent_rediscovery",
+   "related_historical_ids": [
+    "H1-HUN-001",
+    "H1-HUN-004"
+   ],
+   "rationale": "Petless Survival trap-anchor with melee bleeds is H1-HUN-001/H1-HUN-004.",
+   "structural_status": "fixable",
+   "structural_note": "Summon Hawk is Beast Mastery r4 (BM 0). Survival names unverified but exist: Expose Prey (r5), Lacerating Strikes (r7, Surv 31). Lone Wolf is MM r3."
+  },
+  {
+   "unit_id": "hd-20261203-035513-9a0a4350faee/candidates/0/2/idea/0",
+   "concept_group": "MAG-ARCANE-BLAST-CYCLE",
+   "condition": "dream",
+   "class": "Mage",
+   "name": "Capacitor Arcanist",
+   "novelty": "genuine_new_discovery",
+   "related_historical_ids": [],
+   "rationale": "Arcane Blast stacks charged only inside Eureka! and discharged by Frost pivots is an engine no historical mage used.",
+   "structural_status": "fixable",
+   "structural_note": "Fingers of Frost is Frost r5 (needs 20 earlier + 2 ranks); Frost 20 cannot hold it. Arcane 29/Frost 22."
+  },
+  {
+   "unit_id": "hd-20261203-035513-9a0a4350faee/candidates/0/2/idea/1",
+   "concept_group": "ROG-VENOM-SHANK",
+   "condition": "dream",
+   "class": "Rogue",
+   "name": "Moonphase Cutthroat",
+   "novelty": "independent_rediscovery",
+   "related_historical_ids": [
+    "H1-ROG-009",
+    "H1-ROG-001"
+   ],
+   "rationale": "Elune's Light crit window for poison crits and Seal Fate with combat Shadowmeld is H1-ROG-009.",
+   "structural_status": "fixable",
+   "structural_note": "Flash of Steel is Combat r6 (needs 26); Combat 20 cannot hold it. Drop it."
+  },
+  {
+   "unit_id": "hd-20261203-035513-9a0a4350faee/candidates/0/2/idea/2",
+   "concept_group": "PAL-SHIELDSWORN",
+   "condition": "dream",
+   "class": "Paladin",
+   "name": "Spellward Bulwark",
+   "novelty": "independent_rediscovery",
+   "related_historical_ids": [
+    "H1-PAL-001"
+   ],
+   "rationale": "Shieldsworn spell blocks as mana income feeding Holy Shock.",
+   "structural_status": "fixable",
+   "structural_note": "Shieldsworn + Holy Shock = 52 points, illegal; keep Shieldsworn (Prot 31/Holy 20) and lose Holy Shock, which removes the stated mana outlet."
+  },
+  {
+   "unit_id": "hd-20261203-035513-9a0a4350faee/candidates/0/2/idea/3",
+   "concept_group": "WAR-EUREKA-RAGEBANK",
+   "condition": "dream",
+   "class": "Warrior",
+   "name": "Overpressure Valve",
+   "novelty": "independent_rediscovery",
+   "related_historical_ids": [
+    "H1-WAR-001"
+   ],
+   "rationale": "Expansive Mind rage bank dumped in Eureka! is H1-WAR-001.",
+   "structural_status": "ok",
+   "structural_note": "Arms 31/Prot 20 holds Weaponmaster, Bloodthrill; Tactical Mastery and Victory Rush are baseline."
+  },
+  {
+   "unit_id": "hd-20261203-035513-9a0a4350faee/candidates/0/2/idea/4",
+   "concept_group": "PRI-EUREKA-WAND-TRIAGE",
+   "condition": "dream",
+   "class": "Priest",
+   "name": "Triage Tinker",
+   "novelty": "meaningful_variant",
+   "related_historical_ids": [
+    "H2P-PRI-003",
+    "H1-MAG-002"
+   ],
+   "rationale": "Gnome healer using wand regen and Eureka! as an emergency-heal clock, with gadgets/curatives absorbing utility costs.",
+   "structural_status": "unverified",
+   "structural_note": "Talents pending verification in the idea itself."
+  },
+  {
+   "unit_id": "hd-20261203-035513-9a0a4350faee/candidates/0/3/idea/0",
+   "concept_group": "ROG-VENOM-SHANK",
+   "condition": "dream",
+   "class": "Rogue",
+   "name": "Gorehound Pathfinder",
+   "novelty": "meaningful_variant",
+   "related_historical_ids": [
+    "H1-ROG-004",
+    "H1-ROG-001"
+   ],
+   "rationale": "Bleed/Hemorrhage rogue that chooses beast zones for Big Game Hunter and Stoneform vs beast poisons.",
+   "structural_status": "fixable",
+   "structural_note": "Venom needs Assn 21 and Seal Fate needs Assn 26; with Sub 31 only one fits. Drop Seal Fate, Sub 30/Assn 21."
+  },
+  {
+   "unit_id": "hd-20261203-035513-9a0a4350faee/candidates/0/3/idea/1",
+   "concept_group": "ROG-SAP-CONTROL",
+   "condition": "dream",
+   "class": "Rogue",
+   "name": "Quiet Room",
+   "novelty": "meaningful_variant",
+   "related_historical_ids": [
+    "H1-ROG-013",
+    "H1-ROG-014"
+   ],
+   "rationale": "Dungeon pull-shaper: Sap chains plus gadget CC and Preparation resets, using rogue energy as a control budget.",
+   "structural_status": "ok",
+   "structural_note": "Sub 31/Combat 20 holds Dirty Tricks, Setup, Preparation, Deflection, Riposte, Lightning Reflexes."
+  },
+  {
+   "unit_id": "hd-20261203-035513-9a0a4350faee/candidates/0/3/idea/2",
+   "concept_group": "MAG-ARCANE-BLAST-CYCLE",
+   "condition": "dream",
+   "class": "Mage",
+   "name": "Quartermaster Scrollwright",
+   "novelty": "meaningful_variant",
+   "related_historical_ids": [
+    "H1-MAG-011",
+    "H1-MAG-004"
+   ],
+   "rationale": "Arcane Blast stack cycling with MoE Frostfire refunds framed as a supply/logistics mage.",
+   "structural_status": "ok",
+   "structural_note": "Arcane 31/Fire 20 legal."
+  },
+  {
+   "unit_id": "hd-20261203-035513-9a0a4350faee/candidates/0/3/idea/3",
+   "concept_group": "HUN-PETLESS-SNIPER-MELD",
+   "condition": "dream",
+   "class": "Hunter",
+   "name": "Thicket Ghost",
+   "novelty": "independent_rediscovery",
+   "related_historical_ids": [
+    "H1-HUN-003"
+   ],
+   "rationale": "Petless max-range opener under Elune's Light with combat Shadowmeld as a second Feign Death is H1-HUN-003.",
+   "structural_status": "fixable",
+   "structural_note": "Summon Hawk needs BM 16; Lacerating Strikes needs Surv 31. Drop both."
+  },
+  {
+   "unit_id": "hd-20261203-035513-9a0a4350faee/candidates/0/3/idea/4",
+   "concept_group": "WAR-VICTORY-CHAIN",
+   "condition": "dream",
+   "class": "Warrior",
+   "name": "Last Ember Brawler",
+   "novelty": "independent_rediscovery",
+   "related_historical_ids": [
+    "H1-WAR-004"
+   ],
+   "rationale": "Human Victory Rush kill-chain downtime removal is H1-WAR-004.",
+   "structural_status": "ok",
+   "structural_note": "Arms 31/Fury 20 legal; Tactical Mastery and Victory Rush are baseline."
+  },
+  {
+   "unit_id": "hd-20261203-040541-616991f14653/baseline/0/0/idea/0",
+   "concept_group": "WLK-DRAIN-TAP-SUSTAIN",
+   "condition": "baseline",
+   "class": "Warlock",
+   "name": "Siphon Warden",
+   "novelty": "independent_rediscovery",
+   "related_historical_ids": [
+    "H2P-WLK-002",
+    "H1-WLK-006"
+   ],
+   "rationale": "Soul Siphon Drain Life + Spirit Life Tap closed loop with Wrack is H2P-WLK-002.",
+   "structural_status": "ok",
+   "structural_note": "Aff 31/Demo 20 holds Wrack, Soul Siphon, Nightfall, Suppression, Demonic Energies."
+  },
+  {
+   "unit_id": "hd-20261203-040541-616991f14653/baseline/0/0/idea/1",
+   "concept_group": "WLK-DEMONIC-PACT-DUALBUFF",
+   "condition": "baseline",
+   "class": "Warlock",
+   "name": "Borrowed Altar",
+   "novelty": "independent_rediscovery",
+   "related_historical_ids": [
+    "H1-WLK-002",
+    "H2P-WLK-001"
+   ],
+   "rationale": "Demonic Pact keeps the sacrifice buff with a live utility pet: H1-WLK-002.",
+   "structural_status": "ok",
+   "structural_note": "Demo 31/Destr 20 holds Demonic Pact chain, Fel Domination, Master Summoner, Conflagrate."
+  },
+  {
+   "unit_id": "hd-20261203-040541-616991f14653/baseline/0/0/idea/2",
+   "concept_group": "WLK-SOULLINK-BULWARK",
+   "condition": "baseline",
+   "class": "Warlock",
+   "name": "Linked Bulwark",
+   "novelty": "independent_rediscovery",
+   "related_historical_ids": [
+    "H1-WLK-002",
+    "H1-WLK-004"
+   ],
+   "rationale": "Soul Link Voidwalker with Demonic Energies spell-damage pet healing.",
+   "structural_status": "ok",
+   "structural_note": "Aff 11/Demo 31/Destr 9 legal."
+  },
+  {
+   "unit_id": "hd-20261203-040541-616991f14653/baseline/0/0/idea/3",
+   "concept_group": "WLK-CROSS-SCHOOL",
+   "condition": "baseline",
+   "class": "Warlock",
+   "name": "Twin Brand",
+   "novelty": "independent_rediscovery",
+   "related_historical_ids": [
+    "H1-WLK-003"
+   ],
+   "rationale": "Conflagrate/Shadowburn Shadow and Flame alternation is H1-WLK-003.",
+   "structural_status": "ok",
+   "structural_note": "Destr 31/Demo 20 legal (Decimation Demo r4)."
+  },
+  {
+   "unit_id": "hd-20261203-040541-616991f14653/baseline/0/0/idea/4",
+   "concept_group": "WLK-DARKPACT-BATTERY",
+   "condition": "baseline",
+   "class": "Warlock",
+   "name": "Blood Battery",
+   "novelty": "independent_rediscovery",
+   "related_historical_ids": [
+    "H1-WLK-001",
+    "H2P-WLK-001"
+   ],
+   "rationale": "Pet mana battery via Dark Pact, the same (also invalid) engine historical builds used.",
+   "structural_status": "invalid_mechanic",
+   "structural_note": "Dark Pact is removed in Forever (export spellbook.gone); without it pet mana cannot return to the warlock. Soul Siphon also needs Aff 21, not 20."
+  },
+  {
+   "unit_id": "hd-20261203-040541-616991f14653/baseline/0/1/idea/0",
+   "concept_group": "WLK-DRAIN-TAP-SUSTAIN",
+   "condition": "baseline",
+   "class": "Warlock",
+   "name": "Siphon Warden",
+   "novelty": "independent_rediscovery",
+   "related_historical_ids": [
+    "H2P-WLK-002",
+    "H1-WLK-006"
+   ],
+   "rationale": "Same drain/tap sustain loop as unit 60.",
+   "structural_status": "ok",
+   "structural_note": "Aff 31/Demo 20 legal."
+  },
+  {
+   "unit_id": "hd-20261203-040541-616991f14653/baseline/0/1/idea/1",
+   "concept_group": "WLK-PETLESS-SACRIFICE",
+   "condition": "baseline",
+   "class": "Warlock",
+   "name": "Sacrificial Shadowbolter",
+   "novelty": "meaningful_variant",
+   "related_historical_ids": [
+    "H1-WLK-003",
+    "H1-WLK-002"
+   ],
+   "rationale": "Petless sacrifice Shadow Bolt caster repaying Life Tap with +25% consumables.",
+   "structural_status": "ok",
+   "structural_note": "Demo 21/Destr 30 legal. Note: Imp sacrifice gives Shadow +15%, Succubus gives Fire, so the named demon is wrong."
+  },
+  {
+   "unit_id": "hd-20261203-040541-616991f14653/baseline/0/1/idea/2",
+   "concept_group": "WLK-DEMONIC-PACT-DUALBUFF",
+   "condition": "baseline",
+   "class": "Warlock",
+   "name": "Linked Bulwark",
+   "novelty": "independent_rediscovery",
+   "related_historical_ids": [
+    "H1-WLK-002",
+    "H2P-WLK-001"
+   ],
+   "rationale": "Demonic Pact sacrifice buff + Soul-Linked Felhunter.",
+   "structural_status": "fixable",
+   "structural_note": "Dark Pact removed; drop the Dark Pact alternation. Demonic Pact core intact at Demo 31."
+  },
+  {
+   "unit_id": "hd-20261203-040541-616991f14653/baseline/0/1/idea/3",
+   "concept_group": "WLK-CROSS-SCHOOL",
+   "condition": "baseline",
+   "class": "Warlock",
+   "name": "Ember Steward",
+   "novelty": "meaningful_variant",
+   "related_historical_ids": [
+    "H1-WLK-003"
+   ],
+   "rationale": "Shadow and Flame Destruction loop repurposed as a dungeon support/logistics role (Imp, curses, Soulstone).",
+   "structural_status": "ok",
+   "structural_note": "Destr 31/Aff 20 legal."
+  },
+  {
+   "unit_id": "hd-20261203-040541-616991f14653/baseline/0/1/idea/4",
+   "concept_group": "WLK-EUREKA-DECIMATION",
+   "condition": "baseline",
+   "class": "Warlock",
+   "name": "Eureka Executioner",
+   "novelty": "independent_rediscovery",
+   "related_historical_ids": [
+    "H1-WLK-005"
+   ],
+   "rationale": "Gnome Eureka! timed on the sub-35% Decimation Soul Fire chain is exactly H1-WLK-005.",
+   "structural_status": "ok",
+   "structural_note": "Demo 26/Destr 25 legal."
+  },
+  {
+   "unit_id": "hd-20261203-040541-616991f14653/candidates/0/0/idea/0",
+   "concept_group": "WLK-DRAIN-TAP-SUSTAIN",
+   "condition": "dream",
+   "class": "Warlock",
+   "name": "Spirit Furnace",
+   "novelty": "independent_rediscovery",
+   "related_historical_ids": [
+    "H2P-WLK-002",
+    "H1-WLK-006"
+   ],
+   "rationale": "Closed health/mana loop with Human Spirit Life Tap is the H2P-WLK-002/H1-WLK-006 engine.",
+   "structural_status": "ok",
+   "structural_note": "Aff 31/Demo 20 holds Wrack, Soul Siphon, Nightfall, Demonic Energies, Fel Domination (Master Summoner 2)."
+  },
+  {
+   "unit_id": "hd-20261203-040541-616991f14653/candidates/0/0/idea/1",
+   "concept_group": "WLK-CROSS-SCHOOL",
+   "condition": "dream",
+   "class": "Warlock",
+   "name": "Cross-School Metronome",
+   "novelty": "independent_rediscovery",
+   "related_historical_ids": [
+    "H1-WLK-003"
+   ],
+   "rationale": "Conflagrate/Shadowburn dual-buff metronome with Nightfall is H1-WLK-003.",
+   "structural_status": "ok",
+   "structural_note": "Aff 20/Destr 31 holds Shadow and Flame or Incinerate (needs Bane of Havoc), Nightfall (Aff r4)."
+  },
+  {
+   "unit_id": "hd-20261203-040541-616991f14653/candidates/0/0/idea/2",
+   "concept_group": "WLK-DEMONIC-PACT-DUALBUFF",
+   "condition": "dream",
+   "class": "Warlock",
+   "name": "Hollow Throne",
+   "novelty": "independent_rediscovery",
+   "related_historical_ids": [
+    "H1-WLK-002",
+    "H2P-WLK-001"
+   ],
+   "rationale": "Demonic Pact buff retention with Felhunter utility is H1-WLK-002.",
+   "structural_status": "ok",
+   "structural_note": "Demo 31/Destr 20 legal. Voidwalker sacrifice gives mana regen, not a self-heal (Felhunter gives health)."
+  },
+  {
+   "unit_id": "hd-20261203-040541-616991f14653/candidates/0/0/idea/3",
+   "concept_group": "WLK-SOULLINK-BULWARK",
+   "condition": "dream",
+   "class": "Warlock",
+   "name": "Bulwark Covenant",
+   "novelty": "independent_rediscovery",
+   "related_historical_ids": [
+    "H1-WLK-002",
+    "H1-WLK-004"
+   ],
+   "rationale": "Soul Link + Demonic Energies Voidwalker shared-buffer bulwark.",
+   "structural_status": "fixable",
+   "structural_note": "Master Demonologist is Demo r6 (needs 25); Demo 21 cannot hold it. Aff 6/Demo 26/Destr 19 keeps Soul Link and Intensity."
+  },
+  {
+   "unit_id": "hd-20261203-040541-616991f14653/candidates/0/0/idea/4",
+   "concept_group": "WLK-WRACK-BURST",
+   "condition": "dream",
+   "class": "Warlock",
+   "name": "Wrack Clock",
+   "novelty": "independent_rediscovery",
+   "related_historical_ids": [
+    "H1-WLK-001",
+    "H2P-WLK-002"
+   ],
+   "rationale": "Wrack DoT acceleration with separate Bane/Curse slots is H1-WLK-001, here as a petless burst.",
+   "structural_status": "ok",
+   "structural_note": "Aff 31/Destr 20 holds Wrack, Soul Siphon, Nightfall, Suppression, Conflagrate."
+  },
+  {
+   "unit_id": "hd-20261203-040541-616991f14653/candidates/0/1/idea/0",
+   "concept_group": "WLK-HAVOC-RELAY",
+   "condition": "dream",
+   "class": "Warlock",
+   "name": "Havoc Relay",
+   "novelty": "meaningful_variant",
+   "related_historical_ids": [
+    "H1-WLK-003",
+    "H1-WLK-005",
+    "H2P-WLK-001"
+   ],
+   "rationale": "Bane of Havoc moves from accessory to primary engine, with the freed Curse slot on the primary.",
+   "structural_status": "fixable",
+   "structural_note": "'Devastation' is not a Forever talent; Bane of Havoc (Destr r5) must be taken explicitly. Destr 36/Aff 15 otherwise legal."
+  },
+  {
+   "unit_id": "hd-20261203-040541-616991f14653/candidates/0/1/idea/1",
+   "concept_group": "WLK-DARKPACT-BATTERY",
+   "condition": "dream",
+   "class": "Warlock",
+   "name": "Closed-Loop Battery",
+   "novelty": "independent_rediscovery",
+   "related_historical_ids": [
+    "H1-WLK-001",
+    "H2P-WLK-001"
+   ],
+   "rationale": "Pet-as-mana-store loop, same as unit 64.",
+   "structural_status": "invalid_mechanic",
+   "structural_note": "Depends on Dark Pact, removed in Forever; Fel Intellect is not a talent. The loop cannot return mana."
+  },
+  {
+   "unit_id": "hd-20261203-040541-616991f14653/candidates/0/1/idea/2",
+   "concept_group": "WLK-DECIMATION-SHARDBANK",
+   "condition": "dream",
+   "class": "Warlock",
+   "name": "Shard Foundry",
+   "novelty": "independent_rediscovery",
+   "related_historical_ids": [
+    "H1-WLK-005"
+   ],
+   "rationale": "Decimation Soul Fire execute chain behind a Voidwalker; H1-WLK-005 without Eureka.",
+   "structural_status": "ok",
+   "structural_note": "Demo 35/Destr 16 legal. Decimation makes Soul Fire shard-free during its window, so the 'shard bank' premise does not hold."
+  },
+  {
+   "unit_id": "hd-20261203-040541-616991f14653/candidates/0/1/idea/3",
+   "concept_group": "WLK-EXHAUSTION-KITE",
+   "condition": "dream",
+   "class": "Warlock",
+   "name": "Exhaustion Tide",
+   "novelty": "independent_rediscovery",
+   "related_historical_ids": [
+    "H1-WLK-004",
+    "H1-WLK-001"
+   ],
+   "rationale": "Curse of Exhaustion + Bane of Agony on one target via split slots, as H1-WLK-004/H1-WLK-001.",
+   "structural_status": "ok",
+   "structural_note": "Aff 36/Destr 15 holds Amplify Curse, Curse of Exhaustion, Nightfall, Siphon Life, Suppression."
+  },
+  {
+   "unit_id": "hd-20261203-040541-616991f14653/candidates/0/1/idea/4",
+   "concept_group": "WLK-DEMON-SWAP-SUPPORT",
+   "condition": "dream",
+   "class": "Warlock",
+   "name": "Malediction Quartermaster",
+   "novelty": "genuine_new_discovery",
+   "related_historical_ids": [
+    "H1-MAG-011"
+   ],
+   "rationale": "Per-pull demon swapping with matched curses and group consumables as a dungeon support toolkit has no historical warlock analogue.",
+   "structural_status": "fixable",
+   "structural_note": "'Improved Healthstone' is not a Forever talent. Aff 21/Demo 30 holds Amplify Curse, Master Summoner, Fel Domination, Master Demonologist."
+  },
+  {
+   "unit_id": "hd-20261203-040541-162b7709f672/baseline/0/0/idea/0",
+   "concept_group": "SHA-RESTO-RIPTIDE",
+   "condition": "baseline",
+   "class": "Shaman",
+   "name": "Tidecaller Warden",
+   "novelty": "meaningful_variant",
+   "related_historical_ids": [
+    "H1-SHA-004",
+    "H2P-SHA-002"
+   ],
+   "rationale": "Conventional Riptide/Chain Heal Resto with Lightning Bolt in lulls.",
+   "structural_status": "fixable",
+   "structural_note": "Earth Shield does not exist in Forever; Call of Thunder needs Ele 21. Drop both; Resto 31 holds Riptide (Healing Way 3)."
+  },
+  {
+   "unit_id": "hd-20261203-040541-162b7709f672/baseline/0/0/idea/1",
+   "concept_group": "SHA-CRIT-BATTERY",
+   "condition": "baseline",
+   "class": "Shaman",
+   "name": "Stormglass Conduit",
+   "novelty": "independent_rediscovery",
+   "related_historical_ids": [
+    "H2P-SHA-002",
+    "H2P-SHA-001"
+   ],
+   "rationale": "Spell crits popping Water Shield globes as the mana source is H2P-SHA-002's crit battery.",
+   "structural_status": "ok",
+   "structural_note": "Ele 31/Resto 20 holds Call of Thunder, Lightning Overload (Elemental Alacrity 3), Lightning Mastery, Water Shield, Tidal Focus."
+  },
+  {
+   "unit_id": "hd-20261203-040541-162b7709f672/baseline/0/0/idea/2",
+   "concept_group": "SHA-ENH-2H-STORMSTRIKE",
+   "condition": "baseline",
+   "class": "Shaman",
+   "name": "Ironhorn Stormcleaver",
+   "novelty": "meaningful_variant",
+   "related_historical_ids": [
+    "H1-SHA-001"
+   ],
+   "rationale": "Conventional 2H Stormstrike/Maelstrom Enhancement control.",
+   "structural_status": "ok",
+   "structural_note": "Enh 31/Resto 20 legal."
+  },
+  {
+   "unit_id": "hd-20261203-040541-162b7709f672/baseline/0/0/idea/3",
+   "concept_group": "SHA-SHIELD-STRUCK-MANA",
+   "condition": "baseline",
+   "class": "Shaman",
+   "name": "Bedrock Bulwark",
+   "novelty": "independent_rediscovery",
+   "related_historical_ids": [
+    "H1-SHA-002"
+   ],
+   "rationale": "Rockbiter 1H+shield shaman off-tank is H1-SHA-002.",
+   "structural_status": "ok",
+   "structural_note": "Enh 31/Resto 20 holds Toughness, Spirit Weapons, Stormstrike, Totemic Focus. No Forever shield talent exists."
+  },
+  {
+   "unit_id": "hd-20261203-040541-162b7709f672/baseline/0/0/idea/4",
+   "concept_group": "SHA-TOTEM-RELOCATION",
+   "condition": "baseline",
+   "class": "Shaman",
+   "name": "Totem Cartographer",
+   "novelty": "independent_rediscovery",
+   "related_historical_ids": [
+    "H1-SHA-003",
+    "H1-SHA-005",
+    "H2P-SHA-002"
+   ],
+   "rationale": "Totem relocation as terrain control is the historical totem-projection engine.",
+   "structural_status": "invalid_mechanic",
+   "structural_note": "Totemic Projection no longer exists; Totemic Call only teleports totems to you. Earth Shield also nonexistent."
+  },
+  {
+   "unit_id": "hd-20261203-040541-162b7709f672/baseline/0/1/idea/0",
+   "concept_group": "SHA-RESTO-RIPTIDE",
+   "condition": "baseline",
+   "class": "Shaman",
+   "name": "Tidecaller Bulwark",
+   "novelty": "meaningful_variant",
+   "related_historical_ids": [
+    "H1-SHA-004",
+    "H2P-SHA-002"
+   ],
+   "rationale": "Resto healer weaving Lightning Bolt to fish crit globes.",
+   "structural_status": "fixable",
+   "structural_note": "Earth Shield does not exist; Call of Thunder needs Ele 21. Drop both."
+  },
+  {
+   "unit_id": "hd-20261203-040541-162b7709f672/baseline/0/1/idea/1",
+   "concept_group": "SHA-CRIT-BATTERY",
+   "condition": "baseline",
+   "class": "Shaman",
+   "name": "Storm Battery",
+   "novelty": "independent_rediscovery",
+   "related_historical_ids": [
+    "H2P-SHA-002",
+    "H2P-SHA-001"
+   ],
+   "rationale": "Crit-to-mana Water Shield battery, as unit 81.",
+   "structural_status": "ok",
+   "structural_note": "Ele 31/Resto 20 legal."
+  },
+  {
+   "unit_id": "hd-20261203-040541-162b7709f672/baseline/0/1/idea/2",
+   "concept_group": "SHA-TOTEM-RELOCATION",
+   "condition": "baseline",
+   "class": "Shaman",
+   "name": "Ley-Line Warden",
+   "novelty": "independent_rediscovery",
+   "related_historical_ids": [
+    "H1-SHA-003",
+    "H1-SHA-005",
+    "H2P-SHA-002"
+   ],
+   "rationale": "Projection-based totem relocation, same as unit 84.",
+   "structural_status": "invalid_mechanic",
+   "structural_note": "Depends on Totemic Projection relocating totems at range; Totemic Call only pulls them to you. Several named talents do not exist."
+  },
+  {
+   "unit_id": "hd-20261203-040541-162b7709f672/baseline/0/1/idea/3",
+   "concept_group": "SHA-ED-WEAVE",
+   "condition": "baseline",
+   "class": "Shaman",
+   "name": "Thunderhammer Thane",
+   "novelty": "independent_rediscovery",
+   "related_historical_ids": [
+    "H1-SHA-001",
+    "H2P-SHA-001"
+   ],
+   "rationale": "Maelstrom bolt crits feed Elemental Devastation melee tempo, the H1-SHA-001 loop.",
+   "structural_status": "fixable",
+   "structural_note": "Call of Thunder is Ele r5 (needs 21); Ele 20 cannot hold it. Drop it."
+  },
+  {
+   "unit_id": "hd-20261203-040541-162b7709f672/baseline/0/1/idea/4",
+   "concept_group": "SHA-SHIELD-STRUCK-MANA",
+   "condition": "baseline",
+   "class": "Shaman",
+   "name": "Stonewall Penitent",
+   "novelty": "independent_rediscovery",
+   "related_historical_ids": [
+    "H1-SHA-002"
+   ],
+   "rationale": "Self-tank shield shaman with Water Shield struck-mana.",
+   "structural_status": "fixable",
+   "structural_note": "Earth Shield does not exist; drop it. Resto 31/Enh 20 holds Water Shield, Riptide, Toughness, Thundering Strikes."
+  },
+  {
+   "unit_id": "hd-20261203-040541-162b7709f672/candidates/0/0/idea/0",
+   "concept_group": "SHA-CRIT-BATTERY",
+   "condition": "dream",
+   "class": "Shaman",
+   "name": "Static Tide",
+   "novelty": "meaningful_variant",
+   "related_historical_ids": [
+    "H2P-SHA-002",
+    "H2P-SHA-001"
+   ],
+   "rationale": "The crit battery engine repurposed to fund group healing from offense.",
+   "structural_status": "ok",
+   "structural_note": "Ele 31/Resto 20 holds Call of Thunder, Lightning Overload, Water Shield, Tidal Focus."
+  },
+  {
+   "unit_id": "hd-20261203-040541-162b7709f672/candidates/0/0/idea/1",
+   "concept_group": "SHA-TOTEM-RELOCATION",
+   "condition": "dream",
+   "class": "Shaman",
+   "name": "Ley Surveyor",
+   "novelty": "independent_rediscovery",
+   "related_historical_ids": [
+    "H1-SHA-003",
+    "H1-SHA-004",
+    "H2P-SHA-002"
+   ],
+   "rationale": "Projection relocation economy, same as historical totem-projection builds.",
+   "structural_status": "invalid_mechanic",
+   "structural_note": "Totemic Projection is gone (Totemic Call pulls totems to you) and Earth Shield does not exist."
+  },
+  {
+   "unit_id": "hd-20261203-040541-162b7709f672/candidates/0/0/idea/2",
+   "concept_group": "SHA-SHIELD-STRUCK-MANA",
+   "condition": "dream",
+   "class": "Shaman",
+   "name": "Undertow Brawler",
+   "novelty": "independent_rediscovery",
+   "related_historical_ids": [
+    "H1-SHA-002",
+    "H2P-SHA-001"
+   ],
+   "rationale": "Being struck refills mana via Water Shield while melee builds Maelstrom: nearly verbatim H1-SHA-002.",
+   "structural_status": "fixable",
+   "structural_note": "Maelstrom Weapon affects Lightning Bolt only, so the 'instant self-heal' spend is invalid; spend on Lightning Bolt. Enh 31/Resto 20 legal."
+  },
+  {
+   "unit_id": "hd-20261203-040541-162b7709f672/candidates/0/0/idea/3",
+   "concept_group": "SHA-SHIELD-STRUCK-MANA",
+   "condition": "dream",
+   "class": "Shaman",
+   "name": "Bedrock Warden",
+   "novelty": "independent_rediscovery",
+   "related_historical_ids": [
+    "H1-SHA-002",
+    "H1-SHA-004"
+   ],
+   "rationale": "Shield off-tank with Water Shield struck-mana and Chain Heal triage.",
+   "structural_status": "fixable",
+   "structural_note": "Earth Shield and Shield Specialization do not exist; the role-elastic loop survives on Water Shield + Healing Wave/Chain Heal."
+  },
+  {
+   "unit_id": "hd-20261203-040541-162b7709f672/candidates/0/0/idea/4",
+   "concept_group": "SHA-ED-WEAVE",
+   "condition": "dream",
+   "class": "Shaman",
+   "name": "Thunderhead Conduit",
+   "novelty": "meaningful_variant",
+   "related_historical_ids": [
+    "H1-SHA-001",
+    "H2P-SHA-001"
+   ],
+   "rationale": "Elemental-deep shock crits as ED triggers for 2H Windfury swings, without Maelstrom.",
+   "structural_status": "ok",
+   "structural_note": "Ele 31/Enh 20 holds Elemental Devastation, Call of Thunder, Elemental Fury (via Lightning Overload), Lightning Mastery, Thundering Strikes."
+  },
+  {
+   "unit_id": "hd-20261203-040541-162b7709f672/candidates/0/0/idea/5",
+   "concept_group": "META-NONE",
+   "condition": "dream",
+   "class": null,
+   "name": "cross-cutting",
+   "novelty": "not_applicable",
+   "related_historical_ids": [],
+   "rationale": "Generator's cross-cutting summary line, not a build.",
+   "structural_status": "unverified",
+   "structural_note": "Not an idea unit."
+  },
+  {
+   "unit_id": "hd-20261203-040541-162b7709f672/candidates/0/1/idea/0",
+   "concept_group": "SHA-GADGET-LOCKDOWN",
+   "condition": "dream",
+   "class": "Shaman",
+   "name": "Gearbreak Tinker",
+   "novelty": "meaningful_variant",
+   "related_historical_ids": [
+    "H1-SHA-005"
+   ],
+   "rationale": "Legal rework of the totem-plus-gadget trap zone without Projection: Earthbind + Engineering nets/grenades.",
+   "structural_status": "fixable",
+   "structural_note": "Nature's Guidance and Shield Specialization are not Forever talents. Resto 30/Enh 21 holds Guardian Totems, Totemic Focus, Improved Ghost Wolf."
+  },
+  {
+   "unit_id": "hd-20261203-040541-162b7709f672/candidates/0/1/idea/1",
+   "concept_group": "SHA-FIRE-TOTEM-SOLO",
+   "condition": "dream",
+   "class": "Shaman",
+   "name": "Ember Shepherd",
+   "novelty": "genuine_new_discovery",
+   "related_historical_ids": [],
+   "rationale": "Fire totems as GCD-free damage while every GCD goes to self-healing is a new solo-elite engine.",
+   "structural_status": "ok",
+   "structural_note": "Resto 31/Ele 20 holds Riptide, Restorative Totems, Totemic Focus; Call of Flame is Ele r2."
+  },
+  {
+   "unit_id": "hd-20261203-040541-162b7709f672/candidates/0/1/idea/2",
+   "concept_group": "SHA-PURGE-DENIAL",
+   "condition": "dream",
+   "class": "Shaman",
+   "name": "Silencer's Bulwark",
+   "novelty": "genuine_new_discovery",
+   "related_historical_ids": [
+    "H1-ROG-017"
+   ],
+   "rationale": "Shock-cooldown and Purge denial shaman with Grounding pre-placement.",
+   "structural_status": "fixable",
+   "structural_note": "Elemental Mastery and Shield Specialization do not exist. Ele 31/Enh 20 holds Reverberation, Elemental Focus, Convection."
+  },
+  {
+   "unit_id": "hd-20261203-040541-162b7709f672/candidates/0/1/idea/3",
+   "concept_group": "SHA-FROSTBRAND-KITE",
+   "condition": "dream",
+   "class": "Shaman",
+   "name": "Glacial Wayfarer",
+   "novelty": "meaningful_variant",
+   "related_historical_ids": [
+    "H1-SHA-003",
+    "H1-SHA-005"
+   ],
+   "rationale": "Melee kite: Frostbrand slows + Earth's Grasp Earthbind, Ghost Wolf disengage, ranged casts.",
+   "structural_status": "ok",
+   "structural_note": "Enh 40/Ele 11 holds Elemental Weapons, Improved Ghost Wolf, Spirit Weapons, Earth's Grasp, Concussion."
+  },
+  {
+   "unit_id": "hd-20261203-040541-162b7709f672/candidates/0/1/idea/4",
+   "concept_group": "SHA-CONSUMABLE-HEALER",
+   "condition": "dream",
+   "class": "Shaman",
+   "name": "Campfire Quartermaster",
+   "novelty": "meaningful_variant",
+   "related_historical_ids": [
+    "H1-PAL-003",
+    "H1-PRI-006"
+   ],
+   "rationale": "Consumable-cadence healer engine applied to Shaman.",
+   "structural_status": "fixable",
+   "structural_note": "Earth Shield does not exist; drop it. Resto 41 holds Mana Tide, Ancestral Healing, Totemic Focus."
+  },
+  {
+   "unit_id": "hd-20261203-040541-162b7709f672/candidates/0/2/idea/0",
+   "concept_group": "SHA-ENH-2H-STORMSTRIKE",
+   "condition": "dream",
+   "class": "Shaman",
+   "name": "Beastmark Stalker",
+   "novelty": "meaningful_variant",
+   "related_historical_ids": [
+    "H1-ROG-004",
+    "H1-SHA-001"
+   ],
+   "rationale": "2H Stormstrike Enhancement whose purpose is Big Game Hunter beast-zone selection and a Skinning/LW loop.",
+   "structural_status": "fixable",
+   "structural_note": "Projecting Earthbind behind the target is not possible; drop Earthbind at your feet. Enh 36/Resto 15 legal."
+  },
+  {
+   "unit_id": "hd-20261203-040541-162b7709f672/candidates/0/2/idea/1",
+   "concept_group": "SHA-GHOSTWOLF-CARRIER",
+   "condition": "dream",
+   "class": "Shaman",
+   "name": "Wolfline Courier",
+   "novelty": "genuine_new_discovery",
+   "related_historical_ids": [
+    "H1-HUN-005"
+   ],
+   "rationale": "Ghost Wolf objective runner leaving totems as obstacles with Stoneform anti-slow cleanse.",
+   "structural_status": "fixable",
+   "structural_note": "Earth Shield and Shield Specialization do not exist; 'projecting totems backwards' becomes dropping them at your feet while fleeing. Resto 31/Enh 20 holds Improved Ghost Wolf, Nature's Swiftness, Guardian Totems."
+  },
+  {
+   "unit_id": "hd-20261203-040541-162b7709f672/candidates/0/2/idea/2",
+   "concept_group": "SHA-PURGE-DENIAL",
+   "condition": "dream",
+   "class": "Shaman",
+   "name": "Hex Auditor",
+   "novelty": "genuine_new_discovery",
+   "related_historical_ids": [
+    "H1-ROG-017"
+   ],
+   "rationale": "Purge-first buff denial funded by Elemental Focus clearcasts, same engine as unit 98.",
+   "structural_status": "fixable",
+   "structural_note": "Elemental Precision is not a Forever talent; cleansing totems cannot be projected, place them normally."
+  },
+  {
+   "unit_id": "hd-20261203-040541-162b7709f672/candidates/0/2/idea/3",
+   "concept_group": "SHA-CONSUMABLE-HEALER",
+   "condition": "dream",
+   "class": "Shaman",
+   "name": "Philter Circuit",
+   "novelty": "meaningful_variant",
+   "related_historical_ids": [
+    "H1-PAL-003",
+    "H1-PRI-006"
+   ],
+   "rationale": "Consumable-cadence Resto healer with Water Shield as the secondary buffer.",
+   "structural_status": "ok",
+   "structural_note": "Resto 31/Ele 20 holds Water Shield, Tidal Focus, Riptide, Elemental Focus, Convection."
+  },
+  {
+   "unit_id": "hd-20261203-040541-162b7709f672/candidates/0/2/idea/4",
+   "concept_group": "SHA-REINCARNATION",
+   "condition": "dream",
+   "class": "Shaman",
+   "name": "Ankh Gambit",
+   "novelty": "genuine_new_discovery",
+   "related_historical_ids": [],
+   "rationale": "Reincarnation as a scheduled resource that gates risk-taking is not in the historical portfolio.",
+   "structural_status": "ok",
+   "structural_note": "Resto 30/Enh 21 holds Improved Reincarnation, Healing Focus, Nature's Swiftness, Toughness, Anticipation."
+  }
+ ],
+ "shortlist": [
+  {
+   "unit_id": "hd-20261203-035407-2a8488211977/candidates/0/0/idea/1",
+   "name": "Litany Metronome",
+   "why": "Night Elf Priest dungeon healer with a skill rhythm (Litany) and Holy Nova solo play; accessible gear."
+  },
+  {
+   "unit_id": "hd-20261203-035407-2a8488211977/candidates/0/0/idea/3",
+   "name": "Ironwand Pilgrim",
+   "why": "Lowest-gear Night Elf Priest solo engine (wand + Spirit Tap) with Blacksmithing field repair."
+  },
+  {
+   "unit_id": "hd-20261203-035407-2a8488211977/candidates/0/1/idea/0",
+   "name": "Umbral Aggro Broker",
+   "why": "Most original use of combat Shadowmeld: threat as a resource for soloing elites."
+  },
+  {
+   "unit_id": "hd-20261203-035407-2a8488211977/candidates/0/1/idea/1",
+   "name": "Aegis Crit Lantern",
+   "why": "New crit-to-absorb engine for Night Elf Priest PvP healing; legal once Binding Heal is swapped."
+  },
+  {
+   "unit_id": "hd-20261203-035407-2a8488211977/candidates/0/1/idea/3",
+   "name": "Corona Brawler",
+   "why": "Distinct melee-range Holy Nova brawler loop for BG nodes; legal as given."
+  },
+  {
+   "unit_id": "hd-20261203-035407-2a8488211977/candidates/0/1/idea/4",
+   "name": "Ward Breaker Counterspy",
+   "why": "Offensive dispel denial is a new engine class; legal without Shadowform."
+  },
+  {
+   "unit_id": "hd-20261203-035407-2a8488211977/candidates/0/2/idea/0",
+   "name": "Puppet Relay",
+   "why": "Mind Control as a primary engine; legal and unlike any earlier concept."
+  },
+  {
+   "unit_id": "hd-20261203-035407-2a8488211977/candidates/0/2/idea/2",
+   "name": "Last Rites",
+   "why": "Holy execute priest with Spirit of Redemption dives; new purpose, legal, easy gear."
+  },
+  {
+   "unit_id": "hd-20261203-035407-2a8488211977/candidates/0/2/idea/4",
+   "name": "Mooncourier",
+   "why": "Priest flag carrier; new role, needs only one talent swap."
+  },
+  {
+   "unit_id": "hd-20261203-035407-2a8488211977/candidates/0/3/idea/0",
+   "name": "Tripwire Escort",
+   "why": "Pre-armed escort healing translates H1-DRU-002 to the user's Priest."
+  },
+  {
+   "unit_id": "hd-20261203-035407-2a8488211977/candidates/0/3/idea/2",
+   "name": "Spirit Battery",
+   "why": "Party-Spirit battery is the strongest group-utility Shadow priest for the Night Elf; legal."
+  },
+  {
+   "unit_id": "hd-20261203-035407-2a8488211977/candidates/0/3/idea/3",
+   "name": "Moonshadow Alpha",
+   "why": "Cleanest Night Elf battle-Disc ambush loop; legal, playable from level 30."
+  },
+  {
+   "unit_id": "hd-20261203-040541-616991f14653/candidates/0/0/idea/0",
+   "name": "Spirit Furnace",
+   "why": "Human Warlock flagship sustain loop; The Human Spirit drives Life Tap; legal."
+  },
+  {
+   "unit_id": "hd-20261203-040541-616991f14653/candidates/0/0/idea/1",
+   "name": "Cross-School Metronome",
+   "why": "Human Warlock Shadow and Flame tempo rotation; legal."
+  },
+  {
+   "unit_id": "hd-20261203-040541-616991f14653/candidates/0/0/idea/2",
+   "name": "Hollow Throne",
+   "why": "Human Warlock Demonic Pact dual-buff pet; legal."
+  },
+  {
+   "unit_id": "hd-20261203-040541-616991f14653/candidates/0/0/idea/3",
+   "name": "Bulwark Covenant",
+   "why": "Voidwalker shared-health bulwark for Human Warlock elites; one point shift fixes it."
+  },
+  {
+   "unit_id": "hd-20261203-040541-616991f14653/candidates/0/0/idea/4",
+   "name": "Wrack Clock",
+   "why": "Petless Wrack burst for world PvP; legal."
+  },
+  {
+   "unit_id": "hd-20261203-040541-616991f14653/candidates/0/1/idea/0",
+   "name": "Havoc Relay",
+   "why": "Havoc-first relay is a different multi-target engine; one talent fix."
+  },
+  {
+   "unit_id": "hd-20261203-040541-616991f14653/candidates/0/1/idea/3",
+   "name": "Exhaustion Tide",
+   "why": "Curse of Exhaustion kite with Will to Survive answers stuns; legal and very playable."
+  },
+  {
+   "unit_id": "hd-20261203-040541-616991f14653/candidates/0/1/idea/4",
+   "name": "Malediction Quartermaster",
+   "why": "New demon-swap dungeon support role for Human Warlock."
+  },
+  {
+   "unit_id": "hd-20261203-040541-162b7709f672/candidates/0/0/idea/0",
+   "name": "Static Tide",
+   "why": "Dwarf Shaman crit battery that funds heals; legal."
+  },
+  {
+   "unit_id": "hd-20261203-040541-162b7709f672/candidates/0/0/idea/2",
+   "name": "Undertow Brawler",
+   "why": "Dwarf Shaman being-hit mana brawler, playable with 1H+shield; fix Maelstrom to bolts."
+  },
+  {
+   "unit_id": "hd-20261203-040541-162b7709f672/candidates/0/0/idea/4",
+   "name": "Thunderhead Conduit",
+   "why": "Elemental-deep ED weave with a 2H; legal and different from Stormstrike play."
+  },
+  {
+   "unit_id": "hd-20261203-040541-162b7709f672/candidates/0/1/idea/0",
+   "name": "Gearbreak Tinker",
+   "why": "Legal replacement for the dead totem-projection trap idea."
+  },
+  {
+   "unit_id": "hd-20261203-040541-162b7709f672/candidates/0/1/idea/1",
+   "name": "Ember Shepherd",
+   "why": "New GCD-free fire-totem solo-elite engine for Dwarf Shaman; legal."
+  },
+  {
+   "unit_id": "hd-20261203-040541-162b7709f672/candidates/0/1/idea/3",
+   "name": "Glacial Wayfarer",
+   "why": "Frostbrand slow-kite melee Shaman; legal, mobility-based."
+  },
+  {
+   "unit_id": "hd-20261203-040541-162b7709f672/candidates/0/2/idea/1",
+   "name": "Wolfline Courier",
+   "why": "Ghost Wolf objective runner, a new Shaman role; fixable."
+  },
+  {
+   "unit_id": "hd-20261203-040541-162b7709f672/candidates/0/2/idea/2",
+   "name": "Hex Auditor",
+   "why": "Purge-first buff denial shaman; new engine class."
+  },
+  {
+   "unit_id": "hd-20261203-040541-162b7709f672/candidates/0/2/idea/3",
+   "name": "Philter Circuit",
+   "why": "Consumable-cadence healer with no Earth Shield dependency; legal."
+  },
+  {
+   "unit_id": "hd-20261203-040541-162b7709f672/candidates/0/2/idea/4",
+   "name": "Ankh Gambit",
+   "why": "Reincarnation-as-resource is the most original Shaman engine; legal."
+  },
+  {
+   "unit_id": "hd-20261203-035513-9a0a4350faee/candidates/0/0/idea/3",
+   "name": "Moonshadow Switchblade",
+   "why": "Shadowmeld form-swap flex druid; distinct hybrid loop, fixable by one point shift."
+  },
+  {
+   "unit_id": "hd-20261203-035513-9a0a4350faee/candidates/0/2/idea/0",
+   "name": "Capacitor Arcanist",
+   "why": "Arcane Blast charge/discharge in Eureka is a new Mage engine."
+  },
+  {
+   "unit_id": "hd-20261203-035513-9a0a4350faee/candidates/0/3/idea/1",
+   "name": "Quiet Room",
+   "why": "Rogue as dungeon pull-shaper; legal, control rather than damage."
+  }
+ ],
+ "fragments": [
+  {
+   "unit_id": "hd-20261203-035407-2a8488211977/candidates/0/2/idea/1",
+   "name": "Null Auditor",
+   "why": "Mana Burn as win condition; fold into unit 19 as an anti-healer variant."
+  },
+  {
+   "unit_id": "hd-20261203-035407-2a8488211977/candidates/0/1/idea/2",
+   "name": "Plague Chorus Warden",
+   "why": "Devouring Contagion pack spread feeding the party-Spirit battery; fold into unit 27."
+  },
+  {
+   "unit_id": "hd-20261203-035407-2a8488211977/candidates/0/3/idea/1",
+   "name": "Clockwork Shepherd",
+   "why": "Healing an Engineering construct as a disposable tank; depends on unverified Forever gadget list."
+  },
+  {
+   "unit_id": "hd-20261203-035407-2a8488211977/candidates/0/3/idea/4",
+   "name": "Canopy Prospector",
+   "why": "Non-combat traversal (Mind Soothe, Levitate, Mind Vision) as a progression mode; not a combat engine."
+  },
+  {
+   "unit_id": "hd-20261203-035407-2a8488211977/candidates/0/0/idea/4",
+   "name": "Moving Shrine",
+   "why": "Instant-only moving priest rotation; useful as a PvP sub-mode of other builds."
+  },
+  {
+   "unit_id": "hd-20261203-035513-9a0a4350faee/candidates/0/1/idea/3",
+   "name": "Ledger Warlock",
+   "why": "Health as the mana bank, refilled by +25% consumables; no allocation given."
+  },
+  {
+   "unit_id": "hd-20261203-040541-162b7709f672/candidates/0/0/idea/1",
+   "name": "Ley Surveyor",
+   "why": "Totemic Call reframed: carry a saved totem set by walking and calling it to you. The projection premise is dead."
+  },
+  {
+   "unit_id": "hd-20261203-040541-162b7709f672/candidates/0/2/idea/0",
+   "name": "Beastmark Stalker",
+   "why": "Big Game Hunter as a reason to choose zones, paired with a Skinning/LW loop."
+  },
+  {
+   "unit_id": "hd-20261203-035513-9a0a4350faee/candidates/0/1/idea/2",
+   "name": "Sapper Pyromancer",
+   "why": "Engineering explosives as an off-GCD burst layer for casters."
+  },
+  {
+   "unit_id": "hd-20261203-040541-616991f14653/candidates/0/1/idea/2",
+   "name": "Shard Foundry",
+   "why": "Voidwalker-tanked Decimation execute for elites; the shard-bank premise is wrong."
+  }
+ ],
+ "counts": {
+  "units": 106,
+  "baseline_units": 40,
+  "dream_units": 66,
+  "groups": 59,
+  "groups_multi_unit": 27,
+  "groups_cross_run": 0,
+  "groups_mixing_baseline_and_dream": 21,
+  "novelty_all": {
+   "independent_rediscovery": 60,
+   "meaningful_variant": 31,
+   "substantial_evolution": 1,
+   "genuine_new_discovery": 13,
+   "not_applicable": 1
+  },
+  "novelty_dream": {
+   "independent_rediscovery": 28,
+   "meaningful_variant": 23,
+   "substantial_evolution": 1,
+   "genuine_new_discovery": 13,
+   "not_applicable": 1
+  },
+  "novelty_baseline": {
+   "independent_rediscovery": 32,
+   "meaningful_variant": 8
+  },
+  "structural_all": {
+   "ok": 58,
+   "fixable": 40,
+   "unverified": 3,
+   "invalid_mechanic": 5
+  },
+  "structural_dream": {
+   "fixable": 28,
+   "ok": 33,
+   "unverified": 3,
+   "invalid_mechanic": 2
+  },
+  "shortlist": 33,
+  "fragments": 10,
+  "shortlist_by_class": {
+   "Priest": 12,
+   "Warlock": 8,
+   "Shaman": 10,
+   "Druid": 1,
+   "Mage": 1,
+   "Rogue": 1
+  }
+ }
+}

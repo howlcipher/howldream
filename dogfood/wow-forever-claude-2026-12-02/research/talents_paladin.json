@@ -1,0 +1,1395 @@
+{
+ "class": "Paladin",
+ "source_urls": [
+  "https://talentsforever.com/export/paladin.json",
+  "https://talentsforever.com/",
+  "https://timesaver.gg/tools/wow-forever/talent-calculator/paladin",
+  "https://gamingcy.com/blog/assets/tools/wow-forever-talents.json",
+  "https://gamingcy.com/blog/wow-forever-talent-calculator"
+ ],
+ "retrieved": "2026-12-02",
+ "source_versions": {
+  "talentsforever": {
+   "generated": "2026-11-27",
+   "talents_source": "Talent trees and every rank's text from the WoW Forever client, build 1.60.1.70755. Some Paladin numbers follow Blizzard's development notes of 2 Nov 2026, ahead of any game data. The Paladin trees carry the server's hotfixes of 3 Nov 2026 over that build, read from the game's hotfix data and cross-checked with Blizzard's notes or Wowhead's tooltips; those are not in the client's files. The Paladin trees carry the server's hotfixes of 25 Nov 2026 over that build, read from the game's hotfix data and cross-checked with Blizzard's notes or Wowhead's tooltips; those are not in the client's files.",
+   "license": "CC BY 4.0, credit talentsforever.com"
+  },
+  "timesaver": "page states: Trees from the game client, checked 3 December 2026 (date as printed on page)",
+  "gamingcy": "data v2026-11-13, beta build 1.60.1, credits talentsforever.com export (not independent)"
+ },
+ "row_points_rule": "row N unlocks after 5*(N-1) points spent in that tree; 7 rows; row 7 (capstone) needs 30 points, so the capstone is the 31st point. Talent with prereq requires the prereq at full (max) rank. 51 points total (levels 10-60). Confirmed by gamingcy calculator code (PER_ROW=5, gate=(row-1)*5, prereq must be maxed) and timesaver text (each row unlocks after 5 more points; milestones at 11/16/21/31 points).",
+ "confidence_legend": {
+  "verified": "row, column, max_rank and prereq identical in talentsforever export and timesaver calculator data (both state they read the WoW Forever game client, so they may not be fully independent)",
+  "conflicting": "sources disagree on structure, or talent only in a superseded snapshot",
+  "single_source": "only one source had the talent",
+  "unknown": "not confirmable"
+ },
+ "counts": {
+  "verified": 51,
+  "conflicting": 0,
+  "single_source": 0,
+  "unknown": 0
+ },
+ "trees": {
+  "Holy": [
+   {
+    "name": "Spiritual Focus",
+    "row": 1,
+    "points_required": 0,
+    "column": 2,
+    "max_rank": 5,
+    "prereq": null,
+    "prereq_max_rank": null,
+    "effect": "R1: Gives your Flash of Light, Holy Light, and Light's Vigil spells a 14% chance to not lose casting time when you take damage. || R5: Gives your Flash of Light, Holy Light, and Light's Vigil spells a 70% chance to not lose casting time when you take damage.",
+    "effect_ranks": [
+     "Gives your Flash of Light, Holy Light, and Light's Vigil spells a 14% chance to not lose casting time when you take damage.",
+     "Gives your Flash of Light, Holy Light, and Light's Vigil spells a 28% chance to not lose casting time when you take damage.",
+     "Gives your Flash of Light, Holy Light, and Light's Vigil spells a 42% chance to not lose casting time when you take damage.",
+     "Gives your Flash of Light, Holy Light, and Light's Vigil spells a 56% chance to not lose casting time when you take damage.",
+     "Gives your Flash of Light, Holy Light, and Light's Vigil spells a 70% chance to not lose casting time when you take damage."
+    ],
+    "active_ability": false,
+    "cost": null,
+    "classic_status": "changed",
+    "hotfix_applied": null,
+    "confidence": "verified",
+    "source": [
+     "https://talentsforever.com/export/paladin.json",
+     "https://timesaver.gg/tools/wow-forever/talent-calculator/paladin"
+    ],
+    "conflicts": [],
+    "notes": []
+   },
+   {
+    "name": "Divine Strength",
+    "row": 1,
+    "points_required": 0,
+    "column": 3,
+    "max_rank": 5,
+    "prereq": null,
+    "prereq_max_rank": null,
+    "effect": "R1: Increases your Strength by 2%. || R5: Increases your Strength by 10%.",
+    "effect_ranks": [
+     "Increases your Strength by 2%.",
+     "Increases your Strength by 4%.",
+     "Increases your Strength by 6%.",
+     "Increases your Strength by 8%.",
+     "Increases your Strength by 10%."
+    ],
+    "active_ability": false,
+    "cost": null,
+    "classic_status": "moved",
+    "hotfix_applied": null,
+    "confidence": "verified",
+    "source": [
+     "https://talentsforever.com/export/paladin.json",
+     "https://timesaver.gg/tools/wow-forever/talent-calculator/paladin"
+    ],
+    "conflicts": [],
+    "notes": []
+   },
+   {
+    "name": "Healing Light",
+    "row": 2,
+    "points_required": 5,
+    "column": 1,
+    "max_rank": 3,
+    "prereq": null,
+    "prereq_max_rank": null,
+    "effect": "R1: Increases the amount healed by your Holy Light, Flash of Light, and Holy Shock spells by 4%. || R3: Increases the amount healed by your Holy Light, Flash of Light, and Holy Shock spells by 12%.",
+    "effect_ranks": [
+     "Increases the amount healed by your Holy Light, Flash of Light, and Holy Shock spells by 4%.",
+     "Increases the amount healed by your Holy Light, Flash of Light, and Holy Shock spells by 8%.",
+     "Increases the amount healed by your Holy Light, Flash of Light, and Holy Shock spells by 12%."
+    ],
+    "active_ability": false,
+    "cost": null,
+    "classic_status": "changed",
+    "hotfix_applied": null,
+    "confidence": "verified",
+    "source": [
+     "https://talentsforever.com/export/paladin.json",
+     "https://timesaver.gg/tools/wow-forever/talent-calculator/paladin"
+    ],
+    "conflicts": [],
+    "notes": []
+   },
+   {
+    "name": "Reverence",
+    "row": 2,
+    "points_required": 5,
+    "column": 2,
+    "max_rank": 2,
+    "prereq": null,
+    "prereq_max_rank": null,
+    "effect": "R1: Allows 15% of your Mana regeneration to continue while casting. || R2: Allows 30% of your Mana regeneration to continue while casting.",
+    "effect_ranks": [
+     "Allows 15% of your Mana regeneration to continue while casting.",
+     "Allows 30% of your Mana regeneration to continue while casting."
+    ],
+    "active_ability": false,
+    "cost": null,
+    "classic_status": "new",
+    "hotfix_applied": null,
+    "confidence": "verified",
+    "source": [
+     "https://talentsforever.com/export/paladin.json",
+     "https://timesaver.gg/tools/wow-forever/talent-calculator/paladin"
+    ],
+    "conflicts": [],
+    "notes": []
+   },
+   {
+    "name": "Improved Seals",
+    "row": 2,
+    "points_required": 5,
+    "column": 3,
+    "max_rank": 5,
+    "prereq": null,
+    "prereq_max_rank": null,
+    "effect": "R1: Increases the damage done by your Seals and Judgements by 3%. || R5: Increases the damage done by your Seals and Judgements by 15%.",
+    "effect_ranks": [
+     "Increases the damage done by your Seals and Judgements by 3%.",
+     "Increases the damage done by your Seals and Judgements by 6%.",
+     "Increases the damage done by your Seals and Judgements by 9%.",
+     "Increases the damage done by your Seals and Judgements by 12%.",
+     "Increases the damage done by your Seals and Judgements by 15%."
+    ],
+    "active_ability": false,
+    "cost": null,
+    "classic_status": "changed",
+    "hotfix_applied": null,
+    "confidence": "verified",
+    "source": [
+     "https://talentsforever.com/export/paladin.json",
+     "https://timesaver.gg/tools/wow-forever/talent-calculator/paladin"
+    ],
+    "conflicts": [],
+    "notes": []
+   },
+   {
+    "name": "Purifying Power",
+    "row": 2,
+    "points_required": 5,
+    "column": 4,
+    "max_rank": 2,
+    "prereq": null,
+    "prereq_max_rank": null,
+    "effect": "R1: Reduces the mana cost of your Cleanse and Purify spells by 10% and reduces the cooldown of your Exorcism and Holy Wrath spells by 17%. || R2: Reduces the mana cost of your Cleanse and Purify spells by 20% and reduces the cooldown of your Exorcism and Holy Wrath spells by 33%.",
+    "effect_ranks": [
+     "Reduces the mana cost of your Cleanse and Purify spells by 10% and reduces the cooldown of your Exorcism and Holy Wrath spells by 17%.",
+     "Reduces the mana cost of your Cleanse and Purify spells by 20% and reduces the cooldown of your Exorcism and Holy Wrath spells by 33%."
+    ],
+    "active_ability": false,
+    "cost": null,
+    "classic_status": "new",
+    "hotfix_applied": null,
+    "confidence": "verified",
+    "source": [
+     "https://talentsforever.com/export/paladin.json",
+     "https://timesaver.gg/tools/wow-forever/talent-calculator/paladin"
+    ],
+    "conflicts": [],
+    "notes": []
+   },
+   {
+    "name": "Divine Favor",
+    "row": 3,
+    "points_required": 10,
+    "column": 1,
+    "max_rank": 1,
+    "prereq": null,
+    "prereq_max_rank": null,
+    "effect": "R1: When activated, gives your next Flash of Light, Holy Light, or Holy Shock spell a 100% critical effect chance.",
+    "effect_ranks": [
+     "When activated, gives your next Flash of Light, Holy Light, or Holy Shock spell a 100% critical effect chance."
+    ],
+    "active_ability": true,
+    "cost": "4% of base mana | Instant | 2 min cooldown",
+    "classic_status": "changed",
+    "hotfix_applied": null,
+    "confidence": "verified",
+    "source": [
+     "https://talentsforever.com/export/paladin.json",
+     "https://timesaver.gg/tools/wow-forever/talent-calculator/paladin"
+    ],
+    "conflicts": [],
+    "notes": []
+   },
+   {
+    "name": "Illumination",
+    "row": 3,
+    "points_required": 10,
+    "column": 2,
+    "max_rank": 5,
+    "prereq": "Reverence",
+    "prereq_max_rank": 2,
+    "effect": "R1: After getting a critical effect from your Flash of Light, Holy Light, Light's Vigil, or Holy Shock heal spell you have a 20% chance to gain Mana equal to 50% of the base cost of the spell. || R5: After getting a critical effect from your Flash of Light, Holy Light, Light's Vigil, or Holy Shock heal spell you have a 100% chance to gain Mana equal to 50% of the base cost of the spell.",
+    "effect_ranks": [
+     "After getting a critical effect from your Flash of Light, Holy Light, Light's Vigil, or Holy Shock heal spell you have a 20% chance to gain Mana equal to 50% of the base cost of the spell.",
+     "After getting a critical effect from your Flash of Light, Holy Light, Light's Vigil, or Holy Shock heal spell you have a 40% chance to gain Mana equal to 50% of the base cost of the spell.",
+     "After getting a critical effect from your Flash of Light, Holy Light, Light's Vigil, or Holy Shock heal spell you have a 60% chance to gain Mana equal to 50% of the base cost of the spell.",
+     "After getting a critical effect from your Flash of Light, Holy Light, Light's Vigil, or Holy Shock heal spell you have a 80% chance to gain Mana equal to 50% of the base cost of the spell.",
+     "After getting a critical effect from your Flash of Light, Holy Light, Light's Vigil, or Holy Shock heal spell you have a 100% chance to gain Mana equal to 50% of the base cost of the spell."
+    ],
+    "active_ability": false,
+    "cost": null,
+    "classic_status": "changed",
+    "hotfix_applied": null,
+    "confidence": "verified",
+    "source": [
+     "https://talentsforever.com/export/paladin.json",
+     "https://timesaver.gg/tools/wow-forever/talent-calculator/paladin"
+    ],
+    "conflicts": [],
+    "notes": []
+   },
+   {
+    "name": "Holy Conduit",
+    "row": 3,
+    "points_required": 10,
+    "column": 3,
+    "max_rank": 2,
+    "prereq": null,
+    "prereq_max_rank": null,
+    "effect": "R1: Reduces the mana cost of your Consecration, Holy Wrath, Exorcism, and Hammer of Wrath spells by 20%. || R2: Reduces the mana cost of your Consecration, Holy Wrath, Exorcism, and Hammer of Wrath spells by 40%.",
+    "effect_ranks": [
+     "Reduces the mana cost of your Consecration, Holy Wrath, Exorcism, and Hammer of Wrath spells by 20%.",
+     "Reduces the mana cost of your Consecration, Holy Wrath, Exorcism, and Hammer of Wrath spells by 40%."
+    ],
+    "active_ability": false,
+    "cost": null,
+    "classic_status": "new",
+    "hotfix_applied": null,
+    "confidence": "verified",
+    "source": [
+     "https://talentsforever.com/export/paladin.json",
+     "https://timesaver.gg/tools/wow-forever/talent-calculator/paladin"
+    ],
+    "conflicts": [],
+    "notes": []
+   },
+   {
+    "name": "Divine Precision",
+    "row": 4,
+    "points_required": 15,
+    "column": 1,
+    "max_rank": 2,
+    "prereq": null,
+    "prereq_max_rank": null,
+    "effect": "R1: Improves your chance to hit with Holy spells by 4%, and reduces the duration of Silence effects on you by 10%. || R2: Improves your chance to hit with Holy spells by 8%, and reduces the duration of Silence effects on you by 20%.",
+    "effect_ranks": [
+     "Improves your chance to hit with Holy spells by 4%, and reduces the duration of Silence effects on you by 10%.",
+     "Improves your chance to hit with Holy spells by 8%, and reduces the duration of Silence effects on you by 20%."
+    ],
+    "active_ability": false,
+    "cost": null,
+    "classic_status": "new",
+    "hotfix_applied": null,
+    "confidence": "verified",
+    "source": [
+     "https://talentsforever.com/export/paladin.json",
+     "https://timesaver.gg/tools/wow-forever/talent-calculator/paladin"
+    ],
+    "conflicts": [],
+    "notes": []
+   },
+   {
+    "name": "Infusion of Light",
+    "row": 4,
+    "points_required": 15,
+    "column": 2,
+    "max_rank": 2,
+    "prereq": null,
+    "prereq_max_rank": null,
+    "effect": "R1: Your Holy Shock and Flash of Light critical hits reduce the cast time of your next Holy Light cast within 15 sec by 0.5 sec. || R2: Your Holy Shock and Flash of Light critical hits reduce the cast time of your next Holy Light cast within 15 sec by 1.0 sec.",
+    "effect_ranks": [
+     "Your Holy Shock and Flash of Light critical hits reduce the cast time of your next Holy Light cast within 15 sec by 0.5 sec.",
+     "Your Holy Shock and Flash of Light critical hits reduce the cast time of your next Holy Light cast within 15 sec by 1.0 sec."
+    ],
+    "active_ability": false,
+    "cost": null,
+    "classic_status": "new",
+    "hotfix_applied": null,
+    "confidence": "verified",
+    "source": [
+     "https://talentsforever.com/export/paladin.json",
+     "https://timesaver.gg/tools/wow-forever/talent-calculator/paladin"
+    ],
+    "conflicts": [],
+    "notes": []
+   },
+   {
+    "name": "Oath of Light",
+    "row": 4,
+    "points_required": 15,
+    "column": 3,
+    "max_rank": 1,
+    "prereq": null,
+    "prereq_max_rank": null,
+    "effect": "R1: Swear an Oath to protect target ally for 1 hour, increasing the healing of your Holy Light on them by up to 400, your Flash of Light by up to 115, and your Holy Shock by up to 230. Only one Oath of Light may be sworn by the Paladin at any one time.",
+    "effect_ranks": [
+     "Swear an Oath to protect target ally for 1 hour, increasing the healing of your Holy Light on them by up to 400, your Flash of Light by up to 115, and your Holy Shock by up to 230. Only one Oath of Light may be sworn by the Paladin at any one time."
+    ],
+    "active_ability": true,
+    "cost": "8% of base mana | 40 yd range | Instant",
+    "classic_status": "new",
+    "hotfix_applied": "2026-11-25",
+    "confidence": "verified",
+    "source": [
+     "https://talentsforever.com/export/paladin.json",
+     "https://timesaver.gg/tools/wow-forever/talent-calculator/paladin"
+    ],
+    "conflicts": [
+     {
+      "source": "https://timesaver.gg/tools/wow-forever/talent-calculator/paladin",
+      "field": "effect_text",
+      "note": "tooltip wording/number differs; structure agrees",
+      "differing_ranks": [
+       1
+      ],
+      "text": "not reproduced: no known redistribution license (local copy only)"
+     }
+    ],
+    "notes": []
+   },
+   {
+    "name": "Consecrated Ground",
+    "row": 5,
+    "points_required": 20,
+    "column": 1,
+    "max_rank": 2,
+    "prereq": null,
+    "prereq_max_rank": null,
+    "effect": "R1: Gives your Holy spells 5% increased damage against the first 4 enemies that enter your Consecration. || R2: Gives your Holy spells 10% increased damage against the first 4 enemies that enter your Consecration.",
+    "effect_ranks": [
+     "Gives your Holy spells 5% increased damage against the first 4 enemies that enter your Consecration.",
+     "Gives your Holy spells 10% increased damage against the first 4 enemies that enter your Consecration."
+    ],
+    "active_ability": false,
+    "cost": null,
+    "classic_status": "new",
+    "hotfix_applied": null,
+    "confidence": "verified",
+    "source": [
+     "https://talentsforever.com/export/paladin.json",
+     "https://timesaver.gg/tools/wow-forever/talent-calculator/paladin"
+    ],
+    "conflicts": [],
+    "notes": []
+   },
+   {
+    "name": "Holy Shock",
+    "row": 5,
+    "points_required": 20,
+    "column": 2,
+    "max_rank": 1,
+    "prereq": null,
+    "prereq_max_rank": null,
+    "effect": "R1: Blasts the target with Holy energy, causing 129 to 139 Holy damage to an enemy, or 110 to 118 healing to an ally.",
+    "effect_ranks": [
+     "Blasts the target with Holy energy, causing 129 to 139 Holy damage to an enemy, or 110 to 118 healing to an ally."
+    ],
+    "active_ability": true,
+    "cost": "160 Mana | Enemy: 20 yd range | Friendly: 40 yd range | Instant | 10 sec cooldown",
+    "classic_status": "changed",
+    "hotfix_applied": null,
+    "confidence": "verified",
+    "source": [
+     "https://talentsforever.com/export/paladin.json",
+     "https://timesaver.gg/tools/wow-forever/talent-calculator/paladin"
+    ],
+    "conflicts": [],
+    "notes": []
+   },
+   {
+    "name": "Boundless Light",
+    "row": 5,
+    "points_required": 20,
+    "column": 3,
+    "max_rank": 2,
+    "prereq": "Holy Shock",
+    "prereq_max_rank": 1,
+    "effect": "R1: Increases the critical strike chance of your Holy Shock spell by 15% when cast on allies not affected by your Oath of Light. || R2: Increases the critical strike chance of your Holy Shock spell by 30% when cast on allies not affected by your Oath of Light.",
+    "effect_ranks": [
+     "Increases the critical strike chance of your Holy Shock spell by 15% when cast on allies not affected by your Oath of Light.",
+     "Increases the critical strike chance of your Holy Shock spell by 30% when cast on allies not affected by your Oath of Light."
+    ],
+    "active_ability": false,
+    "cost": null,
+    "classic_status": "new",
+    "hotfix_applied": null,
+    "confidence": "verified",
+    "source": [
+     "https://talentsforever.com/export/paladin.json",
+     "https://timesaver.gg/tools/wow-forever/talent-calculator/paladin"
+    ],
+    "conflicts": [],
+    "notes": []
+   },
+   {
+    "name": "Holy Power",
+    "row": 6,
+    "points_required": 25,
+    "column": 3,
+    "max_rank": 5,
+    "prereq": null,
+    "prereq_max_rank": null,
+    "effect": "R1: Increases the critical strike healing bonus of your Holy spells by 10%. || R5: Increases the critical strike healing bonus of your Holy spells by 50%.",
+    "effect_ranks": [
+     "Increases the critical strike healing bonus of your Holy spells by 10%.",
+     "Increases the critical strike healing bonus of your Holy spells by 20%.",
+     "Increases the critical strike healing bonus of your Holy spells by 30%.",
+     "Increases the critical strike healing bonus of your Holy spells by 40%.",
+     "Increases the critical strike healing bonus of your Holy spells by 50%."
+    ],
+    "active_ability": false,
+    "cost": null,
+    "classic_status": "changed",
+    "hotfix_applied": null,
+    "confidence": "verified",
+    "source": [
+     "https://talentsforever.com/export/paladin.json",
+     "https://timesaver.gg/tools/wow-forever/talent-calculator/paladin"
+    ],
+    "conflicts": [],
+    "notes": []
+   },
+   {
+    "name": "Light's Vigil",
+    "row": 7,
+    "points_required": 30,
+    "column": 2,
+    "max_rank": 1,
+    "prereq": "Holy Shock",
+    "prereq_max_rank": 1,
+    "effect": "R1: Applies Light's Vigil to a friendly target for 30 sec. The caster's next Holy Shock on the target incurs no cooldown and heals the target and their party for 325 to 343. Only one Vigil per Paladin may be active in each party.",
+    "effect_ranks": [
+     "Applies Light's Vigil to a friendly target for 30 sec. The caster's next Holy Shock on the target incurs no cooldown and heals the target and their party for 325 to 343. Only one Vigil per Paladin may be active in each party."
+    ],
+    "active_ability": true,
+    "cost": "730 Mana | 40 yd range | 1.5 sec cast | 6 sec cooldown",
+    "classic_status": "new",
+    "hotfix_applied": null,
+    "confidence": "verified",
+    "source": [
+     "https://talentsforever.com/export/paladin.json",
+     "https://timesaver.gg/tools/wow-forever/talent-calculator/paladin"
+    ],
+    "conflicts": [
+     {
+      "source": "https://timesaver.gg/tools/wow-forever/talent-calculator/paladin",
+      "field": "effect_text",
+      "note": "tooltip wording/number differs; structure agrees",
+      "differing_ranks": [
+       1
+      ],
+      "text": "not reproduced: no known redistribution license (local copy only)"
+     }
+    ],
+    "notes": []
+   }
+  ],
+  "Protection": [
+   {
+    "name": "Divine Intellect",
+    "row": 1,
+    "points_required": 0,
+    "column": 2,
+    "max_rank": 5,
+    "prereq": null,
+    "prereq_max_rank": null,
+    "effect": "R1: Increases your total Intellect by 2%. || R5: Increases your total Intellect by 10%.",
+    "effect_ranks": [
+     "Increases your total Intellect by 2%.",
+     "Increases your total Intellect by 4%.",
+     "Increases your total Intellect by 6%.",
+     "Increases your total Intellect by 8%.",
+     "Increases your total Intellect by 10%."
+    ],
+    "active_ability": false,
+    "cost": null,
+    "classic_status": "moved",
+    "hotfix_applied": null,
+    "confidence": "verified",
+    "source": [
+     "https://talentsforever.com/export/paladin.json",
+     "https://timesaver.gg/tools/wow-forever/talent-calculator/paladin"
+    ],
+    "conflicts": [],
+    "notes": []
+   },
+   {
+    "name": "Redoubt",
+    "row": 1,
+    "points_required": 0,
+    "column": 3,
+    "max_rank": 5,
+    "prereq": null,
+    "prereq_max_rank": null,
+    "effect": "R1: Damaging melee attacks against you have a 10% chance to increase your chance to block by 6%. Lasts 10 sec or 5 blocks. || R5: Damaging melee attacks against you have a 10% chance to increase your chance to block by 30%. Lasts 10 sec or 5 blocks.",
+    "effect_ranks": [
+     "Damaging melee attacks against you have a 10% chance to increase your chance to block by 6%. Lasts 10 sec or 5 blocks.",
+     "Damaging melee attacks against you have a 10% chance to increase your chance to block by 12%. Lasts 10 sec or 5 blocks.",
+     "Damaging melee attacks against you have a 10% chance to increase your chance to block by 18%. Lasts 10 sec or 5 blocks.",
+     "Damaging melee attacks against you have a 10% chance to increase your chance to block by 24%. Lasts 10 sec or 5 blocks.",
+     "Damaging melee attacks against you have a 10% chance to increase your chance to block by 30%. Lasts 10 sec or 5 blocks."
+    ],
+    "active_ability": false,
+    "cost": null,
+    "classic_status": "changed",
+    "hotfix_applied": null,
+    "confidence": "verified",
+    "source": [
+     "https://talentsforever.com/export/paladin.json",
+     "https://timesaver.gg/tools/wow-forever/talent-calculator/paladin"
+    ],
+    "conflicts": [],
+    "notes": []
+   },
+   {
+    "name": "Precision",
+    "row": 2,
+    "points_required": 5,
+    "column": 1,
+    "max_rank": 3,
+    "prereq": null,
+    "prereq_max_rank": null,
+    "effect": "R1: Improves your chance to hit by 1%. || R3: Improves your chance to hit by 3%.",
+    "effect_ranks": [
+     "Improves your chance to hit by 1%.",
+     "Improves your chance to hit by 2%.",
+     "Improves your chance to hit by 3%."
+    ],
+    "active_ability": false,
+    "cost": null,
+    "classic_status": "changed",
+    "hotfix_applied": null,
+    "confidence": "verified",
+    "source": [
+     "https://talentsforever.com/export/paladin.json",
+     "https://timesaver.gg/tools/wow-forever/talent-calculator/paladin"
+    ],
+    "conflicts": [],
+    "notes": []
+   },
+   {
+    "name": "Guardian's Favor",
+    "row": 2,
+    "points_required": 5,
+    "column": 2,
+    "max_rank": 2,
+    "prereq": null,
+    "prereq_max_rank": null,
+    "effect": "R1: Reduces the cooldown of your Blessing of Protection by 1 min and increases the duration of your Blessing of Freedom by 3 sec. || R2: Reduces the cooldown of your Blessing of Protection by 2 min and increases the duration of your Blessing of Freedom by 6 sec.",
+    "effect_ranks": [
+     "Reduces the cooldown of your Blessing of Protection by 1 min and increases the duration of your Blessing of Freedom by 3 sec.",
+     "Reduces the cooldown of your Blessing of Protection by 2 min and increases the duration of your Blessing of Freedom by 6 sec."
+    ],
+    "active_ability": false,
+    "cost": null,
+    "classic_status": "same",
+    "hotfix_applied": null,
+    "confidence": "verified",
+    "source": [
+     "https://talentsforever.com/export/paladin.json",
+     "https://timesaver.gg/tools/wow-forever/talent-calculator/paladin"
+    ],
+    "conflicts": [],
+    "notes": []
+   },
+   {
+    "name": "Sacred Duty",
+    "row": 2,
+    "points_required": 5,
+    "column": 4,
+    "max_rank": 2,
+    "prereq": null,
+    "prereq_max_rank": null,
+    "effect": "R1: Reduces the cooldown of your Divine Shield, Divine Protection, and Templar's Bulwark spells by 30 sec, and reduces the duration of Forbearance by 5 sec. || R2: Reduces the cooldown of your Divine Shield, Divine Protection, and Templar's Bulwark spells by 60 sec, and reduces the duration of Forbearance by 10 sec.",
+    "effect_ranks": [
+     "Reduces the cooldown of your Divine Shield, Divine Protection, and Templar's Bulwark spells by 30 sec, and reduces the duration of Forbearance by 5 sec.",
+     "Reduces the cooldown of your Divine Shield, Divine Protection, and Templar's Bulwark spells by 60 sec, and reduces the duration of Forbearance by 10 sec."
+    ],
+    "active_ability": false,
+    "cost": null,
+    "classic_status": "new",
+    "hotfix_applied": null,
+    "confidence": "verified",
+    "source": [
+     "https://talentsforever.com/export/paladin.json",
+     "https://timesaver.gg/tools/wow-forever/talent-calculator/paladin"
+    ],
+    "conflicts": [],
+    "notes": []
+   },
+   {
+    "name": "Templar's Bulwark",
+    "row": 3,
+    "points_required": 10,
+    "column": 1,
+    "max_rank": 1,
+    "prereq": null,
+    "prereq_max_rank": null,
+    "effect": "R1: When activated, this ability grants you an absorb shield equal to 100% of your maximum health for 8 sec. Applies Forbearance for 1 min. Cannot be cast while Forbearance is active.",
+    "effect_ranks": [
+     "When activated, this ability grants you an absorb shield equal to 100% of your maximum health for 8 sec. Applies Forbearance for 1 min. Cannot be cast while Forbearance is active."
+    ],
+    "active_ability": true,
+    "cost": "110 Mana | Instant | 5 min cooldown",
+    "classic_status": "new",
+    "hotfix_applied": null,
+    "confidence": "verified",
+    "source": [
+     "https://talentsforever.com/export/paladin.json",
+     "https://timesaver.gg/tools/wow-forever/talent-calculator/paladin"
+    ],
+    "conflicts": [],
+    "notes": []
+   },
+   {
+    "name": "Improved Hammer of Justice",
+    "row": 3,
+    "points_required": 10,
+    "column": 2,
+    "max_rank": 3,
+    "prereq": null,
+    "prereq_max_rank": null,
+    "effect": "R1: Decreases the cooldown of your Hammer of Justice spell by 5 sec. || R3: Decreases the cooldown of your Hammer of Justice spell by 15 sec.",
+    "effect_ranks": [
+     "Decreases the cooldown of your Hammer of Justice spell by 5 sec.",
+     "Decreases the cooldown of your Hammer of Justice spell by 10 sec.",
+     "Decreases the cooldown of your Hammer of Justice spell by 15 sec."
+    ],
+    "active_ability": false,
+    "cost": null,
+    "classic_status": "moved",
+    "hotfix_applied": null,
+    "confidence": "verified",
+    "source": [
+     "https://talentsforever.com/export/paladin.json",
+     "https://timesaver.gg/tools/wow-forever/talent-calculator/paladin"
+    ],
+    "conflicts": [],
+    "notes": []
+   },
+   {
+    "name": "Shield Specialization",
+    "row": 3,
+    "points_required": 10,
+    "column": 3,
+    "max_rank": 2,
+    "prereq": "Redoubt",
+    "prereq_max_rank": 5,
+    "effect": "R1: Increases the amount of damage absorbed by your shield by 15%, and gives your blocks a 50% chance to restore 4% of your maximum Mana. May only occur once every 3 sec. || R2: Increases the amount of damage absorbed by your shield by 30%, and gives your blocks a 100% chance to restore 4% of your maximum Mana. May only occur once every 3 sec.",
+    "effect_ranks": [
+     "Increases the amount of damage absorbed by your shield by 15%, and gives your blocks a 50% chance to restore 4% of your maximum Mana. May only occur once every 3 sec.",
+     "Increases the amount of damage absorbed by your shield by 30%, and gives your blocks a 100% chance to restore 4% of your maximum Mana. May only occur once every 3 sec."
+    ],
+    "active_ability": false,
+    "cost": null,
+    "classic_status": "changed",
+    "hotfix_applied": null,
+    "confidence": "verified",
+    "source": [
+     "https://talentsforever.com/export/paladin.json",
+     "https://timesaver.gg/tools/wow-forever/talent-calculator/paladin"
+    ],
+    "conflicts": [],
+    "notes": []
+   },
+   {
+    "name": "Toughness",
+    "row": 3,
+    "points_required": 10,
+    "column": 4,
+    "max_rank": 5,
+    "prereq": null,
+    "prereq_max_rank": null,
+    "effect": "R1: Increases your armor value from items by 2%. || R5: Increases your armor value from items by 10%.",
+    "effect_ranks": [
+     "Increases your armor value from items by 2%.",
+     "Increases your armor value from items by 4%.",
+     "Increases your armor value from items by 6%.",
+     "Increases your armor value from items by 8%.",
+     "Increases your armor value from items by 10%."
+    ],
+    "active_ability": false,
+    "cost": null,
+    "classic_status": "moved",
+    "hotfix_applied": null,
+    "confidence": "verified",
+    "source": [
+     "https://talentsforever.com/export/paladin.json",
+     "https://timesaver.gg/tools/wow-forever/talent-calculator/paladin"
+    ],
+    "conflicts": [],
+    "notes": []
+   },
+   {
+    "name": "Swift Judgement",
+    "row": 4,
+    "points_required": 15,
+    "column": 1,
+    "max_rank": 1,
+    "prereq": "Templar's Bulwark",
+    "prereq_max_rank": 1,
+    "effect": "R1: Unleash the energy of a Seal spell upon an enemy. Does not consume the Seal. Refer to individual Seals for Judgement effect. Does not share a cooldown with your Judgement ability.",
+    "effect_ranks": [
+     "Unleash the energy of a Seal spell upon an enemy. Does not consume the Seal. Refer to individual Seals for Judgement effect. Does not share a cooldown with your Judgement ability."
+    ],
+    "active_ability": true,
+    "cost": "10 yd range | Instant | 1 min cooldown",
+    "classic_status": "new",
+    "hotfix_applied": null,
+    "confidence": "verified",
+    "source": [
+     "https://talentsforever.com/export/paladin.json",
+     "https://timesaver.gg/tools/wow-forever/talent-calculator/paladin"
+    ],
+    "conflicts": [],
+    "notes": []
+   },
+   {
+    "name": "Improved Righteous Fury",
+    "row": 4,
+    "points_required": 15,
+    "column": 2,
+    "max_rank": 3,
+    "prereq": null,
+    "prereq_max_rank": null,
+    "effect": "R1: While Righteous Fury is active, all damage taken is reduced by 3%. || R3: While Righteous Fury is active, all damage taken is reduced by 9%.",
+    "effect_ranks": [
+     "While Righteous Fury is active, all damage taken is reduced by 3%.",
+     "While Righteous Fury is active, all damage taken is reduced by 6%.",
+     "While Righteous Fury is active, all damage taken is reduced by 9%."
+    ],
+    "active_ability": false,
+    "cost": null,
+    "classic_status": "changed",
+    "hotfix_applied": null,
+    "confidence": "verified",
+    "source": [
+     "https://talentsforever.com/export/paladin.json",
+     "https://timesaver.gg/tools/wow-forever/talent-calculator/paladin"
+    ],
+    "conflicts": [],
+    "notes": []
+   },
+   {
+    "name": "Anticipation",
+    "row": 4,
+    "points_required": 15,
+    "column": 3,
+    "max_rank": 5,
+    "prereq": null,
+    "prereq_max_rank": null,
+    "effect": "R1: Increases your Defense Skill by 4. || R5: Increases your Defense Skill by 20.",
+    "effect_ranks": [
+     "Increases your Defense Skill by 4.",
+     "Increases your Defense Skill by 8.",
+     "Increases your Defense Skill by 12.",
+     "Increases your Defense Skill by 16.",
+     "Increases your Defense Skill by 20."
+    ],
+    "active_ability": false,
+    "cost": null,
+    "classic_status": "changed",
+    "hotfix_applied": null,
+    "confidence": "verified",
+    "source": [
+     "https://talentsforever.com/export/paladin.json",
+     "https://timesaver.gg/tools/wow-forever/talent-calculator/paladin"
+    ],
+    "conflicts": [],
+    "notes": []
+   },
+   {
+    "name": "Stoicism",
+    "row": 5,
+    "points_required": 20,
+    "column": 1,
+    "max_rank": 2,
+    "prereq": null,
+    "prereq_max_rank": null,
+    "effect": "R1: Reduces the duration of Stun and Charm effects on you by 10%. || R2: Reduces the duration of Stun and Charm effects on you by 20%.",
+    "effect_ranks": [
+     "Reduces the duration of Stun and Charm effects on you by 10%.",
+     "Reduces the duration of Stun and Charm effects on you by 20%."
+    ],
+    "active_ability": false,
+    "cost": null,
+    "classic_status": "new",
+    "hotfix_applied": null,
+    "confidence": "verified",
+    "source": [
+     "https://talentsforever.com/export/paladin.json",
+     "https://timesaver.gg/tools/wow-forever/talent-calculator/paladin"
+    ],
+    "conflicts": [],
+    "notes": []
+   },
+   {
+    "name": "Holy Shield",
+    "row": 5,
+    "points_required": 20,
+    "column": 2,
+    "max_rank": 1,
+    "prereq": null,
+    "prereq_max_rank": null,
+    "effect": "R1: Increases chance to block by 30% for 10 sec, and deals 75 Holy damage for each attack blocked while active. Damage caused by Holy Shield causes 20% additional threat. Each block expends a charge. 4 charges.",
+    "effect_ranks": [
+     "Increases chance to block by 30% for 10 sec, and deals 75 Holy damage for each attack blocked while active. Damage caused by Holy Shield causes 20% additional threat. Each block expends a charge. 4 charges."
+    ],
+    "active_ability": true,
+    "cost": "100 Mana | Instant | 10 sec cooldown | Requires Shields",
+    "classic_status": "changed",
+    "hotfix_applied": null,
+    "confidence": "verified",
+    "source": [
+     "https://talentsforever.com/export/paladin.json",
+     "https://timesaver.gg/tools/wow-forever/talent-calculator/paladin"
+    ],
+    "conflicts": [],
+    "notes": []
+   },
+   {
+    "name": "Reckoning",
+    "row": 5,
+    "points_required": 20,
+    "column": 3,
+    "max_rank": 5,
+    "prereq": null,
+    "prereq_max_rank": null,
+    "effect": "R1: Gives you a 8% chance after Blocking and a 20% chance after receiving a non-periodic critical strike to gain an extra attack. Stores up to 4 extra attacks. Cannot occur from Blocks more than once every 1.5 sec. || R5: Gives you a 40% chance after Blocking and a 100% chance after receiving a non-periodic critical strike to gain an extra attack. Stores up to 4 extra attacks. Cannot occur from Blocks more than once every 1.5 sec.",
+    "effect_ranks": [
+     "Gives you a 8% chance after Blocking and a 20% chance after receiving a non-periodic critical strike to gain an extra attack. Stores up to 4 extra attacks. Cannot occur from Blocks more than once every 1.5 sec.",
+     "Gives you a 16% chance after Blocking and a 40% chance after receiving a non-periodic critical strike to gain an extra attack. Stores up to 4 extra attacks. Cannot occur from Blocks more than once every 1.5 sec.",
+     "Gives you a 24% chance after Blocking and a 60% chance after receiving a non-periodic critical strike to gain an extra attack. Stores up to 4 extra attacks. Cannot occur from Blocks more than once every 1.5 sec.",
+     "Gives you a 32% chance after Blocking and a 80% chance after receiving a non-periodic critical strike to gain an extra attack. Stores up to 4 extra attacks. Cannot occur from Blocks more than once every 1.5 sec.",
+     "Gives you a 40% chance after Blocking and a 100% chance after receiving a non-periodic critical strike to gain an extra attack. Stores up to 4 extra attacks. Cannot occur from Blocks more than once every 1.5 sec."
+    ],
+    "active_ability": false,
+    "cost": null,
+    "classic_status": "changed",
+    "hotfix_applied": null,
+    "confidence": "verified",
+    "source": [
+     "https://talentsforever.com/export/paladin.json",
+     "https://timesaver.gg/tools/wow-forever/talent-calculator/paladin"
+    ],
+    "conflicts": [],
+    "notes": []
+   },
+   {
+    "name": "Iron Creed",
+    "row": 6,
+    "points_required": 25,
+    "column": 3,
+    "max_rank": 3,
+    "prereq": null,
+    "prereq_max_rank": null,
+    "effect": "R1: Increases the threat generated by your Holy Strike ability by 10%. While Righteous Fury is active, Holy Strike also reduces your damage taken by 2% for 6 sec. || R3: Increases the threat generated by your Holy Strike ability by 30%. While Righteous Fury is active, Holy Strike also reduces your damage taken by 6% for 6 sec.",
+    "effect_ranks": [
+     "Increases the threat generated by your Holy Strike ability by 10%. While Righteous Fury is active, Holy Strike also reduces your damage taken by 2% for 6 sec.",
+     "Increases the threat generated by your Holy Strike ability by 20%. While Righteous Fury is active, Holy Strike also reduces your damage taken by 4% for 6 sec.",
+     "Increases the threat generated by your Holy Strike ability by 30%. While Righteous Fury is active, Holy Strike also reduces your damage taken by 6% for 6 sec."
+    ],
+    "active_ability": false,
+    "cost": null,
+    "classic_status": "new",
+    "hotfix_applied": null,
+    "confidence": "verified",
+    "source": [
+     "https://talentsforever.com/export/paladin.json",
+     "https://timesaver.gg/tools/wow-forever/talent-calculator/paladin"
+    ],
+    "conflicts": [],
+    "notes": []
+   },
+   {
+    "name": "Shieldsworn",
+    "row": 7,
+    "points_required": 30,
+    "column": 2,
+    "max_rank": 1,
+    "prereq": "Holy Shield",
+    "prereq_max_rank": 1,
+    "effect": "R1: Reduces the cooldown of your Holy Strike ability by 4 sec. Additionally, Holy Strike now strikes with your shield, triggering your active Holy Shield and Shield Specialization talents without consuming their charges or triggering their cooldowns, and allowing you to Block spells for 6 sec.",
+    "effect_ranks": [
+     "Reduces the cooldown of your Holy Strike ability by 4 sec. Additionally, Holy Strike now strikes with your shield, triggering your active Holy Shield and Shield Specialization talents without consuming their charges or triggering their cooldowns, and allowing you to Block spells for 6 sec."
+    ],
+    "active_ability": false,
+    "cost": null,
+    "classic_status": "new",
+    "hotfix_applied": null,
+    "confidence": "verified",
+    "source": [
+     "https://talentsforever.com/export/paladin.json",
+     "https://timesaver.gg/tools/wow-forever/talent-calculator/paladin"
+    ],
+    "conflicts": [],
+    "notes": []
+   }
+  ],
+  "Retribution": [
+   {
+    "name": "Deflection",
+    "row": 1,
+    "points_required": 0,
+    "column": 2,
+    "max_rank": 5,
+    "prereq": null,
+    "prereq_max_rank": null,
+    "effect": "R1: Increases your Parry chance by 1%. || R5: Increases your Parry chance by 5%.",
+    "effect_ranks": [
+     "Increases your Parry chance by 1%.",
+     "Increases your Parry chance by 2%.",
+     "Increases your Parry chance by 3%.",
+     "Increases your Parry chance by 4%.",
+     "Increases your Parry chance by 5%."
+    ],
+    "active_ability": false,
+    "cost": null,
+    "classic_status": "moved",
+    "hotfix_applied": null,
+    "confidence": "verified",
+    "source": [
+     "https://talentsforever.com/export/paladin.json",
+     "https://timesaver.gg/tools/wow-forever/talent-calculator/paladin"
+    ],
+    "conflicts": [],
+    "notes": []
+   },
+   {
+    "name": "Benediction",
+    "row": 1,
+    "points_required": 0,
+    "column": 3,
+    "max_rank": 5,
+    "prereq": null,
+    "prereq_max_rank": null,
+    "effect": "R1: Reduces the Mana cost of all instant cast spells and abilities by 2%. || R5: Reduces the Mana cost of all instant cast spells and abilities by 10%.",
+    "effect_ranks": [
+     "Reduces the Mana cost of all instant cast spells and abilities by 2%.",
+     "Reduces the Mana cost of all instant cast spells and abilities by 4%.",
+     "Reduces the Mana cost of all instant cast spells and abilities by 6%.",
+     "Reduces the Mana cost of all instant cast spells and abilities by 8%.",
+     "Reduces the Mana cost of all instant cast spells and abilities by 10%."
+    ],
+    "active_ability": false,
+    "cost": null,
+    "classic_status": "changed",
+    "hotfix_applied": null,
+    "confidence": "verified",
+    "source": [
+     "https://talentsforever.com/export/paladin.json",
+     "https://timesaver.gg/tools/wow-forever/talent-calculator/paladin"
+    ],
+    "conflicts": [],
+    "notes": []
+   },
+   {
+    "name": "Improved Judgement",
+    "row": 2,
+    "points_required": 5,
+    "column": 1,
+    "max_rank": 2,
+    "prereq": null,
+    "prereq_max_rank": null,
+    "effect": "R1: Decreases the cooldown of your Judgement ability by 1 sec. || R2: Decreases the cooldown of your Judgement ability by 2 sec.",
+    "effect_ranks": [
+     "Decreases the cooldown of your Judgement ability by 1 sec.",
+     "Decreases the cooldown of your Judgement ability by 2 sec."
+    ],
+    "active_ability": false,
+    "cost": null,
+    "classic_status": "changed",
+    "hotfix_applied": null,
+    "confidence": "verified",
+    "source": [
+     "https://talentsforever.com/export/paladin.json",
+     "https://timesaver.gg/tools/wow-forever/talent-calculator/paladin"
+    ],
+    "conflicts": [],
+    "notes": []
+   },
+   {
+    "name": "Conviction",
+    "row": 2,
+    "points_required": 5,
+    "column": 2,
+    "max_rank": 3,
+    "prereq": null,
+    "prereq_max_rank": null,
+    "effect": "R1: Improves your chance to get a critical strike with all spells and attacks by 2%. || R3: Improves your chance to get a critical strike with all spells and attacks by 6%.",
+    "effect_ranks": [
+     "Improves your chance to get a critical strike with all spells and attacks by 2%.",
+     "Improves your chance to get a critical strike with all spells and attacks by 4%.",
+     "Improves your chance to get a critical strike with all spells and attacks by 6%."
+    ],
+    "active_ability": false,
+    "cost": null,
+    "classic_status": "changed",
+    "hotfix_applied": null,
+    "confidence": "verified",
+    "source": [
+     "https://talentsforever.com/export/paladin.json",
+     "https://timesaver.gg/tools/wow-forever/talent-calculator/paladin"
+    ],
+    "conflicts": [],
+    "notes": []
+   },
+   {
+    "name": "Sanctified Judgement",
+    "row": 2,
+    "points_required": 5,
+    "column": 3,
+    "max_rank": 3,
+    "prereq": null,
+    "prereq_max_rank": null,
+    "effect": "R1: Gives your Judgement ability a 33% chance to return 20% of the Mana cost of the judged seal. || R3: Gives your Judgement ability a 100% chance to return 60% of the Mana cost of the judged seal.",
+    "effect_ranks": [
+     "Gives your Judgement ability a 33% chance to return 20% of the Mana cost of the judged seal.",
+     "Gives your Judgement ability a 66% chance to return 40% of the Mana cost of the judged seal.",
+     "Gives your Judgement ability a 100% chance to return 60% of the Mana cost of the judged seal."
+    ],
+    "active_ability": false,
+    "cost": null,
+    "classic_status": "new",
+    "hotfix_applied": null,
+    "confidence": "verified",
+    "source": [
+     "https://talentsforever.com/export/paladin.json",
+     "https://timesaver.gg/tools/wow-forever/talent-calculator/paladin"
+    ],
+    "conflicts": [],
+    "notes": []
+   },
+   {
+    "name": "Vindication",
+    "row": 3,
+    "points_required": 10,
+    "column": 1,
+    "max_rank": 3,
+    "prereq": null,
+    "prereq_max_rank": null,
+    "effect": "R1: Gives your damaging melee attacks a chance to reduce the target's Attack Power by 68 for 30 sec. || R3: Gives your damaging melee attacks a chance to reduce the target's Attack Power by 204 for 30 sec.",
+    "effect_ranks": [
+     "Gives your damaging melee attacks a chance to reduce the target's Attack Power by 68 for 30 sec.",
+     "Gives your damaging melee attacks a chance to reduce the target's Attack Power by 136 for 30 sec.",
+     "Gives your damaging melee attacks a chance to reduce the target's Attack Power by 204 for 30 sec."
+    ],
+    "active_ability": false,
+    "cost": null,
+    "classic_status": "changed",
+    "hotfix_applied": null,
+    "confidence": "verified",
+    "source": [
+     "https://talentsforever.com/export/paladin.json",
+     "https://timesaver.gg/tools/wow-forever/talent-calculator/paladin"
+    ],
+    "conflicts": [
+     {
+      "source": "https://timesaver.gg/tools/wow-forever/talent-calculator/paladin",
+      "field": "effect_text",
+      "note": "tooltip wording/number differs; structure agrees",
+      "differing_ranks": [
+       1,
+       2,
+       3
+      ],
+      "text": "not reproduced: no known redistribution license (local copy only)"
+     }
+    ],
+    "notes": []
+   },
+   {
+    "name": "Unyielding Faith",
+    "row": 3,
+    "points_required": 10,
+    "column": 2,
+    "max_rank": 2,
+    "prereq": null,
+    "prereq_max_rank": null,
+    "effect": "R1: Reduces the duration of Fear and Disorient effects on you by 15%. || R2: Reduces the duration of Fear and Disorient effects on you by 30%.",
+    "effect_ranks": [
+     "Reduces the duration of Fear and Disorient effects on you by 15%.",
+     "Reduces the duration of Fear and Disorient effects on you by 30%."
+    ],
+    "active_ability": false,
+    "cost": null,
+    "classic_status": "changed",
+    "hotfix_applied": null,
+    "confidence": "verified",
+    "source": [
+     "https://talentsforever.com/export/paladin.json",
+     "https://timesaver.gg/tools/wow-forever/talent-calculator/paladin"
+    ],
+    "conflicts": [],
+    "notes": []
+   },
+   {
+    "name": "Seal of Command",
+    "row": 3,
+    "points_required": 10,
+    "column": 3,
+    "max_rank": 1,
+    "prereq": null,
+    "prereq_max_rank": null,
+    "effect": "R1: Gives the Paladin a chance to deal additional Holy damage equal to 70% of normal weapon damage. Only one Seal can be active on the Paladin at any one time. Lasts 30 sec. Unleashing this Seal's energy will judge an enemy, instantly causing 68 to 73 Holy damage, 137 to 145 if the target is stunned or incapacitated.",
+    "effect_ranks": [
+     "Gives the Paladin a chance to deal additional Holy damage equal to 70% of normal weapon damage. Only one Seal can be active on the Paladin at any one time. Lasts 30 sec. Unleashing this Seal's energy will judge an enemy, instantly causing 68 to 73 Holy damage, 137 to 145 if the target is stunned or incapacitated."
+    ],
+    "active_ability": true,
+    "cost": "65 Mana | Instant",
+    "classic_status": "same",
+    "hotfix_applied": null,
+    "confidence": "verified",
+    "source": [
+     "https://talentsforever.com/export/paladin.json",
+     "https://timesaver.gg/tools/wow-forever/talent-calculator/paladin"
+    ],
+    "conflicts": [
+     {
+      "source": "https://timesaver.gg/tools/wow-forever/talent-calculator/paladin",
+      "field": "effect_text",
+      "note": "tooltip wording/number differs; structure agrees",
+      "differing_ranks": [
+       1
+      ],
+      "text": "not reproduced: no known redistribution license (local copy only)"
+     }
+    ],
+    "notes": []
+   },
+   {
+    "name": "Pursuit of Justice",
+    "row": 3,
+    "points_required": 10,
+    "column": 4,
+    "max_rank": 2,
+    "prereq": null,
+    "prereq_max_rank": null,
+    "effect": "R1: Increases movement speed and mounted movement speed by 8%. This does not stack with other movement speed increasing effects. || R2: Increases movement speed and mounted movement speed by 15%. This does not stack with other movement speed increasing effects.",
+    "effect_ranks": [
+     "Increases movement speed and mounted movement speed by 8%. This does not stack with other movement speed increasing effects.",
+     "Increases movement speed and mounted movement speed by 15%. This does not stack with other movement speed increasing effects."
+    ],
+    "active_ability": false,
+    "cost": null,
+    "classic_status": "changed",
+    "hotfix_applied": null,
+    "confidence": "verified",
+    "source": [
+     "https://talentsforever.com/export/paladin.json",
+     "https://timesaver.gg/tools/wow-forever/talent-calculator/paladin"
+    ],
+    "conflicts": [],
+    "notes": []
+   },
+   {
+    "name": "Eye for an Eye",
+    "row": 4,
+    "points_required": 15,
+    "column": 1,
+    "max_rank": 2,
+    "prereq": null,
+    "prereq_max_rank": null,
+    "effect": "R1: All critical strikes against you cause 5% of the damage taken to the attacker as well. The damage caused by Eye for an Eye will not exceed 50% of the Paladin's total health. || R2: All critical strikes against you cause 10% of the damage taken to the attacker as well. The damage caused by Eye for an Eye will not exceed 50% of the Paladin's total health.",
+    "effect_ranks": [
+     "All critical strikes against you cause 5% of the damage taken to the attacker as well. The damage caused by Eye for an Eye will not exceed 50% of the Paladin's total health.",
+     "All critical strikes against you cause 10% of the damage taken to the attacker as well. The damage caused by Eye for an Eye will not exceed 50% of the Paladin's total health."
+    ],
+    "active_ability": false,
+    "cost": null,
+    "classic_status": "changed",
+    "hotfix_applied": null,
+    "confidence": "verified",
+    "source": [
+     "https://talentsforever.com/export/paladin.json",
+     "https://timesaver.gg/tools/wow-forever/talent-calculator/paladin"
+    ],
+    "conflicts": [],
+    "notes": []
+   },
+   {
+    "name": "Sacred Arbiter",
+    "row": 4,
+    "points_required": 15,
+    "column": 2,
+    "max_rank": 1,
+    "prereq": null,
+    "prereq_max_rank": null,
+    "effect": "R1: Increases the damage of your Holy Strike ability by 20% and causes it to refresh all Judgement effects on the target.",
+    "effect_ranks": [
+     "Increases the damage of your Holy Strike ability by 20% and causes it to refresh all Judgement effects on the target."
+    ],
+    "active_ability": false,
+    "cost": null,
+    "classic_status": "new",
+    "hotfix_applied": null,
+    "confidence": "verified",
+    "source": [
+     "https://talentsforever.com/export/paladin.json",
+     "https://timesaver.gg/tools/wow-forever/talent-calculator/paladin"
+    ],
+    "conflicts": [],
+    "notes": []
+   },
+   {
+    "name": "Two-Handed Weapon Specialization",
+    "row": 4,
+    "points_required": 15,
+    "column": 4,
+    "max_rank": 3,
+    "prereq": null,
+    "prereq_max_rank": null,
+    "effect": "R1: Increases the Physical and Holy damage you deal by 2%, and reduces all threat you generate by 7% while a two-handed melee weapon is equipped. || R3: Increases the Physical and Holy damage you deal by 6%, and reduces all threat you generate by 20% while a two-handed melee weapon is equipped.",
+    "effect_ranks": [
+     "Increases the Physical and Holy damage you deal by 2%, and reduces all threat you generate by 7% while a two-handed melee weapon is equipped.",
+     "Increases the Physical and Holy damage you deal by 4%, and reduces all threat you generate by 14% while a two-handed melee weapon is equipped.",
+     "Increases the Physical and Holy damage you deal by 6%, and reduces all threat you generate by 20% while a two-handed melee weapon is equipped."
+    ],
+    "active_ability": false,
+    "cost": null,
+    "classic_status": "changed",
+    "hotfix_applied": "2026-11-03",
+    "confidence": "verified",
+    "source": [
+     "https://talentsforever.com/export/paladin.json",
+     "https://timesaver.gg/tools/wow-forever/talent-calculator/paladin"
+    ],
+    "conflicts": [],
+    "notes": []
+   },
+   {
+    "name": "Turn Evil",
+    "row": 5,
+    "points_required": 20,
+    "column": 1,
+    "max_rank": 2,
+    "prereq": null,
+    "prereq_max_rank": null,
+    "effect": "R1: Reduces the cast time of your Turn Undead spell by 0.5 sec, its cooldown by 5 sec, and allows it to affect Demons. || R2: Reduces the cast time of your Turn Undead spell by 1.0 sec, its cooldown by 10 sec, and allows it to affect Demons.",
+    "effect_ranks": [
+     "Reduces the cast time of your Turn Undead spell by 0.5 sec, its cooldown by 5 sec, and allows it to affect Demons.",
+     "Reduces the cast time of your Turn Undead spell by 1.0 sec, its cooldown by 10 sec, and allows it to affect Demons."
+    ],
+    "active_ability": false,
+    "cost": null,
+    "classic_status": "new",
+    "hotfix_applied": null,
+    "confidence": "verified",
+    "source": [
+     "https://talentsforever.com/export/paladin.json",
+     "https://timesaver.gg/tools/wow-forever/talent-calculator/paladin"
+    ],
+    "conflicts": [],
+    "notes": []
+   },
+   {
+    "name": "Repentance",
+    "row": 5,
+    "points_required": 20,
+    "column": 2,
+    "max_rank": 1,
+    "prereq": null,
+    "prereq_max_rank": null,
+    "effect": "R1: Puts the enemy target in a state of meditation, incapacitating them for up to 6 sec. Any damage caused will awaken the target. Only works against Humanoids.",
+    "effect_ranks": [
+     "Puts the enemy target in a state of meditation, incapacitating them for up to 6 sec. Any damage caused will awaken the target. Only works against Humanoids."
+    ],
+    "active_ability": true,
+    "cost": "60 Mana | 20 yd range | Instant | 1 min cooldown",
+    "classic_status": "moved",
+    "hotfix_applied": null,
+    "confidence": "verified",
+    "source": [
+     "https://talentsforever.com/export/paladin.json",
+     "https://timesaver.gg/tools/wow-forever/talent-calculator/paladin"
+    ],
+    "conflicts": [],
+    "notes": []
+   },
+   {
+    "name": "Vengeance",
+    "row": 5,
+    "points_required": 20,
+    "column": 3,
+    "max_rank": 3,
+    "prereq": "Seal of Command",
+    "prereq_max_rank": 1,
+    "effect": "R1: Increases your Physical and Holy damage dealt by 1% for 30 sec after landing a non-periodic critical strike. Stacks up to 5 times. || R3: Increases your Physical and Holy damage dealt by 3% for 30 sec after landing a non-periodic critical strike. Stacks up to 5 times.",
+    "effect_ranks": [
+     "Increases your Physical and Holy damage dealt by 1% for 30 sec after landing a non-periodic critical strike. Stacks up to 5 times.",
+     "Increases your Physical and Holy damage dealt by 2% for 30 sec after landing a non-periodic critical strike. Stacks up to 5 times.",
+     "Increases your Physical and Holy damage dealt by 3% for 30 sec after landing a non-periodic critical strike. Stacks up to 5 times."
+    ],
+    "active_ability": false,
+    "cost": null,
+    "classic_status": "changed",
+    "hotfix_applied": "2026-11-03",
+    "confidence": "verified",
+    "source": [
+     "https://talentsforever.com/export/paladin.json",
+     "https://timesaver.gg/tools/wow-forever/talent-calculator/paladin"
+    ],
+    "conflicts": [],
+    "notes": []
+   },
+   {
+    "name": "Champion of the Light",
+    "row": 6,
+    "points_required": 25,
+    "column": 3,
+    "max_rank": 5,
+    "prereq": null,
+    "prereq_max_rank": null,
+    "effect": "R1: Increases your spell damage by up to 12% of your Intellect, and reduces the cast time of your Hammer of Wrath by 0.2 sec. || R5: Increases your spell damage by up to 60% of your Intellect, and reduces the cast time of your Hammer of Wrath by 1.0 sec.",
+    "effect_ranks": [
+     "Increases your spell damage by up to 12% of your Intellect, and reduces the cast time of your Hammer of Wrath by 0.2 sec.",
+     "Increases your spell damage by up to 24% of your Intellect, and reduces the cast time of your Hammer of Wrath by 0.4 sec.",
+     "Increases your spell damage by up to 36% of your Intellect, and reduces the cast time of your Hammer of Wrath by 0.6 sec.",
+     "Increases your spell damage by up to 48% of your Intellect, and reduces the cast time of your Hammer of Wrath by 0.8 sec.",
+     "Increases your spell damage by up to 60% of your Intellect, and reduces the cast time of your Hammer of Wrath by 1.0 sec."
+    ],
+    "active_ability": false,
+    "cost": null,
+    "classic_status": "new",
+    "hotfix_applied": null,
+    "confidence": "verified",
+    "source": [
+     "https://talentsforever.com/export/paladin.json",
+     "https://timesaver.gg/tools/wow-forever/talent-calculator/paladin"
+    ],
+    "conflicts": [],
+    "notes": []
+   },
+   {
+    "name": "Unsealed Wrath",
+    "row": 7,
+    "points_required": 30,
+    "column": 2,
+    "max_rank": 1,
+    "prereq": "Repentance",
+    "prereq_max_rank": 1,
+    "effect": "R1: Your melee attacks store a copy of your active Seal for 15 sec, stacking up to 3 times. Landing an attack with a different Seal consumes all stacks, giving the stored Seal its normal chance to activate once per stack.",
+    "effect_ranks": [
+     "Your melee attacks store a copy of your active Seal for 15 sec, stacking up to 3 times. Landing an attack with a different Seal consumes all stacks, giving the stored Seal its normal chance to activate once per stack."
+    ],
+    "active_ability": false,
+    "cost": null,
+    "classic_status": "new",
+    "hotfix_applied": null,
+    "confidence": "verified",
+    "source": [
+     "https://talentsforever.com/export/paladin.json",
+     "https://timesaver.gg/tools/wow-forever/talent-calculator/paladin"
+    ],
+    "conflicts": [],
+    "notes": []
+   }
+  ]
+ }
+}
