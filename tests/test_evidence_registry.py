@@ -265,7 +265,7 @@ def test_discovery_purpose_runs_do_not_warn_about_evidence_they_never_sent(tmp_p
         "manifest"
     ]
     assert manifest["evidence_status_scope"] == "supplied_not_sent_discovery_purpose"
-    assert not any(w.startswith("EVIDENCE_") for w in manifest["warnings"])
+    assert not any(w.startswith("EVIDENCE_SUPERSEDED") for w in manifest["warnings"])
 
 
 def test_a_missing_registry_leaves_no_orphan_run_directory(tmp_path):
@@ -301,3 +301,17 @@ def test_ambiguous_prefixes_and_duplicate_records(tmp_path):
 
 def test_fact_key_order_does_not_change_the_version():
     assert content_hash("t", {"a": "1", "b": "2"}) == content_hash("t", {"b": "2", "a": "1"})
+
+
+def test_discovery_purpose_warns_that_supplied_evidence_is_withheld(tmp_path):
+    """Dogfood A: a discovery-purpose request silently dropped the talent sheet."""
+    experiment = _experiment([EvidenceRecord.model_validate(OLD).to_evidence()])
+    experiment.purpose = "discovery"
+    artifacts = load_run(run(experiment, tmp_path / "runs"))
+    assert any(
+        w.startswith("EVIDENCE_WITHHELD_FROM_GENERATION") for w in artifacts["manifest"]["warnings"]
+    )
+    assert OLD["text"] not in artifacts["candidates"][0]["prompt"]
+    experiment.purpose = "development"
+    grounded = load_run(run(experiment, tmp_path / "runs2"))
+    assert not any(w.startswith("EVIDENCE_WITHHELD") for w in grounded["manifest"]["warnings"])

@@ -891,6 +891,15 @@ def run(
         artifacts["manifest"]["warnings"].append(
             "Redaction changed input; original configuration replay is unavailable."
         )
+    withheld = [e.id for e in experiment.evidence if e.id != "objective_context"]
+    if experiment.purpose == "discovery" and withheld:
+        # Discovery keeps generation independent of the evidence (it is used by WAKE only).
+        # Say so: an operator who expected grounded generation would otherwise not notice.
+        artifacts["manifest"]["warnings"].append(
+            f"EVIDENCE_WITHHELD_FROM_GENERATION: purpose discovery; {len(withheld)} evidence "
+            "item(s) are used for WAKE verification only. Use purpose development for "
+            "grounded generation."
+        )
     if evidence_report is not None:
         # Report (never change) the freshness of the exact evidence versions supplied. A
         # discovery-purpose prompt sends no evidence, so nothing is warned about then.
