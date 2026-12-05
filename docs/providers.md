@@ -73,6 +73,23 @@ No shells are invoked, stderr is not persisted, and timeout/cancellation kills
 process groups. Command transport currently requires POSIX. Model, inference,
 usage and cost remain unknown unless reported; requested model is distinct.
 
+Use `"adapter": "raw-text"` for commands that emit only generated text. If the command
+emits a single JSON object with generated text in `text`, select `"adapter": "generic-json"`.
+For example, an offline fixture can emit this response:
+
+```json
+{
+  "text": "IDEA: Compare estimates against observed wait times.",
+  "model": "fixture-reported",
+  "usage": {"input_tokens": 12, "output_tokens": 8, "cached_input_tokens": 4}
+}
+```
+
+The command profile's `model` records the operator's request. The response's `model` and
+`usage` supply reported telemetry for the saved run. Raw text leaves usage and cost null
+and the observed model unknown. Reported telemetry is recorded as supplied by the command.
+
+
 The run records actual execution metadata per candidate and total attempted calls.
 `--max-calls` may reduce the existing 500-generation bound; exhaustion preserves
 partial results without changing provider. For `explore`, remote command use also

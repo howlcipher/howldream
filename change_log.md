@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+- Added `python -m howldream` as a second entry point for the existing CLI.
+- Added a wheel smoke test from a fresh environment and working directory, including the
+  packaged DreamBench fixture.
+- Added offline regression coverage for structured command metadata in saved artifacts and
+  for unreported model, usage, and cost in raw-text responses.
+
 - **Resume after failed slots:** `howldream resume` accepts a PARTIAL run with no
   `stop_reason` whose calls failed without triggering a stop rule (for example rate limits
   between successes). Found when an AGY run in Dogfood C could not be resumed.
