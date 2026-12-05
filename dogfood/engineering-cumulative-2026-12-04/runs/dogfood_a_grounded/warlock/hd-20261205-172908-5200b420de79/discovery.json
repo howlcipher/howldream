@@ -1,0 +1,2325 @@
+{
+  "context_echo_ratio": 0.8095238095238095,
+  "evidence_echo_ratio": 0.5,
+  "novel_concept_ratio": 0.7857142857142857,
+  "repeated_family_ratio": 0.6309523809523809,
+  "phrase_only_merge_ratio": 1.0,
+  "idea_count": 84,
+  "cluster_count": 31,
+  "units": [
+    {
+      "id": "hd-20261205-172908-5200b420de79/candidates/0/0/idea/1",
+      "candidate_id": "hd-20261205-172908-5200b420de79/candidates/0/0",
+      "text": "IDEA: Build \"Funnel Medic\" | Human | Warlock | Affliction 20 / Demonology 31 / Destruction 0 | Talents: Improved Health Funnel 2/2, Demonic Embrace 5/5, Unholy Power 5/5, Demonic Aegis 2/2, Fel Vitality 3/3, Improved Voidwalker 3/3, Master Summoner 2/2, Fel Domination 1/1, Demonic Knowledge 3/3, Master Demonologist 5/5, Suppression 5/5, Improved Life Tap 2/2, Improved Drains 3/3, Grim Reach 2/2, Fel Concentration 3/3, Amplify Curse 1/1, Pandemic 3/3, Curse of Exhaustion 1/1 | Core loop: in a five-player dungeon the Voidwalker is the tank and the warlock is its dedicated healer. Keep Health Funnel on the Voidwalker during spikes; it is threat-free and usable at any pet health. The group healer covers the other players. Refill the warlock's own health with Fel Concentration-protected Drain Life, where Pandemic boosts crit drains. Put Amplify Curse + Curse of Exhaustion on any add that runs at a soft target.",
+      "source_span": [
+        0,
+        918
+      ],
+      "source_hash": "511914ca17e5fc100b331a21c24d197920ee9ac12c994182ad409de4f7388057",
+      "merge_basis": null,
+      "cluster": "cluster-1",
+      "representative": "hd-20261205-172908-5200b420de79/candidates/0/0/idea/1",
+      "similar_to": null,
+      "similarity_to_representative": 1.0,
+      "evidence_token_overlap": 0.582089552238806,
+      "context_token_overlap": 0.7910447761194029,
+      "evidence_family_echo": true,
+      "context_family_echo": true
+    },
+    {
+      "id": "hd-20261205-172908-5200b420de79/candidates/0/0/idea/2",
+      "candidate_id": "hd-20261205-172908-5200b420de79/candidates/0/0",
+      "text": "IDEA: Funnel Medic resource engine: warlock health is converted into pet health. The health pool comes from Demonic Embrace Stamina and Demonic Aegis-boosted Demon Armor. It is refilled by Drain Life, Healthstones, and bandages, food and potions at +25%. Improved Life Tap and Fel Vitality cover mana.",
+      "source_span": [
+        919,
+        1220
+      ],
+      "source_hash": "511914ca17e5fc100b331a21c24d197920ee9ac12c994182ad409de4f7388057",
+      "merge_basis": null,
+      "cluster": "cluster-2",
+      "representative": "hd-20261205-172908-5200b420de79/candidates/0/0/idea/2",
+      "similar_to": null,
+      "similarity_to_representative": 1.0,
+      "evidence_token_overlap": 0.5483870967741935,
+      "context_token_overlap": 0.7741935483870968,
+      "evidence_family_echo": true,
+      "context_family_echo": true
+    },
+    {
+      "id": "hd-20261205-172908-5200b420de79/candidates/0/0/idea/3",
+      "candidate_id": "hd-20261205-172908-5200b420de79/candidates/0/0",
+      "text": "IDEA: Funnel Medic racial contribution: Will to Survive breaks a stun that would interrupt Health Funnel or Drain Life. The Human Spirit and Ruthless are minor supports (crit for Pandemic drains).",
+      "source_span": [
+        1221,
+        1417
+      ],
+      "source_hash": "511914ca17e5fc100b331a21c24d197920ee9ac12c994182ad409de4f7388057",
+      "merge_basis": null,
+      "cluster": "cluster-3",
+      "representative": "hd-20261205-172908-5200b420de79/candidates/0/0/idea/3",
+      "similar_to": null,
+      "similarity_to_representative": 1.0,
+      "evidence_token_overlap": 0.4,
+      "context_token_overlap": 0.8,
+      "evidence_family_echo": true,
+      "context_family_echo": true
+    },
+    {
+      "id": "hd-20261205-172908-5200b420de79/candidates/0/0/idea/4",
+      "candidate_id": "hd-20261205-172908-5200b420de79/candidates/0/0",
+      "text": "IDEA: Funnel Medic professions: Tailoring (Cloth Scavenging supplies First Aid bandages; cloak embroidery) + Alchemy (Mixology and the Philosopher's Stone as the profession-only benefit). Weapons: any staff, or a dagger/off-hand plus wand. Environments: five-player dungeons and solo elites. Assumption challenged: \"a Warlock cannot be a healer\". Here it heals the one party member that matters, its own tank.",
+      "source_span": [
+        1418,
+        1827
+      ],
+      "source_hash": "511914ca17e5fc100b331a21c24d197920ee9ac12c994182ad409de4f7388057",
+      "merge_basis": null,
+      "cluster": "cluster-4",
+      "representative": "hd-20261205-172908-5200b420de79/candidates/0/0/idea/4",
+      "similar_to": null,
+      "similarity_to_representative": 1.0,
+      "evidence_token_overlap": 0.1111111111111111,
+      "context_token_overlap": 0.7333333333333333,
+      "evidence_family_echo": false,
+      "context_family_echo": false
+    },
+    {
+      "id": "hd-20261205-172908-5200b420de79/candidates/0/0/idea/5",
+      "candidate_id": "hd-20261205-172908-5200b420de79/candidates/0/0",
+      "text": "IDEA: Funnel Medic is closest to Bulwark Covenant / Linked Bulwark (Voidwalker tank). It differs because it has no Demonic Sacrifice, no Soul Link and no Demonic Energies. Pet sustain comes from active, threat-free Health Funnel triage, not passive damage sharing.",
+      "source_span": [
+        1828,
+        2092
+      ],
+      "source_hash": "511914ca17e5fc100b331a21c24d197920ee9ac12c994182ad409de4f7388057",
+      "merge_basis": null,
+      "cluster": "cluster-5",
+      "representative": "hd-20261205-172908-5200b420de79/candidates/0/0/idea/5",
+      "similar_to": null,
+      "similarity_to_representative": 1.0,
+      "evidence_token_overlap": 0.5,
+      "context_token_overlap": 0.8214285714285714,
+      "evidence_family_echo": true,
+      "context_family_echo": true
+    },
+    {
+      "id": "hd-20261205-172908-5200b420de79/candidates/0/0/idea/6",
+      "candidate_id": "hd-20261205-172908-5200b420de79/candidates/0/0",
+      "text": "IDEA: Build \"Bound Lieutenant\" | Human | Warlock | Affliction 20 / Demonology 0 / Destruction 31 | Talents: Destructive Reach 2/2, Bane 5/5, Cataclysm 3/3, Molten Skin 5/5, Ruin 5/5, Shadowburn 1/1, Intensity 3/3, Agonizing Flames 3/3, Conflagrate 1/1, Pyroclasm 2/2, Fire and Brimstone 1/1, Suppression 5/5, Improved Life Tap 2/2, Grim Reach 2/2, Improved Drains 3/3, Fel Concentration 3/3, Amplify Curse 1/1, Malevolence 4/5 | Core loop: scout demon-held areas with Eye of Kilrogg and pick the strongest demon there. Enslave it as a borrowed tank and Banish the second-most dangerous demon. Burn the rest with Intensity-protected hard casts. When Enslave is about to break, line up Soul Fire (Pyroclasm stun chance) and Shadowburn on the freed demon. Shadowburn kills refund shards for the next Enslave or Soul Fire.",
+      "source_span": [
+        2849,
+        3667
+      ],
+      "source_hash": "511914ca17e5fc100b331a21c24d197920ee9ac12c994182ad409de4f7388057",
+      "merge_basis": "phrase_link",
+      "cluster": "cluster-1",
+      "representative": "hd-20261205-172908-5200b420de79/candidates/0/0/idea/1",
+      "similar_to": "hd-20261205-172908-5200b420de79/candidates/0/0/idea/1",
+      "similarity_to_representative": 0.5,
+      "evidence_token_overlap": 0.5571428571428572,
+      "context_token_overlap": 0.7571428571428571,
+      "evidence_family_echo": true,
+      "context_family_echo": true
+    },
+    {
+      "id": "hd-20261205-172908-5200b420de79/candidates/0/0/idea/7",
+      "candidate_id": "hd-20261205-172908-5200b420de79/candidates/0/0",
+      "text": "IDEA: Bound Lieutenant resource engine: Soul Shards are the currency. Enslave and Soul Fire consume them, and Shadowburn kills replace them. The Enslave timer is a second resource to track. Cataclysm and Improved Life Tap cover mana.",
+      "source_span": [
+        3668,
+        3901
+      ],
+      "source_hash": "511914ca17e5fc100b331a21c24d197920ee9ac12c994182ad409de4f7388057",
+      "merge_basis": null,
+      "cluster": "cluster-6",
+      "representative": "hd-20261205-172908-5200b420de79/candidates/0/0/idea/7",
+      "similar_to": null,
+      "similarity_to_representative": 1.0,
+      "evidence_token_overlap": 0.45454545454545453,
+      "context_token_overlap": 0.6818181818181818,
+      "evidence_family_echo": true,
+      "context_family_echo": true
+    },
+    {
+      "id": "hd-20261205-172908-5200b420de79/candidates/0/0/idea/8",
+      "candidate_id": "hd-20261205-172908-5200b420de79/candidates/0/0",
+      "text": "IDEA: Bound Lieutenant racial contribution: Perception helps spot stealthed threats while the borrowed demon is engaged. Ruthless adds to Ruin-amplified crits, and Will to Survive is an escape if a broken demon stuns.",
+      "source_span": [
+        3902,
+        4119
+      ],
+      "source_hash": "511914ca17e5fc100b331a21c24d197920ee9ac12c994182ad409de4f7388057",
+      "merge_basis": null,
+      "cluster": "cluster-7",
+      "representative": "hd-20261205-172908-5200b420de79/candidates/0/0/idea/8",
+      "similar_to": null,
+      "similarity_to_representative": 1.0,
+      "evidence_token_overlap": 0.20833333333333334,
+      "context_token_overlap": 0.5416666666666666,
+      "evidence_family_echo": false,
+      "context_family_echo": false
+    },
+    {
+      "id": "hd-20261205-172908-5200b420de79/candidates/0/0/idea/9",
+      "candidate_id": "hd-20261205-172908-5200b420de79/candidates/0/0",
+      "text": "IDEA: Bound Lieutenant professions: Engineering (gadgets and tinkers fit the hijack-the-machine flavor; engineer-only gadgets as the profession benefit) + Enchanting (ring enchants on its own rings). Weapon: staff. Environments: exploration and solo elites in demon zones, plus dungeons with demon packs. Assumption challenged: \"a pet-class build must invest in pet talents\". This build deliberately skips Demonology because borrowed demons may not benefit from it.",
+      "source_span": [
+        4120,
+        4585
+      ],
+      "source_hash": "511914ca17e5fc100b331a21c24d197920ee9ac12c994182ad409de4f7388057",
+      "merge_basis": null,
+      "cluster": "cluster-8",
+      "representative": "hd-20261205-172908-5200b420de79/candidates/0/0/idea/9",
+      "similar_to": null,
+      "similarity_to_representative": 1.0,
+      "evidence_token_overlap": 0.11627906976744186,
+      "context_token_overlap": 0.627906976744186,
+      "evidence_family_echo": false,
+      "context_family_echo": false
+    },
+    {
+      "id": "hd-20261205-172908-5200b420de79/candidates/0/0/idea/10",
+      "candidate_id": "hd-20261205-172908-5200b420de79/candidates/0/0",
+      "text": "IDEA: Bound Lieutenant is closest to Shard Foundry (shard economy, Soul Fire). It differs because its core pet is an enslaved local demon, not a talented Voidwalker. Shards fund control (Enslave/Banish), not a Decimation execute chain.",
+      "source_span": [
+        4586,
+        4821
+      ],
+      "source_hash": "511914ca17e5fc100b331a21c24d197920ee9ac12c994182ad409de4f7388057",
+      "merge_basis": null,
+      "cluster": "cluster-9",
+      "representative": "hd-20261205-172908-5200b420de79/candidates/0/0/idea/10",
+      "similar_to": null,
+      "similarity_to_representative": 1.0,
+      "evidence_token_overlap": 0.32,
+      "context_token_overlap": 0.68,
+      "evidence_family_echo": true,
+      "context_family_echo": true
+    },
+    {
+      "id": "hd-20261205-172908-5200b420de79/candidates/0/0/idea/11",
+      "candidate_id": "hd-20261205-172908-5200b420de79/candidates/0/0",
+      "text": "IDEA: Build \"Long-Reach Withering\" | Human | Warlock | Affliction 36 / Demonology 0 / Destruction 15 | Talents: Suppression 4/5, Improved Corruption 5/5, Grim Reach 2/2, Improved Drains 3/3, Soul Harvest 2/2, Fel Concentration 3/3, Pandemic 3/3, Amplify Curse 1/1, Improved Bane of Agony 2/2, Malevolence 5/5, Siphon Life 1/1, Shadow Mastery 5/5, Destructive Reach 2/2, Bane 4/5, Molten Skin 5/5, Cataclysm 3/3, Shadowburn 1/1 | Core loop: against melee in world PvP and solo elites, open from Grim Reach-extended range. Instant Corruption, then Bane of Agony and Siphon Life. Then Amplify Curse + Curse of Weakness on the melee as it closes. Hold Drain Life through hits with Fel Concentration, where Pandemic and Malevolence crits are the payoff. Finish with Shadowburn. Drain Soul on a dying target mid-fight triggers Soul Harvest regen for the next enemy.",
+      "source_span": [
+        5435,
+        6294
+      ],
+      "source_hash": "511914ca17e5fc100b331a21c24d197920ee9ac12c994182ad409de4f7388057",
+      "merge_basis": "phrase_link",
+      "cluster": "cluster-1",
+      "representative": "hd-20261205-172908-5200b420de79/candidates/0/0/idea/1",
+      "similar_to": "hd-20261205-172908-5200b420de79/candidates/0/0/idea/1",
+      "similarity_to_representative": 0.5,
+      "evidence_token_overlap": 0.59375,
+      "context_token_overlap": 0.796875,
+      "evidence_family_echo": true,
+      "context_family_echo": true
+    },
+    {
+      "id": "hd-20261205-172908-5200b420de79/candidates/0/0/idea/12",
+      "candidate_id": "hd-20261205-172908-5200b420de79/candidates/0/0",
+      "text": "IDEA: Long-Reach Withering resource engine: health is held up by drains (Improved Drains, Pandemic crits) and Molten Skin's flat reduction. Mana is refilled mid-encounter through Soul Harvest on multi-enemy fights, rather than between pulls.",
+      "source_span": [
+        6295,
+        6536
+      ],
+      "source_hash": "511914ca17e5fc100b331a21c24d197920ee9ac12c994182ad409de4f7388057",
+      "merge_basis": null,
+      "cluster": "cluster-10",
+      "representative": "hd-20261205-172908-5200b420de79/candidates/0/0/idea/12",
+      "similar_to": null,
+      "similarity_to_representative": 1.0,
+      "evidence_token_overlap": 0.4838709677419355,
+      "context_token_overlap": 0.6774193548387096,
+      "evidence_family_echo": true,
+      "context_family_echo": true
+    },
+    {
+      "id": "hd-20261205-172908-5200b420de79/candidates/0/0/idea/13",
+      "candidate_id": "hd-20261205-172908-5200b420de79/candidates/0/0",
+      "text": "IDEA: Long-Reach Withering racial contribution: Ruthless crit for Pandemic, Will to Survive against stun-lock melee, Perception against Rogues.",
+      "source_span": [
+        6537,
+        6680
+      ],
+      "source_hash": "511914ca17e5fc100b331a21c24d197920ee9ac12c994182ad409de4f7388057",
+      "merge_basis": "phrase_link",
+      "cluster": "cluster-3",
+      "representative": "hd-20261205-172908-5200b420de79/candidates/0/0/idea/3",
+      "similar_to": "hd-20261205-172908-5200b420de79/candidates/0/0/idea/3",
+      "similarity_to_representative": 0.5,
+      "evidence_token_overlap": 0.4375,
+      "context_token_overlap": 0.875,
+      "evidence_family_echo": false,
+      "context_family_echo": false
+    },
+    {
+      "id": "hd-20261205-172908-5200b420de79/candidates/0/0/idea/14",
+      "candidate_id": "hd-20261205-172908-5200b420de79/candidates/0/0",
+      "text": "IDEA: Long-Reach Withering professions: Leatherworking (speed saddles to set engagement distance; temporary bracer kits) + Blacksmithing (belt buckles and portable repair for long world-PvP sessions). Weapons: staff or wand + off-hand. Environments: world PvP, battlegrounds, solo elites. Assumption challenged: \"melee denial needs slows or roots\". This build uses amplified Curse of Weakness and range instead of Curse of Exhaustion.",
+      "source_span": [
+        6681,
+        7115
+      ],
+      "source_hash": "511914ca17e5fc100b331a21c24d197920ee9ac12c994182ad409de4f7388057",
+      "merge_basis": null,
+      "cluster": "cluster-11",
+      "representative": "hd-20261205-172908-5200b420de79/candidates/0/0/idea/14",
+      "similar_to": null,
+      "similarity_to_representative": 1.0,
+      "evidence_token_overlap": 0.19047619047619047,
+      "context_token_overlap": 0.7142857142857143,
+      "evidence_family_echo": false,
+      "context_family_echo": false
+    },
+    {
+      "id": "hd-20261205-172908-5200b420de79/candidates/0/0/idea/15",
+      "candidate_id": "hd-20261205-172908-5200b420de79/candidates/0/0",
+      "text": "IDEA: Long-Reach Withering is closest to Exhaustion Tide (Affliction 36 / Destruction 15 kiting). It differs by taking no Curse of Exhaustion, no Nightfall and no Wrack. Its engine is range advantage plus Amplified Curse of Weakness plus Pandemic crit drains held under pressure. Its Soul Harvest use is mid-fight, not a kill-end tempo cycle as in Harvest Tempo.",
+      "source_span": [
+        7116,
+        7478
+      ],
+      "source_hash": "511914ca17e5fc100b331a21c24d197920ee9ac12c994182ad409de4f7388057",
+      "merge_basis": "phrase_link",
+      "cluster": "cluster-10",
+      "representative": "hd-20261205-172908-5200b420de79/candidates/0/0/idea/12",
+      "similar_to": "hd-20261205-172908-5200b420de79/candidates/0/0/idea/12",
+      "similarity_to_representative": 0.5,
+      "evidence_token_overlap": 0.42857142857142855,
+      "context_token_overlap": 0.7428571428571429,
+      "evidence_family_echo": true,
+      "context_family_echo": true
+    },
+    {
+      "id": "hd-20261205-172908-5200b420de79/candidates/0/0/idea/16",
+      "candidate_id": "hd-20261205-172908-5200b420de79/candidates/0/0",
+      "text": "IDEA: Build \"Veil Courier\" | Human | Warlock | Affliction 0 / Demonology 30 / Destruction 21 | Talents: Unholy Power 5/5, Improved Health Funnel 2/2, Demonic Embrace 4/5, Fel Vitality 3/3, Demonic Aegis 2/2, Improved Sayaad 3/3, Master Summoner 2/2, Fel Domination 1/1, Demonic Knowledge 3/3, Master Demonologist 5/5, Destructive Reach 2/2, Bane 3/5, Molten Skin 5/5, Cataclysm 3/3, Shadowburn 1/1, Ruin 1/5, Intensity 3/3, Agonizing Flames 3/3 | Core loop: escort or protect a weaker party by avoiding fights rather than tanking them. Eye of Kilrogg scouts the route, and the Sayaad's Lesser Invisibility (Improved Sayaad duration) scouts close. When a threat breaks through, Seduction (longer duration) removes one enemy. Searing Pain crits (Agonizing Flames) are hard-cast through hits with Intensity on the next one. Soulstone the protected ally, hand out Healthstones, and use Ritual of Summoning to regroup scattered allies. Threat-free Health Funnel keeps the Sayaad alive.",
+      "source_span": [
+        7899,
+        8879
+      ],
+      "source_hash": "511914ca17e5fc100b331a21c24d197920ee9ac12c994182ad409de4f7388057",
+      "merge_basis": "phrase_link",
+      "cluster": "cluster-1",
+      "representative": "hd-20261205-172908-5200b420de79/candidates/0/0/idea/1",
+      "similar_to": "hd-20261205-172908-5200b420de79/candidates/0/0/idea/1",
+      "similarity_to_representative": 0.5,
+      "evidence_token_overlap": 0.5411764705882353,
+      "context_token_overlap": 0.788235294117647,
+      "evidence_family_echo": true,
+      "context_family_echo": true
+    },
+    {
+      "id": "hd-20261205-172908-5200b420de79/candidates/0/0/idea/17",
+      "candidate_id": "hd-20261205-172908-5200b420de79/candidates/0/0",
+      "text": "IDEA: Veil Courier resource engine: a consumable economy. Soul Shards fund Soulstone, Healthstones and Ritual of Summoning. Fel Vitality and Cataclysm cover mana. Master Summoner and Fel Domination make it cheap to resummon a dead Sayaad mid-escort.",
+      "source_span": [
+        8880,
+        9129
+      ],
+      "source_hash": "511914ca17e5fc100b331a21c24d197920ee9ac12c994182ad409de4f7388057",
+      "merge_basis": "phrase_link",
+      "cluster": "cluster-6",
+      "representative": "hd-20261205-172908-5200b420de79/candidates/0/0/idea/7",
+      "similar_to": "hd-20261205-172908-5200b420de79/candidates/0/0/idea/7",
+      "similarity_to_representative": 0.5,
+      "evidence_token_overlap": 0.4074074074074074,
+      "context_token_overlap": 0.6666666666666666,
+      "evidence_family_echo": true,
+      "context_family_echo": true
+    },
+    {
+      "id": "hd-20261205-172908-5200b420de79/candidates/0/0/idea/18",
+      "candidate_id": "hd-20261205-172908-5200b420de79/candidates/0/0",
+      "text": "IDEA: Veil Courier racial contribution: Perception counters stealthed ambushers on escort routes. Will to Survive frees the warlock to Seduce, and The Human Spirit adds regen between legs of the route.",
+      "source_span": [
+        9130,
+        9331
+      ],
+      "source_hash": "511914ca17e5fc100b331a21c24d197920ee9ac12c994182ad409de4f7388057",
+      "merge_basis": "phrase_link",
+      "cluster": "cluster-7",
+      "representative": "hd-20261205-172908-5200b420de79/candidates/0/0/idea/8",
+      "similar_to": "hd-20261205-172908-5200b420de79/candidates/0/0/idea/8",
+      "similarity_to_representative": 0.5,
+      "evidence_token_overlap": 0.09090909090909091,
+      "context_token_overlap": 0.4090909090909091,
+      "evidence_family_echo": false,
+      "context_family_echo": false
+    },
+    {
+      "id": "hd-20261205-172908-5200b420de79/candidates/0/0/idea/19",
+      "candidate_id": "hd-20261205-172908-5200b420de79/candidates/0/0",
+      "text": "IDEA: Veil Courier professions: Engineering (gadgets and tinkers as engineer-only route tools) + Tailoring (cloak embroidery; Cloth Scavenging stock). Weapons: staff, or wand + off-hand. Environments: escort quests, protecting lowbies or a weaker party in world PvP, battleground flag support, exploration. Assumption challenged: \"protection means holding threat\". This build protects through scouting, avoidance and single-target crowd control.",
+      "source_span": [
+        9332,
+        9777
+      ],
+      "source_hash": "511914ca17e5fc100b331a21c24d197920ee9ac12c994182ad409de4f7388057",
+      "merge_basis": "phrase_link",
+      "cluster": "cluster-8",
+      "representative": "hd-20261205-172908-5200b420de79/candidates/0/0/idea/9",
+      "similar_to": "hd-20261205-172908-5200b420de79/candidates/0/0/idea/9",
+      "similarity_to_representative": 0.5,
+      "evidence_token_overlap": 0.06382978723404255,
+      "context_token_overlap": 0.5319148936170213,
+      "evidence_family_echo": false,
+      "context_family_echo": false
+    },
+    {
+      "id": "hd-20261205-172908-5200b420de79/candidates/0/0/idea/20",
+      "candidate_id": "hd-20261205-172908-5200b420de79/candidates/0/0",
+      "text": "IDEA: Veil Courier is closest to Waylight Shepherd (escort with Voidwalker Torment, Demonic Brand and Curse of Exhaustion). It differs by having no threat engine at all. It uses the Sayaad with Improved Sayaad for stealth-scouting and Seduction peels, and its utility comes from the shard economy.",
+      "source_span": [
+        9778,
+        10075
+      ],
+      "source_hash": "511914ca17e5fc100b331a21c24d197920ee9ac12c994182ad409de4f7388057",
+      "merge_basis": null,
+      "cluster": "cluster-12",
+      "representative": "hd-20261205-172908-5200b420de79/candidates/0/0/idea/20",
+      "similar_to": null,
+      "similarity_to_representative": 1.0,
+      "evidence_token_overlap": 0.4482758620689655,
+      "context_token_overlap": 0.8275862068965517,
+      "evidence_family_echo": true,
+      "context_family_echo": true
+    },
+    {
+      "id": "hd-20261205-172908-5200b420de79/candidates/0/1/idea/1",
+      "candidate_id": "hd-20261205-172908-5200b420de79/candidates/0/1",
+      "text": "IDEA: Hellfire Anvil | Human | Warlock | Destruction 23: Destructive Reach 2/2, Bane 3/5, Molten Skin 5/5, Cataclysm 3/3, Ruin 1/5, Shadowburn 1/1, Intensity 3/3, Agonizing Flames 3/3, Pyroclasm 2/2 | Affliction 13: Improved Corruption 3/5, Improved Life Tap 2/2, Improved Drains 3/3, Soul Harvest 2/2, Fel Concentration 3/3 | Demonology 15: Demonic Embrace 5/5, Demonic Aegis 2/2, Fel Vitality 3/3, Master Summoner 2/2, Demonic Sacrifice 1/1, Improved Health Funnel 2/2",
+      "source_span": [
+        0,
+        470
+      ],
+      "source_hash": "d5ab4d54e9f66a2fbf02e0708e55c0ffc68bb916fdc6ee0639d930fb29a76c42",
+      "merge_basis": "phrase_link",
+      "cluster": "cluster-1",
+      "representative": "hd-20261205-172908-5200b420de79/candidates/0/0/idea/1",
+      "similar_to": "hd-20261205-172908-5200b420de79/candidates/0/0/idea/1",
+      "similarity_to_representative": 0.5,
+      "evidence_token_overlap": 0.9459459459459459,
+      "context_token_overlap": 0.972972972972973,
+      "evidence_family_echo": true,
+      "context_family_echo": true
+    },
+    {
+      "id": "hd-20261205-172908-5200b420de79/candidates/0/1/idea/2",
+      "candidate_id": "hd-20261205-172908-5200b420de79/candidates/0/1",
+      "text": "IDEA: Hellfire Anvil core loop: sacrifice Voidwalker, buff Demon Armor, gather a non-elite pack, and channel Hellfire in the middle of it. Intensity resists pushback and Pyroclasm can stun the pack. When health runs low, step to the edge and Drain Life one target, with Fel Concentration resisting pushback. Finish the last mob with Drain Soul to trigger Soul Harvest regeneration before the next gather.",
+      "source_span": [
+        471,
+        875
+      ],
+      "source_hash": "d5ab4d54e9f66a2fbf02e0708e55c0ffc68bb916fdc6ee0639d930fb29a76c42",
+      "merge_basis": null,
+      "cluster": "cluster-13",
+      "representative": "hd-20261205-172908-5200b420de79/candidates/0/1/idea/2",
+      "similar_to": null,
+      "similarity_to_representative": 1.0,
+      "evidence_token_overlap": 0.5,
+      "context_token_overlap": 0.6428571428571429,
+      "evidence_family_echo": true,
+      "context_family_echo": true
+    },
+    {
+      "id": "hd-20261205-172908-5200b420de79/candidates/0/1/idea/3",
+      "candidate_id": "hd-20261205-172908-5200b420de79/candidates/0/1",
+      "text": "IDEA: Hellfire Anvil resource engine: health is spent by Hellfire self-damage and by Life Tap. It is bought back through Drain Life, Voidwalker sacrifice regeneration, and +25% food and bandages between packs. Mana comes from Life Tap, Fel Vitality's +15% maximum mana, Cataclysm's cost reduction, and the Soul Harvest window.",
+      "source_span": [
+        876,
+        1202
+      ],
+      "source_hash": "d5ab4d54e9f66a2fbf02e0708e55c0ffc68bb916fdc6ee0639d930fb29a76c42",
+      "merge_basis": "phrase_link",
+      "cluster": "cluster-2",
+      "representative": "hd-20261205-172908-5200b420de79/candidates/0/0/idea/2",
+      "similar_to": "hd-20261205-172908-5200b420de79/candidates/0/0/idea/2",
+      "similarity_to_representative": 0.5,
+      "evidence_token_overlap": 0.5757575757575758,
+      "context_token_overlap": 0.8787878787878788,
+      "evidence_family_echo": true,
+      "context_family_echo": true
+    },
+    {
+      "id": "hd-20261205-172908-5200b420de79/candidates/0/1/idea/4",
+      "candidate_id": "hd-20261205-172908-5200b420de79/candidates/0/1",
+      "text": "IDEA: Hellfire Anvil racial contribution: Will to Survive breaks the stun that would otherwise strand you mid-pack. Ruthless +1% crit feeds Ruin on Hellfire ticks. The Human Spirit raises Spirit for out-of-combat regeneration.",
+      "source_span": [
+        1203,
+        1429
+      ],
+      "source_hash": "d5ab4d54e9f66a2fbf02e0708e55c0ffc68bb916fdc6ee0639d930fb29a76c42",
+      "merge_basis": "phrase_link",
+      "cluster": "cluster-3",
+      "representative": "hd-20261205-172908-5200b420de79/candidates/0/0/idea/3",
+      "similar_to": "hd-20261205-172908-5200b420de79/candidates/0/0/idea/3",
+      "similarity_to_representative": 0.5,
+      "evidence_token_overlap": 0.25,
+      "context_token_overlap": 0.7916666666666666,
+      "evidence_family_echo": false,
+      "context_family_echo": false
+    },
+    {
+      "id": "hd-20261205-172908-5200b420de79/candidates/0/1/idea/5",
+      "candidate_id": "hd-20261205-172908-5200b420de79/candidates/0/1",
+      "text": "IDEA: Hellfire Anvil professions: Tailoring, where Cloth Scavenging pays off on humanoid packs and cloak embroidery is profession-only. Enchanting, where self-applied ring enchants are profession-only.",
+      "source_span": [
+        1430,
+        1631
+      ],
+      "source_hash": "d5ab4d54e9f66a2fbf02e0708e55c0ffc68bb916fdc6ee0639d930fb29a76c42",
+      "merge_basis": "phrase_link",
+      "cluster": "cluster-4",
+      "representative": "hd-20261205-172908-5200b420de79/candidates/0/0/idea/4",
+      "similar_to": "hd-20261205-172908-5200b420de79/candidates/0/0/idea/4",
+      "similarity_to_representative": 0.5,
+      "evidence_token_overlap": 0.1,
+      "context_token_overlap": 0.7,
+      "evidence_family_echo": false,
+      "context_family_echo": false
+    },
+    {
+      "id": "hd-20261205-172908-5200b420de79/candidates/0/1/idea/6",
+      "candidate_id": "hd-20261205-172908-5200b420de79/candidates/0/1",
+      "text": "IDEA: Hellfire Anvil weapons and environment: staff for stats, wand for finishing. Built for solo questing on dense humanoid camps, five-player dungeons as an AoE add-clearer behind the tank, and world PvP against melee groups.",
+      "source_span": [
+        1632,
+        1859
+      ],
+      "source_hash": "d5ab4d54e9f66a2fbf02e0708e55c0ffc68bb916fdc6ee0639d930fb29a76c42",
+      "merge_basis": null,
+      "cluster": "cluster-14",
+      "representative": "hd-20261205-172908-5200b420de79/candidates/0/1/idea/6",
+      "similar_to": null,
+      "similarity_to_representative": 1.0,
+      "evidence_token_overlap": 0.07407407407407407,
+      "context_token_overlap": 0.5185185185185185,
+      "evidence_family_echo": false,
+      "context_family_echo": false
+    },
+    {
+      "id": "hd-20261205-172908-5200b420de79/candidates/0/1/idea/7",
+      "candidate_id": "hd-20261205-172908-5200b420de79/candidates/0/1",
+      "text": "IDEA: Hellfire Anvil challenged assumption: it tests whether a cloth caster can be a point-blank AoE grinder rather than a ranged turret.",
+      "source_span": [
+        1860,
+        1997
+      ],
+      "source_hash": "d5ab4d54e9f66a2fbf02e0708e55c0ffc68bb916fdc6ee0639d930fb29a76c42",
+      "merge_basis": null,
+      "cluster": "cluster-15",
+      "representative": "hd-20261205-172908-5200b420de79/candidates/0/1/idea/7",
+      "similar_to": null,
+      "similarity_to_representative": 1.0,
+      "evidence_token_overlap": 0.2,
+      "context_token_overlap": 0.3333333333333333,
+      "evidence_family_echo": false,
+      "context_family_echo": false
+    },
+    {
+      "id": "hd-20261205-172908-5200b420de79/candidates/0/1/idea/8",
+      "candidate_id": "hd-20261205-172908-5200b420de79/candidates/0/1",
+      "text": "IDEA: Hellfire Anvil closest explored family is Cinder Bastion, which is single-target Searing Pain tanking with Bane of Havoc. Anvil is a self-damaging AoE channel engine built on pushback resistance (Intensity plus Fel Concentration), Pyroclasm stuns, and Hellfire. It uses no Havoc, Searing Pain, or Soul Link.",
+      "source_span": [
+        1998,
+        2311
+      ],
+      "source_hash": "d5ab4d54e9f66a2fbf02e0708e55c0ffc68bb916fdc6ee0639d930fb29a76c42",
+      "merge_basis": null,
+      "cluster": "cluster-16",
+      "representative": "hd-20261205-172908-5200b420de79/candidates/0/1/idea/8",
+      "similar_to": null,
+      "similarity_to_representative": 1.0,
+      "evidence_token_overlap": 0.42424242424242425,
+      "context_token_overlap": 0.7878787878787878,
+      "evidence_family_echo": true,
+      "context_family_echo": true
+    },
+    {
+      "id": "hd-20261205-172908-5200b420de79/candidates/0/1/idea/9",
+      "candidate_id": "hd-20261205-172908-5200b420de79/candidates/0/1",
+      "text": "IDEA: Seduction Jailer | Human | Warlock | Demonology 30: Unholy Power 5/5, Demonic Embrace 4/5, Fel Vitality 3/3, Demonic Aegis 2/2, Improved Sayaad 3/3, Master Summoner 2/2, Fel Domination 1/1, Demonic Knowledge 3/3, Improved Felhunter 2/3, Master Demonologist 5/5 | Affliction 21: Suppression 5/5, Grim Reach 2/2, Improved Drains 3/3, Amplify Curse 1/1, Fel Concentration 3/3, Improved Bane of Agony 1/2, Curse of Exhaustion 1/1, Nightfall 2/2, Malevolence 2/5, Siphon Life 1/1",
+      "source_span": [
+        2982,
+        3462
+      ],
+      "source_hash": "d5ab4d54e9f66a2fbf02e0708e55c0ffc68bb916fdc6ee0639d930fb29a76c42",
+      "merge_basis": "phrase_link",
+      "cluster": "cluster-1",
+      "representative": "hd-20261205-172908-5200b420de79/candidates/0/0/idea/1",
+      "similar_to": "hd-20261205-172908-5200b420de79/candidates/0/0/idea/1",
+      "similarity_to_representative": 0.5,
+      "evidence_token_overlap": 0.9428571428571428,
+      "context_token_overlap": 0.9714285714285714,
+      "evidence_family_echo": true,
+      "context_family_echo": true
+    },
+    {
+      "id": "hd-20261205-172908-5200b420de79/candidates/0/1/idea/10",
+      "candidate_id": "hd-20261205-172908-5200b420de79/candidates/0/1",
+      "text": "IDEA: Seduction Jailer core loop: the build runs a control rotation in 1vX world PvP. The Succubus opens with lengthened Seduction on the most dangerous enemy. You Fear the second enemy and Amplify Curse into Curse of Exhaustion on the third. Then kite with Corruption, Siphon Life and Nightfall instants, and re-Seduce as each Seduction ends. Lesser Invisibility, lengthened by Improved Sayaad, lets the Succubus reposition or scout.",
+      "source_span": [
+        3463,
+        3897
+      ],
+      "source_hash": "d5ab4d54e9f66a2fbf02e0708e55c0ffc68bb916fdc6ee0639d930fb29a76c42",
+      "merge_basis": null,
+      "cluster": "cluster-17",
+      "representative": "hd-20261205-172908-5200b420de79/candidates/0/1/idea/10",
+      "similar_to": null,
+      "similarity_to_representative": 1.0,
+      "evidence_token_overlap": 0.38095238095238093,
+      "context_token_overlap": 0.6666666666666666,
+      "evidence_family_echo": false,
+      "context_family_echo": false
+    },
+    {
+      "id": "hd-20261205-172908-5200b420de79/candidates/0/1/idea/11",
+      "candidate_id": "hd-20261205-172908-5200b420de79/candidates/0/1",
+      "text": "IDEA: Seduction Jailer resource engine: crowd-control uptime is the real resource. Seduction duration, Fear, and Curse of Exhaustion are rotated so no more than one enemy is free at a time. Mana is paid from Life Tap and Siphon Life health. Fel Domination plus Master Summoner gives an emergency resummon if the Succubus dies.",
+      "source_span": [
+        3898,
+        4224
+      ],
+      "source_hash": "d5ab4d54e9f66a2fbf02e0708e55c0ffc68bb916fdc6ee0639d930fb29a76c42",
+      "merge_basis": null,
+      "cluster": "cluster-18",
+      "representative": "hd-20261205-172908-5200b420de79/candidates/0/1/idea/11",
+      "similar_to": null,
+      "similarity_to_representative": 1.0,
+      "evidence_token_overlap": 0.5675675675675675,
+      "context_token_overlap": 0.6756756756756757,
+      "evidence_family_echo": true,
+      "context_family_echo": true
+    },
+    {
+      "id": "hd-20261205-172908-5200b420de79/candidates/0/1/idea/12",
+      "candidate_id": "hd-20261205-172908-5200b420de79/candidates/0/1",
+      "text": "IDEA: Seduction Jailer racial contribution: Will to Survive breaks the stun that would end the control chain. Perception helps spot stealthed rogues before they open on you.",
+      "source_span": [
+        4225,
+        4398
+      ],
+      "source_hash": "d5ab4d54e9f66a2fbf02e0708e55c0ffc68bb916fdc6ee0639d930fb29a76c42",
+      "merge_basis": "phrase_link",
+      "cluster": "cluster-7",
+      "representative": "hd-20261205-172908-5200b420de79/candidates/0/0/idea/8",
+      "similar_to": "hd-20261205-172908-5200b420de79/candidates/0/0/idea/8",
+      "similarity_to_representative": 0.5,
+      "evidence_token_overlap": 0.25,
+      "context_token_overlap": 0.65,
+      "evidence_family_echo": false,
+      "context_family_echo": false
+    },
+    {
+      "id": "hd-20261205-172908-5200b420de79/candidates/0/1/idea/13",
+      "candidate_id": "hd-20261205-172908-5200b420de79/candidates/0/1",
+      "text": "IDEA: Seduction Jailer professions: Engineering, where gadgets and tinkers that are profession-only add an extra control or escape tool. Leatherworking, where temporary bracer kits and speed saddles help you re-engage or escape after a Seduction break.",
+      "source_span": [
+        4399,
+        4651
+      ],
+      "source_hash": "d5ab4d54e9f66a2fbf02e0708e55c0ffc68bb916fdc6ee0639d930fb29a76c42",
+      "merge_basis": "phrase_link",
+      "cluster": "cluster-8",
+      "representative": "hd-20261205-172908-5200b420de79/candidates/0/0/idea/9",
+      "similar_to": "hd-20261205-172908-5200b420de79/candidates/0/0/idea/9",
+      "similarity_to_representative": 0.5,
+      "evidence_token_overlap": 0.2,
+      "context_token_overlap": 0.8,
+      "evidence_family_echo": false,
+      "context_family_echo": false
+    },
+    {
+      "id": "hd-20261205-172908-5200b420de79/candidates/0/1/idea/14",
+      "candidate_id": "hd-20261205-172908-5200b420de79/candidates/0/1",
+      "text": "IDEA: Seduction Jailer weapons and environment: dagger plus off-hand, and a wand. Built for world PvP, battleground node defense, and five-player dungeon crowd control on humanoids.",
+      "source_span": [
+        4652,
+        4833
+      ],
+      "source_hash": "d5ab4d54e9f66a2fbf02e0708e55c0ffc68bb916fdc6ee0639d930fb29a76c42",
+      "merge_basis": "phrase_link",
+      "cluster": "cluster-14",
+      "representative": "hd-20261205-172908-5200b420de79/candidates/0/1/idea/6",
+      "similar_to": "hd-20261205-172908-5200b420de79/candidates/0/1/idea/6",
+      "similarity_to_representative": 0.5,
+      "evidence_token_overlap": 0.047619047619047616,
+      "context_token_overlap": 0.38095238095238093,
+      "evidence_family_echo": false,
+      "context_family_echo": false
+    },
+    {
+      "id": "hd-20261205-172908-5200b420de79/candidates/0/1/idea/15",
+      "candidate_id": "hd-20261205-172908-5200b420de79/candidates/0/1",
+      "text": "IDEA: Seduction Jailer challenged assumption: it tests whether the Succubus can be the primary engine, as a sustained lockdown tool rather than an occasional interrupt.",
+      "source_span": [
+        4834,
+        5002
+      ],
+      "source_hash": "d5ab4d54e9f66a2fbf02e0708e55c0ffc68bb916fdc6ee0639d930fb29a76c42",
+      "merge_basis": "phrase_link",
+      "cluster": "cluster-15",
+      "representative": "hd-20261205-172908-5200b420de79/candidates/0/1/idea/7",
+      "similar_to": "hd-20261205-172908-5200b420de79/candidates/0/1/idea/7",
+      "similarity_to_representative": 0.5,
+      "evidence_token_overlap": 0.2,
+      "context_token_overlap": 0.4,
+      "evidence_family_echo": false,
+      "context_family_echo": false
+    },
+    {
+      "id": "hd-20261205-172908-5200b420de79/candidates/0/1/idea/16",
+      "candidate_id": "hd-20261205-172908-5200b420de79/candidates/0/1",
+      "text": "IDEA: Seduction Jailer closest explored family is Exhaustion Tide or Mounted Outrider, which both kite with Curse of Exhaustion. The Jailer's core is extending pet crowd control (Improved Sayaad) and rotating Seduction, Fear and Exhaustion across multiple enemies. Exhaustion is the third leg, not the engine. Pact Quartermaster only used Seduction situationally per pull.",
+      "source_span": [
+        5003,
+        5375
+      ],
+      "source_hash": "d5ab4d54e9f66a2fbf02e0708e55c0ffc68bb916fdc6ee0639d930fb29a76c42",
+      "merge_basis": "phrase_link",
+      "cluster": "cluster-16",
+      "representative": "hd-20261205-172908-5200b420de79/candidates/0/1/idea/8",
+      "similar_to": "hd-20261205-172908-5200b420de79/candidates/0/1/idea/8",
+      "similarity_to_representative": 0.5,
+      "evidence_token_overlap": 0.3235294117647059,
+      "context_token_overlap": 0.6764705882352942,
+      "evidence_family_echo": true,
+      "context_family_echo": true
+    },
+    {
+      "id": "hd-20261205-172908-5200b420de79/candidates/0/1/idea/17",
+      "candidate_id": "hd-20261205-172908-5200b420de79/candidates/0/1",
+      "text": "IDEA: Kilrogg Soul Fire Ambusher | Human | Warlock | Destruction 26: Bane 5/5, Destructive Reach 2/2, Cataclysm 3/3, Molten Skin 2/5, Ruin 5/5, Shadowburn 1/1, Intensity 3/3, Agonizing Flames 3/3, Pyroclasm 2/2 | Affliction 16: Suppression 5/5, Improved Life Tap 2/2, Improved Drains 3/3, Amplify Curse 1/1, Fel Concentration 3/3, Improved Bane of Agony 1/2, Curse of Exhaustion 1/1 | Demonology 9: Demonic Embrace 5/5, Fel Vitality 3/3, Demonic Aegis 1/2",
+      "source_span": [
+        5919,
+        6374
+      ],
+      "source_hash": "d5ab4d54e9f66a2fbf02e0708e55c0ffc68bb916fdc6ee0639d930fb29a76c42",
+      "merge_basis": "phrase_link",
+      "cluster": "cluster-1",
+      "representative": "hd-20261205-172908-5200b420de79/candidates/0/0/idea/1",
+      "similar_to": "hd-20261205-172908-5200b420de79/candidates/0/0/idea/1",
+      "similarity_to_representative": 0.5,
+      "evidence_token_overlap": 0.9166666666666666,
+      "context_token_overlap": 0.9722222222222222,
+      "evidence_family_echo": true,
+      "context_family_echo": true
+    },
+    {
+      "id": "hd-20261205-172908-5200b420de79/candidates/0/1/idea/18",
+      "candidate_id": "hd-20261205-172908-5200b420de79/candidates/0/1",
+      "text": "IDEA: Kilrogg Soul Fire Ambusher core loop: scout the route or flag carrier with Eye of Kilrogg, then hard-cast Soul Fire from extended range as the opener. Bane shortens the cast, Ruin raises crit damage, and Pyroclasm has a chance to stun. Follow with Searing Pain, then Shadowburn as the finisher; a kill within 8 seconds refunds the Soul Shard for the next opener. Use Curse of Exhaustion on targets that flee.",
+      "source_span": [
+        6375,
+        6789
+      ],
+      "source_hash": "d5ab4d54e9f66a2fbf02e0708e55c0ffc68bb916fdc6ee0639d930fb29a76c42",
+      "merge_basis": null,
+      "cluster": "cluster-19",
+      "representative": "hd-20261205-172908-5200b420de79/candidates/0/1/idea/18",
+      "similar_to": null,
+      "similarity_to_representative": 1.0,
+      "evidence_token_overlap": 0.4634146341463415,
+      "context_token_overlap": 0.6829268292682927,
+      "evidence_family_echo": true,
+      "context_family_echo": true
+    },
+    {
+      "id": "hd-20261205-172908-5200b420de79/candidates/0/1/idea/19",
+      "candidate_id": "hd-20261205-172908-5200b420de79/candidates/0/1",
+      "text": "IDEA: Kilrogg Soul Fire Ambusher resource engine: Soul Shards follow a pay-per-kill loop. Each opener spends one shard, and each Shadowburn-confirmed kill returns one, with no Drain Soul banking or Decimation. Mana comes from Cataclysm-discounted Destruction spells and Life Tap.",
+      "source_span": [
+        6790,
+        7069
+      ],
+      "source_hash": "d5ab4d54e9f66a2fbf02e0708e55c0ffc68bb916fdc6ee0639d930fb29a76c42",
+      "merge_basis": "phrase_link",
+      "cluster": "cluster-6",
+      "representative": "hd-20261205-172908-5200b420de79/candidates/0/0/idea/7",
+      "similar_to": "hd-20261205-172908-5200b420de79/candidates/0/0/idea/7",
+      "similarity_to_representative": 0.5,
+      "evidence_token_overlap": 0.5,
+      "context_token_overlap": 0.7333333333333333,
+      "evidence_family_echo": true,
+      "context_family_echo": true
+    },
+    {
+      "id": "hd-20261205-172908-5200b420de79/candidates/0/1/idea/20",
+      "candidate_id": "hd-20261205-172908-5200b420de79/candidates/0/1",
+      "text": "IDEA: Kilrogg Soul Fire Ambusher racial contribution: Ruthless +1% crit multiplies with Ruin on the alpha strike. Perception detects stealthed counter-ambushers. Will to Survive breaks the stun on the retaliation.",
+      "source_span": [
+        7070,
+        7283
+      ],
+      "source_hash": "d5ab4d54e9f66a2fbf02e0708e55c0ffc68bb916fdc6ee0639d930fb29a76c42",
+      "merge_basis": "phrase_link",
+      "cluster": "cluster-3",
+      "representative": "hd-20261205-172908-5200b420de79/candidates/0/0/idea/3",
+      "similar_to": "hd-20261205-172908-5200b420de79/candidates/0/0/idea/3",
+      "similarity_to_representative": 0.5,
+      "evidence_token_overlap": 0.2727272727272727,
+      "context_token_overlap": 0.6363636363636364,
+      "evidence_family_echo": true,
+      "context_family_echo": true
+    },
+    {
+      "id": "hd-20261205-172908-5200b420de79/candidates/0/1/idea/21",
+      "candidate_id": "hd-20261205-172908-5200b420de79/candidates/0/1",
+      "text": "IDEA: Kilrogg Soul Fire Ambusher professions: Engineering, where profession-only gadgets add a gap or escape tool after the burst. Alchemy, where the profession-only Philosopher's Stone upgrades cover potions between ambushes.",
+      "source_span": [
+        7284,
+        7510
+      ],
+      "source_hash": "d5ab4d54e9f66a2fbf02e0708e55c0ffc68bb916fdc6ee0639d930fb29a76c42",
+      "merge_basis": null,
+      "cluster": "cluster-20",
+      "representative": "hd-20261205-172908-5200b420de79/candidates/0/1/idea/21",
+      "similar_to": null,
+      "similarity_to_representative": 1.0,
+      "evidence_token_overlap": 0.20833333333333334,
+      "context_token_overlap": 0.75,
+      "evidence_family_echo": true,
+      "context_family_echo": true
+    },
+    {
+      "id": "hd-20261205-172908-5200b420de79/candidates/0/1/idea/22",
+      "candidate_id": "hd-20261205-172908-5200b420de79/candidates/0/1",
+      "text": "IDEA: Kilrogg Soul Fire Ambusher weapons and environment: staff, and a wand. Built for world PvP ambushes, battleground interception of carriers, and solo exploration of contested zones.",
+      "source_span": [
+        7511,
+        7697
+      ],
+      "source_hash": "d5ab4d54e9f66a2fbf02e0708e55c0ffc68bb916fdc6ee0639d930fb29a76c42",
+      "merge_basis": "phrase_link",
+      "cluster": "cluster-14",
+      "representative": "hd-20261205-172908-5200b420de79/candidates/0/1/idea/6",
+      "similar_to": "hd-20261205-172908-5200b420de79/candidates/0/1/idea/6",
+      "similarity_to_representative": 0.5,
+      "evidence_token_overlap": 0.10526315789473684,
+      "context_token_overlap": 0.5263157894736842,
+      "evidence_family_echo": false,
+      "context_family_echo": true
+    },
+    {
+      "id": "hd-20261205-172908-5200b420de79/candidates/0/1/idea/23",
+      "candidate_id": "hd-20261205-172908-5200b420de79/candidates/0/1",
+      "text": "IDEA: Kilrogg Soul Fire Ambusher challenged assumption: it tests whether hard-cast Soul Fire can be a viable opener without Decimation, sustained by Shadowburn's shard refund instead of a shard bank.",
+      "source_span": [
+        7698,
+        7897
+      ],
+      "source_hash": "d5ab4d54e9f66a2fbf02e0708e55c0ffc68bb916fdc6ee0639d930fb29a76c42",
+      "merge_basis": "phrase_link",
+      "cluster": "cluster-19",
+      "representative": "hd-20261205-172908-5200b420de79/candidates/0/1/idea/18",
+      "similar_to": "hd-20261205-172908-5200b420de79/candidates/0/1/idea/18",
+      "similarity_to_representative": 0.5,
+      "evidence_token_overlap": 0.42105263157894735,
+      "context_token_overlap": 0.631578947368421,
+      "evidence_family_echo": true,
+      "context_family_echo": true
+    },
+    {
+      "id": "hd-20261205-172908-5200b420de79/candidates/0/1/idea/24",
+      "candidate_id": "hd-20261205-172908-5200b420de79/candidates/0/1",
+      "text": "IDEA: Kilrogg Soul Fire Ambusher closest explored family is Shard Foundry, which banks shards through Drain Soul and chains Soul Fire through Decimation. The Ambusher uses one Soul Fire per fight, as a scouted alpha strike, in a shard loop closed by Shadowburn. It uses no Demonology execute talents and no Bane of Havoc.",
+      "source_span": [
+        7898,
+        8219
+      ],
+      "source_hash": "d5ab4d54e9f66a2fbf02e0708e55c0ffc68bb916fdc6ee0639d930fb29a76c42",
+      "merge_basis": "phrase_link",
+      "cluster": "cluster-16",
+      "representative": "hd-20261205-172908-5200b420de79/candidates/0/1/idea/8",
+      "similar_to": "hd-20261205-172908-5200b420de79/candidates/0/1/idea/8",
+      "similarity_to_representative": 0.5,
+      "evidence_token_overlap": 0.43333333333333335,
+      "context_token_overlap": 0.8333333333333334,
+      "evidence_family_echo": true,
+      "context_family_echo": true
+    },
+    {
+      "id": "hd-20261205-172908-5200b420de79/candidates/0/1/idea/25",
+      "candidate_id": "hd-20261205-172908-5200b420de79/candidates/0/1",
+      "text": "IDEA: Paranoia Sentinel | Human | Warlock | Demonology 31: Unholy Power 5/5, Demonic Embrace 5/5, Improved Health Funnel 2/2, Fel Vitality 3/3, Demonic Aegis 2/2, Master Summoner 2/2, Fel Domination 1/1, Improved Felhunter 3/3, Demonic Knowledge 3/3, Master Demonologist 5/5 | Affliction 20: Suppression 5/5, Grim Reach 2/2, Improved Drains 3/3, Amplify Curse 1/1, Fel Concentration 3/3, Improved Bane of Agony 1/2, Curse of Exhaustion 1/1, Nightfall 2/2, Malevolence 2/5",
+      "source_span": [
+        8849,
+        9320
+      ],
+      "source_hash": "d5ab4d54e9f66a2fbf02e0708e55c0ffc68bb916fdc6ee0639d930fb29a76c42",
+      "merge_basis": "phrase_link",
+      "cluster": "cluster-1",
+      "representative": "hd-20261205-172908-5200b420de79/candidates/0/0/idea/1",
+      "similar_to": "hd-20261205-172908-5200b420de79/candidates/0/0/idea/1",
+      "similarity_to_representative": 0.5,
+      "evidence_token_overlap": 0.9411764705882353,
+      "context_token_overlap": 0.9705882352941176,
+      "evidence_family_echo": true,
+      "context_family_echo": true
+    },
+    {
+      "id": "hd-20261205-172908-5200b420de79/candidates/0/1/idea/26",
+      "candidate_id": "hd-20261205-172908-5200b420de79/candidates/0/1",
+      "text": "IDEA: Paranoia Sentinel core loop: this is a stealth-denial node or flag defender. The Felhunter's Paranoia, with detection raised by Improved Felhunter, plus Human Perception reveal approaching rogues and druids. Eye of Kilrogg watches the second approach. Spell Lock, on a shortened cooldown, counters casters, and Devour Magic, with stronger healing, strips buffs. Curse of Exhaustion and Drain Life with Fel Concentration hold the defender in place until help arrives. Health Funnel keeps the Felhunter alive regardless of its health and generates no threat.",
+      "source_span": [
+        9321,
+        9883
+      ],
+      "source_hash": "d5ab4d54e9f66a2fbf02e0708e55c0ffc68bb916fdc6ee0639d930fb29a76c42",
+      "merge_basis": null,
+      "cluster": "cluster-21",
+      "representative": "hd-20261205-172908-5200b420de79/candidates/0/1/idea/26",
+      "similar_to": null,
+      "similarity_to_representative": 1.0,
+      "evidence_token_overlap": 0.40350877192982454,
+      "context_token_overlap": 0.6491228070175439,
+      "evidence_family_echo": true,
+      "context_family_echo": true
+    },
+    {
+      "id": "hd-20261205-172908-5200b420de79/candidates/0/1/idea/27",
+      "candidate_id": "hd-20261205-172908-5200b420de79/candidates/0/1",
+      "text": "IDEA: Paranoia Sentinel resource engine: the Felhunter's survival is the resource. Improved Health Funnel converts your health into pet uptime, and Drain Life refills it. Fel Domination plus Master Summoner gives an emergency resummon. Mana comes from Fel Vitality and Life Tap.",
+      "source_span": [
+        9884,
+        10162
+      ],
+      "source_hash": "d5ab4d54e9f66a2fbf02e0708e55c0ffc68bb916fdc6ee0639d930fb29a76c42",
+      "merge_basis": "phrase_link",
+      "cluster": "cluster-2",
+      "representative": "hd-20261205-172908-5200b420de79/candidates/0/0/idea/2",
+      "similar_to": "hd-20261205-172908-5200b420de79/candidates/0/0/idea/2",
+      "similarity_to_representative": 0.5,
+      "evidence_token_overlap": 0.6,
+      "context_token_overlap": 0.7666666666666667,
+      "evidence_family_echo": true,
+      "context_family_echo": true
+    },
+    {
+      "id": "hd-20261205-172908-5200b420de79/candidates/0/1/idea/28",
+      "candidate_id": "hd-20261205-172908-5200b420de79/candidates/0/1",
+      "text": "IDEA: Paranoia Sentinel racial contribution: Perception stacks with Paranoia for layered stealth detection. Will to Survive escapes a Cheap Shot-style opener.",
+      "source_span": [
+        10163,
+        10321
+      ],
+      "source_hash": "d5ab4d54e9f66a2fbf02e0708e55c0ffc68bb916fdc6ee0639d930fb29a76c42",
+      "merge_basis": "phrase_link",
+      "cluster": "cluster-7",
+      "representative": "hd-20261205-172908-5200b420de79/candidates/0/0/idea/8",
+      "similar_to": "hd-20261205-172908-5200b420de79/candidates/0/0/idea/8",
+      "similarity_to_representative": 0.5,
+      "evidence_token_overlap": 0.1875,
+      "context_token_overlap": 0.5625,
+      "evidence_family_echo": false,
+      "context_family_echo": false
+    },
+    {
+      "id": "hd-20261205-172908-5200b420de79/candidates/0/1/idea/29",
+      "candidate_id": "hd-20261205-172908-5200b420de79/candidates/0/1",
+      "text": "IDEA: Paranoia Sentinel professions: Engineering, where profession-only gadgets can serve as tripwire or alarm tools at a node. Tailoring, where cloak embroidery is profession-only.",
+      "source_span": [
+        10322,
+        10503
+      ],
+      "source_hash": "d5ab4d54e9f66a2fbf02e0708e55c0ffc68bb916fdc6ee0639d930fb29a76c42",
+      "merge_basis": "phrase_link",
+      "cluster": "cluster-20",
+      "representative": "hd-20261205-172908-5200b420de79/candidates/0/1/idea/21",
+      "similar_to": "hd-20261205-172908-5200b420de79/candidates/0/1/idea/21",
+      "similarity_to_representative": 0.5,
+      "evidence_token_overlap": 0.17647058823529413,
+      "context_token_overlap": 0.6470588235294118,
+      "evidence_family_echo": false,
+      "context_family_echo": false
+    },
+    {
+      "id": "hd-20261205-172908-5200b420de79/candidates/0/1/idea/30",
+      "candidate_id": "hd-20261205-172908-5200b420de79/candidates/0/1",
+      "text": "IDEA: Paranoia Sentinel weapons and environment: staff, and a wand. Built for battleground base defense, world PvP camp protection, and five-player dungeons as an anti-caster and anti-stealth support.",
+      "source_span": [
+        10504,
+        10704
+      ],
+      "source_hash": "d5ab4d54e9f66a2fbf02e0708e55c0ffc68bb916fdc6ee0639d930fb29a76c42",
+      "merge_basis": "phrase_link",
+      "cluster": "cluster-14",
+      "representative": "hd-20261205-172908-5200b420de79/candidates/0/1/idea/6",
+      "similar_to": "hd-20261205-172908-5200b420de79/candidates/0/1/idea/6",
+      "similarity_to_representative": 0.5,
+      "evidence_token_overlap": 0.09523809523809523,
+      "context_token_overlap": 0.47619047619047616,
+      "evidence_family_echo": false,
+      "context_family_echo": false
+    },
+    {
+      "id": "hd-20261205-172908-5200b420de79/candidates/0/1/idea/31",
+      "candidate_id": "hd-20261205-172908-5200b420de79/candidates/0/1",
+      "text": "IDEA: Paranoia Sentinel challenged assumption: it tests whether a Warlock can hold an objective through detection and denial rather than through damage or tanking.",
+      "source_span": [
+        10705,
+        10868
+      ],
+      "source_hash": "d5ab4d54e9f66a2fbf02e0708e55c0ffc68bb916fdc6ee0639d930fb29a76c42",
+      "merge_basis": "phrase_link",
+      "cluster": "cluster-15",
+      "representative": "hd-20261205-172908-5200b420de79/candidates/0/1/idea/7",
+      "similar_to": "hd-20261205-172908-5200b420de79/candidates/0/1/idea/7",
+      "similarity_to_representative": 0.5,
+      "evidence_token_overlap": 0.3125,
+      "context_token_overlap": 0.5,
+      "evidence_family_echo": true,
+      "context_family_echo": true
+    },
+    {
+      "id": "hd-20261205-172908-5200b420de79/candidates/0/1/idea/32",
+      "candidate_id": "hd-20261205-172908-5200b420de79/candidates/0/1",
+      "text": "IDEA: Paranoia Sentinel closest explored family is Veil Courier, a Perception-plus-escort mover, or Funnel Medic. The Sentinel is static and objective-bound, with the core engine being Felhunter detection, Spell Lock and Devour Magic. Health Funnel serves only to sustain the detector pet, not to heal an ally or tank.",
+      "source_span": [
+        10869,
+        11187
+      ],
+      "source_hash": "d5ab4d54e9f66a2fbf02e0708e55c0ffc68bb916fdc6ee0639d930fb29a76c42",
+      "merge_basis": "phrase_link",
+      "cluster": "cluster-16",
+      "representative": "hd-20261205-172908-5200b420de79/candidates/0/1/idea/8",
+      "similar_to": "hd-20261205-172908-5200b420de79/candidates/0/1/idea/8",
+      "similarity_to_representative": 0.5,
+      "evidence_token_overlap": 0.3939393939393939,
+      "context_token_overlap": 0.7272727272727273,
+      "evidence_family_echo": false,
+      "context_family_echo": false
+    },
+    {
+      "id": "hd-20261205-172908-5200b420de79/candidates/0/2/idea/1",
+      "candidate_id": "hd-20261205-172908-5200b420de79/candidates/0/2",
+      "text": "IDEA: Build \"Pushback Siege\" | Human | Warlock | Destruction 29: Destructive Reach 2/2, Bane 5/5, Molten Skin 5/5, Cataclysm 3/3, Ruin 5/5, Shadowburn 1/1, Intensity 3/3, Agonizing Flames 3/3, Pyroclasm 2/2 | Affliction 22: Suppression 5/5, Improved Life Tap 2/2, Improved Corruption 1/5, Improved Drains 3/3, Fel Concentration 3/3, Amplify Curse 1/1, Curse of Exhaustion 1/1, Malevolence 5/5, Nightfall 1/2 | Demonology 0",
+      "source_span": [
+        0,
+        422
+      ],
+      "source_hash": "b83ca145dac41f027485d5d68a68d1607a2029c102bfd18772ca256137025d6a",
+      "merge_basis": "phrase_link",
+      "cluster": "cluster-1",
+      "representative": "hd-20261205-172908-5200b420de79/candidates/0/0/idea/1",
+      "similar_to": "hd-20261205-172908-5200b420de79/candidates/0/0/idea/1",
+      "similarity_to_representative": 0.5,
+      "evidence_token_overlap": 0.90625,
+      "context_token_overlap": 0.9375,
+      "evidence_family_echo": true,
+      "context_family_echo": true
+    },
+    {
+      "id": "hd-20261205-172908-5200b420de79/candidates/0/2/idea/2",
+      "candidate_id": "hd-20261205-172908-5200b420de79/candidates/0/2",
+      "text": "IDEA: Pushback Siege core loop: in world PvP the warlock chooses to be caught. When a melee ganker closes, it plants, applies Corruption, and hard-casts Soul Fire and Searing Pain through the hits (Intensity). It channels Drain Life through the hits (Fel Concentration) and finishes with Shadowburn. Curse of Exhaustion is only for the one who disengages.",
+      "source_span": [
+        423,
+        778
+      ],
+      "source_hash": "b83ca145dac41f027485d5d68a68d1607a2029c102bfd18772ca256137025d6a",
+      "merge_basis": null,
+      "cluster": "cluster-22",
+      "representative": "hd-20261205-172908-5200b420de79/candidates/0/2/idea/2",
+      "similar_to": null,
+      "similarity_to_representative": 1.0,
+      "evidence_token_overlap": 0.43243243243243246,
+      "context_token_overlap": 0.6756756756756757,
+      "evidence_family_echo": false,
+      "context_family_echo": false
+    },
+    {
+      "id": "hd-20261205-172908-5200b420de79/candidates/0/2/idea/3",
+      "candidate_id": "hd-20261205-172908-5200b420de79/candidates/0/2",
+      "text": "IDEA: Pushback Siege resource engine: completed cast time under melee pressure is the scarce resource; Molten Skin and Demon Armor buy the seconds, and Drain Life plus Improved Life Tap convert between health and mana.",
+      "source_span": [
+        779,
+        997
+      ],
+      "source_hash": "b83ca145dac41f027485d5d68a68d1607a2029c102bfd18772ca256137025d6a",
+      "merge_basis": "phrase_link",
+      "cluster": "cluster-2",
+      "representative": "hd-20261205-172908-5200b420de79/candidates/0/0/idea/2",
+      "similar_to": "hd-20261205-172908-5200b420de79/candidates/0/0/idea/2",
+      "similarity_to_representative": 0.5,
+      "evidence_token_overlap": 0.46153846153846156,
+      "context_token_overlap": 0.6153846153846154,
+      "evidence_family_echo": true,
+      "context_family_echo": true
+    },
+    {
+      "id": "hd-20261205-172908-5200b420de79/candidates/0/2/idea/4",
+      "candidate_id": "hd-20261205-172908-5200b420de79/candidates/0/2",
+      "text": "IDEA: Pushback Siege racial contribution: Will to Survive breaks the stun that would otherwise end a cast-through-melee plan; Perception spots stealthed openers before the plant; Ruthless adds crit for Ruin.",
+      "source_span": [
+        998,
+        1205
+      ],
+      "source_hash": "b83ca145dac41f027485d5d68a68d1607a2029c102bfd18772ca256137025d6a",
+      "merge_basis": "phrase_link",
+      "cluster": "cluster-3",
+      "representative": "hd-20261205-172908-5200b420de79/candidates/0/0/idea/3",
+      "similar_to": "hd-20261205-172908-5200b420de79/candidates/0/0/idea/3",
+      "similarity_to_representative": 0.5,
+      "evidence_token_overlap": 0.16666666666666666,
+      "context_token_overlap": 0.625,
+      "evidence_family_echo": false,
+      "context_family_echo": false
+    },
+    {
+      "id": "hd-20261205-172908-5200b420de79/candidates/0/2/idea/5",
+      "candidate_id": "hd-20261205-172908-5200b420de79/candidates/0/2",
+      "text": "IDEA: Pushback Siege professions: Engineering (gadgets/tinkers, used only by the engineer, for an emergency disengage) and Tailoring (cloak embroidery, only the tailor can apply it).",
+      "source_span": [
+        1206,
+        1388
+      ],
+      "source_hash": "b83ca145dac41f027485d5d68a68d1607a2029c102bfd18772ca256137025d6a",
+      "merge_basis": "phrase_link",
+      "cluster": "cluster-8",
+      "representative": "hd-20261205-172908-5200b420de79/candidates/0/0/idea/9",
+      "similar_to": "hd-20261205-172908-5200b420de79/candidates/0/0/idea/9",
+      "similarity_to_representative": 0.5,
+      "evidence_token_overlap": 0.17647058823529413,
+      "context_token_overlap": 0.6470588235294118,
+      "evidence_family_echo": false,
+      "context_family_echo": false
+    },
+    {
+      "id": "hd-20261205-172908-5200b420de79/candidates/0/2/idea/6",
+      "candidate_id": "hd-20261205-172908-5200b420de79/candidates/0/2",
+      "text": "IDEA: Pushback Siege weapons: staff or dagger plus off-hand, wand for finishing; environments: world PvP, battleground node defense, solo elites that melee.",
+      "source_span": [
+        1389,
+        1545
+      ],
+      "source_hash": "b83ca145dac41f027485d5d68a68d1607a2029c102bfd18772ca256137025d6a",
+      "merge_basis": null,
+      "cluster": "cluster-23",
+      "representative": "hd-20261205-172908-5200b420de79/candidates/0/2/idea/6",
+      "similar_to": null,
+      "similarity_to_representative": 1.0,
+      "evidence_token_overlap": 0.0,
+      "context_token_overlap": 0.42105263157894735,
+      "evidence_family_echo": false,
+      "context_family_echo": false
+    },
+    {
+      "id": "hd-20261205-172908-5200b420de79/candidates/0/2/idea/7",
+      "candidate_id": "hd-20261205-172908-5200b420de79/candidates/0/2",
+      "text": "IDEA: Pushback Siege challenges the assumption that a cloth caster must kite melee; it tests whether cast completion can replace distance.",
+      "source_span": [
+        1546,
+        1684
+      ],
+      "source_hash": "b83ca145dac41f027485d5d68a68d1607a2029c102bfd18772ca256137025d6a",
+      "merge_basis": "phrase_link",
+      "cluster": "cluster-15",
+      "representative": "hd-20261205-172908-5200b420de79/candidates/0/1/idea/7",
+      "similar_to": "hd-20261205-172908-5200b420de79/candidates/0/1/idea/7",
+      "similarity_to_representative": 0.5,
+      "evidence_token_overlap": 0.21428571428571427,
+      "context_token_overlap": 0.5,
+      "evidence_family_echo": false,
+      "context_family_echo": false
+    },
+    {
+      "id": "hd-20261205-172908-5200b420de79/candidates/0/2/idea/8",
+      "candidate_id": "hd-20261205-172908-5200b420de79/candidates/0/2",
+      "text": "IDEA: Pushback Siege is closest to Hellfire Anvil and Cinder Bastion. It differs because it has no Demonic Sacrifice, no Voidwalker, no Bane of Havoc, and no reliance on Hellfire. Its engine is Intensity plus Fel Concentration, which together let both cast types survive melee.",
+      "source_span": [
+        1685,
+        1962
+      ],
+      "source_hash": "b83ca145dac41f027485d5d68a68d1607a2029c102bfd18772ca256137025d6a",
+      "merge_basis": "phrase_link",
+      "cluster": "cluster-16",
+      "representative": "hd-20261205-172908-5200b420de79/candidates/0/1/idea/8",
+      "similar_to": "hd-20261205-172908-5200b420de79/candidates/0/1/idea/8",
+      "similarity_to_representative": 0.5,
+      "evidence_token_overlap": 0.43333333333333335,
+      "context_token_overlap": 0.7333333333333333,
+      "evidence_family_echo": true,
+      "context_family_echo": true
+    },
+    {
+      "id": "hd-20261205-172908-5200b420de79/candidates/0/2/idea/9",
+      "candidate_id": "hd-20261205-172908-5200b420de79/candidates/0/2",
+      "text": "IDEA: Build \"Waygate Ferryman\" | Human | Warlock | Affliction 30: Suppression 5/5, Improved Life Tap 2/2, Improved Corruption 5/5, Soul Harvest 2/2, Improved Drains 3/3, Grim Reach 2/2, Fel Concentration 3/3, Amplify Curse 1/1, Curse of Exhaustion 1/1, Malevolence 5/5, Siphon Life 1/1 | Demonology 21: Demonic Embrace 5/5, Improved Health Funnel 2/2, Fel Vitality 3/3, Demonic Aegis 2/2, Improved Voidwalker 3/3, Master Summoner 2/2, Improved Sayaad 3/3, Fel Domination 1/1 | Destruction 0",
+      "source_span": [
+        2357,
+        2847
+      ],
+      "source_hash": "b83ca145dac41f027485d5d68a68d1607a2029c102bfd18772ca256137025d6a",
+      "merge_basis": "phrase_link",
+      "cluster": "cluster-1",
+      "representative": "hd-20261205-172908-5200b420de79/candidates/0/0/idea/1",
+      "similar_to": "hd-20261205-172908-5200b420de79/candidates/0/0/idea/1",
+      "similarity_to_representative": 0.5,
+      "evidence_token_overlap": 0.9142857142857143,
+      "context_token_overlap": 0.9428571428571428,
+      "evidence_family_echo": true,
+      "context_family_echo": true
+    },
+    {
+      "id": "hd-20261205-172908-5200b420de79/candidates/0/2/idea/10",
+      "candidate_id": "hd-20261205-172908-5200b420de79/candidates/0/2",
+      "text": "IDEA: Waygate Ferryman core loop: the build is world mobility logistics. While traveling it farms shards with Drain Soul, and Soul Harvest refunds mana on kills. When the group hears of world PvP, it uses Ritual of Summoning to ferry players to the contested spot, and the party is assembled at the dungeon door before the healer arrives. A Succubus with extended Lesser Invisibility (Improved Sayaad) walks ahead to check a summoning spot.",
+      "source_span": [
+        2848,
+        3288
+      ],
+      "source_hash": "b83ca145dac41f027485d5d68a68d1607a2029c102bfd18772ca256137025d6a",
+      "merge_basis": "phrase_link",
+      "cluster": "cluster-22",
+      "representative": "hd-20261205-172908-5200b420de79/candidates/0/2/idea/2",
+      "similar_to": "hd-20261205-172908-5200b420de79/candidates/0/2/idea/2",
+      "similarity_to_representative": 0.5,
+      "evidence_token_overlap": 0.29545454545454547,
+      "context_token_overlap": 0.5454545454545454,
+      "evidence_family_echo": true,
+      "context_family_echo": true
+    },
+    {
+      "id": "hd-20261205-172908-5200b420de79/candidates/0/2/idea/11",
+      "candidate_id": "hd-20261205-172908-5200b420de79/candidates/0/2",
+      "text": "IDEA: Waygate Ferryman resource engine: soul shards are banked as relocation charges rather than damage, and Fel Vitality plus Improved Life Tap keep the mana pool large enough for back-to-back summons.",
+      "source_span": [
+        3289,
+        3491
+      ],
+      "source_hash": "b83ca145dac41f027485d5d68a68d1607a2029c102bfd18772ca256137025d6a",
+      "merge_basis": "phrase_link",
+      "cluster": "cluster-2",
+      "representative": "hd-20261205-172908-5200b420de79/candidates/0/0/idea/2",
+      "similar_to": "hd-20261205-172908-5200b420de79/candidates/0/0/idea/2",
+      "similarity_to_representative": 0.5,
+      "evidence_token_overlap": 0.36,
+      "context_token_overlap": 0.56,
+      "evidence_family_echo": true,
+      "context_family_echo": true
+    },
+    {
+      "id": "hd-20261205-172908-5200b420de79/candidates/0/2/idea/12",
+      "candidate_id": "hd-20261205-172908-5200b420de79/candidates/0/2",
+      "text": "IDEA: Waygate Ferryman racial contribution: Perception checks the summoning spot for stealthed campers; The Human Spirit feeds out-of-combat regen between ferry trips.",
+      "source_span": [
+        3492,
+        3659
+      ],
+      "source_hash": "b83ca145dac41f027485d5d68a68d1607a2029c102bfd18772ca256137025d6a",
+      "merge_basis": "phrase_link",
+      "cluster": "cluster-7",
+      "representative": "hd-20261205-172908-5200b420de79/candidates/0/0/idea/8",
+      "similar_to": "hd-20261205-172908-5200b420de79/candidates/0/0/idea/8",
+      "similarity_to_representative": 0.5,
+      "evidence_token_overlap": 0.05263157894736842,
+      "context_token_overlap": 0.47368421052631576,
+      "evidence_family_echo": false,
+      "context_family_echo": true
+    },
+    {
+      "id": "hd-20261205-172908-5200b420de79/candidates/0/2/idea/13",
+      "candidate_id": "hd-20261205-172908-5200b420de79/candidates/0/2",
+      "text": "IDEA: Waygate Ferryman professions: Tailoring (Cloth Scavenging adds supplies while farming shards) and Enchanting (ring enchants, applied only by the enchanter).",
+      "source_span": [
+        3660,
+        3822
+      ],
+      "source_hash": "b83ca145dac41f027485d5d68a68d1607a2029c102bfd18772ca256137025d6a",
+      "merge_basis": "phrase_link",
+      "cluster": "cluster-4",
+      "representative": "hd-20261205-172908-5200b420de79/candidates/0/0/idea/4",
+      "similar_to": "hd-20261205-172908-5200b420de79/candidates/0/0/idea/4",
+      "similarity_to_representative": 0.5,
+      "evidence_token_overlap": 0.17647058823529413,
+      "context_token_overlap": 0.6470588235294118,
+      "evidence_family_echo": false,
+      "context_family_echo": false
+    },
+    {
+      "id": "hd-20261205-172908-5200b420de79/candidates/0/2/idea/14",
+      "candidate_id": "hd-20261205-172908-5200b420de79/candidates/0/2",
+      "text": "IDEA: Waygate Ferryman weapons: staff, wand; environments: exploration, world PvP rallying, five-player dungeon assembly.",
+      "source_span": [
+        3823,
+        3944
+      ],
+      "source_hash": "b83ca145dac41f027485d5d68a68d1607a2029c102bfd18772ca256137025d6a",
+      "merge_basis": "phrase_link",
+      "cluster": "cluster-23",
+      "representative": "hd-20261205-172908-5200b420de79/candidates/0/2/idea/6",
+      "similar_to": "hd-20261205-172908-5200b420de79/candidates/0/2/idea/6",
+      "similarity_to_representative": 0.5,
+      "evidence_token_overlap": 0.0,
+      "context_token_overlap": 0.5,
+      "evidence_family_echo": false,
+      "context_family_echo": false
+    },
+    {
+      "id": "hd-20261205-172908-5200b420de79/candidates/0/2/idea/15",
+      "candidate_id": "hd-20261205-172908-5200b420de79/candidates/0/2",
+      "text": "IDEA: Waygate Ferryman challenges the assumption that warlock utility is a combat contribution; it tests whether a player's value can be the group's map position.",
+      "source_span": [
+        3945,
+        4107
+      ],
+      "source_hash": "b83ca145dac41f027485d5d68a68d1607a2029c102bfd18772ca256137025d6a",
+      "merge_basis": null,
+      "cluster": "cluster-24",
+      "representative": "hd-20261205-172908-5200b420de79/candidates/0/2/idea/15",
+      "similar_to": null,
+      "similarity_to_representative": 1.0,
+      "evidence_token_overlap": 0.1875,
+      "context_token_overlap": 0.5,
+      "evidence_family_echo": false,
+      "context_family_echo": false
+    },
+    {
+      "id": "hd-20261205-172908-5200b420de79/candidates/0/2/idea/16",
+      "candidate_id": "hd-20261205-172908-5200b420de79/candidates/0/2",
+      "text": "IDEA: Waygate Ferryman is closest to Kilrogg Soul Fire Ambusher (scout, then act) and Harvest Tempo (Drain Soul plus Soul Harvest). It differs because shards are spent on Ritual of Summoning, not Soul Fire, and scouting uses an invisible Succubus rather than the Eye.",
+      "source_span": [
+        4108,
+        4375
+      ],
+      "source_hash": "b83ca145dac41f027485d5d68a68d1607a2029c102bfd18772ca256137025d6a",
+      "merge_basis": "phrase_link",
+      "cluster": "cluster-19",
+      "representative": "hd-20261205-172908-5200b420de79/candidates/0/1/idea/18",
+      "similar_to": "hd-20261205-172908-5200b420de79/candidates/0/1/idea/18",
+      "similarity_to_representative": 0.5,
+      "evidence_token_overlap": 0.25925925925925924,
+      "context_token_overlap": 0.7037037037037037,
+      "evidence_family_echo": true,
+      "context_family_echo": true
+    },
+    {
+      "id": "hd-20261205-172908-5200b420de79/candidates/0/2/idea/17",
+      "candidate_id": "hd-20261205-172908-5200b420de79/candidates/0/2",
+      "text": "IDEA: Build \"Banish Custody\" | Human | Warlock | Demonology 31: Improved Health Funnel 2/2, Demonic Embrace 5/5, Unholy Power 2/5, Fel Vitality 3/3, Demonic Aegis 2/2, Improved Voidwalker 3/3, Master Summoner 2/2, Improved Sayaad 1/3, Fel Domination 1/1, Decimation 2/2, Demonic Knowledge 3/3, Master Demonologist 5/5 | Destruction 20: Bane 5/5, Molten Skin 5/5, Ruin 5/5, Intensity 3/3, Agonizing Flames 2/3 | Affliction 0",
+      "source_span": [
+        4814,
+        5237
+      ],
+      "source_hash": "b83ca145dac41f027485d5d68a68d1607a2029c102bfd18772ca256137025d6a",
+      "merge_basis": "phrase_link",
+      "cluster": "cluster-1",
+      "representative": "hd-20261205-172908-5200b420de79/candidates/0/0/idea/1",
+      "similar_to": "hd-20261205-172908-5200b420de79/candidates/0/0/idea/1",
+      "similarity_to_representative": 0.5,
+      "evidence_token_overlap": 0.90625,
+      "context_token_overlap": 0.96875,
+      "evidence_family_echo": true,
+      "context_family_echo": true
+    },
+    {
+      "id": "hd-20261205-172908-5200b420de79/candidates/0/2/idea/18",
+      "candidate_id": "hd-20261205-172908-5200b420de79/candidates/0/2",
+      "text": "IDEA: Banish Custody core loop: before each pull the warlock reads enemy types. A demon or elemental is Banished as the parked threat, and the Voidwalker holds the rest. Shadow Bolt brings the target to 35%, then Decimation-fast Soul Fire finishes it. When Banish expires, the warlock re-Banishes or swaps the pet with Master Summoner/Fel Domination. In world PvP and battlegrounds, enemy warlock demons become Banish targets, taking them out of the fight without killing them.",
+      "source_span": [
+        5238,
+        5715
+      ],
+      "source_hash": "b83ca145dac41f027485d5d68a68d1607a2029c102bfd18772ca256137025d6a",
+      "merge_basis": null,
+      "cluster": "cluster-25",
+      "representative": "hd-20261205-172908-5200b420de79/candidates/0/2/idea/18",
+      "similar_to": null,
+      "similarity_to_representative": 1.0,
+      "evidence_token_overlap": 0.4,
+      "context_token_overlap": 0.68,
+      "evidence_family_echo": false,
+      "context_family_echo": false
+    },
+    {
+      "id": "hd-20261205-172908-5200b420de79/candidates/0/2/idea/19",
+      "candidate_id": "hd-20261205-172908-5200b420de79/candidates/0/2",
+      "text": "IDEA: Banish Custody resource engine: Banish duration is the clock; the warlock budgets kills against the time left on the parked target, and Decimation keeps Soul Fire from draining shards.",
+      "source_span": [
+        5716,
+        5906
+      ],
+      "source_hash": "b83ca145dac41f027485d5d68a68d1607a2029c102bfd18772ca256137025d6a",
+      "merge_basis": null,
+      "cluster": "cluster-26",
+      "representative": "hd-20261205-172908-5200b420de79/candidates/0/2/idea/19",
+      "similar_to": null,
+      "similarity_to_representative": 1.0,
+      "evidence_token_overlap": 0.45,
+      "context_token_overlap": 0.7,
+      "evidence_family_echo": false,
+      "context_family_echo": false
+    },
+    {
+      "id": "hd-20261205-172908-5200b420de79/candidates/0/2/idea/20",
+      "candidate_id": "hd-20261205-172908-5200b420de79/candidates/0/2",
+      "text": "IDEA: Banish Custody racial contribution: Will to Survive protects the Banish refresh cast from a stun; Ruthless crit feeds Ruin on Soul Fire.",
+      "source_span": [
+        5907,
+        6049
+      ],
+      "source_hash": "b83ca145dac41f027485d5d68a68d1607a2029c102bfd18772ca256137025d6a",
+      "merge_basis": "phrase_link",
+      "cluster": "cluster-3",
+      "representative": "hd-20261205-172908-5200b420de79/candidates/0/0/idea/3",
+      "similar_to": "hd-20261205-172908-5200b420de79/candidates/0/0/idea/3",
+      "similarity_to_representative": 0.5,
+      "evidence_token_overlap": 0.375,
+      "context_token_overlap": 0.8125,
+      "evidence_family_echo": false,
+      "context_family_echo": false
+    },
+    {
+      "id": "hd-20261205-172908-5200b420de79/candidates/0/2/idea/21",
+      "candidate_id": "hd-20261205-172908-5200b420de79/candidates/0/2",
+      "text": "IDEA: Banish Custody professions: Alchemy (Mixology increases potion and elixir benefit for the alchemist only) and Blacksmithing (portable repair and buckles during long demon-zone sessions).",
+      "source_span": [
+        6050,
+        6242
+      ],
+      "source_hash": "b83ca145dac41f027485d5d68a68d1607a2029c102bfd18772ca256137025d6a",
+      "merge_basis": null,
+      "cluster": "cluster-27",
+      "representative": "hd-20261205-172908-5200b420de79/candidates/0/2/idea/21",
+      "similar_to": null,
+      "similarity_to_representative": 1.0,
+      "evidence_token_overlap": 0.2,
+      "context_token_overlap": 0.7,
+      "evidence_family_echo": false,
+      "context_family_echo": false
+    },
+    {
+      "id": "hd-20261205-172908-5200b420de79/candidates/0/2/idea/22",
+      "candidate_id": "hd-20261205-172908-5200b420de79/candidates/0/2",
+      "text": "IDEA: Banish Custody weapons: staff or dagger plus off-hand, wand; environments: demon/elemental-heavy solo elites, five-player dungeons, battlegrounds against warlocks.",
+      "source_span": [
+        6243,
+        6412
+      ],
+      "source_hash": "b83ca145dac41f027485d5d68a68d1607a2029c102bfd18772ca256137025d6a",
+      "merge_basis": "phrase_link",
+      "cluster": "cluster-23",
+      "representative": "hd-20261205-172908-5200b420de79/candidates/0/2/idea/6",
+      "similar_to": "hd-20261205-172908-5200b420de79/candidates/0/2/idea/6",
+      "similarity_to_representative": 0.5,
+      "evidence_token_overlap": 0.09523809523809523,
+      "context_token_overlap": 0.5714285714285714,
+      "evidence_family_echo": false,
+      "context_family_echo": false
+    },
+    {
+      "id": "hd-20261205-172908-5200b420de79/candidates/0/2/idea/23",
+      "candidate_id": "hd-20261205-172908-5200b420de79/candidates/0/2",
+      "text": "IDEA: Banish Custody challenges the assumption that crowd control is a dungeon-only role; it tests whether a type-gated spell can be a solo engine.",
+      "source_span": [
+        6413,
+        6560
+      ],
+      "source_hash": "b83ca145dac41f027485d5d68a68d1607a2029c102bfd18772ca256137025d6a",
+      "merge_basis": null,
+      "cluster": "cluster-28",
+      "representative": "hd-20261205-172908-5200b420de79/candidates/0/2/idea/23",
+      "similar_to": null,
+      "similarity_to_representative": 1.0,
+      "evidence_token_overlap": 0.1875,
+      "context_token_overlap": 0.375,
+      "evidence_family_echo": false,
+      "context_family_echo": false
+    },
+    {
+      "id": "hd-20261205-172908-5200b420de79/candidates/0/2/idea/24",
+      "candidate_id": "hd-20261205-172908-5200b420de79/candidates/0/2",
+      "text": "IDEA: Banish Custody is closest to Bound Lieutenant (Enslave) and Eureka Executioner (Decimation Soul Fire). It differs because the pivot is a parked enemy timer rather than a captured pet or a Gnome burst window.",
+      "source_span": [
+        6561,
+        6774
+      ],
+      "source_hash": "b83ca145dac41f027485d5d68a68d1607a2029c102bfd18772ca256137025d6a",
+      "merge_basis": "phrase_link",
+      "cluster": "cluster-9",
+      "representative": "hd-20261205-172908-5200b420de79/candidates/0/0/idea/10",
+      "similar_to": "hd-20261205-172908-5200b420de79/candidates/0/0/idea/10",
+      "similarity_to_representative": 0.5,
+      "evidence_token_overlap": 0.20833333333333334,
+      "context_token_overlap": 0.5416666666666666,
+      "evidence_family_echo": true,
+      "context_family_echo": true
+    },
+    {
+      "id": "hd-20261205-172908-5200b420de79/candidates/0/2/idea/25",
+      "candidate_id": "hd-20261205-172908-5200b420de79/candidates/0/2",
+      "text": "IDEA: Build \"Second-Life Underwriter\" | Human | Warlock | Affliction 31: Suppression 5/5, Improved Corruption 5/5, Soul Harvest 2/2, Improved Drains 3/3, Grim Reach 2/2, Fel Concentration 3/3, Pandemic 3/3, Amplify Curse 1/1, Curse of Exhaustion 1/1, Malevolence 5/5, Siphon Life 1/1 | Destruction 20: Bane 5/5, Destructive Reach 2/2, Molten Skin 5/5, Cataclysm 3/3, Shadowburn 1/1, Intensity 3/3, Agonizing Flames 1/3 | Demonology 0",
+      "source_span": [
+        7099,
+        7532
+      ],
+      "source_hash": "b83ca145dac41f027485d5d68a68d1607a2029c102bfd18772ca256137025d6a",
+      "merge_basis": "phrase_link",
+      "cluster": "cluster-1",
+      "representative": "hd-20261205-172908-5200b420de79/candidates/0/0/idea/1",
+      "similar_to": "hd-20261205-172908-5200b420de79/candidates/0/0/idea/1",
+      "similarity_to_representative": 0.5,
+      "evidence_token_overlap": 0.9090909090909091,
+      "context_token_overlap": 0.9696969696969697,
+      "evidence_family_echo": true,
+      "context_family_echo": true
+    },
+    {
+      "id": "hd-20261205-172908-5200b420de79/candidates/0/2/idea/26",
+      "candidate_id": "hd-20261205-172908-5200b420de79/candidates/0/2",
+      "text": "IDEA: Second-Life Underwriter core loop: in battlegrounds, shards come from Shadowburn kills and from Drain Soul with Soul Harvest. They become Soulstones on whoever holds the objective (flag carrier or node healer) and Healthstones handed out before the push. Between stones, the warlock fights with Pandemic-crit drains channeled through hits (Fel Concentration) and slows the retreat with Curse of Exhaustion.",
+      "source_span": [
+        7533,
+        7945
+      ],
+      "source_hash": "b83ca145dac41f027485d5d68a68d1607a2029c102bfd18772ca256137025d6a",
+      "merge_basis": "phrase_link",
+      "cluster": "cluster-22",
+      "representative": "hd-20261205-172908-5200b420de79/candidates/0/2/idea/2",
+      "similar_to": "hd-20261205-172908-5200b420de79/candidates/0/2/idea/2",
+      "similarity_to_representative": 0.5,
+      "evidence_token_overlap": 0.3181818181818182,
+      "context_token_overlap": 0.5454545454545454,
+      "evidence_family_echo": true,
+      "context_family_echo": true
+    },
+    {
+      "id": "hd-20261205-172908-5200b420de79/candidates/0/2/idea/27",
+      "candidate_id": "hd-20261205-172908-5200b420de79/candidates/0/2",
+      "text": "IDEA: Second-Life Underwriter resource engine: shard count converts into team lives on a Soulstone cooldown timeline; stone timing is the tempo decision, not damage.",
+      "source_span": [
+        7946,
+        8111
+      ],
+      "source_hash": "b83ca145dac41f027485d5d68a68d1607a2029c102bfd18772ca256137025d6a",
+      "merge_basis": null,
+      "cluster": "cluster-29",
+      "representative": "hd-20261205-172908-5200b420de79/candidates/0/2/idea/27",
+      "similar_to": null,
+      "similarity_to_representative": 1.0,
+      "evidence_token_overlap": 0.2222222222222222,
+      "context_token_overlap": 0.6111111111111112,
+      "evidence_family_echo": false,
+      "context_family_echo": false
+    },
+    {
+      "id": "hd-20261205-172908-5200b420de79/candidates/0/2/idea/28",
+      "candidate_id": "hd-20261205-172908-5200b420de79/candidates/0/2",
+      "text": "IDEA: Second-Life Underwriter racial contribution: The Human Spirit speeds drinking between pushes; Will to Survive keeps the underwriter alive long enough to restone.",
+      "source_span": [
+        8112,
+        8279
+      ],
+      "source_hash": "b83ca145dac41f027485d5d68a68d1607a2029c102bfd18772ca256137025d6a",
+      "merge_basis": "phrase_link",
+      "cluster": "cluster-3",
+      "representative": "hd-20261205-172908-5200b420de79/candidates/0/0/idea/3",
+      "similar_to": "hd-20261205-172908-5200b420de79/candidates/0/0/idea/3",
+      "similarity_to_representative": 0.5,
+      "evidence_token_overlap": 0.16666666666666666,
+      "context_token_overlap": 0.5555555555555556,
+      "evidence_family_echo": false,
+      "context_family_echo": true
+    },
+    {
+      "id": "hd-20261205-172908-5200b420de79/candidates/0/2/idea/29",
+      "candidate_id": "hd-20261205-172908-5200b420de79/candidates/0/2",
+      "text": "IDEA: Second-Life Underwriter professions: Alchemy (Philosopher's Stone, upgradeable, alchemist-only) and Tailoring (Cloth Scavenging supplies for stone-day farming).",
+      "source_span": [
+        8280,
+        8446
+      ],
+      "source_hash": "b83ca145dac41f027485d5d68a68d1607a2029c102bfd18772ca256137025d6a",
+      "merge_basis": null,
+      "cluster": "cluster-30",
+      "representative": "hd-20261205-172908-5200b420de79/candidates/0/2/idea/29",
+      "similar_to": null,
+      "similarity_to_representative": 1.0,
+      "evidence_token_overlap": 0.17647058823529413,
+      "context_token_overlap": 0.7647058823529411,
+      "evidence_family_echo": false,
+      "context_family_echo": false
+    },
+    {
+      "id": "hd-20261205-172908-5200b420de79/candidates/0/2/idea/30",
+      "candidate_id": "hd-20261205-172908-5200b420de79/candidates/0/2",
+      "text": "IDEA: Second-Life Underwriter weapons: staff, wand; environments: battlegrounds, five-player dungeons (stone the healer), world PvP.",
+      "source_span": [
+        8447,
+        8579
+      ],
+      "source_hash": "b83ca145dac41f027485d5d68a68d1607a2029c102bfd18772ca256137025d6a",
+      "merge_basis": "phrase_link",
+      "cluster": "cluster-23",
+      "representative": "hd-20261205-172908-5200b420de79/candidates/0/2/idea/6",
+      "similar_to": "hd-20261205-172908-5200b420de79/candidates/0/2/idea/6",
+      "similarity_to_representative": 0.5,
+      "evidence_token_overlap": 0.06666666666666667,
+      "context_token_overlap": 0.7333333333333333,
+      "evidence_family_echo": false,
+      "context_family_echo": false
+    },
+    {
+      "id": "hd-20261205-172908-5200b420de79/candidates/0/2/idea/31",
+      "candidate_id": "hd-20261205-172908-5200b420de79/candidates/0/2",
+      "text": "IDEA: Second-Life Underwriter challenges the assumption that a warlock's soul shards are spent on its own damage.",
+      "source_span": [
+        8580,
+        8693
+      ],
+      "source_hash": "b83ca145dac41f027485d5d68a68d1607a2029c102bfd18772ca256137025d6a",
+      "merge_basis": null,
+      "cluster": "cluster-31",
+      "representative": "hd-20261205-172908-5200b420de79/candidates/0/2/idea/31",
+      "similar_to": null,
+      "similarity_to_representative": 1.0,
+      "evidence_token_overlap": 0.5454545454545454,
+      "context_token_overlap": 0.7272727272727273,
+      "evidence_family_echo": false,
+      "context_family_echo": false
+    },
+    {
+      "id": "hd-20261205-172908-5200b420de79/candidates/0/2/idea/32",
+      "candidate_id": "hd-20261205-172908-5200b420de79/candidates/0/2",
+      "text": "IDEA: Second-Life Underwriter is closest to Veil Courier (consumable economy, escort) and Funnel Medic. It differs because the stone goes to the objective holder on a cooldown plan, with no escort target and no Health Funnel.",
+      "source_span": [
+        8694,
+        8919
+      ],
+      "source_hash": "b83ca145dac41f027485d5d68a68d1607a2029c102bfd18772ca256137025d6a",
+      "merge_basis": "phrase_link",
+      "cluster": "cluster-29",
+      "representative": "hd-20261205-172908-5200b420de79/candidates/0/2/idea/27",
+      "similar_to": "hd-20261205-172908-5200b420de79/candidates/0/2/idea/27",
+      "similarity_to_representative": 0.5,
+      "evidence_token_overlap": 0.2727272727272727,
+      "context_token_overlap": 0.5454545454545454,
+      "evidence_family_echo": false,
+      "context_family_echo": false
+    }
+  ],
+  "clusters": [
+    {
+      "id": "cluster-1",
+      "representative": "hd-20261205-172908-5200b420de79/candidates/0/0/idea/1",
+      "representative_text": "IDEA: Build \"Funnel Medic\" | Human | Warlock | Affliction 20 / Demonology 31 / Destruction 0 | Talents: Improved Health Funnel 2/2, Demonic Embrace 5/5, Unholy Power 5/5, Demonic Aegis 2/2, Fel Vitality 3/3, Improved Voidwalker 3/3, Master Summoner 2/2, Fel Domination 1/1, Demonic Knowledge 3/3, Master Demonologist 5/5, Suppression 5/5, Improved Life Tap 2/2, Improved Drains 3/3, Grim Reach 2/2, Fel Concentration 3/3, Amplify Curse 1/1, Pandemic 3/3, Curse of Exhaustion 1/1 | Core loop: in a five-player dungeon the Voidwalker is the tank and the warlock is its dedicated healer. Keep Health Funnel on the Voidwalker during spikes; it is threat-free and usable at any pet health. The group healer covers the other players. Refill the warlock's own health with Fel Concentration-protected Drain Life, where Pandemic boosts crit drains. Put Amplify Curse + Curse of Exhaustion on any add that runs at a soft target.",
+      "label": "funnel, medic, human, warlock, affliction, demonology, destruction, talents",
+      "members": [
+        "hd-20261205-172908-5200b420de79/candidates/0/0/idea/1",
+        "hd-20261205-172908-5200b420de79/candidates/0/0/idea/6",
+        "hd-20261205-172908-5200b420de79/candidates/0/0/idea/11",
+        "hd-20261205-172908-5200b420de79/candidates/0/0/idea/16",
+        "hd-20261205-172908-5200b420de79/candidates/0/1/idea/1",
+        "hd-20261205-172908-5200b420de79/candidates/0/1/idea/9",
+        "hd-20261205-172908-5200b420de79/candidates/0/1/idea/17",
+        "hd-20261205-172908-5200b420de79/candidates/0/1/idea/25",
+        "hd-20261205-172908-5200b420de79/candidates/0/2/idea/1",
+        "hd-20261205-172908-5200b420de79/candidates/0/2/idea/9",
+        "hd-20261205-172908-5200b420de79/candidates/0/2/idea/17",
+        "hd-20261205-172908-5200b420de79/candidates/0/2/idea/25"
+      ]
+    },
+    {
+      "id": "cluster-2",
+      "representative": "hd-20261205-172908-5200b420de79/candidates/0/0/idea/2",
+      "representative_text": "IDEA: Funnel Medic resource engine: warlock health is converted into pet health. The health pool comes from Demonic Embrace Stamina and Demonic Aegis-boosted Demon Armor. It is refilled by Drain Life, Healthstones, and bandages, food and potions at +25%. Improved Life Tap and Fel Vitality cover mana.",
+      "label": "funnel, medic, resource, engine, warlock, health, converted, into",
+      "members": [
+        "hd-20261205-172908-5200b420de79/candidates/0/0/idea/2",
+        "hd-20261205-172908-5200b420de79/candidates/0/1/idea/3",
+        "hd-20261205-172908-5200b420de79/candidates/0/1/idea/27",
+        "hd-20261205-172908-5200b420de79/candidates/0/2/idea/3",
+        "hd-20261205-172908-5200b420de79/candidates/0/2/idea/11"
+      ]
+    },
+    {
+      "id": "cluster-3",
+      "representative": "hd-20261205-172908-5200b420de79/candidates/0/0/idea/3",
+      "representative_text": "IDEA: Funnel Medic racial contribution: Will to Survive breaks a stun that would interrupt Health Funnel or Drain Life. The Human Spirit and Ruthless are minor supports (crit for Pandemic drains).",
+      "label": "funnel, medic, racial, contribution, will, survive, breaks, stun",
+      "members": [
+        "hd-20261205-172908-5200b420de79/candidates/0/0/idea/3",
+        "hd-20261205-172908-5200b420de79/candidates/0/0/idea/13",
+        "hd-20261205-172908-5200b420de79/candidates/0/1/idea/4",
+        "hd-20261205-172908-5200b420de79/candidates/0/1/idea/20",
+        "hd-20261205-172908-5200b420de79/candidates/0/2/idea/4",
+        "hd-20261205-172908-5200b420de79/candidates/0/2/idea/20",
+        "hd-20261205-172908-5200b420de79/candidates/0/2/idea/28"
+      ]
+    },
+    {
+      "id": "cluster-4",
+      "representative": "hd-20261205-172908-5200b420de79/candidates/0/0/idea/4",
+      "representative_text": "IDEA: Funnel Medic professions: Tailoring (Cloth Scavenging supplies First Aid bandages; cloak embroidery) + Alchemy (Mixology and the Philosopher's Stone as the profession-only benefit). Weapons: any staff, or a dagger/off-hand plus wand. Environments: five-player dungeons and solo elites. Assumption challenged: \"a Warlock cannot be a healer\". Here it heals the one party member that matters, its own tank.",
+      "label": "funnel, medic, professions, tailoring, cloth, scavenging, supplies, first",
+      "members": [
+        "hd-20261205-172908-5200b420de79/candidates/0/0/idea/4",
+        "hd-20261205-172908-5200b420de79/candidates/0/1/idea/5",
+        "hd-20261205-172908-5200b420de79/candidates/0/2/idea/13"
+      ]
+    },
+    {
+      "id": "cluster-5",
+      "representative": "hd-20261205-172908-5200b420de79/candidates/0/0/idea/5",
+      "representative_text": "IDEA: Funnel Medic is closest to Bulwark Covenant / Linked Bulwark (Voidwalker tank). It differs because it has no Demonic Sacrifice, no Soul Link and no Demonic Energies. Pet sustain comes from active, threat-free Health Funnel triage, not passive damage sharing.",
+      "label": "funnel, medic, closest, bulwark, covenant, linked, voidwalker, tank",
+      "members": [
+        "hd-20261205-172908-5200b420de79/candidates/0/0/idea/5"
+      ]
+    },
+    {
+      "id": "cluster-6",
+      "representative": "hd-20261205-172908-5200b420de79/candidates/0/0/idea/7",
+      "representative_text": "IDEA: Bound Lieutenant resource engine: Soul Shards are the currency. Enslave and Soul Fire consume them, and Shadowburn kills replace them. The Enslave timer is a second resource to track. Cataclysm and Improved Life Tap cover mana.",
+      "label": "bound, lieutenant, resource, engine, soul, shards, currency, enslave",
+      "members": [
+        "hd-20261205-172908-5200b420de79/candidates/0/0/idea/7",
+        "hd-20261205-172908-5200b420de79/candidates/0/0/idea/17",
+        "hd-20261205-172908-5200b420de79/candidates/0/1/idea/19"
+      ]
+    },
+    {
+      "id": "cluster-7",
+      "representative": "hd-20261205-172908-5200b420de79/candidates/0/0/idea/8",
+      "representative_text": "IDEA: Bound Lieutenant racial contribution: Perception helps spot stealthed threats while the borrowed demon is engaged. Ruthless adds to Ruin-amplified crits, and Will to Survive is an escape if a broken demon stuns.",
+      "label": "bound, lieutenant, racial, contribution, perception, helps, spot, stealthed",
+      "members": [
+        "hd-20261205-172908-5200b420de79/candidates/0/0/idea/8",
+        "hd-20261205-172908-5200b420de79/candidates/0/0/idea/18",
+        "hd-20261205-172908-5200b420de79/candidates/0/1/idea/12",
+        "hd-20261205-172908-5200b420de79/candidates/0/1/idea/28",
+        "hd-20261205-172908-5200b420de79/candidates/0/2/idea/12"
+      ]
+    },
+    {
+      "id": "cluster-8",
+      "representative": "hd-20261205-172908-5200b420de79/candidates/0/0/idea/9",
+      "representative_text": "IDEA: Bound Lieutenant professions: Engineering (gadgets and tinkers fit the hijack-the-machine flavor; engineer-only gadgets as the profession benefit) + Enchanting (ring enchants on its own rings). Weapon: staff. Environments: exploration and solo elites in demon zones, plus dungeons with demon packs. Assumption challenged: \"a pet-class build must invest in pet talents\". This build deliberately skips Demonology because borrowed demons may not benefit from it.",
+      "label": "bound, lieutenant, professions, developer, gadgets, tinkers, fit, hijack",
+      "members": [
+        "hd-20261205-172908-5200b420de79/candidates/0/0/idea/9",
+        "hd-20261205-172908-5200b420de79/candidates/0/0/idea/19",
+        "hd-20261205-172908-5200b420de79/candidates/0/1/idea/13",
+        "hd-20261205-172908-5200b420de79/candidates/0/2/idea/5"
+      ]
+    },
+    {
+      "id": "cluster-9",
+      "representative": "hd-20261205-172908-5200b420de79/candidates/0/0/idea/10",
+      "representative_text": "IDEA: Bound Lieutenant is closest to Shard Foundry (shard economy, Soul Fire). It differs because its core pet is an enslaved local demon, not a talented Voidwalker. Shards fund control (Enslave/Banish), not a Decimation execute chain.",
+      "label": "bound, lieutenant, closest, shard, foundry, economy, soul, fire",
+      "members": [
+        "hd-20261205-172908-5200b420de79/candidates/0/0/idea/10",
+        "hd-20261205-172908-5200b420de79/candidates/0/2/idea/24"
+      ]
+    },
+    {
+      "id": "cluster-10",
+      "representative": "hd-20261205-172908-5200b420de79/candidates/0/0/idea/12",
+      "representative_text": "IDEA: Long-Reach Withering resource engine: health is held up by drains (Improved Drains, Pandemic crits) and Molten Skin's flat reduction. Mana is refilled mid-encounter through Soul Harvest on multi-enemy fights, rather than between pulls.",
+      "label": "long, reach, withering, resource, engine, health, held, up",
+      "members": [
+        "hd-20261205-172908-5200b420de79/candidates/0/0/idea/12",
+        "hd-20261205-172908-5200b420de79/candidates/0/0/idea/15"
+      ]
+    },
+    {
+      "id": "cluster-11",
+      "representative": "hd-20261205-172908-5200b420de79/candidates/0/0/idea/14",
+      "representative_text": "IDEA: Long-Reach Withering professions: Leatherworking (speed saddles to set engagement distance; temporary bracer kits) + Blacksmithing (belt buckles and portable repair for long world-PvP sessions). Weapons: staff or wand + off-hand. Environments: world PvP, battlegrounds, solo elites. Assumption challenged: \"melee denial needs slows or roots\". This build uses amplified Curse of Weakness and range instead of Curse of Exhaustion.",
+      "label": "long, reach, withering, professions, leatherworking, speed, saddles, set",
+      "members": [
+        "hd-20261205-172908-5200b420de79/candidates/0/0/idea/14"
+      ]
+    },
+    {
+      "id": "cluster-12",
+      "representative": "hd-20261205-172908-5200b420de79/candidates/0/0/idea/20",
+      "representative_text": "IDEA: Veil Courier is closest to Waylight Shepherd (escort with Voidwalker Torment, Demonic Brand and Curse of Exhaustion). It differs by having no threat engine at all. It uses the Sayaad with Improved Sayaad for stealth-scouting and Seduction peels, and its utility comes from the shard economy.",
+      "label": "veil, courier, closest, waylight, shepherd, escort, voidwalker, torment",
+      "members": [
+        "hd-20261205-172908-5200b420de79/candidates/0/0/idea/20"
+      ]
+    },
+    {
+      "id": "cluster-13",
+      "representative": "hd-20261205-172908-5200b420de79/candidates/0/1/idea/2",
+      "representative_text": "IDEA: Hellfire Anvil core loop: sacrifice Voidwalker, buff Demon Armor, gather a non-elite pack, and channel Hellfire in the middle of it. Intensity resists pushback and Pyroclasm can stun the pack. When health runs low, step to the edge and Drain Life one target, with Fel Concentration resisting pushback. Finish the last mob with Drain Soul to trigger Soul Harvest regeneration before the next gather.",
+      "label": "hellfire, anvil, core, loop, sacrifice, voidwalker, buff, demon",
+      "members": [
+        "hd-20261205-172908-5200b420de79/candidates/0/1/idea/2"
+      ]
+    },
+    {
+      "id": "cluster-14",
+      "representative": "hd-20261205-172908-5200b420de79/candidates/0/1/idea/6",
+      "representative_text": "IDEA: Hellfire Anvil weapons and environment: staff for stats, wand for finishing. Built for solo questing on dense humanoid camps, five-player dungeons as an AoE add-clearer behind the tank, and world PvP against melee groups.",
+      "label": "hellfire, anvil, weapons, environment, staff, stats, wand, finishing",
+      "members": [
+        "hd-20261205-172908-5200b420de79/candidates/0/1/idea/6",
+        "hd-20261205-172908-5200b420de79/candidates/0/1/idea/14",
+        "hd-20261205-172908-5200b420de79/candidates/0/1/idea/22",
+        "hd-20261205-172908-5200b420de79/candidates/0/1/idea/30"
+      ]
+    },
+    {
+      "id": "cluster-15",
+      "representative": "hd-20261205-172908-5200b420de79/candidates/0/1/idea/7",
+      "representative_text": "IDEA: Hellfire Anvil challenged assumption: it tests whether a cloth caster can be a point-blank AoE grinder rather than a ranged turret.",
+      "label": "hellfire, anvil, challenged, test, whether, cloth, caster, can",
+      "members": [
+        "hd-20261205-172908-5200b420de79/candidates/0/1/idea/7",
+        "hd-20261205-172908-5200b420de79/candidates/0/1/idea/15",
+        "hd-20261205-172908-5200b420de79/candidates/0/1/idea/31",
+        "hd-20261205-172908-5200b420de79/candidates/0/2/idea/7"
+      ]
+    },
+    {
+      "id": "cluster-16",
+      "representative": "hd-20261205-172908-5200b420de79/candidates/0/1/idea/8",
+      "representative_text": "IDEA: Hellfire Anvil closest explored family is Cinder Bastion, which is single-target Searing Pain tanking with Bane of Havoc. Anvil is a self-damaging AoE channel engine built on pushback resistance (Intensity plus Fel Concentration), Pyroclasm stuns, and Hellfire. It uses no Havoc, Searing Pain, or Soul Link.",
+      "label": "hellfire, anvil, closest, explored, family, cinder, bastion, which",
+      "members": [
+        "hd-20261205-172908-5200b420de79/candidates/0/1/idea/8",
+        "hd-20261205-172908-5200b420de79/candidates/0/1/idea/16",
+        "hd-20261205-172908-5200b420de79/candidates/0/1/idea/24",
+        "hd-20261205-172908-5200b420de79/candidates/0/1/idea/32",
+        "hd-20261205-172908-5200b420de79/candidates/0/2/idea/8"
+      ]
+    },
+    {
+      "id": "cluster-17",
+      "representative": "hd-20261205-172908-5200b420de79/candidates/0/1/idea/10",
+      "representative_text": "IDEA: Seduction Jailer core loop: the build runs a control rotation in 1vX world PvP. The Succubus opens with lengthened Seduction on the most dangerous enemy. You Fear the second enemy and Amplify Curse into Curse of Exhaustion on the third. Then kite with Corruption, Siphon Life and Nightfall instants, and re-Seduce as each Seduction ends. Lesser Invisibility, lengthened by Improved Sayaad, lets the Succubus reposition or scout.",
+      "label": "seduction, jailer, core, loop, runs, control, rotation, 1vx",
+      "members": [
+        "hd-20261205-172908-5200b420de79/candidates/0/1/idea/10"
+      ]
+    },
+    {
+      "id": "cluster-18",
+      "representative": "hd-20261205-172908-5200b420de79/candidates/0/1/idea/11",
+      "representative_text": "IDEA: Seduction Jailer resource engine: crowd-control uptime is the real resource. Seduction duration, Fear, and Curse of Exhaustion are rotated so no more than one enemy is free at a time. Mana is paid from Life Tap and Siphon Life health. Fel Domination plus Master Summoner gives an emergency resummon if the Succubus dies.",
+      "label": "seduction, jailer, resource, engine, crowd, control, uptime, real",
+      "members": [
+        "hd-20261205-172908-5200b420de79/candidates/0/1/idea/11"
+      ]
+    },
+    {
+      "id": "cluster-19",
+      "representative": "hd-20261205-172908-5200b420de79/candidates/0/1/idea/18",
+      "representative_text": "IDEA: Kilrogg Soul Fire Ambusher core loop: scout the route or flag carrier with Eye of Kilrogg, then hard-cast Soul Fire from extended range as the opener. Bane shortens the cast, Ruin raises crit damage, and Pyroclasm has a chance to stun. Follow with Searing Pain, then Shadowburn as the finisher; a kill within 8 seconds refunds the Soul Shard for the next opener. Use Curse of Exhaustion on targets that flee.",
+      "label": "kilrogg, soul, fire, ambusher, core, loop, scout, route",
+      "members": [
+        "hd-20261205-172908-5200b420de79/candidates/0/1/idea/18",
+        "hd-20261205-172908-5200b420de79/candidates/0/1/idea/23",
+        "hd-20261205-172908-5200b420de79/candidates/0/2/idea/16"
+      ]
+    },
+    {
+      "id": "cluster-20",
+      "representative": "hd-20261205-172908-5200b420de79/candidates/0/1/idea/21",
+      "representative_text": "IDEA: Kilrogg Soul Fire Ambusher professions: Engineering, where profession-only gadgets add a gap or escape tool after the burst. Alchemy, where the profession-only Philosopher's Stone upgrades cover potions between ambushes.",
+      "label": "kilrogg, soul, fire, ambusher, professions, developer, where, profession",
+      "members": [
+        "hd-20261205-172908-5200b420de79/candidates/0/1/idea/21",
+        "hd-20261205-172908-5200b420de79/candidates/0/1/idea/29"
+      ]
+    },
+    {
+      "id": "cluster-21",
+      "representative": "hd-20261205-172908-5200b420de79/candidates/0/1/idea/26",
+      "representative_text": "IDEA: Paranoia Sentinel core loop: this is a stealth-denial node or flag defender. The Felhunter's Paranoia, with detection raised by Improved Felhunter, plus Human Perception reveal approaching rogues and druids. Eye of Kilrogg watches the second approach. Spell Lock, on a shortened cooldown, counters casters, and Devour Magic, with stronger healing, strips buffs. Curse of Exhaustion and Drain Life with Fel Concentration hold the defender in place until help arrives. Health Funnel keeps the Felhunter alive regardless of its health and generates no threat.",
+      "label": "paranoia, sentinel, core, loop, stealth, denial, node, flag",
+      "members": [
+        "hd-20261205-172908-5200b420de79/candidates/0/1/idea/26"
+      ]
+    },
+    {
+      "id": "cluster-22",
+      "representative": "hd-20261205-172908-5200b420de79/candidates/0/2/idea/2",
+      "representative_text": "IDEA: Pushback Siege core loop: in world PvP the warlock chooses to be caught. When a melee ganker closes, it plants, applies Corruption, and hard-casts Soul Fire and Searing Pain through the hits (Intensity). It channels Drain Life through the hits (Fel Concentration) and finishes with Shadowburn. Curse of Exhaustion is only for the one who disengages.",
+      "label": "pushback, siege, core, loop, world, pvp, warlock, chooses",
+      "members": [
+        "hd-20261205-172908-5200b420de79/candidates/0/2/idea/2",
+        "hd-20261205-172908-5200b420de79/candidates/0/2/idea/10",
+        "hd-20261205-172908-5200b420de79/candidates/0/2/idea/26"
+      ]
+    },
+    {
+      "id": "cluster-23",
+      "representative": "hd-20261205-172908-5200b420de79/candidates/0/2/idea/6",
+      "representative_text": "IDEA: Pushback Siege weapons: staff or dagger plus off-hand, wand for finishing; environments: world PvP, battleground node defense, solo elites that melee.",
+      "label": "pushback, siege, weapons, staff, dagger, plus, off, hand",
+      "members": [
+        "hd-20261205-172908-5200b420de79/candidates/0/2/idea/6",
+        "hd-20261205-172908-5200b420de79/candidates/0/2/idea/14",
+        "hd-20261205-172908-5200b420de79/candidates/0/2/idea/22",
+        "hd-20261205-172908-5200b420de79/candidates/0/2/idea/30"
+      ]
+    },
+    {
+      "id": "cluster-24",
+      "representative": "hd-20261205-172908-5200b420de79/candidates/0/2/idea/15",
+      "representative_text": "IDEA: Waygate Ferryman challenges the assumption that warlock utility is a combat contribution; it tests whether a player's value can be the group's map position.",
+      "label": "waygate, ferryman, challenges, warlock, utility, combat, contribution, test",
+      "members": [
+        "hd-20261205-172908-5200b420de79/candidates/0/2/idea/15"
+      ]
+    },
+    {
+      "id": "cluster-25",
+      "representative": "hd-20261205-172908-5200b420de79/candidates/0/2/idea/18",
+      "representative_text": "IDEA: Banish Custody core loop: before each pull the warlock reads enemy types. A demon or elemental is Banished as the parked threat, and the Voidwalker holds the rest. Shadow Bolt brings the target to 35%, then Decimation-fast Soul Fire finishes it. When Banish expires, the warlock re-Banishes or swaps the pet with Master Summoner/Fel Domination. In world PvP and battlegrounds, enemy warlock demons become Banish targets, taking them out of the fight without killing them.",
+      "label": "banish, custody, core, loop, before, each, pull, warlock",
+      "members": [
+        "hd-20261205-172908-5200b420de79/candidates/0/2/idea/18"
+      ]
+    },
+    {
+      "id": "cluster-26",
+      "representative": "hd-20261205-172908-5200b420de79/candidates/0/2/idea/19",
+      "representative_text": "IDEA: Banish Custody resource engine: Banish duration is the clock; the warlock budgets kills against the time left on the parked target, and Decimation keeps Soul Fire from draining shards.",
+      "label": "banish, custody, resource, engine, duration, clock, warlock, budgets",
+      "members": [
+        "hd-20261205-172908-5200b420de79/candidates/0/2/idea/19"
+      ]
+    },
+    {
+      "id": "cluster-27",
+      "representative": "hd-20261205-172908-5200b420de79/candidates/0/2/idea/21",
+      "representative_text": "IDEA: Banish Custody professions: Alchemy (Mixology increases potion and elixir benefit for the alchemist only) and Blacksmithing (portable repair and buckles during long demon-zone sessions).",
+      "label": "banish, custody, professions, alchemy, mixology, increases, potion, elixir",
+      "members": [
+        "hd-20261205-172908-5200b420de79/candidates/0/2/idea/21"
+      ]
+    },
+    {
+      "id": "cluster-28",
+      "representative": "hd-20261205-172908-5200b420de79/candidates/0/2/idea/23",
+      "representative_text": "IDEA: Banish Custody challenges the assumption that crowd control is a dungeon-only role; it tests whether a type-gated spell can be a solo engine.",
+      "label": "banish, custody, challenges, crowd, control, dungeon, only, role",
+      "members": [
+        "hd-20261205-172908-5200b420de79/candidates/0/2/idea/23"
+      ]
+    },
+    {
+      "id": "cluster-29",
+      "representative": "hd-20261205-172908-5200b420de79/candidates/0/2/idea/27",
+      "representative_text": "IDEA: Second-Life Underwriter resource engine: shard count converts into team lives on a Soulstone cooldown timeline; stone timing is the tempo decision, not damage.",
+      "label": "second, life, underwriter, resource, engine, shard, count, converts",
+      "members": [
+        "hd-20261205-172908-5200b420de79/candidates/0/2/idea/27",
+        "hd-20261205-172908-5200b420de79/candidates/0/2/idea/32"
+      ]
+    },
+    {
+      "id": "cluster-30",
+      "representative": "hd-20261205-172908-5200b420de79/candidates/0/2/idea/29",
+      "representative_text": "IDEA: Second-Life Underwriter professions: Alchemy (Philosopher's Stone, upgradeable, alchemist-only) and Tailoring (Cloth Scavenging supplies for stone-day farming).",
+      "label": "second, life, underwriter, professions, alchemy, philosopher, s, stone",
+      "members": [
+        "hd-20261205-172908-5200b420de79/candidates/0/2/idea/29"
+      ]
+    },
+    {
+      "id": "cluster-31",
+      "representative": "hd-20261205-172908-5200b420de79/candidates/0/2/idea/31",
+      "representative_text": "IDEA: Second-Life Underwriter challenges the assumption that a warlock's soul shards are spent on its own damage.",
+      "label": "second, life, underwriter, challenges, warlock, s, soul, shards",
+      "members": [
+        "hd-20261205-172908-5200b420de79/candidates/0/2/idea/31"
+      ]
+    }
+  ],
+  "ranking": [
+    {
+      "cluster": "cluster-27",
+      "representative": "hd-20261205-172908-5200b420de79/candidates/0/2/idea/21",
+      "score": 0.5063307493540051,
+      "criteria": {
+        "novelty": 0.9777777777777777,
+        "objective_fit": 0.03488372093023256
+      },
+      "rationale": "Equal-weight concept-token overlap/distance; no execution authority"
+    },
+    {
+      "cluster": "cluster-20",
+      "representative": "hd-20261205-172908-5200b420de79/candidates/0/1/idea/21",
+      "score": 0.5046453921172601,
+      "criteria": {
+        "novelty": 0.9627791563275434,
+        "objective_fit": 0.046511627906976744
+      },
+      "rationale": "Equal-weight concept-token overlap/distance; no execution authority"
+    },
+    {
+      "cluster": "cluster-11",
+      "representative": "hd-20261205-172908-5200b420de79/candidates/0/0/idea/14",
+      "score": 0.5037034477993505,
+      "criteria": {
+        "novelty": 0.9365853658536585,
+        "objective_fit": 0.0708215297450425
+      },
+      "rationale": "Equal-weight concept-token overlap/distance; no execution authority"
+    },
+    {
+      "cluster": "cluster-16",
+      "representative": "hd-20261205-172908-5200b420de79/candidates/0/1/idea/8",
+      "score": 0.5008634135472371,
+      "criteria": {
+        "novelty": 0.9534313725490196,
+        "objective_fit": 0.048295454545454544
+      },
+      "rationale": "Equal-weight concept-token overlap/distance; no execution authority"
+    },
+    {
+      "cluster": "cluster-30",
+      "representative": "hd-20261205-172908-5200b420de79/candidates/0/2/idea/29",
+      "score": 0.5008272594752187,
+      "criteria": {
+        "novelty": 0.9725,
+        "objective_fit": 0.029154518950437316
+      },
+      "rationale": "Equal-weight concept-token overlap/distance; no execution authority"
+    },
+    {
+      "cluster": "cluster-24",
+      "representative": "hd-20261205-172908-5200b420de79/candidates/0/2/idea/15",
+      "score": 0.500194678780013,
+      "criteria": {
+        "novelty": 0.9800995024875622,
+        "objective_fit": 0.020289855072463767
+      },
+      "rationale": "Equal-weight concept-token overlap/distance; no execution authority"
+    },
+    {
+      "cluster": "cluster-4",
+      "representative": "hd-20261205-172908-5200b420de79/candidates/0/0/idea/4",
+      "score": 0.49901966256855385,
+      "criteria": {
+        "novelty": 0.9187192118226601,
+        "objective_fit": 0.07932011331444759
+      },
+      "rationale": "Equal-weight concept-token overlap/distance; no execution authority"
+    },
+    {
+      "cluster": "cluster-8",
+      "representative": "hd-20261205-172908-5200b420de79/candidates/0/0/idea/9",
+      "score": 0.4980735419356611,
+      "criteria": {
+        "novelty": 0.9315403422982885,
+        "objective_fit": 0.06460674157303371
+      },
+      "rationale": "Equal-weight concept-token overlap/distance; no execution authority"
+    },
+    {
+      "cluster": "cluster-12",
+      "representative": "hd-20261205-172908-5200b420de79/candidates/0/0/idea/20",
+      "score": 0.49791371994342287,
+      "criteria": {
+        "novelty": 0.9529702970297029,
+        "objective_fit": 0.04285714285714286
+      },
+      "rationale": "Equal-weight concept-token overlap/distance; no execution authority"
+    },
+    {
+      "cluster": "cluster-15",
+      "representative": "hd-20261205-172908-5200b420de79/candidates/0/1/idea/7",
+      "score": 0.4966772107010128,
+      "criteria": {
+        "novelty": 0.9876237623762376,
+        "objective_fit": 0.0057306590257879654
+      },
+      "rationale": "Equal-weight concept-token overlap/distance; no execution authority"
+    },
+    {
+      "cluster": "cluster-23",
+      "representative": "hd-20261205-172908-5200b420de79/candidates/0/2/idea/6",
+      "score": 0.4950948777481583,
+      "criteria": {
+        "novelty": 0.970074812967581,
+        "objective_fit": 0.020114942528735632
+      },
+      "rationale": "Equal-weight concept-token overlap/distance; no execution authority"
+    },
+    {
+      "cluster": "cluster-28",
+      "representative": "hd-20261205-172908-5200b420de79/candidates/0/2/idea/23",
+      "score": 0.49452518129962447,
+      "criteria": {
+        "novelty": 0.9775561097256857,
+        "objective_fit": 0.011494252873563218
+      },
+      "rationale": "Equal-weight concept-token overlap/distance; no execution authority"
+    },
+    {
+      "cluster": "cluster-21",
+      "representative": "hd-20261205-172908-5200b420de79/candidates/0/1/idea/26",
+      "score": 0.4945033384822363,
+      "criteria": {
+        "novelty": 0.9437939110070258,
+        "objective_fit": 0.04521276595744681
+      },
+      "rationale": "Equal-weight concept-token overlap/distance; no execution authority"
+    },
+    {
+      "cluster": "cluster-9",
+      "representative": "hd-20261205-172908-5200b420de79/candidates/0/0/idea/10",
+      "score": 0.4942197344734473,
+      "criteria": {
+        "novelty": 0.9628712871287128,
+        "objective_fit": 0.02556818181818182
+      },
+      "rationale": "Equal-weight concept-token overlap/distance; no execution authority"
+    },
+    {
+      "cluster": "cluster-6",
+      "representative": "hd-20261205-172908-5200b420de79/candidates/0/0/idea/7",
+      "score": 0.4940156361051884,
+      "criteria": {
+        "novelty": 0.9651741293532339,
+        "objective_fit": 0.022857142857142857
+      },
+      "rationale": "Equal-weight concept-token overlap/distance; no execution authority"
+    },
+    {
+      "cluster": "cluster-14",
+      "representative": "hd-20261205-172908-5200b420de79/candidates/0/1/idea/6",
+      "score": 0.49312470198861247,
+      "criteria": {
+        "novelty": 0.9579207920792079,
+        "objective_fit": 0.028328611898016998
+      },
+      "rationale": "Equal-weight concept-token overlap/distance; no execution authority"
+    },
+    {
+      "cluster": "cluster-19",
+      "representative": "hd-20261205-172908-5200b420de79/candidates/0/1/idea/18",
+      "score": 0.4929635845279738,
+      "criteria": {
+        "novelty": 0.9416058394160584,
+        "objective_fit": 0.0443213296398892
+      },
+      "rationale": "Equal-weight concept-token overlap/distance; no execution authority"
+    },
+    {
+      "cluster": "cluster-2",
+      "representative": "hd-20261205-172908-5200b420de79/candidates/0/0/idea/2",
+      "score": 0.4928668357596038,
+      "criteria": {
+        "novelty": 0.940149625935162,
+        "objective_fit": 0.045584045584045586
+      },
+      "rationale": "Equal-weight concept-token overlap/distance; no execution authority"
+    },
+    {
+      "cluster": "cluster-26",
+      "representative": "hd-20261205-172908-5200b420de79/candidates/0/2/idea/19",
+      "score": 0.49236195226220164,
+      "criteria": {
+        "novelty": 0.9675810473815462,
+        "objective_fit": 0.017142857142857144
+      },
+      "rationale": "Equal-weight concept-token overlap/distance; no execution authority"
+    },
+    {
+      "cluster": "cluster-29",
+      "representative": "hd-20261205-172908-5200b420de79/candidates/0/2/idea/27",
+      "score": 0.49216332378223493,
+      "criteria": {
+        "novelty": 0.97,
+        "objective_fit": 0.014326647564469915
+      },
+      "rationale": "Equal-weight concept-token overlap/distance; no execution authority"
+    },
+    {
+      "cluster": "cluster-10",
+      "representative": "hd-20261205-172908-5200b420de79/candidates/0/0/idea/12",
+      "score": 0.49075808017755584,
+      "criteria": {
+        "novelty": 0.9506172839506173,
+        "objective_fit": 0.03089887640449438
+      },
+      "rationale": "Equal-weight concept-token overlap/distance; no execution authority"
+    },
+    {
+      "cluster": "cluster-7",
+      "representative": "hd-20261205-172908-5200b420de79/candidates/0/0/idea/8",
+      "score": 0.4903205128205128,
+      "criteria": {
+        "novelty": 0.955,
+        "objective_fit": 0.02564102564102564
+      },
+      "rationale": "Equal-weight concept-token overlap/distance; no execution authority"
+    },
+    {
+      "cluster": "cluster-13",
+      "representative": "hd-20261205-172908-5200b420de79/candidates/0/1/idea/2",
+      "score": 0.48968517120252125,
+      "criteria": {
+        "novelty": 0.9493975903614458,
+        "objective_fit": 0.02997275204359673
+      },
+      "rationale": "Equal-weight concept-token overlap/distance; no execution authority"
+    },
+    {
+      "cluster": "cluster-22",
+      "representative": "hd-20261205-172908-5200b420de79/candidates/0/2/idea/2",
+      "score": 0.4888509552382923,
+      "criteria": {
+        "novelty": 0.9358024691358025,
+        "objective_fit": 0.04189944134078212
+      },
+      "rationale": "Equal-weight concept-token overlap/distance; no execution authority"
+    },
+    {
+      "cluster": "cluster-17",
+      "representative": "hd-20261205-172908-5200b420de79/candidates/0/1/idea/10",
+      "score": 0.48854840630333823,
+      "criteria": {
+        "novelty": 0.9443099273607748,
+        "objective_fit": 0.03278688524590164
+      },
+      "rationale": "Equal-weight concept-token overlap/distance; no execution authority"
+    },
+    {
+      "cluster": "cluster-5",
+      "representative": "hd-20261205-172908-5200b420de79/candidates/0/0/idea/5",
+      "score": 0.48636033316563254,
+      "criteria": {
+        "novelty": 0.9502487562189055,
+        "objective_fit": 0.02247191011235955
+      },
+      "rationale": "Equal-weight concept-token overlap/distance; no execution authority"
+    },
+    {
+      "cluster": "cluster-18",
+      "representative": "hd-20261205-172908-5200b420de79/candidates/0/1/idea/11",
+      "score": 0.48595679012345677,
+      "criteria": {
+        "novelty": 0.9358024691358025,
+        "objective_fit": 0.03611111111111111
+      },
+      "rationale": "Equal-weight concept-token overlap/distance; no execution authority"
+    },
+    {
+      "cluster": "cluster-25",
+      "representative": "hd-20261205-172908-5200b420de79/candidates/0/2/idea/18",
+      "score": 0.48166923567556075,
+      "criteria": {
+        "novelty": 0.9144254278728606,
+        "objective_fit": 0.04891304347826087
+      },
+      "rationale": "Equal-weight concept-token overlap/distance; no execution authority"
+    },
+    {
+      "cluster": "cluster-1",
+      "representative": "hd-20261205-172908-5200b420de79/candidates/0/0/idea/1",
+      "score": 0.2887700534759358,
+      "criteria": {
+        "novelty": 0.5,
+        "objective_fit": 0.07754010695187166
+      },
+      "rationale": "Equal-weight concept-token overlap/distance; no execution authority"
+    },
+    {
+      "cluster": "cluster-3",
+      "representative": "hd-20261205-172908-5200b420de79/candidates/0/0/idea/3",
+      "score": 0.26744186046511625,
+      "criteria": {
+        "novelty": 0.5,
+        "objective_fit": 0.03488372093023256
+      },
+      "rationale": "Equal-weight concept-token overlap/distance; no execution authority"
+    },
+    {
+      "cluster": "cluster-31",
+      "representative": "hd-20261205-172908-5200b420de79/candidates/0/2/idea/31",
+      "score": 0.2573099415204678,
+      "criteria": {
+        "novelty": 0.5,
+        "objective_fit": 0.014619883040935672
+      },
+      "rationale": "Equal-weight concept-token overlap/distance; no execution authority"
+    }
+  ],
+  "warnings": [
+    "DISCOVERY_ANCHORING_HIGH",
+    "CLUSTER_MERGES_PHRASE_LINK_ONLY"
+  ],
+  "explored_families": [
+    "funnel, medic, human, warlock, affliction, demonology, destruction, talents",
+    "funnel, medic, resource, engine, warlock, health, converted, into",
+    "funnel, medic, racial, contribution, will, survive, breaks, stun",
+    "funnel, medic, professions, tailoring, cloth, scavenging, supplies, first",
+    "funnel, medic, closest, bulwark, covenant, linked, voidwalker, tank",
+    "bound, lieutenant, resource, engine, soul, shards, currency, enslave",
+    "bound, lieutenant, racial, contribution, perception, helps, spot, stealthed",
+    "bound, lieutenant, professions, developer, gadgets, tinkers, fit, hijack",
+    "bound, lieutenant, closest, shard, foundry, economy, soul, fire",
+    "long, reach, withering, resource, engine, health, held, up",
+    "long, reach, withering, professions, leatherworking, speed, saddles, set",
+    "veil, courier, closest, waylight, shepherd, escort, voidwalker, torment",
+    "hellfire, anvil, core, loop, sacrifice, voidwalker, buff, demon",
+    "hellfire, anvil, weapons, environment, staff, stats, wand, finishing",
+    "hellfire, anvil, challenged, test, whether, cloth, caster, can",
+    "hellfire, anvil, closest, explored, family, cinder, bastion, which",
+    "seduction, jailer, core, loop, runs, control, rotation, 1vx",
+    "seduction, jailer, resource, engine, crowd, control, uptime, real",
+    "kilrogg, soul, fire, ambusher, core, loop, scout, route",
+    "kilrogg, soul, fire, ambusher, professions, developer, where, profession",
+    "paranoia, sentinel, core, loop, stealth, denial, node, flag",
+    "pushback, siege, core, loop, world, pvp, warlock, chooses",
+    "pushback, siege, weapons, staff, dagger, plus, off, hand",
+    "waygate, ferryman, challenges, warlock, utility, combat, contribution, test",
+    "banish, custody, core, loop, before, each, pull, warlock",
+    "banish, custody, resource, engine, duration, clock, warlock, budgets",
+    "banish, custody, professions, alchemy, mixology, increases, potion, elixir",
+    "banish, custody, challenges, crowd, control, dungeon, only, role",
+    "second, life, underwriter, resource, engine, shard, count, converts",
+    "second, life, underwriter, professions, alchemy, philosopher, s, stone",
+    "second, life, underwriter, challenges, warlock, s, soul, shards"
+  ],
+  "method": "concept_tokens_and_leading_phrases/v3; Jaccard cluster threshold 0.5 or first-8-content-word phrase link; echo coverage 0.6 or first-16-word phrase link",
+  "measurement_type": "ADVISORY_HEURISTIC",
+  "limitations": "Not semantic equivalence, calibrated novelty, entailment or usefulness",
+  "participation": [
+    {
+      "operation": "GENERATED",
+      "transforming_component": "howldream",
+      "origin_component": "howldream",
+      "origin_provider": "claude",
+      "origin_model": "claude-opus-5-5",
+      "subject_count": 3,
+      "inference_occurred": true,
+      "note": "Dream prompted the provider; the provider authored the text."
+    },
+    {
+      "operation": "CLUSTERED",
+      "transforming_component": "howldream",
+      "origin_component": "howldream",
+      "origin_provider": null,
+      "origin_model": null,
+      "subject_count": 84,
+      "inference_occurred": false,
+      "note": "Deterministic concept-token clustering; no inference."
+    },
+    {
+      "operation": "RANKED",
+      "transforming_component": "howldream",
+      "origin_component": "howldream",
+      "origin_provider": null,
+      "origin_model": null,
+      "subject_count": 31,
+      "inference_occurred": false,
+      "note": "Advisory heuristic ranking; no execution authority."
+    }
+  ]
+}

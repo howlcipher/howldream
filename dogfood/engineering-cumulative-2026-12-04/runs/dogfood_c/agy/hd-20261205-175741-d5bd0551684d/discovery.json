@@ -1,0 +1,229 @@
+{
+  "context_echo_ratio": 0.2,
+  "evidence_echo_ratio": 0.0,
+  "novel_concept_ratio": 1.0,
+  "repeated_family_ratio": 0.2,
+  "phrase_only_merge_ratio": 1.0,
+  "idea_count": 5,
+  "cluster_count": 4,
+  "units": [
+    {
+      "id": "hd-20261205-175741-d5bd0551684d/candidates/0/1/idea/1",
+      "candidate_id": "hd-20261205-175741-d5bd0551684d/candidates/0/1",
+      "text": "IDEA: Partner-Route Sealed-Bag Piggyback (channel: partner-organization) — Patrons call the library landline to request books or CDs; staff check items out under the patron's card, seal them in opaque paper bags labeled only with a route-stop code, and hand them to existing rural delivery drivers (such as Meals on Wheels or independent pharmacies) already visiting those homes, for 2 staff hours per week; first step is calling the county Meals on Wheels coordinator and local pharmacies to ask if drivers can carry 5–10 sealed bags weekly; risks include privacy exposure if stop-code sheets are misplaced, partner drivers declining extra stops, lost or damaged bags, and excluding homebound patrons not enrolled with those partners.",
+      "source_span": [
+        195,
+        930
+      ],
+      "source_hash": "7e9bf74077d3c4a7f45c433c4e0ba57881966aaedc5767b84876498c48667b8f",
+      "merge_basis": null,
+      "cluster": "cluster-1",
+      "representative": "hd-20261205-175741-d5bd0551684d/candidates/0/1/idea/1",
+      "similar_to": null,
+      "similarity_to_representative": 1.0,
+      "evidence_token_overlap": 0.136986301369863,
+      "context_token_overlap": 0.273972602739726,
+      "evidence_family_echo": false,
+      "context_family_echo": false
+    },
+    {
+      "id": "hd-20261205-175741-d5bd0551684d/candidates/0/1/idea/2",
+      "candidate_id": "hd-20261205-175741-d5bd0551684d/candidates/0/1",
+      "text": "IDEA: Landline Dial-a-Story and Voicemail Request Line (channel: phone) — Repurpose the library's existing phone line or an unused voicemail extension to host a weekly 10-minute volunteer-read audio recording (short stories or local history) plus a press-zero/voicemail box where landline patrons leave their card number and genre requests for physical/CD dispatch, for 2 staff hours per week; first step is checking the current phone plan's voicemail/greeting capabilities and recruiting one volunteer to record a 10-minute weekly reading; risks include tying up the main library desk line, excluding hearing-impaired patrons or those with per-minute phone plans, and accidental privacy leaks if voicemail greetings or shared call-ins expose patron names.",
+      "source_span": [
+        1283,
+        2039
+      ],
+      "source_hash": "7e9bf74077d3c4a7f45c433c4e0ba57881966aaedc5767b84876498c48667b8f",
+      "merge_basis": null,
+      "cluster": "cluster-2",
+      "representative": "hd-20261205-175741-d5bd0551684d/candidates/0/1/idea/2",
+      "similar_to": null,
+      "similarity_to_representative": 1.0,
+      "evidence_token_overlap": 0.13333333333333333,
+      "context_token_overlap": 0.22666666666666666,
+      "evidence_family_echo": false,
+      "context_family_echo": false
+    },
+    {
+      "id": "hd-20261205-175741-d5bd0551684d/candidates/0/1/idea/3",
+      "candidate_id": "hd-20261205-175741-d5bd0551684d/candidates/0/1",
+      "text": "IDEA: Reversible-Pouch Library Mail (channel: mail) — Landline patrons select titles from a printed large-print flyer or request a genre bundle by phone; staff mail books or CDs in opaque, reusable zip pouches or padded mailers with a flip-over pre-stamped Library Mail (or USPS Free Matter for eligible patrons) return address card so rural mail carriers pick them up directly from the patron's mailbox, for 3 staff hours per week; first step is auditing current postage/supply funds and verifying USPS Library Mail and Free Matter eligibility rules, then piloting 5 reversible mailers; risks include postage costs outgrowing a flat budget, medical-certification barriers excluding surgery/caregiver patrons from Free Matter, mailbox weather/theft damage, and unreturned pouches.",
+      "source_span": [
+        2356,
+        3136
+      ],
+      "source_hash": "7e9bf74077d3c4a7f45c433c4e0ba57881966aaedc5767b84876498c48667b8f",
+      "merge_basis": null,
+      "cluster": "cluster-3",
+      "representative": "hd-20261205-175741-d5bd0551684d/candidates/0/1/idea/3",
+      "similar_to": null,
+      "similarity_to_representative": 1.0,
+      "evidence_token_overlap": 0.15584415584415584,
+      "context_token_overlap": 0.23376623376623376,
+      "evidence_family_echo": false,
+      "context_family_echo": false
+    },
+    {
+      "id": "hd-20261205-175741-d5bd0551684d/candidates/0/1/idea/4",
+      "candidate_id": "hd-20261205-175741-d5bd0551684d/candidates/0/1",
+      "text": "IDEA: Trusted-Proxy Sealed Hold Pickup (channel: volunteer) — Instead of vetting strangers for home visits, homebound patrons phone in to authorize an existing neighbor, relative, or church friend as their proxy; staff check items out and place them in opaque, sealed, code-numbered bags on a dedicated hold shelf so the proxy can pick up and return the sealed bag without seeing titles or reading history, for 1 staff hour per week; first step is drafting a one-page paper Proxy Authorization form verifiable by card number and PIN/birth date over the landline and setting aside an opaque-bag bin behind the desk; risks include leaving out socially isolated patrons who have no local contact, proxy theft or coercion, and weak phone-only identity verification.",
+      "source_span": [
+        3517,
+        4278
+      ],
+      "source_hash": "7e9bf74077d3c4a7f45c433c4e0ba57881966aaedc5767b84876498c48667b8f",
+      "merge_basis": null,
+      "cluster": "cluster-4",
+      "representative": "hd-20261205-175741-d5bd0551684d/candidates/0/1/idea/4",
+      "similar_to": null,
+      "similarity_to_representative": 1.0,
+      "evidence_token_overlap": 0.14814814814814814,
+      "context_token_overlap": 0.20987654320987653,
+      "evidence_family_echo": false,
+      "context_family_echo": true
+    },
+    {
+      "id": "hd-20261205-175741-d5bd0551684d/candidates/0/1/idea/5",
+      "candidate_id": "hd-20261205-175741-d5bd0551684d/candidates/0/1",
+      "text": "IDEA: Clinic-Stocked Recovery and Respite Kits (channel: partner-organization) — Place 5–10 pre-packed, sealed kits (each containing a donated/spare portable CD player, 2–3 audiobooks on CD, a large-print short-story/puzzle book, and a landline request card) at rural health clinics or physical therapy offices so staff can hand them to newly homebound or post-surgery patients at discharge, with return via mail pouch or clinic drop-off, for 1 staff hour per week; first step is inventorying spare CD players at the library and calling the nearest rural clinic or physical therapy office to offer 5 starter kits; risks include leaving out homebound patrons who do not visit clinics, generic kit contents not matching tastes, broken/unreturned CD players, and privacy leaks if clinic staff record patron names alongside kit titles.",
+      "source_span": [
+        4606,
+        5437
+      ],
+      "source_hash": "7e9bf74077d3c4a7f45c433c4e0ba57881966aaedc5767b84876498c48667b8f",
+      "merge_basis": "phrase_link",
+      "cluster": "cluster-1",
+      "representative": "hd-20261205-175741-d5bd0551684d/candidates/0/1/idea/1",
+      "similar_to": "hd-20261205-175741-d5bd0551684d/candidates/0/1/idea/1",
+      "similarity_to_representative": 0.5,
+      "evidence_token_overlap": 0.17857142857142858,
+      "context_token_overlap": 0.27380952380952384,
+      "evidence_family_echo": false,
+      "context_family_echo": false
+    }
+  ],
+  "clusters": [
+    {
+      "id": "cluster-1",
+      "representative": "hd-20261205-175741-d5bd0551684d/candidates/0/1/idea/1",
+      "representative_text": "IDEA: Partner-Route Sealed-Bag Piggyback (channel: partner-organization) — Patrons call the library landline to request books or CDs; staff check items out under the patron's card, seal them in opaque paper bags labeled only with a route-stop code, and hand them to existing rural delivery drivers (such as Meals on Wheels or independent pharmacies) already visiting those homes, for 2 staff hours per week; first step is calling the county Meals on Wheels coordinator and local pharmacies to ask if drivers can carry 5–10 sealed bags weekly; risks include privacy exposure if stop-code sheets are misplaced, partner drivers declining extra stops, lost or damaged bags, and excluding homebound patrons not enrolled with those partners.",
+      "label": "partner, route, sealed, bag, piggyback, channel, organization, patrons",
+      "members": [
+        "hd-20261205-175741-d5bd0551684d/candidates/0/1/idea/1",
+        "hd-20261205-175741-d5bd0551684d/candidates/0/1/idea/5"
+      ]
+    },
+    {
+      "id": "cluster-2",
+      "representative": "hd-20261205-175741-d5bd0551684d/candidates/0/1/idea/2",
+      "representative_text": "IDEA: Landline Dial-a-Story and Voicemail Request Line (channel: phone) — Repurpose the library's existing phone line or an unused voicemail extension to host a weekly 10-minute volunteer-read audio recording (short stories or local history) plus a press-zero/voicemail box where landline patrons leave their card number and genre requests for physical/CD dispatch, for 2 staff hours per week; first step is checking the current phone plan's voicemail/greeting capabilities and recruiting one volunteer to record a 10-minute weekly reading; risks include tying up the main library desk line, excluding hearing-impaired patrons or those with per-minute phone plans, and accidental privacy leaks if voicemail greetings or shared call-ins expose patron names.",
+      "label": "landline, dial, story, voicemail, request, line, channel, phone",
+      "members": [
+        "hd-20261205-175741-d5bd0551684d/candidates/0/1/idea/2"
+      ]
+    },
+    {
+      "id": "cluster-3",
+      "representative": "hd-20261205-175741-d5bd0551684d/candidates/0/1/idea/3",
+      "representative_text": "IDEA: Reversible-Pouch Library Mail (channel: mail) — Landline patrons select titles from a printed large-print flyer or request a genre bundle by phone; staff mail books or CDs in opaque, reusable zip pouches or padded mailers with a flip-over pre-stamped Library Mail (or USPS Free Matter for eligible patrons) return address card so rural mail carriers pick them up directly from the patron's mailbox, for 3 staff hours per week; first step is auditing current postage/supply funds and verifying USPS Library Mail and Free Matter eligibility rules, then piloting 5 reversible mailers; risks include postage costs outgrowing a flat budget, medical-certification barriers excluding surgery/caregiver patrons from Free Matter, mailbox weather/theft damage, and unreturned pouches.",
+      "label": "reversible, pouch, library, mail, channel, landline, patrons, select",
+      "members": [
+        "hd-20261205-175741-d5bd0551684d/candidates/0/1/idea/3"
+      ]
+    },
+    {
+      "id": "cluster-4",
+      "representative": "hd-20261205-175741-d5bd0551684d/candidates/0/1/idea/4",
+      "representative_text": "IDEA: Trusted-Proxy Sealed Hold Pickup (channel: volunteer) — Instead of vetting strangers for home visits, homebound patrons phone in to authorize an existing neighbor, relative, or church friend as their proxy; staff check items out and place them in opaque, sealed, code-numbered bags on a dedicated hold shelf so the proxy can pick up and return the sealed bag without seeing titles or reading history, for 1 staff hour per week; first step is drafting a one-page paper Proxy Authorization form verifiable by card number and PIN/birth date over the landline and setting aside an opaque-bag bin behind the desk; risks include leaving out socially isolated patrons who have no local contact, proxy theft or coercion, and weak phone-only identity verification.",
+      "label": "trusted, proxy, sealed, hold, pickup, channel, volunteer, vetting",
+      "members": [
+        "hd-20261205-175741-d5bd0551684d/candidates/0/1/idea/4"
+      ]
+    }
+  ],
+  "ranking": [
+    {
+      "cluster": "cluster-2",
+      "representative": "hd-20261205-175741-d5bd0551684d/candidates/0/1/idea/2",
+      "score": 0.4854653449767917,
+      "criteria": {
+        "novelty": 0.874439461883408,
+        "objective_fit": 0.09649122807017543
+      },
+      "rationale": "Equal-weight concept-token overlap/distance; no execution authority"
+    },
+    {
+      "cluster": "cluster-4",
+      "representative": "hd-20261205-175741-d5bd0551684d/candidates/0/1/idea/4",
+      "score": 0.47724926253687316,
+      "criteria": {
+        "novelty": 0.8628318584070797,
+        "objective_fit": 0.09166666666666666
+      },
+      "rationale": "Equal-weight concept-token overlap/distance; no execution authority"
+    },
+    {
+      "cluster": "cluster-1",
+      "representative": "hd-20261205-175741-d5bd0551684d/candidates/0/1/idea/1",
+      "score": 0.44481719841161166,
+      "criteria": {
+        "novelty": 0.7611940298507462,
+        "objective_fit": 0.12844036697247707
+      },
+      "rationale": "Equal-weight concept-token overlap/distance; no execution authority"
+    },
+    {
+      "cluster": "cluster-3",
+      "representative": "hd-20261205-175741-d5bd0551684d/candidates/0/1/idea/3",
+      "score": 0.42996251629726207,
+      "criteria": {
+        "novelty": 0.7836538461538461,
+        "objective_fit": 0.07627118644067797
+      },
+      "rationale": "Equal-weight concept-token overlap/distance; no execution authority"
+    }
+  ],
+  "warnings": [],
+  "explored_families": [
+    "partner, route, sealed, bag, piggyback, channel, organization, patrons",
+    "landline, dial, story, voicemail, request, line, channel, phone",
+    "reversible, pouch, library, mail, channel, landline, patrons, select",
+    "trusted, proxy, sealed, hold, pickup, channel, volunteer, vetting"
+  ],
+  "method": "concept_tokens_and_leading_phrases/v3; Jaccard cluster threshold 0.5 or first-8-content-word phrase link; echo coverage 0.6 or first-16-word phrase link",
+  "measurement_type": "ADVISORY_HEURISTIC",
+  "limitations": "Not semantic equivalence, calibrated novelty, entailment or usefulness",
+  "participation": [
+    {
+      "operation": "GENERATED",
+      "transforming_component": "howldream",
+      "origin_component": "howldream",
+      "origin_provider": "agy",
+      "origin_model": "unknown",
+      "subject_count": 1,
+      "inference_occurred": true,
+      "note": "Dream prompted the provider; the provider authored the text."
+    },
+    {
+      "operation": "CLUSTERED",
+      "transforming_component": "howldream",
+      "origin_component": "howldream",
+      "origin_provider": null,
+      "origin_model": null,
+      "subject_count": 5,
+      "inference_occurred": false,
+      "note": "Deterministic concept-token clustering; no inference."
+    },
+    {
+      "operation": "RANKED",
+      "transforming_component": "howldream",
+      "origin_component": "howldream",
+      "origin_provider": null,
+      "origin_model": null,
+      "subject_count": 4,
+      "inference_occurred": false,
+      "note": "Advisory heuristic ranking; no execution authority."
+    }
+  ]
+}

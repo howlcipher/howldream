@@ -1,0 +1,512 @@
+{
+  "context_echo_ratio": 1.0,
+  "evidence_echo_ratio": 0.0,
+  "novel_concept_ratio": 0.47368421052631576,
+  "repeated_family_ratio": 0.7894736842105263,
+  "phrase_only_merge_ratio": 1.0,
+  "idea_count": 19,
+  "cluster_count": 4,
+  "units": [
+    {
+      "id": "hd-20261204-221453-0001b53ad89d/candidates/0/0/idea/1",
+      "candidate_id": "hd-20261204-221453-0001b53ad89d/candidates/0/0",
+      "text": "IDEA: Thrall Tender | Human | Warlock | Affliction: Suppression 5/5, Improved Corruption 5/5, Grim Reach 2/2, Fel Concentration 5/5, Improved Life Tap 2/2, Amplify Curse 1/1 (20); Demonology: Improved Healthstone 2/2, Demonic Embrace 5/5, Improved Health Funnel 2/2, Fel Vitality 3/3, Fel Domination 1/1, Demonic Aegis 3/3, Unholy Power 5/5, Improved Enslave Demon 5/5, Master Demonologist 5/5 (31); Destruction 0 | core loop: in demon-heavy zones and dungeons, Enslave Demon the strongest local demon as a borrowed elite pet, keep it alive with Improved Health Funnel, Banish a second demon to split packs, and re-Enslave before the control expires | resource engine: the Enslave duration and soul shards, with Fel Concentration protecting the re-Enslave cast under pressure | racial: Will to Survive breaks a stun during a failed re-Enslave; Perception helps find stealthed threats in demon zones | professions: Enchanting (ring enchants usable only by the enchanter) + Tailoring (cloak embroidery, Cloth Scavenging) | weapons: staff or dagger plus off-hand, wand | environment: solo elites and exploration in demon zones, five-player dungeons containing demons | assumption challenged: that the warlock's best pet is one it summons | closest: Pact Quartermaster, but that family swaps its own demons per pull; this one captures hostile demons and tends a borrowed pet.",
+      "source_span": [
+        537,
+        1908
+      ],
+      "source_hash": "ddcebb3e8bc5c86b4c93cc18e601606968eb7a493c57dc350ac6b447c62c832d",
+      "merge_basis": null,
+      "cluster": "cluster-1",
+      "representative": "hd-20261204-221453-0001b53ad89d/candidates/0/0/idea/1",
+      "similar_to": null,
+      "similarity_to_representative": 1.0,
+      "evidence_token_overlap": 0.0,
+      "context_token_overlap": 0.6521739130434783,
+      "evidence_family_echo": false,
+      "context_family_echo": true
+    },
+    {
+      "id": "hd-20261204-221453-0001b53ad89d/candidates/0/0/idea/2",
+      "candidate_id": "hd-20261204-221453-0001b53ad89d/candidates/0/0",
+      "text": "IDEA: Shard Treasury | Human | Warlock | Affliction: Suppression 5/5, Improved Corruption 5/5, Improved Drain Soul 2/2, Fel Concentration 5/5, Grim Reach 2/2, Improved Life Tap 2/2 (21); Demonology: Improved Imp 1/3, Improved Healthstone 2/2, Demonic Embrace 5/5, Improved Health Funnel 2/2, Fel Vitality 3/3, Fel Domination 1/1, Improved Voidwalker 3/3, Demonic Aegis 3/3, Unholy Power 5/5, Master Demonologist 5/5 (30); Destruction 0 | core loop: shards are a group currency, not a damage resource; before a dungeon or battleground push, pre-stone the healer, hand out Healthstones as the party's emergency heals, use Ritual of Summoning to reposition the group after wipes or between objectives, and Health Funnel the Voidwalker off-tank on a second pack | resource engine: soul shards allocated against a group budget (stones, summons, Banish) rather than the warlock's own spells | racial: The Human Spirit supports out-of-combat recovery between handout cycles | professions: Alchemy (upgradeable Philosopher's Stone, alchemist-only) + Herbalism | weapons: staff, wand | environment: five-player dungeons, battlegrounds, world utility (Ritual of Summoning) | assumption challenged: that the warlock's value is measured in its own output | closest: Ledger Warlock, but Ledger banks health as mana for itself; Shard Treasury budgets shards as a group-facing economy.",
+      "source_span": [
+        2344,
+        3714
+      ],
+      "source_hash": "ddcebb3e8bc5c86b4c93cc18e601606968eb7a493c57dc350ac6b447c62c832d",
+      "merge_basis": "phrase_link",
+      "cluster": "cluster-1",
+      "representative": "hd-20261204-221453-0001b53ad89d/candidates/0/0/idea/1",
+      "similar_to": "hd-20261204-221453-0001b53ad89d/candidates/0/0/idea/1",
+      "similarity_to_representative": 0.5,
+      "evidence_token_overlap": 0.0,
+      "context_token_overlap": 0.625,
+      "evidence_family_echo": false,
+      "context_family_echo": true
+    },
+    {
+      "id": "hd-20261204-221453-0001b53ad89d/candidates/0/0/idea/3",
+      "candidate_id": "hd-20261204-221453-0001b53ad89d/candidates/0/0",
+      "text": "IDEA: Fever Chart | Human | Warlock | Affliction: Suppression 5/5, Improved Corruption 5/5, Grim Reach 2/2, Fel Concentration 5/5, Amplify Curse 1/1, Nightfall 2/2, Siphon Life 1/1, Shadow Mastery 5/5, Pandemic 1/1, Improved Life Tap 2/2, Improved Drain Soul 2/2 (31); Destruction: Cataclysm 5/5, Bane 5/5, Intensity 2/2, Devastation 5/5, Improved Searing Pain 3/5 (20); Demonology 0 | core loop: Pandemic lets periodic damage crit, so crit is the shared currency between DoTs and hard casts; Searing Pain under pushback-resistant Intensity casting while Corruption and Siphon Life crit in the background, with Fel Concentration keeping drains channeling through melee | resource engine: crit frequency as the throughput lever, Life Tap for mana | racial: Ruthless adds crit, which this build applies to both periodic and direct damage | professions: Enchanting (enchanter-only ring enchants for crit) + Tailoring (cloak embroidery) | weapons: staff or dagger plus off-hand, wand | environment: solo questing, solo elites, world PvP skirmishes | assumption challenged: that DoTs and crit-scaling talents belong to different builds | closest: Harvest Tempo, which uses a Shadow Bolt crit to open a window; Fever Chart makes the DoTs themselves crit and takes no Improved Shadow Bolt window.",
+      "source_span": [
+        4169,
+        5458
+      ],
+      "source_hash": "ddcebb3e8bc5c86b4c93cc18e601606968eb7a493c57dc350ac6b447c62c832d",
+      "merge_basis": "phrase_link",
+      "cluster": "cluster-1",
+      "representative": "hd-20261204-221453-0001b53ad89d/candidates/0/0/idea/1",
+      "similar_to": "hd-20261204-221453-0001b53ad89d/candidates/0/0/idea/1",
+      "similarity_to_representative": 0.5,
+      "evidence_token_overlap": 0.0,
+      "context_token_overlap": 0.6574074074074074,
+      "evidence_family_echo": false,
+      "context_family_echo": true
+    },
+    {
+      "id": "hd-20261204-221453-0001b53ad89d/candidates/0/0/idea/4",
+      "candidate_id": "hd-20261204-221453-0001b53ad89d/candidates/0/0",
+      "text": "IDEA: Long Leash Interdictor | Human | Warlock | Affliction: Suppression 5/5, Improved Corruption 5/5, Grim Reach 2/2, Fel Concentration 5/5, Amplify Curse 1/1, Curse of Exhaustion 1/1, Siphon Life 1/1, Shadow Mastery 5/5, Nightfall 2/2, Improved Life Tap 2/2, Improved Drain Soul 2/2 (31); Demonology: Improved Imp 1/3, Improved Healthstone 2/2, Demonic Embrace 5/5, Fel Vitality 3/3, Fel Domination 1/1, Demonic Aegis 3/3, Improved Health Funnel 2/2, Improved Voidwalker 3/3 (20); Destruction 0 | core loop: stationary objective denial rather than kiting; Eye of Kilrogg scouts the enemy flag or caravan route, then from extended Grim Reach range apply Amplify Curse plus Curse of Exhaustion and Corruption to the carrier, and channel Drain Mana or Drain Life on its escort while Fel Concentration holds the channel | resource engine: positional information from the Eye plus extended range as the defensive layer | racial: Will to Survive breaks stuns from divers; Perception detects stealthed escorts | professions: Engineering (gadgets and tinkers, engineer-only) + Leatherworking (speed saddle for rotating between overwatch spots) | weapons: staff, wand | environment: battlegrounds, world PvP | assumption challenged: that warlock control means kiting your own attacker | closest: Exhaustion Tide, but that build kites its own target; this one never moves with the target and controls a third party from a scouted overwatch position.",
+      "source_span": [
+        5858,
+        7299
+      ],
+      "source_hash": "ddcebb3e8bc5c86b4c93cc18e601606968eb7a493c57dc350ac6b447c62c832d",
+      "merge_basis": "phrase_link",
+      "cluster": "cluster-1",
+      "representative": "hd-20261204-221453-0001b53ad89d/candidates/0/0/idea/1",
+      "similar_to": "hd-20261204-221453-0001b53ad89d/candidates/0/0/idea/1",
+      "similarity_to_representative": 0.5,
+      "evidence_token_overlap": 0.0,
+      "context_token_overlap": 0.6206896551724138,
+      "evidence_family_echo": false,
+      "context_family_echo": true
+    },
+    {
+      "id": "hd-20261204-221453-0001b53ad89d/candidates/0/0/idea/5",
+      "candidate_id": "hd-20261204-221453-0001b53ad89d/candidates/0/0",
+      "text": "IDEA: Lockdown Steward | Human | Warlock | Demonology: Improved Sayaad 3/3, Demonic Embrace 5/5, Fel Vitality 3/3, Fel Domination 1/1, Demonic Aegis 3/3, Improved Health Funnel 2/2, Unholy Power 5/5, Master Demonologist 5/5, Improved Healthstone 2/2, Improved Imp 2/3 (31); Affliction: Suppression 5/5, Grim Reach 2/2, Fel Concentration 4/5 (11); Destruction: Improved Shadow Bolt 5/5, Cataclysm 2/5, Intensity 2/2 (9) | core loop: crowd-control juggling as the job; Sayaad Seduction on humanoids, Banish on demons or elementals, Fear on a third enemy, with Suppression making the control land and Grim Reach letting Fear be reapplied from safety | resource engine: the number of enemies held out of the fight at once, plus shards for Banish | racial: Perception spots stealthed adds that would break the lockdown; Will to Survive covers a stun from an escaped target | professions: Tailoring (Cloth Scavenging, cloak embroidery) + Enchanting (enchanter-only ring enchants) | weapons: staff or dagger plus off-hand, wand | environment: five-player dungeons, solo elites with adds | assumption challenged: that a warlock's pet is primarily damage or tanking | closest: Pact Quartermaster and Waylight Shepherd, but it neither swaps demons per pull nor protects a single ally; it holds a fixed Sayaad and treats control count as the primary output.",
+      "source_span": [
+        7634,
+        8980
+      ],
+      "source_hash": "ddcebb3e8bc5c86b4c93cc18e601606968eb7a493c57dc350ac6b447c62c832d",
+      "merge_basis": "phrase_link",
+      "cluster": "cluster-1",
+      "representative": "hd-20261204-221453-0001b53ad89d/candidates/0/0/idea/1",
+      "similar_to": "hd-20261204-221453-0001b53ad89d/candidates/0/0/idea/1",
+      "similarity_to_representative": 0.5,
+      "evidence_token_overlap": 0.0,
+      "context_token_overlap": 0.6,
+      "evidence_family_echo": false,
+      "context_family_echo": true
+    },
+    {
+      "id": "hd-20261204-221453-0001b53ad89d/candidates/0/1/idea/1",
+      "candidate_id": "hd-20261204-221453-0001b53ad89d/candidates/0/1",
+      "text": "IDEA: Borrowed Warband | Human Warlock | anchors: Improved Health Funnel, Fel Vitality, Fel Concentration (full 51-point allocation UNKNOWN) | core loop: in demon-populated zones, Enslave Demon a local demon as a disposable frontline, keep it alive with Health Funnel, Banish the dangerous second demon, then release or sacrifice the thrall before the break and re-enslave from the next pack | resource engine: Health Funnel converts warlock health into thrall uptime, and Life Tap plus +25% food/bandage healing refills the warlock between pulls | racial: Will to Survive breaks the stun that often follows an enslave break, and The Human Spirit speeds out-of-combat regen | professions: Engineering (gadget tinkers as a fallback when no demon is nearby) + Tailoring (cloak embroidery, Cloth Scavenging from humanoid pulls) | weapons: staff or dagger/off-hand plus wand | environment: solo questing, exploration, solo elites in demon zones | assumption challenged: that a warlock's pet must be one of its own summons.",
+      "source_span": [
+        952,
+        1970
+      ],
+      "source_hash": "5d80314908584bc1ecf2cccd5c99bfd394d36011bef29c5f6633488839ac4f3b",
+      "merge_basis": "phrase_link",
+      "cluster": "cluster-1",
+      "representative": "hd-20261204-221453-0001b53ad89d/candidates/0/0/idea/1",
+      "similar_to": "hd-20261204-221453-0001b53ad89d/candidates/0/0/idea/1",
+      "similarity_to_representative": 0.5,
+      "evidence_token_overlap": 0.0,
+      "context_token_overlap": 0.6595744680851063,
+      "evidence_family_echo": false,
+      "context_family_echo": true
+    },
+    {
+      "id": "hd-20261204-221453-0001b53ad89d/candidates/0/1/idea/2",
+      "candidate_id": "hd-20261204-221453-0001b53ad89d/candidates/0/1",
+      "text": "IDEA: Borrowed Warband closest explored family: Pact Quartermaster. Both swap pets per pull, but Borrowed Warband sources pets from the world and manages break risk, while Pact Quartermaster cycles its own summons through Master Summoner and Fel Domination.",
+      "source_span": [
+        2337,
+        2594
+      ],
+      "source_hash": "5d80314908584bc1ecf2cccd5c99bfd394d36011bef29c5f6633488839ac4f3b",
+      "merge_basis": null,
+      "cluster": "cluster-2",
+      "representative": "hd-20261204-221453-0001b53ad89d/candidates/0/1/idea/2",
+      "similar_to": null,
+      "similarity_to_representative": 1.0,
+      "evidence_token_overlap": 0.0,
+      "context_token_overlap": 0.5769230769230769,
+      "evidence_family_echo": false,
+      "context_family_echo": true
+    },
+    {
+      "id": "hd-20261204-221453-0001b53ad89d/candidates/0/1/idea/3",
+      "candidate_id": "hd-20261204-221453-0001b53ad89d/candidates/0/1",
+      "text": "IDEA: Funnel Corpsman | Human Warlock | anchors: Improved Health Funnel, Demonic Aegis, Fel Vitality, Fel Concentration (full allocation UNKNOWN) | core loop: the Voidwalker body-blocks for an escort NPC or a weaker party member, and the warlock triages with Health Funnel bursts as a channeled heal-by-proxy, pre-places Soulstone on the ally, hands out Healthstones before risky pulls, and uses Banish or Fear only on enemies that slip past the Voidwalker | resource engine: warlock health is the healing pool, refilled by Life Tap timing, Healthstones and +25% consumables | racial: Perception helps spot stealthers diving the escort in world PvP, and Will to Survive keeps the channel loop going after a stun | professions: First Aid (secondary; curatives for the ally's curses) with Alchemy (Philosopher's Stone, Mixology potions for the ally) + Leatherworking (temporary bracer kits handed to the protected ally) | weapons: staff for Stamina/Spirit, wand | environment: escort quests, five-player dungeons as an off-healer for the tank pet, battleground flag-carrier escort | assumption challenged: that a warlock cannot be the group's protector.",
+      "source_span": [
+        2595,
+        3746
+      ],
+      "source_hash": "5d80314908584bc1ecf2cccd5c99bfd394d36011bef29c5f6633488839ac4f3b",
+      "merge_basis": "phrase_link",
+      "cluster": "cluster-1",
+      "representative": "hd-20261204-221453-0001b53ad89d/candidates/0/0/idea/1",
+      "similar_to": "hd-20261204-221453-0001b53ad89d/candidates/0/0/idea/1",
+      "similarity_to_representative": 0.5,
+      "evidence_token_overlap": 0.0,
+      "context_token_overlap": 0.6727272727272727,
+      "evidence_family_echo": false,
+      "context_family_echo": true
+    },
+    {
+      "id": "hd-20261204-221453-0001b53ad89d/candidates/0/1/idea/4",
+      "candidate_id": "hd-20261204-221453-0001b53ad89d/candidates/0/1",
+      "text": "IDEA: Funnel Corpsman closest explored family: Waylight Shepherd, which also protects an ally. Waylight Shepherd manages threat (Searing Pain, Torment, Curse of Exhaustion); Funnel Corpsman keeps a bodyguard alive through active channeling and a stone economy, with no Searing Pain or Exhaustion in its core.",
+      "source_span": [
+        4044,
+        4352
+      ],
+      "source_hash": "5d80314908584bc1ecf2cccd5c99bfd394d36011bef29c5f6633488839ac4f3b",
+      "merge_basis": "phrase_link",
+      "cluster": "cluster-2",
+      "representative": "hd-20261204-221453-0001b53ad89d/candidates/0/1/idea/2",
+      "similar_to": "hd-20261204-221453-0001b53ad89d/candidates/0/1/idea/2",
+      "similarity_to_representative": 0.5,
+      "evidence_token_overlap": 0.0,
+      "context_token_overlap": 0.75,
+      "evidence_family_echo": false,
+      "context_family_echo": true
+    },
+    {
+      "id": "hd-20261204-221453-0001b53ad89d/candidates/0/1/idea/5",
+      "candidate_id": "hd-20261204-221453-0001b53ad89d/candidates/0/1",
+      "text": "IDEA: Relay Beacon | Human Warlock | anchors: Master Summoner, Grim Reach, Amplify Curse (full allocation UNKNOWN) | core loop: in world PvP, the warlock parks safely and runs Eye of Kilrogg reconnaissance over enemy routes and camps, calls targets, and uses Ritual of Summoning to move allies to the strike point. In the fight they open with an Amplified utility Curse (Tongues or Weakness) from Grim Reach range on the enemy healer or caster, then fall back to recast the beacon | resource engine: soul shards spent on logistics (summons, stones) rather than damage, banked through Drain Soul during downtime | racial: Perception extends the scouting role into stealth detection | professions: Engineering (gadget scouting and mobility, matching the engineering/hacking flavor) + Enchanting (ring enchants for the group) | weapons: staff, wand | environment: world PvP, exploration, battleground objective scouting | assumption challenged: that a warlock's value is measured in its own damage.",
+      "source_span": [
+        4353,
+        5348
+      ],
+      "source_hash": "5d80314908584bc1ecf2cccd5c99bfd394d36011bef29c5f6633488839ac4f3b",
+      "merge_basis": null,
+      "cluster": "cluster-3",
+      "representative": "hd-20261204-221453-0001b53ad89d/candidates/0/1/idea/5",
+      "similar_to": null,
+      "similarity_to_representative": 1.0,
+      "evidence_token_overlap": 0.0,
+      "context_token_overlap": 0.5567010309278351,
+      "evidence_family_echo": false,
+      "context_family_echo": true
+    },
+    {
+      "id": "hd-20261204-221453-0001b53ad89d/candidates/0/1/idea/6",
+      "candidate_id": "hd-20261204-221453-0001b53ad89d/candidates/0/1",
+      "text": "IDEA: Relay Beacon closest explored family: Ember Turnstile, which also uses Eye of Kilrogg. Ember Turnstile scouts in order to bombard a fixed choke; Relay Beacon is a mobile intel-and-transport officer whose output is information and repositioning.",
+      "source_span": [
+        5574,
+        5824
+      ],
+      "source_hash": "5d80314908584bc1ecf2cccd5c99bfd394d36011bef29c5f6633488839ac4f3b",
+      "merge_basis": null,
+      "cluster": "cluster-4",
+      "representative": "hd-20261204-221453-0001b53ad89d/candidates/0/1/idea/6",
+      "similar_to": null,
+      "similarity_to_representative": 1.0,
+      "evidence_token_overlap": 0.0,
+      "context_token_overlap": 0.48,
+      "evidence_family_echo": false,
+      "context_family_echo": true
+    },
+    {
+      "id": "hd-20261204-221453-0001b53ad89d/candidates/0/1/idea/7",
+      "candidate_id": "hd-20261204-221453-0001b53ad89d/candidates/0/1",
+      "text": "IDEA: Long Sightline | Human Warlock | anchors: Grim Reach, Pandemic, Intensity, Amplify Curse (full allocation UNKNOWN) | core loop: fight entirely at maximum extended range. Seed DoTs from cliffs and ledges, refresh them on the Pandemic window rather than letting them lapse, and hard-cast with Intensity pushback protection only when the target is still closing. Reposition along terrain instead of snaring, with no Curse of Exhaustion | resource engine: mana efficiency from never letting DoTs fall off, with Life Tap during each reposition | racial: Ruthless adds crit to the hard casts, and Will to Survive is the escape when a melee closes | professions: Engineering (mobility gadgets for ledge-to-ledge movement) + Leatherworking (speed saddles for rotating between vantage points) | weapons: staff, wand | environment: world PvP, battleground defense of high ground, exploration | assumption challenged: that kiting requires snares.",
+      "source_span": [
+        5825,
+        6766
+      ],
+      "source_hash": "5d80314908584bc1ecf2cccd5c99bfd394d36011bef29c5f6633488839ac4f3b",
+      "merge_basis": "phrase_link",
+      "cluster": "cluster-3",
+      "representative": "hd-20261204-221453-0001b53ad89d/candidates/0/1/idea/5",
+      "similar_to": "hd-20261204-221453-0001b53ad89d/candidates/0/1/idea/5",
+      "similarity_to_representative": 0.5,
+      "evidence_token_overlap": 0.0,
+      "context_token_overlap": 0.5368421052631579,
+      "evidence_family_echo": false,
+      "context_family_echo": true
+    },
+    {
+      "id": "hd-20261204-221453-0001b53ad89d/candidates/0/1/idea/8",
+      "candidate_id": "hd-20261204-221453-0001b53ad89d/candidates/0/1",
+      "text": "IDEA: Long Sightline closest explored family: Exhaustion Tide, which is also a kiting Affliction build. Exhaustion Tide depends on a snare while strafing; Long Sightline uses range and terrain with refresh discipline, and excludes Curse of Exhaustion.",
+      "source_span": [
+        6973,
+        7224
+      ],
+      "source_hash": "5d80314908584bc1ecf2cccd5c99bfd394d36011bef29c5f6633488839ac4f3b",
+      "merge_basis": "phrase_link",
+      "cluster": "cluster-4",
+      "representative": "hd-20261204-221453-0001b53ad89d/candidates/0/1/idea/6",
+      "similar_to": "hd-20261204-221453-0001b53ad89d/candidates/0/1/idea/6",
+      "similarity_to_representative": 0.5,
+      "evidence_token_overlap": 0.0,
+      "context_token_overlap": 0.5909090909090909,
+      "evidence_family_echo": false,
+      "context_family_echo": true
+    },
+    {
+      "id": "hd-20261204-221453-0001b53ad89d/candidates/0/1/idea/9",
+      "candidate_id": "hd-20261204-221453-0001b53ad89d/candidates/0/1",
+      "text": "IDEA: Banish Turnkey | Human Warlock | anchors: Ruin-style crit talent, Intensity, Fel Concentration (full allocation UNKNOWN) | core loop: against solo elites and dungeon packs with demons or elementals, Banish one target, burst the other with Ruin-amplified hard casts, then rebanish on break and rotate the jailer role. In dungeons, the warlock is the pack's lockdown specialist so the tank faces fewer targets | resource engine: Banish uptime substitutes for a tank, and Drain Life with Fel Concentration repairs warlock health between jail cycles | racial: Ruthless stacks with Ruin-style crit, and Will to Survive covers mistimed breaks | professions: Alchemy (Philosopher's Stone, Mixology potions for long elite fights) + Blacksmithing (portable repair for long solo-elite sessions) | weapons: dagger with off-hand, wand | environment: solo elites, five-player dungeons in demon and elemental zones | assumption challenged: that crowd control is only an add-management tool and not the core of a build.",
+      "source_span": [
+        7225,
+        8235
+      ],
+      "source_hash": "5d80314908584bc1ecf2cccd5c99bfd394d36011bef29c5f6633488839ac4f3b",
+      "merge_basis": "phrase_link",
+      "cluster": "cluster-1",
+      "representative": "hd-20261204-221453-0001b53ad89d/candidates/0/0/idea/1",
+      "similar_to": "hd-20261204-221453-0001b53ad89d/candidates/0/0/idea/1",
+      "similarity_to_representative": 0.5,
+      "evidence_token_overlap": 0.0,
+      "context_token_overlap": 0.5894736842105263,
+      "evidence_family_echo": false,
+      "context_family_echo": true
+    },
+    {
+      "id": "hd-20261204-221453-0001b53ad89d/candidates/0/1/idea/10",
+      "candidate_id": "hd-20261204-221453-0001b53ad89d/candidates/0/1",
+      "text": "IDEA: Banish Turnkey closest explored family: Lockdown Steward, which also centers on control (Improved Sayaad and Seduction). Banish Turnkey controls through the warlock's own Banish on demon and elemental targets and uses crit burst instead of a pet-driven damage engine.",
+      "source_span": [
+        8471,
+        8744
+      ],
+      "source_hash": "5d80314908584bc1ecf2cccd5c99bfd394d36011bef29c5f6633488839ac4f3b",
+      "merge_basis": "phrase_link",
+      "cluster": "cluster-2",
+      "representative": "hd-20261204-221453-0001b53ad89d/candidates/0/1/idea/2",
+      "similar_to": "hd-20261204-221453-0001b53ad89d/candidates/0/1/idea/2",
+      "similarity_to_representative": 0.5,
+      "evidence_token_overlap": 0.0,
+      "context_token_overlap": 0.6551724137931034,
+      "evidence_family_echo": false,
+      "context_family_echo": false
+    },
+    {
+      "id": "hd-20261204-221453-0001b53ad89d/candidates/0/2/idea/1",
+      "candidate_id": "hd-20261204-221453-0001b53ad89d/candidates/0/2",
+      "text": "IDEA: Ritual Ferryman | Human | Warlock | Affliction 20 / Demonology 31 | Talents: Suppression 5/5, Improved Corruption 5/5, Fel Concentration 5/5, Grim Reach 2/2, Amplify Curse 1/1, Siphon Life 1/1, Curse of Exhaustion 1/1, Improved Healthstone 2/2, Improved Voidwalker 3/3, Fel Vitality 3/3, Demonic Aegis 3/3, Fel Domination 1/1, Master Summoner 2/2, Demonic Embrace 5/5, Improved Health Funnel 2/2, Unholy Power 5/5, Soul Link 1/1, Improved Imp 1/3, Improved Sayaad 3/3 | Core loop: Eye of Kilrogg scouts a remote dungeon entrance, world-PvP hotspot or quest elite camp; the warlock reaches it with a Voidwalker escort; Ritual of Summoning brings party members to it; Soulstone goes on whoever is most exposed; Healthstones are handed out before the pull | Resource engine: soul shards are spent on logistics (summons, stones), not damage, with Fel Concentration-protected Drain Soul and Drain Life restocking between objectives | Racial: Perception spots stealthed ambushers at the summoning site; Will to Survive keeps the ritual from being stunned shut | Professions: Engineering (gadgets and tinkers for travel and scouting) + Tailoring (cloak embroidery, Cloth Scavenging to fund reagents) | Weapons: staff or wand plus caster off-hand | Environment: exploration, five-player dungeon assembly, world PvP regrouping | Assumption challenged: a warlock's value is its damage engine rather than its map-control and logistics toolkit.",
+      "source_span": [
+        503,
+        1941
+      ],
+      "source_hash": "4498c5a4ad47906dda3f676a63b793a1e5a7e1ef9a2d78949c10150f970fc5ed",
+      "merge_basis": "phrase_link",
+      "cluster": "cluster-1",
+      "representative": "hd-20261204-221453-0001b53ad89d/candidates/0/0/idea/1",
+      "similar_to": "hd-20261204-221453-0001b53ad89d/candidates/0/0/idea/1",
+      "similarity_to_representative": 0.5,
+      "evidence_token_overlap": 0.0,
+      "context_token_overlap": 0.624,
+      "evidence_family_echo": false,
+      "context_family_echo": true
+    },
+    {
+      "id": "hd-20261204-221453-0001b53ad89d/candidates/0/2/idea/2",
+      "candidate_id": "hd-20261204-221453-0001b53ad89d/candidates/0/2",
+      "text": "IDEA: Node Anchor | Human | Warlock | Destruction 31 / Demonology 20 | Talents: Improved Shadow Bolt 5/5, Cataclysm 5/5, Bane 5/5, Intensity 2/2, Destructive Reach 2/2, Devastation 5/5, Ruin 1/1, Improved Immolate 5/5, Shadowburn 1/1, Improved Healthstone 2/2, Demonic Embrace 5/5, Fel Vitality 3/3, Demonic Aegis 3/3, Fel Domination 1/1, Improved Voidwalker 3/3, Master Summoner 2/2, Demonic Sacrifice 1/1 | Core loop: stand on a battleground capture point; the Voidwalker body-blocks; hard-cast Soul Fire and Searing Pain on whoever starts capturing, with Intensity resisting pushback; Demon Armor and Demonic Aegis absorb melee; Will to Survive breaks the stun meant to clear the node; sacrifice the Voidwalker when it is about to die, then Fel Domination a replacement | Resource engine: shards stockpiled in dungeons are spent as Soul Fire burst on cappers, plus Healthstones and Alchemy potions | Racial: Will to Survive, Perception against stealth cappers, Ruthless for Ruin crits | Professions: Alchemy (Mixology and Philosopher's Stone) + Blacksmithing (belt buckle, portable repair between waves) | Weapons: staff or dagger plus off-hand | Environment: battlegrounds, world-PvP objective defense | Assumption challenged: a cloth caster cannot be the last defender on an objective.",
+      "source_span": [
+        2610,
+        3900
+      ],
+      "source_hash": "4498c5a4ad47906dda3f676a63b793a1e5a7e1ef9a2d78949c10150f970fc5ed",
+      "merge_basis": "phrase_link",
+      "cluster": "cluster-1",
+      "representative": "hd-20261204-221453-0001b53ad89d/candidates/0/0/idea/1",
+      "similar_to": "hd-20261204-221453-0001b53ad89d/candidates/0/0/idea/1",
+      "similarity_to_representative": 0.5,
+      "evidence_token_overlap": 0.0,
+      "context_token_overlap": 0.6545454545454545,
+      "evidence_family_echo": false,
+      "context_family_echo": true
+    },
+    {
+      "id": "hd-20261204-221453-0001b53ad89d/candidates/0/2/idea/3",
+      "candidate_id": "hd-20261204-221453-0001b53ad89d/candidates/0/2",
+      "text": "IDEA: Imp Escort Battery | Human | Warlock | Demonology 30 / Destruction 21 | Talents: Improved Imp 3/3, Demonic Embrace 5/5, Improved Health Funnel 2/2, Fel Vitality 3/3, Fel Domination 1/1, Master Summoner 2/2, Unholy Power 5/5, Demonic Aegis 3/3, Soul Link 1/1, Improved Healthstone 2/2, Improved Voidwalker 3/3, Cataclysm 5/5, Bane 5/5, Devastation 5/5, Intensity 2/2, Destructive Reach 2/2, Ruin 1/1, Shadowburn 1/1 | Core loop: on escort quests or when carrying a weaker party member, put Fire Shield on the escortee; the Imp attacks from range; the warlock picks off whatever attacks the escortee using Ruin crit Immolate, Searing Pain and Shadowburn; Health Funnel keeps the Imp alive; Soul Link spreads incoming damage | Resource engine: Life Tap mana is repaid with +25% food and bandages; Healthstones go to the escortee | Racial: Ruthless supports the crit focus; The Human Spirit helps out-of-combat recovery | Professions: Enchanting (ring enchants usable only by the enchanter) + Tailoring (cloak embroidery) | Weapons: staff or wand plus off-hand | Environment: solo escort quests, protecting lowbies in contested zones, five-player dungeons | Assumption challenged: protecting a weaker ally requires threat control rather than ranged damage burst.",
+      "source_span": [
+        4530,
+        5794
+      ],
+      "source_hash": "4498c5a4ad47906dda3f676a63b793a1e5a7e1ef9a2d78949c10150f970fc5ed",
+      "merge_basis": "phrase_link",
+      "cluster": "cluster-1",
+      "representative": "hd-20261204-221453-0001b53ad89d/candidates/0/0/idea/1",
+      "similar_to": "hd-20261204-221453-0001b53ad89d/candidates/0/0/idea/1",
+      "similarity_to_representative": 0.5,
+      "evidence_token_overlap": 0.0,
+      "context_token_overlap": 0.6936936936936937,
+      "evidence_family_echo": false,
+      "context_family_echo": true
+    },
+    {
+      "id": "hd-20261204-221453-0001b53ad89d/candidates/0/2/idea/4",
+      "candidate_id": "hd-20261204-221453-0001b53ad89d/candidates/0/2",
+      "text": "IDEA: Perception Hunter | Human | Warlock | Affliction 30 / Destruction 21 | Talents: Suppression 5/5, Improved Corruption 5/5, Grim Reach 2/2, Fel Concentration 5/5, Amplify Curse 1/1, Curse of Exhaustion 1/1, Pandemic 1/1, Nightfall 2/2, Siphon Life 1/1, Shadow Mastery 5/5, Improved Drain Soul 2/2, Improved Shadow Bolt 5/5, Cataclysm 5/5, Bane 5/5, Devastation 5/5, Intensity 1/2 | Core loop: patrol contested questing zones hunting gankers and stealthers; Eye of Kilrogg sweeps likely ambush sites; Perception and Detect Invisibility reveal stealthed attackers; open with instant Corruption and Amplified Curse of Exhaustion; Pandemic keeps DoTs rolling across target swaps; finish with Nightfall Shadow Bolts | Resource engine: Drain Soul shards from world kills fund Soulstone self-insurance and Healthstones | Racial: Perception is the central racial; Will to Survive answers rogue openers | Professions: Engineering (detection or gadget tinkers) + Leatherworking (speed saddle to chase, bracer kits) | Weapons: staff or wand plus off-hand | Environment: world PvP, exploration, solo questing protection | Assumption challenged: a warlock in world PvP is prey for stealth classes rather than their counter.",
+      "source_span": [
+        6389,
+        7603
+      ],
+      "source_hash": "4498c5a4ad47906dda3f676a63b793a1e5a7e1ef9a2d78949c10150f970fc5ed",
+      "merge_basis": "phrase_link",
+      "cluster": "cluster-1",
+      "representative": "hd-20261204-221453-0001b53ad89d/candidates/0/0/idea/1",
+      "similar_to": "hd-20261204-221453-0001b53ad89d/candidates/0/0/idea/1",
+      "similarity_to_representative": 0.5,
+      "evidence_token_overlap": 0.0,
+      "context_token_overlap": 0.5377358490566038,
+      "evidence_family_echo": false,
+      "context_family_echo": true
+    }
+  ],
+  "clusters": [
+    {
+      "id": "cluster-1",
+      "representative": "hd-20261204-221453-0001b53ad89d/candidates/0/0/idea/1",
+      "representative_text": "IDEA: Thrall Tender | Human | Warlock | Affliction: Suppression 5/5, Improved Corruption 5/5, Grim Reach 2/2, Fel Concentration 5/5, Improved Life Tap 2/2, Amplify Curse 1/1 (20); Demonology: Improved Healthstone 2/2, Demonic Embrace 5/5, Improved Health Funnel 2/2, Fel Vitality 3/3, Fel Domination 1/1, Demonic Aegis 3/3, Unholy Power 5/5, Improved Enslave Demon 5/5, Master Demonologist 5/5 (31); Destruction 0 | core loop: in demon-heavy zones and dungeons, Enslave Demon the strongest local demon as a borrowed elite pet, keep it alive with Improved Health Funnel, Banish a second demon to split packs, and re-Enslave before the control expires | resource engine: the Enslave duration and soul shards, with Fel Concentration protecting the re-Enslave cast under pressure | racial: Will to Survive breaks a stun during a failed re-Enslave; Perception helps find stealthed threats in demon zones | professions: Enchanting (ring enchants usable only by the enchanter) + Tailoring (cloak embroidery, Cloth Scavenging) | weapons: staff or dagger plus off-hand, wand | environment: solo elites and exploration in demon zones, five-player dungeons containing demons | assumption challenged: that the warlock's best pet is one it summons | closest: Pact Quartermaster, but that family swaps its own demons per pull; this one captures hostile demons and tends a borrowed pet.",
+      "label": "thrall, tender, human, warlock, affliction, suppression, improved, corruption",
+      "members": [
+        "hd-20261204-221453-0001b53ad89d/candidates/0/0/idea/1",
+        "hd-20261204-221453-0001b53ad89d/candidates/0/0/idea/2",
+        "hd-20261204-221453-0001b53ad89d/candidates/0/0/idea/3",
+        "hd-20261204-221453-0001b53ad89d/candidates/0/0/idea/4",
+        "hd-20261204-221453-0001b53ad89d/candidates/0/0/idea/5",
+        "hd-20261204-221453-0001b53ad89d/candidates/0/1/idea/1",
+        "hd-20261204-221453-0001b53ad89d/candidates/0/1/idea/3",
+        "hd-20261204-221453-0001b53ad89d/candidates/0/1/idea/9",
+        "hd-20261204-221453-0001b53ad89d/candidates/0/2/idea/1",
+        "hd-20261204-221453-0001b53ad89d/candidates/0/2/idea/2",
+        "hd-20261204-221453-0001b53ad89d/candidates/0/2/idea/3",
+        "hd-20261204-221453-0001b53ad89d/candidates/0/2/idea/4"
+      ]
+    },
+    {
+      "id": "cluster-2",
+      "representative": "hd-20261204-221453-0001b53ad89d/candidates/0/1/idea/2",
+      "representative_text": "IDEA: Borrowed Warband closest explored family: Pact Quartermaster. Both swap pets per pull, but Borrowed Warband sources pets from the world and manages break risk, while Pact Quartermaster cycles its own summons through Master Summoner and Fel Domination.",
+      "label": "borrowed, warband, closest, explored, family, pact, quartermaster, both",
+      "members": [
+        "hd-20261204-221453-0001b53ad89d/candidates/0/1/idea/2",
+        "hd-20261204-221453-0001b53ad89d/candidates/0/1/idea/4",
+        "hd-20261204-221453-0001b53ad89d/candidates/0/1/idea/10"
+      ]
+    },
+    {
+      "id": "cluster-3",
+      "representative": "hd-20261204-221453-0001b53ad89d/candidates/0/1/idea/5",
+      "representative_text": "IDEA: Relay Beacon | Human Warlock | anchors: Master Summoner, Grim Reach, Amplify Curse (full allocation UNKNOWN) | core loop: in world PvP, the warlock parks safely and runs Eye of Kilrogg reconnaissance over enemy routes and camps, calls targets, and uses Ritual of Summoning to move allies to the strike point. In the fight they open with an Amplified utility Curse (Tongues or Weakness) from Grim Reach range on the enemy healer or caster, then fall back to recast the beacon | resource engine: soul shards spent on logistics (summons, stones) rather than damage, banked through Drain Soul during downtime | racial: Perception extends the scouting role into stealth detection | professions: Engineering (gadget scouting and mobility, matching the engineering/hacking flavor) + Enchanting (ring enchants for the group) | weapons: staff, wand | environment: world PvP, exploration, battleground objective scouting | assumption challenged: that a warlock's value is measured in its own damage.",
+      "label": "relay, beacon, human, warlock, anchors, master, summoner, grim",
+      "members": [
+        "hd-20261204-221453-0001b53ad89d/candidates/0/1/idea/5",
+        "hd-20261204-221453-0001b53ad89d/candidates/0/1/idea/7"
+      ]
+    },
+    {
+      "id": "cluster-4",
+      "representative": "hd-20261204-221453-0001b53ad89d/candidates/0/1/idea/6",
+      "representative_text": "IDEA: Relay Beacon closest explored family: Ember Turnstile, which also uses Eye of Kilrogg. Ember Turnstile scouts in order to bombard a fixed choke; Relay Beacon is a mobile intel-and-transport officer whose output is information and repositioning.",
+      "label": "relay, beacon, closest, explored, family, ember, turnstile, which",
+      "members": [
+        "hd-20261204-221453-0001b53ad89d/candidates/0/1/idea/6",
+        "hd-20261204-221453-0001b53ad89d/candidates/0/1/idea/8"
+      ]
+    }
+  ],
+  "ranking": [
+    {
+      "cluster": "cluster-4",
+      "representative": "hd-20261204-221453-0001b53ad89d/candidates/0/1/idea/6",
+      "score": 0.49994192311911567,
+      "criteria": {
+        "novelty": 0.9772209567198178,
+        "objective_fit": 0.0226628895184136
+      },
+      "rationale": "Equal-weight concept-token overlap/distance; no execution authority"
+    },
+    {
+      "cluster": "cluster-2",
+      "representative": "hd-20261204-221453-0001b53ad89d/candidates/0/1/idea/2",
+      "score": 0.49191454202077434,
+      "criteria": {
+        "novelty": 0.9583333333333334,
+        "objective_fit": 0.025495750708215296
+      },
+      "rationale": "Equal-weight concept-token overlap/distance; no execution authority"
+    },
+    {
+      "cluster": "cluster-3",
+      "representative": "hd-20261204-221453-0001b53ad89d/candidates/0/1/idea/5",
+      "score": 0.4851063232901307,
+      "criteria": {
+        "novelty": 0.8599562363238512,
+        "objective_fit": 0.11025641025641025
+      },
+      "rationale": "Equal-weight concept-token overlap/distance; no execution authority"
+    },
+    {
+      "cluster": "cluster-1",
+      "representative": "hd-20261204-221453-0001b53ad89d/candidates/0/0/idea/1",
+      "score": 0.3223350253807107,
+      "criteria": {
+        "novelty": 0.5,
+        "objective_fit": 0.1446700507614213
+      },
+      "rationale": "Equal-weight concept-token overlap/distance; no execution authority"
+    }
+  ],
+  "warnings": [
+    "DISCOVERY_ANCHORING_HIGH",
+    "CLUSTER_MERGES_PHRASE_LINK_ONLY"
+  ],
+  "explored_families": [
+    "thrall, tender, human, warlock, affliction, suppression, improved, corruption",
+    "borrowed, warband, closest, explored, family, pact, quartermaster, both",
+    "relay, beacon, human, warlock, anchors, master, summoner, grim",
+    "relay, beacon, closest, explored, family, ember, turnstile, which"
+  ],
+  "method": "concept_tokens_and_leading_phrases/v3; Jaccard cluster threshold 0.5 or first-8-content-word phrase link; echo coverage 0.6 or first-16-word phrase link",
+  "measurement_type": "ADVISORY_HEURISTIC",
+  "limitations": "Not semantic equivalence, calibrated novelty, entailment or usefulness",
+  "participation": [
+    {
+      "operation": "GENERATED",
+      "transforming_component": "howldream",
+      "origin_component": "howldream",
+      "origin_provider": "claude",
+      "origin_model": "claude-opus-5-5",
+      "subject_count": 3,
+      "inference_occurred": true,
+      "note": "Dream prompted the provider; the provider authored the text."
+    },
+    {
+      "operation": "CLUSTERED",
+      "transforming_component": "howldream",
+      "origin_component": "howldream",
+      "origin_provider": null,
+      "origin_model": null,
+      "subject_count": 19,
+      "inference_occurred": false,
+      "note": "Deterministic concept-token clustering; no inference."
+    },
+    {
+      "operation": "RANKED",
+      "transforming_component": "howldream",
+      "origin_component": "howldream",
+      "origin_provider": null,
+      "origin_model": null,
+      "subject_count": 4,
+      "inference_occurred": false,
+      "note": "Advisory heuristic ranking; no execution authority."
+    }
+  ]
+}

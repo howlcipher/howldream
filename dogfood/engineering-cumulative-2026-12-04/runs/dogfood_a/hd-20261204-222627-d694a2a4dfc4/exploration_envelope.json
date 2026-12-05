@@ -1,0 +1,176 @@
+{
+  "schema_version": "howl.exploration_result/v1",
+  "exploration_id": "hd-20261204-222627-d694a2a4dfc4",
+  "parent_request_id": "dogfood-a-native-shaman",
+  "objective": "World of Warcraft: Forever, US PvP realm, Alliance (Human, Dwarf, Gnome, Night Elf), level 60 cap, 51 talent points with tier milestones at 11/16/21/31 points, dual spec at 40, max two primary professions plus all secondary skills. Skyborne is excluded entirely. Environments: solo questing, exploration, solo elites, five-player dungeons, battlegrounds, world PvP. NOT raids or parses. Focus: Howl Stray, Dwarf Shaman. Previously explored engines from the discovery catalog are listed in already_explored_families; do not rename or lightly modify them. Propose four to five builds whose core engine is absent from that list, directed toward talents and spells no explored engine uses as a core: Totemic Call relocation, Grounding Totem, Tremor/Poison/Disease cleansing totems, Earthbind geometry, Frost Shock kiting, Purge, Ghost Wolf, Far Sight scouting, Reincarnation, Ancestral Spirit, Healing Wave/Lesser Healing Wave weaving, Frostbrand, Rockbiter threat, Stormstrike Nature amplification, Elemental Devastation melee bridging, Riptide plus Chain Heal, and objectives such as node defense, hunting healers, or carrying a lowbie party. Corrections from verified talent data (talentsforever.com export cross-checked with timesaver.gg, client 1.60.1): Dark Pact and Curse of Shadow were REMOVED from Warlock. Earth Shield does NOT exist for Shaman. Totemic Projection is now Totemic Call (pulls your totems to you); Totemic Recall is baseline at 20. Maelstrom Weapon affects Lightning Bolt only. Water Shield is a 1-point Restoration row-3 talent. Shadowform is Shadow row 7, needs Vampiric Embrace, and blocks healing spells. Penance, Holy Fire and Smite are Holy school; Starshards is Arcane. Rows unlock at 5 points per row inside a tree (row 7 needs 30 points spent in that tree); a talent with a prerequisite needs the prerequisite at full rank. Use only talents named in the supplied talent sheet, and give exact ranks. Documented Forever systems: weapon-skill and resistance racials removed. Human: Will to Survive (stun break), Perception, Ruthless (+1% crit), The Human Spirit (+10% Spirit). Dwarf: Stoneform (cleanse bleed/poison/disease, -10% physical damage 8s), Find Treasure, Artisan's Precision (+1% hit), Big Game Hunter (+5% vs beasts). Gnome: Escape Artist, Eureka! (8s: non-periodic damage/heal abilities cost 10% less and do 10% more), Expansive Mind (+5% max mana/rage/energy), Engineering Specialization. Night Elf: Elune's Light (+10% crit 15s), Shadowmeld usable in combat to drop aggro, Quickness (+1% dodge, +2% move speed), Wisp Spirit. Stamina gives 15 HP per point above 20; food, bandage, potion healing and drink mana +25%. Collaborative camping: professions add campfire upgrades. Profession notes: First Aid makes basic healing potions and cleanse curatives; Alchemy Mixology and an upgradeable Philosopher's Stone; Enchanting ring enchants; Engineering tinkers and gadgets; Leatherworking temporary bracer kits and speed saddles; Tailoring cloak embroidery and Cloth Scavenging; Blacksmithing belt buckles and portable repair. Purchasable consumables usually do not require the crafting profession to use. Player values: mechanical depth, rare or unusual race/class pairs, meaningful solo play, five-player dungeons, healing and group utility, battlegrounds and world PvP, resource management, exploration, engineering/hacking flavor, accessible equipment. A character must be interesting to play, not just unusual on paper. Each IDEA must name a build, race, class, the exact talent allocation as 'Talent rank/max' entries summing to 51, the core loop, resource engine, racial contribution, two primary professions with a profession-only benefit, weapons, environment, and the assumption challenged, then say which explored family it is closest to and why it differs. ASSUMPTION lines for every unverified interaction. No invented numbers.",
+  "originating_component": "howldream-dogfood-engineering-cumulative",
+  "authority": {
+    "type": "ADVISORY",
+    "executable": false
+  },
+  "candidates": [],
+  "claims": [],
+  "evidence": [
+    {
+      "id": "forever_talents_shaman",
+      "text": "# Shaman talents (WoW Forever 1.60.1; row N needs 5*(N-1) points in that tree)\n## Elemental\n- r1 Convection (max 5): Reduces the mana cost of your Shock, Lightning Bolt, and Chain Lightning spells by 10%.\n- r1 Concussion (max 5): Increases the damage done by your Lightning Bolt, Chain Lightning, and Earth Shock spells by 5%.\n- r2 Elemental Devastation (max 3): Your Critical Strikes with direct damage spells increase your chance to get a Critical Strike with melee attacks by 9% for 10 sec.\n- r2 Reverberation (max 5): Reduces the cooldown of your Shock spells by 1.0 sec.\n- r2 Elemental Alacrity (max 3): Reduces the cast time of your Lightning Bolt and Chain Lightning spells by 0.50 sec.\n- r2 Call of Flame (max 3): Increases the damage done by your Fire Totems and by your Flame Shock and Fire Nova spells by 15%, as well as increases the duration of your Flame Shock spell by 9 sec.\n- r3 Elemental Focus (max 1): Gives you a 10% chance to enter a Clearcasting state after casting any Fire, Frost, or Nature damage spell. The Clearcasting state reduces the mana cost of your next damage spell by 100%.\n- r3 Elemental Warding (max 3): Reduces damage taken from Fire, Frost, and Nature effects by 10%.\n- r4 Trial by Fire (max 2): Increases the damage done by your Fire Nova spell by 20% and reduces its cooldown by 4 sec, and increases the duration of your Magma Totem by 20 sec.\n- r4 Eye of the Storm (max 3): Gives your Lightning Bolt and Chain Lightning spells a 70% chance to not lose casting time when you take damage.\n- r4 Earthbound (max 1): Your Earthbind Totem Immobilizes nearby targets for 5 sec when cast.\n- r5 Elemental Reach (max 2): Increases the range of your Lightning Bolt, Chain Lightning, and Fire Nova spells by 6 yards.\n- r5 Call of Thunder (max 1): Increases the critical strike chance of your Lightning Bolt and Chain Lightning spells by 5%.\n- r5 Lightning Overload (max 3) [needs Elemental Alacrity maxed]: Gives your Lightning Bolt and Chain Lightning spells a 30% chance to cast a second, similar spell on the same target at no additional cost that causes half damage and no threat.\n- r6 Elemental Fury (max 5) [needs Lightning Overload maxed]: Increases the critical strike damage bonus of your Searing and Magma Totems and your Fire, Frost, and Nature spells by 100%.\n- r7 Lightning Mastery (max 1) [needs Call of Thunder maxed]: Gain mastery over Lightning, reducing the cast time of your Lightning Bolt spell by 0.5 sec, and removing the cooldown from your Chain Lightning spell. Lasts 15 sec.\n## Enhancement\n- r1 Earth's Grasp (max 2): Increases the health of your Stoneclaw Totem by 50% and the radius of your Earthbind Totem by 20%.\n- r1 Thundering Strikes (max 5): Improves your chance to get a critical strike with all spells and attacks by 5%.\n- r1 Ancestral Knowledge (max 5): Increases your Intellect by 10%.\n- r2 Guardian Totems (max 2): Increases the amount of damage reduced by your Stoneskin Totem and Windwall Totem by 20% and reduces the cooldown of your Grounding Totem by 2 sec.\n- r2 Mental Dexterity (max 3): Increases your Attack Power by an amount equal to 100% of your Intellect.\n- r2 Improved Lightning Shield (max 3): Increases the damage done by your Lightning Shield orbs by 15%.\n- r3 Elemental Weapons (max 3): Increases the melee attack power bonus of your Rockbiter Weapon by 20%, your Windfury Weapon effect by 40% and increases the damage caused by your Flametongue Weapon and Frostbrand Weapon by 15%.\n- r3 Shamanistic Focus (max 1): Reduces the mana cost of your Shock and Lightning Shield spells by 45%.\n- r3 Anticipation (max 3): Increases your chance to dodge by an additional 6%.\n- r4 Toughness (max 5): Increases your Stamina by 10%.\n- r4 Flurry (max 5) [needs Mental Dexterity maxed]: Increases your attack speed by 30% for your next 3 swings after dealing a melee critical strike.\n- r4 Stormstrike (max 1): Instantly strike for 100% weapon damage and increase the damage you deal to the target with your next Lightning Bolt, Chain Lightning, or Earth Shock spell by 20% for 12 sec.\n- r4 Improved Ghost Wolf (max 2): Reduces the cast time of your Ghost Wolf spell by 3.0 sec, and Ghost Wolf may be used indoors.\n- r5 Spirit Weapons (max 1): Gives a chance to parry enemy melee attacks, reduces all threat generated by your attacks by 30% while Rockbiter Weapon is not active, and increases all threat generated by 30% while Rockbiter Weapon is active.\n- r5 Mental Quickness (max 2): Increases your spell damage and healing by up to 30% of your Intellect.\n- r5 Improved Stormstrike (max 2) [needs Stormstrike maxed]: When you Stormstrike, you have a 100% chance to gain 50% mana regeneration while casting spells for 15 sec, and Stormstrike's cooldown has a 100% chance to reset each time you Dodge or Parry.\n- r6 Maelstrom Weapon (max 5): When you deal damage with a melee attack, you have a chance to reduce the cast time and Mana cost of your next Lightning Bolt spell by 20%. Stacks up to 5 times. Lasts 30 sec. Activates about 10 times per minute.\n- r7 Rage of the Farseer (max 1) [needs Mental Quickness maxed]: Increases your attack speed by 30% for 25 sec.\n## Restoration\n- r1 Improved Healing Wave (max 5): Reduces the casting time of your Healing Wave spell by 0.5 sec.\n- r1 Tidal Focus (max 5): Reduces the Mana cost of your healing spells by 5% and improves your chance to hit by 5%.\n- r2 Mindfulness (max 3): Allows 50% of your Mana regeneration to continue while casting.\n- r2 Natural Grace (max 3): Reduces the threat generated by your spells by 15%.\n- r2 Totemic Focus (max 5): Reduces the Mana cost of your totems and any spells that summon or move them by 25%.\n- r2 Improved Reincarnation (max 2): Reduces the cooldown of your Reincarnation spell by 20 min, increases your maximum health by 4%, and increases the amount of health and Mana you reincarnate with by an additional 20%.\n- r3 Ancestral Healing (max 3): Increases your target's armor value by 25% for 15 sec after getting a critical effect from one of your healing spells.\n- r3 Healing Focus (max 3): Gives your healing spells a 70% chance to not lose casting time when you take damage.\n- r3 Water Shield (max 1): The caster is surrounded by 3 globes of water. When a spell, melee, or ranged attack hits the caster or when one of the caster's spells gets a critical result, 2% of maximum mana is restored to the caster, expending one water globe. Only one globe will activat\n- r4 Tidal Mastery (max 5): Increases the critical effect chance of your healing spells by 5%.\n- r4 Restorative Totems (max 5): Increases the effect of your Mana Spring Totem by 25% and increases the effect of your Healing Stream Totem by 50%.\n- r4 Mana Tide Totem (max 1): Summons a Mana Tide Totem with 5 health at the feet of the caster for 12 sec that restores 88 mana every 3 seconds to group members within 30 yards.\n- r5 Healing Way (max 3): Increases the amount healed by your Healing Wave spell by 25%.\n- r5 Nature's Swiftness (max 1): When activated, your next Nature spell with a casting time less than 10 sec. becomes an instant cast spell.\n- r6 Purification (max 5): Increases the effectiveness of your healing spells by 10%.\n- r7 Riptide (max 1) [needs Healing Way maxed]: Heals a friendly target for 445 over 15 sec, and increases the effectiveness of your Chain Heal casts directly on that target by 25%.\n",
+      "facts": {
+        "talent_points": "51",
+        "row_rule": "5 points per row per tree"
+      },
+      "provenance": {
+        "source_type": "EXTERNAL_OBSERVATION",
+        "produced_by": "talentsforever.com export cross-checked with timesaver.gg",
+        "source_ref": "research/talents_shaman.json (retrieved 2026-12-02)",
+        "independent_of_implementation": true,
+        "represents_observed_reality": true
+      },
+      "acquisition": null,
+      "methodology_quote": ""
+    }
+  ],
+  "unresolved_assumptions": [],
+  "contradictions": [],
+  "scores": [],
+  "verification_status": "REQUIRES_DOWNSTREAM_REVIEW",
+  "recommended_disposition": "REJECT",
+  "provenance": {
+    "run_id": "hd-20261204-222627-d694a2a4dfc4",
+    "producer_component": "howldream",
+    "producer_version": "0.4.5",
+    "model_or_provider": null,
+    "observation_kind": null,
+    "created_at": "2026-12-04T22:26:30.011134+00:00",
+    "transformations": [
+      "explored"
+    ],
+    "request_id": "dogfood-a-native-shaman",
+    "request_provenance": {
+      "run_id": null,
+      "producer_component": null,
+      "producer_version": null,
+      "model_or_provider": null,
+      "observation_kind": null,
+      "created_at": "2026-12-04T22:26:27.556198+00:00",
+      "transformations": [],
+      "novelty": {
+        "policy": "catalog-aware",
+        "families": 27,
+        "family_ids": [
+          "C1-SHA-007",
+          "C1-SHA-006",
+          "C1-SHA-005",
+          "C1-SHA-004",
+          "C1-SHA-003",
+          "C1-SHA-002",
+          "C1-SHA-001",
+          "CA-SHA-REINCARNATION",
+          "CA-SHA-GHOSTWOLF-CARRIER",
+          "CA-SHA-CONSUMABLE-HEALER",
+          "CA-SHA-FROSTBRAND-KITE",
+          "CA-SHA-PURGE-DENIAL",
+          "CA-SHA-FIRE-TOTEM-SOLO",
+          "CA-SHA-GADGET-LOCKDOWN",
+          "CA-SHA-ED-WEAVE",
+          "CA-SHA-TOTEM-RELOCATION",
+          "CA-SHA-SHIELD-STRUCK-MANA",
+          "CA-SHA-ENH-2H-STORMSTRIKE",
+          "CA-SHA-CRIT-BATTERY",
+          "CA-SHA-RESTO-RIPTIDE",
+          "H2P-SHA-002",
+          "H2P-SHA-001",
+          "H1-SHA-005",
+          "H1-SHA-004",
+          "H1-SHA-003",
+          "H1-SHA-002",
+          "H1-SHA-001"
+        ],
+        "directives": [],
+        "catalog_context": 0,
+        "catalog_workspace": "wow-forever",
+        "catalog_last_seq": 445,
+        "filters": {
+          "class": [
+            "Shaman"
+          ]
+        },
+        "warnings": []
+      }
+    },
+    "source_candidates": [],
+    "discovery_analysis": {
+      "metrics": {
+        "context_echo_ratio": null,
+        "evidence_echo_ratio": null,
+        "novel_concept_ratio": null,
+        "repeated_family_ratio": null,
+        "phrase_only_merge_ratio": null,
+        "idea_count": 0,
+        "cluster_count": 0,
+        "warnings": [],
+        "method": "concept_tokens_and_leading_phrases/v3; Jaccard cluster threshold 0.5 or first-8-content-word phrase link; echo coverage 0.6 or first-16-word phrase link",
+        "measurement_type": "ADVISORY_HEURISTIC",
+        "limitations": "Not semantic equivalence, calibrated novelty, entailment or usefulness"
+      },
+      "artifact": "discovery.json"
+    },
+    "purpose": "discovery",
+    "constraints": [
+      "Alliance only, documented race/class legality; Skyborne excluded",
+      "Exactly 51 talent points using only talents in the supplied sheet, respecting rows and prerequisites",
+      "Max 2 primary professions",
+      "No combat simulation, invented statistics, DPS numbers or win rates"
+    ],
+    "diversity_memory": true,
+    "risk_class": "EXPLORATORY",
+    "parent_run_id": null,
+    "originating_component": "howldream-dogfood-engineering-cumulative"
+  },
+  "descent_dag": {
+    "nodes": {
+      "obj-dogfood-a-native-shaman": {
+        "node_id": "obj-dogfood-a-native-shaman",
+        "node_type": "OBJECTIVE",
+        "label": "Objective: World of Warcraft: Forever, US PvP realm, Alliance (Human, Dwarf, Gnome, Night E",
+        "details": {
+          "objective": "World of Warcraft: Forever, US PvP realm, Alliance (Human, Dwarf, Gnome, Night Elf), level 60 cap, 51 talent points with tier milestones at 11/16/21/31 points, dual spec at 40, max two primary professions plus all secondary skills. Skyborne is excluded entirely. Environments: solo questing, exploration, solo elites, five-player dungeons, battlegrounds, world PvP. NOT raids or parses. Focus: Howl Stray, Dwarf Shaman. Previously explored engines from the discovery catalog are listed in already_explored_families; do not rename or lightly modify them. Propose four to five builds whose core engine is absent from that list, directed toward talents and spells no explored engine uses as a core: Totemic Call relocation, Grounding Totem, Tremor/Poison/Disease cleansing totems, Earthbind geometry, Frost Shock kiting, Purge, Ghost Wolf, Far Sight scouting, Reincarnation, Ancestral Spirit, Healing Wave/Lesser Healing Wave weaving, Frostbrand, Rockbiter threat, Stormstrike Nature amplification, Elemental Devastation melee bridging, Riptide plus Chain Heal, and objectives such as node defense, hunting healers, or carrying a lowbie party. Corrections from verified talent data (talentsforever.com export cross-checked with timesaver.gg, client 1.60.1): Dark Pact and Curse of Shadow were REMOVED from Warlock. Earth Shield does NOT exist for Shaman. Totemic Projection is now Totemic Call (pulls your totems to you); Totemic Recall is baseline at 20. Maelstrom Weapon affects Lightning Bolt only. Water Shield is a 1-point Restoration row-3 talent. Shadowform is Shadow row 7, needs Vampiric Embrace, and blocks healing spells. Penance, Holy Fire and Smite are Holy school; Starshards is Arcane. Rows unlock at 5 points per row inside a tree (row 7 needs 30 points spent in that tree); a talent with a prerequisite needs the prerequisite at full rank. Use only talents named in the supplied talent sheet, and give exact ranks. Documented Forever systems: weapon-skill and resistance racials removed. Human: Will to Survive (stun break), Perception, Ruthless (+1% crit), The Human Spirit (+10% Spirit). Dwarf: Stoneform (cleanse bleed/poison/disease, -10% physical damage 8s), Find Treasure, Artisan's Precision (+1% hit), Big Game Hunter (+5% vs beasts). Gnome: Escape Artist, Eureka! (8s: non-periodic damage/heal abilities cost 10% less and do 10% more), Expansive Mind (+5% max mana/rage/energy), Engineering Specialization. Night Elf: Elune's Light (+10% crit 15s), Shadowmeld usable in combat to drop aggro, Quickness (+1% dodge, +2% move speed), Wisp Spirit. Stamina gives 15 HP per point above 20; food, bandage, potion healing and drink mana +25%. Collaborative camping: professions add campfire upgrades. Profession notes: First Aid makes basic healing potions and cleanse curatives; Alchemy Mixology and an upgradeable Philosopher's Stone; Enchanting ring enchants; Engineering tinkers and gadgets; Leatherworking temporary bracer kits and speed saddles; Tailoring cloak embroidery and Cloth Scavenging; Blacksmithing belt buckles and portable repair. Purchasable consumables usually do not require the crafting profession to use. Player values: mechanical depth, rare or unusual race/class pairs, meaningful solo play, five-player dungeons, healing and group utility, battlegrounds and world PvP, resource management, exploration, engineering/hacking flavor, accessible equipment. A character must be interesting to play, not just unusual on paper. Each IDEA must name a build, race, class, the exact talent allocation as 'Talent rank/max' entries summing to 51, the core loop, resource engine, racial contribution, two primary professions with a profession-only benefit, weapons, environment, and the assumption challenged, then say which explored family it is closest to and why it differs. ASSUMPTION lines for every unverified interaction. No invented numbers.",
+          "originating_component": "howldream-dogfood-engineering-cumulative"
+        },
+        "created_at": "2026-12-04T22:26:30.010987+00:00"
+      },
+      "hd-20261204-222627-d694a2a4dfc4/baseline": {
+        "node_id": "hd-20261204-222627-d694a2a4dfc4/baseline",
+        "node_type": "BASELINE",
+        "label": "Baseline Generation",
+        "details": {
+          "count": 0
+        },
+        "created_at": "2026-12-04T22:26:30.011014+00:00"
+      },
+      "hd-20261204-222627-d694a2a4dfc4/dream": {
+        "node_id": "hd-20261204-222627-d694a2a4dfc4/dream",
+        "node_type": "DREAM_RUN",
+        "label": "DREAM Run hd-20261204-222627-d694a2a4dfc4",
+        "details": {
+          "mode": "dream",
+          "run_id": "hd-20261204-222627-d694a2a4dfc4"
+        },
+        "created_at": "2026-12-04T22:26:30.011058+00:00"
+      }
+    },
+    "edges": [
+      {
+        "source": "obj-dogfood-a-native-shaman",
+        "target": "hd-20261204-222627-d694a2a4dfc4/baseline",
+        "relation": "baseline_for"
+      },
+      {
+        "source": "obj-dogfood-a-native-shaman",
+        "target": "hd-20261204-222627-d694a2a4dfc4/dream",
+        "relation": "explored_by"
+      }
+    ],
+    "max_depth": 20,
+    "max_branching_factor": 50
+  }
+}

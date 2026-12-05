@@ -1,0 +1,174 @@
+{
+  "schema_version": 1,
+  "name": "exp-dogfood-a-native-priest",
+  "objective": "World of Warcraft: Forever, US PvP realm, Alliance (Human, Dwarf, Gnome, Night Elf), level 60 cap, 51 talent points with tier milestones at 11/16/21/31 points, dual spec at 40, max two primary professions plus all secondary skills. Skyborne is excluded entirely. Environments: solo questing, exploration, solo elites, five-player dungeons, battlegrounds, world PvP. NOT raids or parses. Focus: Howl Cipher, Night Elf Priest. Previously explored engines from the discovery catalog are listed in already_explored_families; do not rename or lightly modify them. Propose four to five builds whose core engine is absent from that list, directed toward talents and spells no explored engine uses as a core: Holy Binding, Spirit of Redemption timing, Inspiration, Improved Fade, Mind Control, Mind Soothe, Psychic Scream geometry, Mana Burn with Shadow Focus, Shackle Undead, Levitate exploration, Power Infusion, Divine Spirit economy, Prayer of Healing on pets, Fear Ward as an offensive enabler, Shadow Word: Death self-damage, and objectives such as flag defense, escort, pet-class support, or anti-caster duty. Corrections from verified talent data (talentsforever.com export cross-checked with timesaver.gg, client 1.60.1): Dark Pact and Curse of Shadow were REMOVED from Warlock. Earth Shield does NOT exist for Shaman. Totemic Projection is now Totemic Call (pulls your totems to you); Totemic Recall is baseline at 20. Maelstrom Weapon affects Lightning Bolt only. Water Shield is a 1-point Restoration row-3 talent. Shadowform is Shadow row 7, needs Vampiric Embrace, and blocks healing spells. Penance, Holy Fire and Smite are Holy school; Starshards is Arcane. Rows unlock at 5 points per row inside a tree (row 7 needs 30 points spent in that tree); a talent with a prerequisite needs the prerequisite at full rank. Use only talents named in the supplied talent sheet, and give exact ranks. Documented Forever systems: weapon-skill and resistance racials removed. Human: Will to Survive (stun break), Perception, Ruthless (+1% crit), The Human Spirit (+10% Spirit). Dwarf: Stoneform (cleanse bleed/poison/disease, -10% physical damage 8s), Find Treasure, Artisan's Precision (+1% hit), Big Game Hunter (+5% vs beasts). Gnome: Escape Artist, Eureka! (8s: non-periodic damage/heal abilities cost 10% less and do 10% more), Expansive Mind (+5% max mana/rage/energy), Engineering Specialization. Night Elf: Elune's Light (+10% crit 15s), Shadowmeld usable in combat to drop aggro, Quickness (+1% dodge, +2% move speed), Wisp Spirit. Stamina gives 15 HP per point above 20; food, bandage, potion healing and drink mana +25%. Collaborative camping: professions add campfire upgrades. Profession notes: First Aid makes basic healing potions and cleanse curatives; Alchemy Mixology and an upgradeable Philosopher's Stone; Enchanting ring enchants; Engineering tinkers and gadgets; Leatherworking temporary bracer kits and speed saddles; Tailoring cloak embroidery and Cloth Scavenging; Blacksmithing belt buckles and portable repair. Purchasable consumables usually do not require the crafting profession to use. Player values: mechanical depth, rare or unusual race/class pairs, meaningful solo play, five-player dungeons, healing and group utility, battlegrounds and world PvP, resource management, exploration, engineering/hacking flavor, accessible equipment. A character must be interesting to play, not just unusual on paper. Each IDEA must name a build, race, class, the exact talent allocation as 'Talent rank/max' entries summing to 51, the core loop, resource engine, racial contribution, two primary professions with a profession-only benefit, weapons, environment, and the assumption challenged, then say which explored family it is closest to and why it differs. ASSUMPTION lines for every unverified interaction. No invented numbers.",
+  "hypothesis": "",
+  "mode": "dream",
+  "purpose": "discovery",
+  "constraints": [
+    "Alliance only, documented race/class legality; Skyborne excluded",
+    "Exactly 51 talent points using only talents in the supplied sheet, respecting rows and prerequisites",
+    "Max 2 primary professions",
+    "No combat simulation, invented statistics, DPS numbers or win rates"
+  ],
+  "explored_families": [
+    "Ossuary Ledger: Pair of undead: Shackle the more dangerous one (Inner Focus if mana is short) -> Holy Fire the other from Holy Reach range -> Smite (Power in Light) -> Starshards -> SW:P and wand at low health; never AoE",
+    "Mooncourier: Before contact: Inner Fire, Fear Ward, shield, Renew. Carrying: keep moving (Quickness), re-shield yourself whenever Weakened Soul ends; on a stop, Flash Heal or Penance yourself to cut Weakened Soul by 5 se",
+    "Counterspy Relay: PvP: Fear Ward self -> Shadowmeld near the enemy healer -> Dispel Magic (strip 2 buffs: shield, Renew, Blessing) -> Silence -> SW:P and Devouring Plague (Blackout rolls) -> Mana Burn while Silence holds",
+    "Moonwake Sexton: Dungeon: Vampiric Embrace (30 sec cooldown, 30 sec duration) on the kill target the tank is focusing -> Mind Blast once for Dark Inspiration (+15% party Spirit, 10 sec) -> heal with Renew, Heal, Greater ",
+    "Mending Detonator: Dungeon: pre-pull Prayer of Mending on the tank -> pull -> when the melee and casters are stacked within the Holy Reach-enlarged Nova radius, Holy Nova: it damages the pack, heals the party (non-period",
+    "Soulclock Lantern: Dungeon: Power Word: Shield the tank (no cooldown with Soul Warding) -> Renew -> Flash Heal or heal-mode Penance on the tank while Weakened Soul is up (each cuts up to 5 sec from it and gets +10% crit)",
+    "Triage Tinker; Gnome Priest; Discipline 21 / Holy 30 / Shadow 0 (allocation unverified); defining talents Wand Specializ: Gnome healer wands for regen, spends Eureka! on spike heals, offloads cleanse/control to curatives",
+    "Canopy Prospector — Night Elf Priest — Discipline 30 / Shadow 21 / Holy 0 — defining talents: Silent Resolve, Soul Wardi: Non-combat traversal: Mind Vision scouting, Mind Soothe, Levitate, Shadowmeld LoS breaks to gather",
+    "Clockwork Shepherd — Night Elf Priest — Discipline 31 / Shadow 20 / Holy 0 — defining talents: Twin Disciplines, Soul Wa: Engineering construct/decoy tanks an elite while the priest shields/heals it and DoTs + Penance th",
+    "Tripwire Escort — Night Elf Priest — Holy 31 / Discipline 20 / Shadow 0 — defining talents: Prayer of Mending, Holy Bind: Pre-place damage-triggered healing (Prayer of Mending, PW:S, Fear Ward) on a carrier before contac",
+    "Mooncourier: Priest carries objectives: self PW:S/Renew, buffed Fade, Levitate path-breaks, Psychic Scream gaps; front-loaded absorbs while moving",
+    "Scavenger Triage: All mana to Penance/Smite offense; self-healing comes from +25% bandages/potions/food fed by Cloth Scavenging and Alchemy",
+    "Last Rites: Holy Fire/SW:P opener, cheap wand middle, SW:D execute under Elune's Light; Spirit of Redemption turns death into a free-heal window for objective dives",
+    "Puppet Relay: Mind Control as primary damage source: turn a humanoid against its allies, release into Psychic Scream/Silence and DoTs",
+    "Null Auditor / Ward Breaker Counterspy: Shadowmeld opener, offensive Dispel Magic strips buffs/shields (plus Silence/Mana Burn), then DoTs and SW:D finish; enemy buff/mana bar is the target",
+    "Aegis Crit Lantern: Elune's Light crit window scheduled onto Penance/instant heals so crits convert into stacked Divine Aegis absorbs",
+    "Umbral Aggro Broker: Threat as spendable resource: take aggro on an elite, in-combat Shadowmeld/Fade to dump it, re-range and DoT/wand, repeat",
+    "Moving Shrine: Instant-only moving rotation (SW:P, DP, Holy Nova, Renew, PW:S, SW:D) amplified by Twin Disciplines; never stands still",
+    "Ironwand Pilgrim: SW:P + shield then Wand Specialization wanding outside five-second rule; Spirit Tap on kill chains regen into next pull",
+    "Corona Brawler / Nova Anvil: Melee-range Holy Nova (Searing Light free procs) damages enemies and heals allies at once; batched AoE pulls",
+    "Plague Chorus Warden / Spirit Battery — Night Elf Priest — Shadow 31 / Discipline 20 / Holy 0 — defining talents: Shadow: Shadow DPS whose Mind Blast/full Mind Flay grant party Spirit via Dark Inspiration; the priest is ",
+    "Eclipse Shard / Starfall Veil / Starshade Crit Window: Shadowform DoTs + Mind Blast/Flay with Elune's Light crit window stacked on Shadowform's +100% crit bonus; Starshards Arcane opener",
+    "Litany Alternator / Litany Circuit / Litany Metronome: Alternate different heals every cast so Litany of Light refunds base mana; Holy Nova/Searing Light filler damage",
+    "Eureka Pulse Tinker / Eureka Relay: Gnome Eureka! 8s window packed with non-periodic Penance/Mind Blast/Smite (or heals); DoT+wand outside window; Expansive Mind pool",
+    "Debuff-Gated Battle Cleric / Lightbrand Cycler / Moonlit Penitent / Moonshadow Alpha — Night Elf Priest — Discipline 31: Holy Fire/SW:P primes Power in Light; Smite + offensive Penance burst, wand finish; mana in short b",
+    "Discipline/Holy Eureka-Litany Alternating Burst Engine: Eureka! (-10% cost/+10% non-periodic damage and healing) with Expansive Mind, alternating Penance -> PoM -> Flash Heal/Smite to refund 10% base mana via Litany of L",
+    "Shadow/Discipline Combat-Meld Dark-Inspiration DoT-Crit Engine: Shadowform's 200% crits including DoTs under Elune's Light, with Dark Inspiration giving the party +15% Spirit on Mind Blast/full Mind Flay, and combat Shad",
+    "Elune Arcane-Light Battle-Mender: Holy Fire/SW:Pain primes Power in Light Smite/Penance alongside Elune's Light Starshards, while alternating heals refund mana via Litany of Light; combat Shadowmeld resets.",
+    "Cloth-Scavenging Attrition Caster (Tailoring/Alchemy): Tailoring Scavenging feeds First Aid curatives, embroidery and crates while Mixology extends defensive/mana elixirs.",
+    "Stealth-Enabled Cloth-to-Enchant Attrition Caster: Shadowmeld camp anchoring plus Tailoring Scavenging -> disenchant -> oils/rings; First Aid curatives preserve mana for dispels and shields.",
+    "Shadowform Speed-Saddle Burst Ambusher: Skinning Critical Strike camp + Elune's Light crit window stacked onto Mind Blast/SW:Death in Shadowform, with Quickness + speed saddle mounted interception and Starshards as an Ar",
+    "Multi-School Siege Inquisitor: Triple-vector pressure (Shadow DoTs + SW:Death, Holy Fire->Smite/Penance, point-blank Holy Nova) avoids single-school lockout, with Stoneform solving the priest's inability to remove poison",
+    "Litany Alternating-Heal & Starshards Hybrid Weaver: Alternating different heals refunds mana via Litany of Light, and when Holy is locked out the Arcane Starshards channel continues pressure under Elune's Light.",
+    "Eureka! Penance/SW:Death Dual-School Burst Saboteur: Holy Fire primes Power in Light, then Eureka! (-10% cost/+10% non-periodic damage or healing) wraps Penance and instant Shadow Word: Death (Twin Disciplines)."
+  ],
+  "diversity_memory": true,
+  "ranking_criteria": [
+    "novelty",
+    "objective_fit"
+  ],
+  "provider": {
+    "kind": "command",
+    "model": "claude-opus-5-5",
+    "base_url": null,
+    "allow_remote": true,
+    "allow_local_inference": false,
+    "forbid_local_inference": true,
+    "timeout_seconds": 600,
+    "max_tokens": 4096
+  },
+  "baseline": {
+    "candidates": 1,
+    "temperature": 0.2
+  },
+  "generation": {
+    "candidates": 3,
+    "temperature": 1.1
+  },
+  "max_calls": 5,
+  "trials": 1,
+  "seed": 42,
+  "evidence": [
+    {
+      "id": "forever_talents_priest",
+      "text": "# Priest talents (WoW Forever 1.60.1; row N needs 5*(N-1) points in that tree)\n## Discipline\n- r1 Power in Light (max 5): Your Smite and Penance spells deal 10% increased damage to targets afflicted with your Holy Fire or Shadow Word: Pain.\n- r1 Wand Specialization (max 2): Increases your damage with Wands by 25%.\n- r1 Twin Disciplines (max 5): Increases the damage and healing of your instant cast spells by 5%.\n- r2 Silent Resolve (max 3): Reduces the threat generated by your spells by 30% and reduces the duration of Stun, Fear, and Silence effects inflicted on you by 15%.\n- r2 Holy Precision (max 3): Improves your chance to hit with Holy spells by 18%.\n- r2 Mental Strength (max 5): Increases your total Intellect by 10%.\n- r2 Martyrdom (max 2): Gives you a 100% chance to gain Focused Casting for 6 sec after being the victim of a melee or ranged critical strike. The Focused Casting effect prevents you from losing casting time when taking damage and increases your resistance to Interrupt effects by 20%\n- r3 Mental Agility (max 3): Reduces the mana cost of your Smite, Holy Fire, and instant cast spells by 10%.\n- r3 Inner Focus (max 1): When activated, reduces the Mana cost of your next spell by 100% and increases its critical effect chance by 25% if it is a non-periodic spell and capable of a critical effect.\n- r3 Improved Power Word: Shield (max 3): Increases the damage absorbed by your Power Word: Shield by 20%.\n- r3 Meditation (max 3): Allows 50% of your Mana regeneration to continue while casting.\n- r4 Improved Inner Fire (max 3): Increases the Armor bonus of your Inner Fire spell by 45% and increases its total charges by 12.\n- r4 Improved Mana Burn (max 2): Reduces the casting time of your Mana Burn spell by 1.0 sec.\n- r4 Soul Warding (max 1) [needs Improved Power Word: Shield maxed]: Reduces the cooldown on your Power Word: Shield spell by 4 sec and reduces its mana cost by 15%.\n- r5 Penance (max 1): Launches a volley of holy light at the target, causing 44 Holy damage to an enemy, or 133 healing to an ally, instantly and every 1 sec for 2 sec.\n- r5 Renewed Hope (max 5) [needs Soul Warding maxed]: Your heals from Flash Heal, Lesser Heal, Heal, Greater Heal, and Penance gain 10% increased critical strike chance when cast on targets with Weakened Soul, and reduce the remaining duration of Weakened Soul on their target by 5 sec.\n- r6 Divine Aegis (max 3): Your non-periodic critical heals create a protective shield on the target, absorbing 15% of the amount healed. Shields up to 1,200 damage and lasts 12 sec.\n- r7 Power Infusion (max 1) [needs Penance maxed]: Infuses the target with power, increasing their spell damage and healing done by 20% for 15 sec.\n## Holy\n- r1 Twilight Focus (max 3): Gives your spells a 70% chance to not lose casting time when you take damage.\n- r1 Improved Renew (max 3): Increases the amount healed by your Renew spell by 15%.\n- r1 Holy Specialization (max 5): Increases the critical effect chance of your Holy spells by 5%.\n- r2 Spell Warding (max 5): Reduces all spell damage taken by 10%.\n- r2 Divine Fury (max 5): Reduces the casting time of your Smite, Holy Fire, Heal, and Greater Heal spells by 0.5 sec.\n- r3 Holy Nova (max 1): Causes an explosion of holy light around the caster, causing 26 to 30 Holy damage to all enemy targets within 10 yards and healing all party members within 10 yards for 49 to 57. These effects cause no threat.\n- r3 Blessed Recovery (max 3): After being struck by a melee or ranged critical hit, or suffering more than 30% of your maximum Health from a single attack, heal 25% of the damage taken over 6 sec. Refreshing this effect carries over any remaining healing.\n- r3 Inspiration (max 3): Your non-periodic critical heals increase your target's Armor by 25% for 15 sec.\n- r4 Holy Reach (max 2): Increases the range of your Smite and Holy Fire spells and the radius of your Prayer of Healing and Holy Nova spells by 20%.\n- r4 Improved Healing (max 3): Reduces the Mana cost of your Lesser Heal, Heal, Greater Heal, Penance, and Prayer of Mending spells by 15%.\n- r4 Searing Light (max 2) [needs Divine Fury maxed]: Increases your Holy damage done by 5%, and gives a 10% chance each time your Holy Fire spell deals periodic damage for your next Holy Nova to cost no Mana.\n- r4 Holy Binding (max 1): Each time you heal a target other than yourself with Flash Heal, you are healed for 50% as much. This healing generates no threat.\n- r5 Litany of Light (max 2): When you cast a healing spell, gain Mana equal to 10% of the base cost of the spell if your previous heal was a different spell.\n- r5 Spirit of Redemption (max 1): Upon death, the priest becomes the Spirit of Redemption for 15 sec. The Spirit of Redemption cannot move, attack, be attacked or targeted by any spells or effects. While in this form the priest can cast any healing spell free of cost. When the effect ends, the\n- r5 Spiritual Guidance (max 5): Increases your spell healing by up to 25% of your total Spirit and your spell damage by up to 8% of your total Spirit.\n- r6 Spiritual Healing (max 3): Increases the amount healed by your spells by 10%.\n- r7 Prayer of Mending (max 1) [needs Spirit of Redemption maxed]: Places a spell on the target that heals them for 172 the next time they take damage or receive non-periodic healing. When the heal occurs, Prayer of Mending jumps to a party or raid member within 20 yards. Jumps up to 5 times and lasts 30 sec after each jump. \n## Shadow\n- r1 Shadow Focus (max 5): Improves your chance to hit with Shadow spells by 5%.\n- r1 Blackout (max 5): Gives your Shadow damage spells a 10% chance to stun the target for 3 sec.\n- r1 Spirit Tap (max 5): Gives you a 100% chance to increase your Spirit by 100% for 15 sec after killing a non-trivial target or when an enemy afflicted by your Vampiric Embrace dies. For the duration, 50% of your Mana regeneration will continue while casting.\n- r2 Improved Mind Blast (max 5): Reduces the cooldown of your Mind Blast spell by 2.5 sec.\n- r2 Improved Shadow Word: Pain (max 2): Increases the duration of your Shadow Word: Pain spell by 6 sec.\n- r2 Shadow Reach (max 2): Increases the range of your offensive Shadow spells by 20%.\n- r3 Improved Psychic Scream (max 2) [needs Blackout maxed]: Reduces the cooldown of your Psychic Scream spell by 4 sec.\n- r3 Mind Flay (max 1): Assault the target's mind with Shadow energy, causing 63 Shadow damage over 3 sec and slowing their movement speed by 50%.\n- r3 Improved Mind Flay (max 2) [needs Mind Flay maxed]: Each instance of damage of Mind Flay deals 20% more damage than its previous instance of damage.\n- r4 Dark Inspiration (max 5): Your Mind Blast and fully channeled Mind Flay causes Dark Inspiration, increasing yours and your party's Spirit by 15% for 10 sec.\n- r4 Vampiric Embrace (max 1): Afflicts your target with Shadow energy that causes all party members to be healed for 10% of any Shadow spell damage you deal for 30 sec. You receive 100% increased healing on yourself from this effect.\n- r4 Shadow Weaving (max 3): Your Shadow damage spells have a 100% chance to increase the Shadow damage the target takes from you by 2% for 15 sec, stacking up to 5 times.\n- r5 Silence (max 1): Silences the target, preventing them from casting spells for 5 sec and interrupting their spellcasts for 3 sec.\n- r5 Devouring Contagion (max 2): Reduces the mana cost of your Devouring Plague by 50%. Targets that die while Devouring Plague is active spreads it, jumping to 2 nearby enemies within 10 yds for the remaining duration.\n- r6 Early Demise (max 2): Increases Shadow Word: Death's critical strike chance on targets at or below 20% health by 30%.\n- r6 Darkness (max 5): Increases your Shadow damage done by 10%.\n- r7 Shadowform (max 1) [needs Vampiric Embrace maxed]: Assume Shadowform, increasing your Shadow damage by 10%, reducing the Mana cost of all Shadow spells by 50%, increasing the critical strike damage bonus of your Shadow spells by 100%, and reducing Physical damage taken by you by 15%. However, you may not cast \n",
+      "facts": {
+        "talent_points": "51",
+        "row_rule": "5 points per row per tree"
+      },
+      "provenance": {
+        "source_type": "EXTERNAL_OBSERVATION",
+        "produced_by": "talentsforever.com export cross-checked with timesaver.gg",
+        "source_ref": "research/talents_priest.json (retrieved 2026-12-02)",
+        "independent_of_implementation": true,
+        "represents_observed_reality": true
+      },
+      "acquisition": null,
+      "methodology_quote": ""
+    }
+  ],
+  "context": [],
+  "speculative_candidates": [],
+  "perturbations": [],
+  "retain_text": true,
+  "output_schema": {
+    "type": "object",
+    "required": [
+      "name",
+      "race",
+      "class",
+      "talents",
+      "core_loop",
+      "closest_explored_family"
+    ],
+    "additionalProperties": false,
+    "properties": {
+      "name": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 200
+      },
+      "race": {
+        "enum": [
+          "Human",
+          "Dwarf",
+          "Gnome",
+          "Night Elf"
+        ]
+      },
+      "class": {
+        "enum": [
+          "Priest"
+        ]
+      },
+      "talents": {
+        "type": "array",
+        "minItems": 1,
+        "maxItems": 40,
+        "items": {
+          "type": "object",
+          "required": [
+            "name",
+            "rank"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "name": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 80
+            },
+            "rank": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 5
+            }
+          }
+        }
+      },
+      "core_loop": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 2000
+      },
+      "professions": {
+        "type": "array",
+        "maxItems": 2,
+        "items": {
+          "type": "string"
+        }
+      },
+      "closest_explored_family": {
+        "type": "string",
+        "maxLength": 400
+      }
+    }
+  },
+  "catalog_context": [],
+  "structured_repairs": 1
+}

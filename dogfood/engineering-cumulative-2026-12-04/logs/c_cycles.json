@@ -1,0 +1,41 @@
+{
+  "cycles": [
+    {
+      "label": "c-claude",
+      "summary": {
+        "candidates": 31,
+        "unresolved": 0,
+        "by_classification": {
+          "new_discovery": 26,
+          "related_but_distinct": 5
+        },
+        "new_share": 0.839,
+        "fresh_share": 0.839
+      },
+      "seq": 38,
+      "at": "2026-12-05T17:58:40.579162+00:00"
+    },
+    {
+      "label": "c-agy",
+      "summary": {
+        "candidates": 8,
+        "unresolved": 0,
+        "by_classification": {
+          "new_discovery": 6,
+          "related_but_distinct": 2
+        },
+        "new_share": 0.75,
+        "fresh_share": 0.75
+      },
+      "seq": 50,
+      "at": "2026-12-05T17:58:41.010384+00:00"
+    }
+  ],
+  "new_share_by_cycle": [
+    0.839,
+    0.75
+  ],
+  "diminishing_returns": false,
+  "low_novelty": false,
+  "advice": null
+}

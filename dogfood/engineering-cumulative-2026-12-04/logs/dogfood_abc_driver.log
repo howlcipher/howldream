@@ -1,0 +1,15 @@
+== Warlock 2026-12-05T12:29:08-05:00
+exit 0 Warlock 2026-12-05T12:38:36-05:00
+== Priest 2026-12-05T12:38:36-05:00
+/usr/bin/bash: line 1: 3085709 Killed                     $M/scripts/run_dogfood_a_grounded.sh
+{
+  "catalog": "/run/host/run/media/system/tallgeese/dev/howldream-eng2/dogfood/engineering-cumulative-2026-12-04/catalogs/arch",
+  "workspace": "howldream-architecture"
+}
+== b_s1 2026-12-05T12:44:36-05:00
+exit 0 b_s1
+== b_s1_compare 2026-12-05T12:48:32-05:00
+== b_s2 2026-12-05T12:48:33-05:00
+exit 0 b_s2
+== b_s2_compare 2026-12-05T12:54:03-05:00
+{"error": "provider comparison could need 63 calls; --max-calls is 9"}

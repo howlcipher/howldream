@@ -1,0 +1,153 @@
+{
+  "schema_version": 1,
+  "name": "exp-dogfood-b-call-ledger-s2",
+  "objective": "Design a single source of truth for provider-call accounting in HowlDream so that the run loop, crash recovery and resume can never disagree about how many calls were attempted, completed, possibly completed remotely, or remain in budget. Propose distinct designs, not variations of one. For each IDEA give the mechanism, the invariants it guarantees, how it behaves when the process is SIGKILLed mid-call, how resume and nested resume use it, its failure modes, and its migration cost from the current code. ASSUMPTION lines for anything unverified.",
+  "hypothesis": "",
+  "mode": "dream",
+  "purpose": "development",
+  "constraints": [
+    "Python standard library only; no database service",
+    "Append-only files; persisted runs are immutable",
+    "Must stay correct under SIGKILL at any instruction",
+    "Do not claim exactly-once remote execution",
+    "Prefer ideas where approach is external-transactional-store or derived-from-checkpoint (least explored so far)."
+  ],
+  "explored_families": [
+    "Shadow-and-assert oracle as migration scaffold: Keep the existing three counting sites but add one reference reducer and call it at finalize, recover, and resume. If any site's counts differ from the reducer's output, ab",
+    "Immutable lineage chain with sealed parent tip offsets: A child run's first record is {type:lineage, parent_run_id, parent_log_sha256_prefix, parent_tip_offset}. Here parent_tip_offset is the byte length of the parent's ",
+    "Deterministic content-addressed call identities across lineage: Assign every attempt a call_id = sha256(root_run_id | slot_id | kind | attempt_index). Here root_run_id is the original ancestor and slot_id is a stable enu",
+    "Fold-after-write: live loop derives counts by re-reading its own durable log: Delete the in-memory call_count. After each fsync, the run loop re-opens checkpoint.jsonl, reads valid newline-terminated lines, and calls the",
+    "Filesystem-enforced budget tokens via O_EXCL claims: At run start, write budget.json {max_calls}. To attempt a call, os.open('budget/tok-%04d' % n, O_CREAT|O_EXCL|O_WRONLY), write the call descriptor (slot_id, kind, atte",
+    "Write-ahead intent/outcome log with single pure reducer: Extend checkpoint.jsonl (or add calls.jsonl) with two record types. Before spawning a provider subprocess, append and fsync {type:intent, attempt_seq, slot_id, kin",
+    "Per-slot state machine folded from transition events: Every slot moves through EMPTY -> INTENDED -> {ACCEPTED, REJECTED_PRIOR_ART, INVALID_JSON, FAILED, UNKNOWN}. Prior-art retries and repair calls are explicit transitio",
+    "Content-addressed call ids with frozen-prefix lineage: call_id = sha256(root_run_id, slot, kind, attempt_index), where attempt_index is read from the ledger, not a loop variable. A child run's header records (parent_ledg",
+    "Filesystem directory as the ledger (O_EXCL create + atomic rename): Each attempt creates calls/<slot>-<kind>-<attempt>.pending with O_CREAT|O_EXCL, fsyncs the file and its directory, then spawns the provider. On return i",
+    "Pre-minted budget tickets transferred across resume: At run creation, tickets.jsonl is written once with max_calls ticket ids. A call must append and fsync CLAIM{ticket_id, call_id} before spawning, then append RESULT{ca",
+    "Write-ahead intent/outcome ledger with a single pure fold: Each call appends and fsyncs INTENT{call_id, slot, kind, attempt, parent_call_id} before spawning the provider CLI, then appends OUTCOME{call_id, status}. One pu",
+    "Supervisor process that owns the ledger: A minimal supervisor, using only stdlib subprocess, holds the ledger file descriptor and spawns the run loop as a child, which sends call requests over a pipe. The supervisor writ",
+    "Filesystem ticket ledger using O_EXCL budget claims: Budget is a namespace of ticket numbers 0..max_calls-1 under run_dir/calls/. Claiming a call means creating NNNN.intent with O_CREAT|O_EXCL containing slot and kind, t",
+    "Deterministic logical call identities across a lineage: Define call_id = sha256(root_run_id, slot_index, kind, attempt_index). A repair call is (slot, repair, 0); a prior-art retry increments attempt_index within the slo",
+    "Lineage-chained event ledger with sealed genesis snapshots: Each run has an append-only ledger of hash-chained framed records (seq, prev_hash, crc, payload). A child created by resume begins with a genesis record {parent",
+    "Derive-only accounting from existing checkpoint entries: Keep the current checkpoint format but delete the live call_count and the separate counting in recover_run and resume_run. Add an explicit record for every call ki",
+    "Write-ahead intent/outcome log folded by one reducer: Before spawning a provider CLI, append and fsync {type:intent, call_id, seq, slot, kind (baseline|dream|prior_art_retry|repair), parent_call_id?}. After the call retu",
+    "Deterministic idempotency-key marker files per call attempt: Compute call_key = sha256(lineage_root_run_id, slot_id, kind, attempt_no). Before a call, create calls/<call_key>.started with os.open(O_CREAT|O_EXCL), then fs",
+    "Checkpoint-derived accounting with a pre-call started entry: Keep checkpoint.jsonl as the sole file, but append a {type:started, call_id, slot_id, kind} entry, fsynced, before each call, in addition to the existing compl",
+    "Event-sourced slot state machine ledger: Replace call counting with slot lifecycle events in ledger.jsonl: SlotOpened(slot_id, kind), CallStarted(call_id, slot_id, reason in {initial, prior_art_retry, repair}), CallFinis",
+    "Write-ahead intent/outcome call log with single fold function: Add calls.jsonl per run. Before spawning a provider subprocess, append {type:intent, call_id, run_id, slot_id, kind, attempt_no, parent_call_id} and fsync. A"
+  ],
+  "diversity_memory": false,
+  "ranking_criteria": [
+    "novelty",
+    "objective_fit"
+  ],
+  "provider": {
+    "kind": "command",
+    "model": "claude-opus-5-5",
+    "base_url": null,
+    "allow_remote": true,
+    "allow_local_inference": false,
+    "forbid_local_inference": true,
+    "timeout_seconds": 600,
+    "max_tokens": 4096
+  },
+  "baseline": {
+    "candidates": 1,
+    "temperature": 0.2
+  },
+  "generation": {
+    "candidates": 3,
+    "temperature": 1.1
+  },
+  "max_calls": 5,
+  "trials": 1,
+  "seed": 42,
+  "evidence": [
+    {
+      "id": "howldream_call_accounting_2026_12_04",
+      "text": "HowlDream is a Python CLI. A run makes bounded provider calls (max_calls) to remote model CLIs. Each completed call is appended to checkpoint.jsonl (fsynced) before the next call; final artifacts are written once at the end. Calls are counted in three places that have drifted: (1) the live call_count in the run loop; (2) recover_run, which rebuilds counts from checkpoint entries after a SIGKILL; (3) resume_run, which derives attempted, completed and possibly-completed-remotely counts from records, error entries and repair markers. Kinds of call: baseline and dream generations, prior-art retries (a rejected attempt is recorded, then retried in the same slot), structured-output repair calls (one extra call for a candidate whose JSON was invalid), and failed calls (provider errors). A call in flight at a crash may have completed remotely and cost money; exactly-once is impossible. Reviews found four accounting bugs in resume (accepted prior-art slots regenerated; repairs, carried records and killed parents miscounted). Constraints: standard library only, no database service, append-only JSONL files, must survive SIGKILL at any point, runs are immutable once persisted, and resume creates a child run that carries completed slots from its parent.",
+      "facts": {},
+      "provenance": {
+        "source_type": "UNCLASSIFIED",
+        "produced_by": "unknown",
+        "source_ref": "",
+        "independent_of_implementation": false,
+        "represents_observed_reality": false
+      },
+      "acquisition": null,
+      "methodology_quote": ""
+    }
+  ],
+  "context": [],
+  "speculative_candidates": [],
+  "perturbations": [],
+  "retain_text": true,
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "name",
+      "approach",
+      "mechanism",
+      "invariants",
+      "failure_modes",
+      "migration_cost"
+    ],
+    "properties": {
+      "name": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 200
+      },
+      "approach": {
+        "enum": [
+          "event-sourced-ledger",
+          "write-ahead-intent-log",
+          "derived-from-checkpoint",
+          "external-transactional-store",
+          "idempotency-keys",
+          "other"
+        ]
+      },
+      "mechanism": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 2000
+      },
+      "invariants": {
+        "type": "array",
+        "minItems": 1,
+        "maxItems": 8,
+        "items": {
+          "type": "string",
+          "maxLength": 400
+        }
+      },
+      "failure_modes": {
+        "type": "array",
+        "minItems": 1,
+        "maxItems": 8,
+        "items": {
+          "type": "string",
+          "maxLength": 400
+        }
+      },
+      "migration_cost": {
+        "enum": [
+          "low",
+          "medium",
+          "high"
+        ]
+      },
+      "tradeoffs": {
+        "type": "array",
+        "maxItems": 8,
+        "items": {
+          "type": "string",
+          "maxLength": 400
+        }
+      }
+    }
+  },
+  "catalog_context": [],
+  "structured_repairs": 1
+}

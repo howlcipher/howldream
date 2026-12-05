@@ -1,0 +1,3285 @@
+{
+  "cycle": {
+    "candidates": 31,
+    "unresolved": 0,
+    "by_classification": {
+      "new_discovery": 26,
+      "related_but_distinct": 5
+    },
+    "new_share": 0.839,
+    "fresh_share": 0.839
+  },
+  "comparator": "structured",
+  "provider_calls": 0,
+  "warnings": [],
+  "results": [
+    {
+      "candidate": "run-aa845a54ea033c8e",
+      "title": "Phone readers' advisory with mail-out",
+      "comparisons": []
+    },
+    {
+      "candidate": "run-837c8a143f9cd6de",
+      "title": "Sealed-bag volunteer delivery and visit",
+      "comparisons": [
+        {
+          "candidate_id": "run-837c8a143f9cd6de",
+          "match_id": "run-aa845a54ea033c8e",
+          "classification": "new_discovery",
+          "score": 0.027,
+          "basis": "scope_mismatch",
+          "confidence": "medium",
+          "rationale": "Scope differs or is unknown (channel: 'volunteer' vs 'phone'); never treated as equivalent.",
+          "comparator": {
+            "name": "structured",
+            "version": "2"
+          },
+          "shared": [
+            "each",
+            "patron",
+            "returns",
+            "staff"
+          ],
+          "distinguishing": [
+            "+bag",
+            "+bags",
+            "+briefly",
+            "+collect",
+            "+deliver",
+            "+if",
+            "-audiobook",
+            "-barcodes",
+            "-book",
+            "-call",
+            "-callback",
+            "-carrier",
+            "channel: 'volunteer' vs 'phone'"
+          ]
+        }
+      ]
+    },
+    {
+      "candidate": "run-43e804cba8d71b6a",
+      "title": "Ride-along with existing home-visit organizations",
+      "comparisons": [
+        {
+          "candidate_id": "run-43e804cba8d71b6a",
+          "match_id": "run-837c8a143f9cd6de",
+          "classification": "new_discovery",
+          "score": 0.067,
+          "basis": "scope_mismatch",
+          "confidence": "medium",
+          "rationale": "Scope differs or is unknown (channel: 'partner-organization' vs 'volunteer'); never treated as equivalent.",
+          "comparator": {
+            "name": "structured",
+            "version": "2"
+          },
+          "shared": [
+            "bags",
+            "collect",
+            "library",
+            "regular",
+            "sealed",
+            "staff",
+            "volunteers"
+          ],
+          "distinguishing": [
+            "+already",
+            "+delivery",
+            "+drop",
+            "+existing",
+            "+gives",
+            "+health",
+            "-bag",
+            "-briefly",
+            "-deliver",
+            "-each",
+            "-if",
+            "-into",
+            "channel: 'partner-organization' vs 'volunteer'"
+          ]
+        },
+        {
+          "candidate_id": "run-43e804cba8d71b6a",
+          "match_id": "run-aa845a54ea033c8e",
+          "classification": "new_discovery",
+          "score": 0.022,
+          "basis": "scope_mismatch",
+          "confidence": "medium",
+          "rationale": "Scope differs or is unknown (channel: 'partner-organization' vs 'phone'); never treated as equivalent.",
+          "comparator": {
+            "name": "structured",
+            "version": "2"
+          },
+          "shared": [
+            "opaque",
+            "patrons",
+            "staff"
+          ],
+          "distinguishing": [
+            "+already",
+            "+bags",
+            "+collect",
+            "+delivery",
+            "+drop",
+            "+existing",
+            "-audiobook",
+            "-barcodes",
+            "-book",
+            "-call",
+            "-callback",
+            "-carrier",
+            "channel: 'partner-organization' vs 'phone'"
+          ]
+        }
+      ]
+    },
+    {
+      "candidate": "run-0df45accf0b2c4a5",
+      "title": "Phone reading companions",
+      "comparisons": [
+        {
+          "candidate_id": "run-0df45accf0b2c4a5",
+          "match_id": "run-43e804cba8d71b6a",
+          "classification": "new_discovery",
+          "score": 0.075,
+          "basis": "scope_mismatch",
+          "confidence": "medium",
+          "rationale": "Scope differs or is unknown (channel: 'phone' vs 'partner-organization'); never treated as equivalent.",
+          "comparator": {
+            "name": "structured",
+            "version": "2"
+          },
+          "shared": [
+            "home",
+            "homebound",
+            "library",
+            "patrons",
+            "staff",
+            "visits",
+            "volunteers"
+          ],
+          "distinguishing": [
+            "+about",
+            "+aloud",
+            "+blocked",
+            "+books",
+            "+call",
+            "+caller",
+            "-already",
+            "-bags",
+            "-collect",
+            "-delivery",
+            "-drop",
+            "-existing",
+            "channel: 'phone' vs 'partner-organization'"
+          ]
+        },
+        {
+          "candidate_id": "run-0df45accf0b2c4a5",
+          "match_id": "run-aa845a54ea033c8e",
+          "classification": "new_discovery",
+          "score": 0.029,
+          "basis": "low_overlap",
+          "confidence": "medium",
+          "rationale": "Little shared mechanism (0.05) or entities (0.00).",
+          "comparator": {
+            "name": "structured",
+            "version": "2"
+          },
+          "shared": [
+            "call",
+            "patrons",
+            "staff",
+            "trained"
+          ],
+          "distinguishing": [
+            "+about",
+            "+aloud",
+            "+blocked",
+            "+books",
+            "+caller",
+            "+courier",
+            "-audiobook",
+            "-barcodes",
+            "-book",
+            "-callback",
+            "-carrier",
+            "-cd"
+          ]
+        },
+        {
+          "candidate_id": "run-0df45accf0b2c4a5",
+          "match_id": "run-837c8a143f9cd6de",
+          "classification": "new_discovery",
+          "score": 0.026,
+          "basis": "scope_mismatch",
+          "confidence": "medium",
+          "rationale": "Scope differs or is unknown (channel: 'phone' vs 'volunteer'); never treated as equivalent.",
+          "comparator": {
+            "name": "structured",
+            "version": "2"
+          },
+          "shared": [
+            "library",
+            "staff",
+            "volunteers"
+          ],
+          "distinguishing": [
+            "+about",
+            "+aloud",
+            "+blocked",
+            "+books",
+            "+call",
+            "+caller",
+            "-bag",
+            "-bags",
+            "-briefly",
+            "-collect",
+            "-deliver",
+            "-each",
+            "channel: 'phone' vs 'volunteer'"
+          ]
+        }
+      ]
+    },
+    {
+      "candidate": "run-c850829b03cc4029",
+      "title": "Dial-in library line",
+      "comparisons": [
+        {
+          "candidate_id": "run-c850829b03cc4029",
+          "match_id": "run-43e804cba8d71b6a",
+          "classification": "new_discovery",
+          "score": 0.037,
+          "basis": "scope_mismatch",
+          "confidence": "medium",
+          "rationale": "Scope differs or is unknown (channel: 'phone' vs 'partner-organization'); never treated as equivalent.",
+          "comparator": {
+            "name": "structured",
+            "version": "2"
+          },
+          "shared": [
+            "existing",
+            "new",
+            "staff"
+          ],
+          "distinguishing": [
+            "+arrivals",
+            "+check",
+            "+daily",
+            "+domain",
+            "+extensions",
+            "+mailbox",
+            "-already",
+            "-bags",
+            "-collect",
+            "-delivery",
+            "-drop",
+            "-gives",
+            "channel: 'phone' vs 'partner-organization'"
+          ]
+        },
+        {
+          "candidate_id": "run-c850829b03cc4029",
+          "match_id": "run-0df45accf0b2c4a5",
+          "classification": "new_discovery",
+          "score": 0.037,
+          "basis": "low_overlap",
+          "confidence": "medium",
+          "rationale": "Little shared mechanism (0.06) or entities (0.00).",
+          "comparator": {
+            "name": "structured",
+            "version": "2"
+          },
+          "shared": [
+            "short",
+            "staff",
+            "weekly"
+          ],
+          "distinguishing": [
+            "+arrivals",
+            "+check",
+            "+daily",
+            "+domain",
+            "+existing",
+            "+extensions",
+            "-about",
+            "-aloud",
+            "-blocked",
+            "-books",
+            "-call",
+            "-caller"
+          ]
+        },
+        {
+          "candidate_id": "run-c850829b03cc4029",
+          "match_id": "run-837c8a143f9cd6de",
+          "classification": "new_discovery",
+          "score": 0.032,
+          "basis": "scope_mismatch",
+          "confidence": "medium",
+          "rationale": "Scope differs or is unknown (channel: 'phone' vs 'volunteer'); never treated as equivalent.",
+          "comparator": {
+            "name": "structured",
+            "version": "2"
+          },
+          "shared": [
+            "reading",
+            "s",
+            "staff"
+          ],
+          "distinguishing": [
+            "+arrivals",
+            "+check",
+            "+daily",
+            "+domain",
+            "+existing",
+            "+extensions",
+            "-bag",
+            "-bags",
+            "-briefly",
+            "-collect",
+            "-deliver",
+            "-each",
+            "channel: 'phone' vs 'volunteer'"
+          ]
+        }
+      ]
+    },
+    {
+      "candidate": "run-8ec8268e7ead0dbb",
+      "title": "Landline phone book club",
+      "comparisons": [
+        {
+          "candidate_id": "run-8ec8268e7ead0dbb",
+          "match_id": "run-aa845a54ea033c8e",
+          "classification": "new_discovery",
+          "score": 0.034,
+          "basis": "low_overlap",
+          "confidence": "medium",
+          "rationale": "Little shared mechanism (0.06) or entities (0.00).",
+          "comparator": {
+            "name": "structured",
+            "version": "2"
+          },
+          "shared": [
+            "cd",
+            "formats",
+            "large",
+            "print"
+          ],
+          "distinguishing": [
+            "+ahead",
+            "+audio",
+            "+books",
+            "+bridge",
+            "+conference",
+            "+couriered",
+            "-audiobook",
+            "-barcodes",
+            "-book",
+            "-call",
+            "-callback",
+            "-carrier"
+          ]
+        },
+        {
+          "candidate_id": "run-8ec8268e7ead0dbb",
+          "match_id": "run-0df45accf0b2c4a5",
+          "classification": "new_discovery",
+          "score": 0.024,
+          "basis": "low_overlap",
+          "confidence": "medium",
+          "rationale": "Little shared mechanism (0.04) or entities (0.00).",
+          "comparator": {
+            "name": "structured",
+            "version": "2"
+          },
+          "shared": [
+            "books",
+            "time"
+          ],
+          "distinguishing": [
+            "+ahead",
+            "+audio",
+            "+bridge",
+            "+cd",
+            "+conference",
+            "+couriered",
+            "-about",
+            "-aloud",
+            "-blocked",
+            "-call",
+            "-caller",
+            "-courier"
+          ]
+        },
+        {
+          "candidate_id": "run-8ec8268e7ead0dbb",
+          "match_id": "run-837c8a143f9cd6de",
+          "classification": "new_discovery",
+          "score": 0.0,
+          "basis": "scope_mismatch",
+          "confidence": "medium",
+          "rationale": "Scope differs or is unknown (channel: 'phone' vs 'volunteer'); never treated as equivalent.",
+          "comparator": {
+            "name": "structured",
+            "version": "2"
+          },
+          "shared": [],
+          "distinguishing": [
+            "+ahead",
+            "+audio",
+            "+books",
+            "+bridge",
+            "+cd",
+            "+conference",
+            "-bag",
+            "-bags",
+            "-briefly",
+            "-collect",
+            "-deliver",
+            "-each",
+            "channel: 'phone' vs 'volunteer'"
+          ]
+        }
+      ]
+    },
+    {
+      "candidate": "run-9e7fb3140aa8e06b",
+      "title": "Book bags on existing delivery routes",
+      "comparisons": [
+        {
+          "candidate_id": "run-9e7fb3140aa8e06b",
+          "match_id": "run-43e804cba8d71b6a",
+          "classification": "related_but_distinct",
+          "score": 0.15,
+          "basis": "partial_overlap",
+          "confidence": "low",
+          "rationale": "Partial overlap (mechanism 0.25, entities 0.00).",
+          "comparator": {
+            "name": "structured",
+            "version": "2"
+          },
+          "shared": [
+            "already",
+            "bags",
+            "delivery",
+            "health",
+            "home",
+            "homebound",
+            "library",
+            "meal",
+            "opaque",
+            "sealed"
+          ],
+          "distinguishing": [
+            "+back",
+            "+come",
+            "+items",
+            "+labeled",
+            "+partners",
+            "+people",
+            "-collect",
+            "-drop",
+            "-existing",
+            "-gives",
+            "-new",
+            "-off"
+          ]
+        },
+        {
+          "candidate_id": "run-9e7fb3140aa8e06b",
+          "match_id": "run-837c8a143f9cd6de",
+          "classification": "new_discovery",
+          "score": 0.052,
+          "basis": "scope_mismatch",
+          "confidence": "medium",
+          "rationale": "Scope differs or is unknown (channel: 'partner-organization' vs 'volunteer'); never treated as equivalent.",
+          "comparator": {
+            "name": "structured",
+            "version": "2"
+          },
+          "shared": [
+            "bags",
+            "labeled",
+            "library",
+            "returns",
+            "sealed"
+          ],
+          "distinguishing": [
+            "+already",
+            "+back",
+            "+come",
+            "+delivery",
+            "+health",
+            "+home",
+            "-bag",
+            "-briefly",
+            "-collect",
+            "-deliver",
+            "-each",
+            "-if",
+            "channel: 'partner-organization' vs 'volunteer'"
+          ]
+        },
+        {
+          "candidate_id": "run-9e7fb3140aa8e06b",
+          "match_id": "run-0df45accf0b2c4a5",
+          "classification": "new_discovery",
+          "score": 0.034,
+          "basis": "scope_mismatch",
+          "confidence": "medium",
+          "rationale": "Scope differs or is unknown (channel: 'partner-organization' vs 'phone'); never treated as equivalent.",
+          "comparator": {
+            "name": "structured",
+            "version": "2"
+          },
+          "shared": [
+            "home",
+            "homebound",
+            "library"
+          ],
+          "distinguishing": [
+            "+already",
+            "+back",
+            "+bags",
+            "+come",
+            "+delivery",
+            "+health",
+            "-about",
+            "-aloud",
+            "-blocked",
+            "-books",
+            "-call",
+            "-caller",
+            "channel: 'partner-organization' vs 'phone'"
+          ]
+        }
+      ]
+    },
+    {
+      "candidate": "run-63687c5edf333049",
+      "title": "Consented proxy borrowing",
+      "comparisons": [
+        {
+          "candidate_id": "run-63687c5edf333049",
+          "match_id": "run-837c8a143f9cd6de",
+          "classification": "new_discovery",
+          "score": 0.045,
+          "basis": "scope_mismatch",
+          "confidence": "medium",
+          "rationale": "Scope differs or is unknown (channel: 'other' vs 'volunteer'); never treated as equivalent.",
+          "comparator": {
+            "name": "structured",
+            "version": "2"
+          },
+          "shared": [
+            "patron",
+            "pick",
+            "s",
+            "up"
+          ],
+          "distinguishing": [
+            "+can",
+            "+card",
+            "+caregiver",
+            "+consent",
+            "+form",
+            "+holds",
+            "-bag",
+            "-bags",
+            "-briefly",
+            "-collect",
+            "-deliver",
+            "-each",
+            "channel: 'other' vs 'volunteer'"
+          ]
+        },
+        {
+          "candidate_id": "run-63687c5edf333049",
+          "match_id": "run-aa845a54ea033c8e",
+          "classification": "new_discovery",
+          "score": 0.026,
+          "basis": "scope_mismatch",
+          "confidence": "medium",
+          "rationale": "Scope differs or is unknown (channel: 'other' vs 'phone'); never treated as equivalent.",
+          "comparator": {
+            "name": "structured",
+            "version": "2"
+          },
+          "shared": [
+            "items",
+            "patron",
+            "return"
+          ],
+          "distinguishing": [
+            "+can",
+            "+card",
+            "+caregiver",
+            "+consent",
+            "+form",
+            "+holds",
+            "-audiobook",
+            "-barcodes",
+            "-book",
+            "-call",
+            "-callback",
+            "-carrier",
+            "channel: 'other' vs 'phone'"
+          ]
+        },
+        {
+          "candidate_id": "run-63687c5edf333049",
+          "match_id": "run-c850829b03cc4029",
+          "classification": "new_discovery",
+          "score": 0.016,
+          "basis": "scope_mismatch",
+          "confidence": "medium",
+          "rationale": "Scope differs or is unknown (channel: 'other' vs 'phone'); never treated as equivalent.",
+          "comparator": {
+            "name": "structured",
+            "version": "2"
+          },
+          "shared": [
+            "s"
+          ],
+          "distinguishing": [
+            "+can",
+            "+card",
+            "+caregiver",
+            "+consent",
+            "+form",
+            "+holds",
+            "-arrivals",
+            "-check",
+            "-daily",
+            "-domain",
+            "-existing",
+            "-extensions",
+            "channel: 'other' vs 'phone'"
+          ]
+        }
+      ]
+    },
+    {
+      "candidate": "run-6ad5fe0cd149bc36",
+      "title": "Standing-order reading profile by mail",
+      "comparisons": [
+        {
+          "candidate_id": "run-6ad5fe0cd149bc36",
+          "match_id": "run-aa845a54ea033c8e",
+          "classification": "new_discovery",
+          "score": 0.099,
+          "basis": "scope_mismatch",
+          "confidence": "medium",
+          "rationale": "Scope differs or is unknown (channel: 'mail' vs 'phone'); never treated as equivalent.",
+          "comparator": {
+            "name": "structured",
+            "version": "2"
+          },
+          "shared": [
+            "cd",
+            "cycle",
+            "large",
+            "patron",
+            "phone",
+            "prepaid",
+            "print",
+            "return",
+            "set",
+            "staff"
+          ],
+          "distinguishing": [
+            "+can",
+            "+captures",
+            "+envelope",
+            "+format",
+            "+interview",
+            "+mail",
+            "-audiobook",
+            "-barcodes",
+            "-book",
+            "-call",
+            "-callback",
+            "-carrier",
+            "channel: 'mail' vs 'phone'"
+          ]
+        },
+        {
+          "candidate_id": "run-6ad5fe0cd149bc36",
+          "match_id": "run-63687c5edf333049",
+          "classification": "new_discovery",
+          "score": 0.063,
+          "basis": "scope_mismatch",
+          "confidence": "medium",
+          "rationale": "Scope differs or is unknown (channel: 'mail' vs 'other'); never treated as equivalent.",
+          "comparator": {
+            "name": "structured",
+            "version": "2"
+          },
+          "shared": [
+            "can",
+            "patron",
+            "return",
+            "s"
+          ],
+          "distinguishing": [
+            "+captures",
+            "+cd",
+            "+cycle",
+            "+envelope",
+            "+format",
+            "+interview",
+            "-card",
+            "-caregiver",
+            "-consent",
+            "-form",
+            "-holds",
+            "-items",
+            "channel: 'mail' vs 'other'"
+          ]
+        },
+        {
+          "candidate_id": "run-6ad5fe0cd149bc36",
+          "match_id": "run-c850829b03cc4029",
+          "classification": "new_discovery",
+          "score": 0.044,
+          "basis": "scope_mismatch",
+          "confidence": "medium",
+          "rationale": "Scope differs or is unknown (channel: 'mail' vs 'phone'); never treated as equivalent.",
+          "comparator": {
+            "name": "structured",
+            "version": "2"
+          },
+          "shared": [
+            "phone",
+            "s",
+            "staff"
+          ],
+          "distinguishing": [
+            "+can",
+            "+captures",
+            "+cd",
+            "+cycle",
+            "+envelope",
+            "+format",
+            "-arrivals",
+            "-check",
+            "-daily",
+            "-domain",
+            "-existing",
+            "-extensions",
+            "channel: 'mail' vs 'phone'"
+          ]
+        }
+      ]
+    },
+    {
+      "candidate": "run-5d5c0074e44a68eb",
+      "title": "Large-print mailed newsletter with order slip",
+      "comparisons": [
+        {
+          "candidate_id": "run-5d5c0074e44a68eb",
+          "match_id": "run-6ad5fe0cd149bc36",
+          "classification": "new_discovery",
+          "score": 0.086,
+          "basis": "low_overlap",
+          "confidence": "medium",
+          "rationale": "Little shared mechanism (0.14) or entities (0.00).",
+          "comparator": {
+            "name": "structured",
+            "version": "2"
+          },
+          "shared": [
+            "envelope",
+            "large",
+            "phone",
+            "print",
+            "return"
+          ],
+          "distinguishing": [
+            "+also",
+            "+annotated",
+            "+newsletter",
+            "+off",
+            "+offered",
+            "+ordering",
+            "-can",
+            "-captures",
+            "-cd",
+            "-cycle",
+            "-format",
+            "-interview"
+          ]
+        },
+        {
+          "candidate_id": "run-5d5c0074e44a68eb",
+          "match_id": "run-aa845a54ea033c8e",
+          "classification": "new_discovery",
+          "score": 0.046,
+          "basis": "scope_mismatch",
+          "confidence": "medium",
+          "rationale": "Scope differs or is unknown (channel: 'mail' vs 'phone'); never treated as equivalent.",
+          "comparator": {
+            "name": "structured",
+            "version": "2"
+          },
+          "shared": [
+            "large",
+            "phone",
+            "print",
+            "return",
+            "slip"
+          ],
+          "distinguishing": [
+            "+also",
+            "+annotated",
+            "+envelope",
+            "+newsletter",
+            "+off",
+            "+offered",
+            "-audiobook",
+            "-barcodes",
+            "-book",
+            "-call",
+            "-callback",
+            "-carrier",
+            "channel: 'mail' vs 'phone'"
+          ]
+        },
+        {
+          "candidate_id": "run-5d5c0074e44a68eb",
+          "match_id": "run-c850829b03cc4029",
+          "classification": "new_discovery",
+          "score": 0.035,
+          "basis": "scope_mismatch",
+          "confidence": "medium",
+          "rationale": "Scope differs or is unknown (channel: 'mail' vs 'phone'); never treated as equivalent.",
+          "comparator": {
+            "name": "structured",
+            "version": "2"
+          },
+          "shared": [
+            "phone",
+            "short"
+          ],
+          "distinguishing": [
+            "+also",
+            "+annotated",
+            "+envelope",
+            "+large",
+            "+newsletter",
+            "+off",
+            "-arrivals",
+            "-check",
+            "-daily",
+            "-domain",
+            "-existing",
+            "-extensions",
+            "channel: 'mail' vs 'phone'"
+          ]
+        }
+      ]
+    },
+    {
+      "candidate": "run-6480cbbaf292fdff",
+      "title": "Clinic discharge-kit partnership",
+      "comparisons": [
+        {
+          "candidate_id": "run-6480cbbaf292fdff",
+          "match_id": "run-9e7fb3140aa8e06b",
+          "classification": "new_discovery",
+          "score": 0.057,
+          "basis": "low_overlap",
+          "confidence": "medium",
+          "rationale": "Little shared mechanism (0.10) or entities (0.00).",
+          "comparator": {
+            "name": "structured",
+            "version": "2"
+          },
+          "shared": [
+            "delivery",
+            "health",
+            "library",
+            "services"
+          ],
+          "distinguishing": [
+            "+clinic",
+            "+discharge",
+            "+go",
+            "+hospital",
+            "+includes",
+            "+information",
+            "-already",
+            "-back",
+            "-bags",
+            "-come",
+            "-home",
+            "-homebound"
+          ]
+        },
+        {
+          "candidate_id": "run-6480cbbaf292fdff",
+          "match_id": "run-43e804cba8d71b6a",
+          "classification": "new_discovery",
+          "score": 0.049,
+          "basis": "low_overlap",
+          "confidence": "medium",
+          "rationale": "Little shared mechanism (0.08) or entities (0.00).",
+          "comparator": {
+            "name": "structured",
+            "version": "2"
+          },
+          "shared": [
+            "delivery",
+            "health",
+            "library",
+            "patrons"
+          ],
+          "distinguishing": [
+            "+clinic",
+            "+discharge",
+            "+go",
+            "+hospital",
+            "+includes",
+            "+information",
+            "-already",
+            "-bags",
+            "-collect",
+            "-drop",
+            "-existing",
+            "-gives"
+          ]
+        },
+        {
+          "candidate_id": "run-6480cbbaf292fdff",
+          "match_id": "run-0df45accf0b2c4a5",
+          "classification": "new_discovery",
+          "score": 0.035,
+          "basis": "scope_mismatch",
+          "confidence": "medium",
+          "rationale": "Scope differs or is unknown (channel: 'partner-organization' vs 'phone'); never treated as equivalent.",
+          "comparator": {
+            "name": "structured",
+            "version": "2"
+          },
+          "shared": [
+            "library",
+            "no",
+            "patrons"
+          ],
+          "distinguishing": [
+            "+clinic",
+            "+delivery",
+            "+discharge",
+            "+go",
+            "+health",
+            "+hospital",
+            "-about",
+            "-aloud",
+            "-blocked",
+            "-books",
+            "-call",
+            "-caller",
+            "channel: 'partner-organization' vs 'phone'"
+          ]
+        }
+      ]
+    },
+    {
+      "candidate": "run-c89f85b9c7bda0e4",
+      "title": "Homebound oral history contributors",
+      "comparisons": [
+        {
+          "candidate_id": "run-c89f85b9c7bda0e4",
+          "match_id": "run-43e804cba8d71b6a",
+          "classification": "new_discovery",
+          "score": 0.065,
+          "basis": "scope_mismatch",
+          "confidence": "medium",
+          "rationale": "Scope differs or is unknown (channel: 'phone' vs 'partner-organization'); never treated as equivalent.",
+          "comparator": {
+            "name": "structured",
+            "version": "2"
+          },
+          "shared": [
+            "gives",
+            "homebound",
+            "library",
+            "patrons",
+            "volunteers"
+          ],
+          "distinguishing": [
+            "+about",
+            "+alongside",
+            "+collection",
+            "+contact",
+            "+contributing",
+            "+conversations",
+            "-already",
+            "-bags",
+            "-collect",
+            "-delivery",
+            "-drop",
+            "-existing",
+            "channel: 'phone' vs 'partner-organization'"
+          ]
+        },
+        {
+          "candidate_id": "run-c89f85b9c7bda0e4",
+          "match_id": "run-0df45accf0b2c4a5",
+          "classification": "new_discovery",
+          "score": 0.064,
+          "basis": "low_overlap",
+          "confidence": "medium",
+          "rationale": "Little shared mechanism (0.11) or entities (0.00).",
+          "comparator": {
+            "name": "structured",
+            "version": "2"
+          },
+          "shared": [
+            "about",
+            "homebound",
+            "library",
+            "patrons",
+            "volunteers"
+          ],
+          "distinguishing": [
+            "+alongside",
+            "+collection",
+            "+contact",
+            "+contributing",
+            "+conversations",
+            "+gives",
+            "-aloud",
+            "-blocked",
+            "-books",
+            "-call",
+            "-caller",
+            "-courier"
+          ]
+        },
+        {
+          "candidate_id": "run-c89f85b9c7bda0e4",
+          "match_id": "run-6480cbbaf292fdff",
+          "classification": "new_discovery",
+          "score": 0.063,
+          "basis": "scope_mismatch",
+          "confidence": "medium",
+          "rationale": "Scope differs or is unknown (channel: 'phone' vs 'partner-organization'); never treated as equivalent.",
+          "comparator": {
+            "name": "structured",
+            "version": "2"
+          },
+          "shared": [
+            "library",
+            "local",
+            "patrons",
+            "phone"
+          ],
+          "distinguishing": [
+            "+about",
+            "+alongside",
+            "+collection",
+            "+contact",
+            "+contributing",
+            "+conversations",
+            "-clinic",
+            "-delivery",
+            "-discharge",
+            "-go",
+            "-health",
+            "-hospital",
+            "channel: 'phone' vs 'partner-organization'"
+          ]
+        }
+      ]
+    },
+    {
+      "candidate": "run-2aa0a9a90cf2c750",
+      "title": "Porch-handoff neighbor couriers",
+      "comparisons": [
+        {
+          "candidate_id": "run-2aa0a9a90cf2c750",
+          "match_id": "run-43e804cba8d71b6a",
+          "classification": "new_discovery",
+          "score": 0.109,
+          "basis": "scope_mismatch",
+          "confidence": "medium",
+          "rationale": "Scope differs or is unknown (channel: 'volunteer' vs 'partner-organization'); never treated as equivalent.",
+          "comparator": {
+            "name": "structured",
+            "version": "2"
+          },
+          "shared": [
+            "already",
+            "bags",
+            "collect",
+            "drop",
+            "library",
+            "off",
+            "sealed",
+            "volunteers"
+          ],
+          "distinguishing": [
+            "+areas",
+            "+between",
+            "+call",
+            "+check",
+            "+door",
+            "+entry",
+            "-delivery",
+            "-existing",
+            "-gives",
+            "-health",
+            "-home",
+            "-homebound",
+            "channel: 'volunteer' vs 'partner-organization'"
+          ]
+        },
+        {
+          "candidate_id": "run-2aa0a9a90cf2c750",
+          "match_id": "run-837c8a143f9cd6de",
+          "classification": "new_discovery",
+          "score": 0.067,
+          "basis": "low_overlap",
+          "confidence": "medium",
+          "rationale": "Little shared mechanism (0.11) or entities (0.00).",
+          "comparator": {
+            "name": "structured",
+            "version": "2"
+          },
+          "shared": [
+            "bags",
+            "collect",
+            "library",
+            "sealed",
+            "town",
+            "volunteers"
+          ],
+          "distinguishing": [
+            "+already",
+            "+areas",
+            "+between",
+            "+call",
+            "+check",
+            "+door",
+            "-bag",
+            "-briefly",
+            "-deliver",
+            "-each",
+            "-if",
+            "-into"
+          ]
+        },
+        {
+          "candidate_id": "run-2aa0a9a90cf2c750",
+          "match_id": "run-9e7fb3140aa8e06b",
+          "classification": "new_discovery",
+          "score": 0.059,
+          "basis": "scope_mismatch",
+          "confidence": "medium",
+          "rationale": "Scope differs or is unknown (channel: 'volunteer' vs 'partner-organization'); never treated as equivalent.",
+          "comparator": {
+            "name": "structured",
+            "version": "2"
+          },
+          "shared": [
+            "already",
+            "bags",
+            "library",
+            "sealed"
+          ],
+          "distinguishing": [
+            "+areas",
+            "+between",
+            "+call",
+            "+check",
+            "+collect",
+            "+door",
+            "-back",
+            "-come",
+            "-delivery",
+            "-health",
+            "-home",
+            "-homebound",
+            "channel: 'volunteer' vs 'partner-organization'"
+          ]
+        }
+      ]
+    },
+    {
+      "candidate": "run-9e64403de4c7d211",
+      "title": "Partner-route sealed book bags",
+      "comparisons": [
+        {
+          "candidate_id": "run-9e64403de4c7d211",
+          "match_id": "run-9e7fb3140aa8e06b",
+          "classification": "related_but_distinct",
+          "score": 0.171,
+          "basis": "partial_overlap",
+          "confidence": "low",
+          "rationale": "Partial overlap (mechanism 0.29, entities 0.00).",
+          "comparator": {
+            "name": "structured",
+            "version": "2"
+          },
+          "shared": [
+            "already",
+            "back",
+            "bags",
+            "delivery",
+            "health",
+            "home",
+            "homebound",
+            "library",
+            "meal",
+            "opaque"
+          ],
+          "distinguishing": [
+            "+aides",
+            "+bag",
+            "+book",
+            "+carry",
+            "+each",
+            "+existing",
+            "-come",
+            "-items",
+            "-labeled",
+            "-partners",
+            "-same",
+            "-services"
+          ]
+        },
+        {
+          "candidate_id": "run-9e64403de4c7d211",
+          "match_id": "run-43e804cba8d71b6a",
+          "classification": "new_discovery",
+          "score": 0.124,
+          "basis": "low_overlap",
+          "confidence": "medium",
+          "rationale": "Little shared mechanism (0.21) or entities (0.00).",
+          "comparator": {
+            "name": "structured",
+            "version": "2"
+          },
+          "shared": [
+            "already",
+            "bags",
+            "delivery",
+            "existing",
+            "health",
+            "home",
+            "homebound",
+            "library",
+            "meal",
+            "opaque"
+          ],
+          "distinguishing": [
+            "+aides",
+            "+back",
+            "+bag",
+            "+book",
+            "+carry",
+            "+each",
+            "-collect",
+            "-drop",
+            "-gives",
+            "-new",
+            "-off",
+            "-organization"
+          ]
+        },
+        {
+          "candidate_id": "run-9e64403de4c7d211",
+          "match_id": "run-837c8a143f9cd6de",
+          "classification": "new_discovery",
+          "score": 0.099,
+          "basis": "scope_mismatch",
+          "confidence": "medium",
+          "rationale": "Scope differs or is unknown (channel: 'partner-organization' vs 'volunteer'); never treated as equivalent.",
+          "comparator": {
+            "name": "structured",
+            "version": "2"
+          },
+          "shared": [
+            "bag",
+            "bags",
+            "each",
+            "library",
+            "never",
+            "returns",
+            "sealed",
+            "see",
+            "staff",
+            "titles"
+          ],
+          "distinguishing": [
+            "+aides",
+            "+already",
+            "+back",
+            "+book",
+            "+carry",
+            "+delivery",
+            "-briefly",
+            "-collect",
+            "-deliver",
+            "-if",
+            "-into",
+            "-labeled",
+            "channel: 'partner-organization' vs 'volunteer'"
+          ]
+        }
+      ]
+    },
+    {
+      "candidate": "run-3f53b3df2632a371",
+      "title": "Proxy borrower card with standing order",
+      "comparisons": [
+        {
+          "candidate_id": "run-3f53b3df2632a371",
+          "match_id": "run-63687c5edf333049",
+          "classification": "new_discovery",
+          "score": 0.114,
+          "basis": "scope_mismatch",
+          "confidence": "medium",
+          "rationale": "Scope differs or is unknown (channel: 'volunteer' vs 'other'); never treated as equivalent.",
+          "comparator": {
+            "name": "structured",
+            "version": "2"
+          },
+          "shared": [
+            "can",
+            "caregiver",
+            "items",
+            "neighbor",
+            "patron",
+            "relative",
+            "up"
+          ],
+          "distinguishing": [
+            "+authorizes",
+            "+bag",
+            "+bagged",
+            "+borrow",
+            "+homebound",
+            "+keeps",
+            "-card",
+            "-consent",
+            "-form",
+            "-holds",
+            "-names",
+            "-person",
+            "channel: 'volunteer' vs 'other'"
+          ]
+        },
+        {
+          "candidate_id": "run-3f53b3df2632a371",
+          "match_id": "run-9e64403de4c7d211",
+          "classification": "new_discovery",
+          "score": 0.109,
+          "basis": "scope_mismatch",
+          "confidence": "medium",
+          "rationale": "Scope differs or is unknown (channel: 'volunteer' vs 'partner-organization'); never treated as equivalent.",
+          "comparator": {
+            "name": "structured",
+            "version": "2"
+          },
+          "shared": [
+            "bag",
+            "homebound",
+            "library",
+            "next",
+            "only",
+            "returns",
+            "sealed",
+            "see",
+            "so",
+            "titles"
+          ],
+          "distinguishing": [
+            "+authorizes",
+            "+bagged",
+            "+borrow",
+            "+can",
+            "+caregiver",
+            "+items",
+            "-aides",
+            "-already",
+            "-back",
+            "-bags",
+            "-book",
+            "-carry",
+            "channel: 'volunteer' vs 'partner-organization'"
+          ]
+        },
+        {
+          "candidate_id": "run-3f53b3df2632a371",
+          "match_id": "run-837c8a143f9cd6de",
+          "classification": "new_discovery",
+          "score": 0.096,
+          "basis": "low_overlap",
+          "confidence": "medium",
+          "rationale": "Little shared mechanism (0.16) or entities (0.00).",
+          "comparator": {
+            "name": "structured",
+            "version": "2"
+          },
+          "shared": [
+            "bag",
+            "library",
+            "patron",
+            "returns",
+            "sealed",
+            "see",
+            "them",
+            "titles",
+            "up"
+          ],
+          "distinguishing": [
+            "+authorizes",
+            "+bagged",
+            "+borrow",
+            "+can",
+            "+caregiver",
+            "+homebound",
+            "-bags",
+            "-briefly",
+            "-collect",
+            "-deliver",
+            "-each",
+            "-if"
+          ]
+        }
+      ]
+    },
+    {
+      "candidate": "run-a4d17e5943d43350",
+      "title": "Numbered-catalog mail ordering",
+      "comparisons": [
+        {
+          "candidate_id": "run-a4d17e5943d43350",
+          "match_id": "run-aa845a54ea033c8e",
+          "classification": "new_discovery",
+          "score": 0.078,
+          "basis": "scope_mismatch",
+          "confidence": "medium",
+          "rationale": "Scope differs or is unknown (channel: 'mail' vs 'phone'); never treated as equivalent.",
+          "comparator": {
+            "name": "structured",
+            "version": "2"
+          },
+          "shared": [
+            "items",
+            "mailer",
+            "number",
+            "only",
+            "order",
+            "patrons",
+            "phone",
+            "return",
+            "reusable"
+          ],
+          "distinguishing": [
+            "+arrive",
+            "+bags",
+            "+code",
+            "+included",
+            "+list",
+            "+mailing",
+            "-audiobook",
+            "-barcodes",
+            "-book",
+            "-call",
+            "-callback",
+            "-carrier",
+            "channel: 'mail' vs 'phone'"
+          ]
+        },
+        {
+          "candidate_id": "run-a4d17e5943d43350",
+          "match_id": "run-3f53b3df2632a371",
+          "classification": "new_discovery",
+          "score": 0.052,
+          "basis": "scope_mismatch",
+          "confidence": "medium",
+          "rationale": "Scope differs or is unknown (channel: 'mail' vs 'volunteer'); never treated as equivalent.",
+          "comparator": {
+            "name": "structured",
+            "version": "2"
+          },
+          "shared": [
+            "items",
+            "only",
+            "order",
+            "sealed"
+          ],
+          "distinguishing": [
+            "+arrive",
+            "+bags",
+            "+code",
+            "+included",
+            "+list",
+            "+mailer",
+            "-authorizes",
+            "-bag",
+            "-bagged",
+            "-borrow",
+            "-can",
+            "-caregiver",
+            "channel: 'mail' vs 'volunteer'"
+          ]
+        },
+        {
+          "candidate_id": "run-a4d17e5943d43350",
+          "match_id": "run-5d5c0074e44a68eb",
+          "classification": "new_discovery",
+          "score": 0.049,
+          "basis": "low_overlap",
+          "confidence": "medium",
+          "rationale": "Little shared mechanism (0.08) or entities (0.00).",
+          "comparator": {
+            "name": "structured",
+            "version": "2"
+          },
+          "shared": [
+            "phone",
+            "return",
+            "short"
+          ],
+          "distinguishing": [
+            "+arrive",
+            "+bags",
+            "+code",
+            "+included",
+            "+items",
+            "+list",
+            "-also",
+            "-annotated",
+            "-envelope",
+            "-large",
+            "-newsletter",
+            "-off"
+          ]
+        }
+      ]
+    },
+    {
+      "candidate": "run-a0222a7ae4062179",
+      "title": "Dial-in serialized reading line",
+      "comparisons": [
+        {
+          "candidate_id": "run-a0222a7ae4062179",
+          "match_id": "run-aa845a54ea033c8e",
+          "classification": "new_discovery",
+          "score": 0.051,
+          "basis": "low_overlap",
+          "confidence": "medium",
+          "rationale": "Little shared mechanism (0.09) or entities (0.00).",
+          "comparator": {
+            "name": "structured",
+            "version": "2"
+          },
+          "shared": [
+            "book",
+            "call",
+            "landline",
+            "optional",
+            "phone",
+            "volunteer"
+          ],
+          "distinguishing": [
+            "+announced",
+            "+anyone",
+            "+can",
+            "+chapter",
+            "+default",
+            "+discussion",
+            "-audiobook",
+            "-barcodes",
+            "-callback",
+            "-carrier",
+            "-cd",
+            "-cycle"
+          ]
+        },
+        {
+          "candidate_id": "run-a0222a7ae4062179",
+          "match_id": "run-0df45accf0b2c4a5",
+          "classification": "new_discovery",
+          "score": 0.048,
+          "basis": "low_overlap",
+          "confidence": "medium",
+          "rationale": "Little shared mechanism (0.08) or entities (0.00).",
+          "comparator": {
+            "name": "structured",
+            "version": "2"
+          },
+          "shared": [
+            "call",
+            "fixed",
+            "time",
+            "weekly"
+          ],
+          "distinguishing": [
+            "+announced",
+            "+anyone",
+            "+book",
+            "+can",
+            "+chapter",
+            "+default",
+            "-about",
+            "-aloud",
+            "-blocked",
+            "-books",
+            "-caller",
+            "-courier"
+          ]
+        },
+        {
+          "candidate_id": "run-a0222a7ae4062179",
+          "match_id": "run-8ec8268e7ead0dbb",
+          "classification": "new_discovery",
+          "score": 0.046,
+          "basis": "low_overlap",
+          "confidence": "medium",
+          "rationale": "Little shared mechanism (0.08) or entities (0.00).",
+          "comparator": {
+            "name": "structured",
+            "version": "2"
+          },
+          "shared": [
+            "discussion",
+            "group",
+            "time"
+          ],
+          "distinguishing": [
+            "+announced",
+            "+anyone",
+            "+book",
+            "+call",
+            "+can",
+            "+chapter",
+            "-ahead",
+            "-audio",
+            "-books",
+            "-bridge",
+            "-cd",
+            "-conference"
+          ]
+        }
+      ]
+    },
+    {
+      "candidate": "run-e7e34d8abdb041a7",
+      "title": "Peer phone reading circles",
+      "comparisons": [
+        {
+          "candidate_id": "run-e7e34d8abdb041a7",
+          "match_id": "run-0df45accf0b2c4a5",
+          "classification": "new_discovery",
+          "score": 0.044,
+          "basis": "low_overlap",
+          "confidence": "medium",
+          "rationale": "Little shared mechanism (0.07) or entities (0.00).",
+          "comparator": {
+            "name": "structured",
+            "version": "2"
+          },
+          "shared": [
+            "homebound",
+            "library",
+            "line",
+            "staff"
+          ],
+          "distinguishing": [
+            "+access",
+            "+addresses",
+            "+book",
+            "+consenting",
+            "+copies",
+            "+discuss",
+            "-about",
+            "-aloud",
+            "-blocked",
+            "-books",
+            "-call",
+            "-caller"
+          ]
+        },
+        {
+          "candidate_id": "run-e7e34d8abdb041a7",
+          "match_id": "run-c89f85b9c7bda0e4",
+          "classification": "new_discovery",
+          "score": 0.042,
+          "basis": "low_overlap",
+          "confidence": "medium",
+          "rationale": "Little shared mechanism (0.07) or entities (0.00).",
+          "comparator": {
+            "name": "structured",
+            "version": "2"
+          },
+          "shared": [
+            "homebound",
+            "library",
+            "phone"
+          ],
+          "distinguishing": [
+            "+access",
+            "+addresses",
+            "+book",
+            "+consenting",
+            "+copies",
+            "+discuss",
+            "-about",
+            "-alongside",
+            "-collection",
+            "-contact",
+            "-contributing",
+            "-conversations"
+          ]
+        },
+        {
+          "candidate_id": "run-e7e34d8abdb041a7",
+          "match_id": "run-9e64403de4c7d211",
+          "classification": "new_discovery",
+          "score": 0.039,
+          "basis": "scope_mismatch",
+          "confidence": "medium",
+          "rationale": "Scope differs or is unknown (channel: 'phone' vs 'partner-organization'); never treated as equivalent.",
+          "comparator": {
+            "name": "structured",
+            "version": "2"
+          },
+          "shared": [
+            "book",
+            "homebound",
+            "library",
+            "staff"
+          ],
+          "distinguishing": [
+            "+access",
+            "+addresses",
+            "+consenting",
+            "+copies",
+            "+discuss",
+            "+first",
+            "-aides",
+            "-already",
+            "-back",
+            "-bag",
+            "-bags",
+            "-carry",
+            "channel: 'phone' vs 'partner-organization'"
+          ]
+        }
+      ]
+    },
+    {
+      "candidate": "run-aba3513f54a677d8",
+      "title": "Phone reader's advisory with standing profile",
+      "comparisons": [
+        {
+          "candidate_id": "run-aba3513f54a677d8",
+          "match_id": "run-aa845a54ea033c8e",
+          "classification": "new_discovery",
+          "score": 0.071,
+          "basis": "low_overlap",
+          "confidence": "medium",
+          "rationale": "Little shared mechanism (0.12) or entities (0.00).",
+          "comparator": {
+            "name": "structured",
+            "version": "2"
+          },
+          "shared": [
+            "call",
+            "formats",
+            "items",
+            "patrons",
+            "profile",
+            "set",
+            "staff",
+            "trained"
+          ],
+          "distinguishing": [
+            "+browse",
+            "+catalog",
+            "+content",
+            "+genres",
+            "+limits",
+            "+maintain",
+            "-audiobook",
+            "-barcodes",
+            "-book",
+            "-callback",
+            "-carrier",
+            "-cd"
+          ]
+        },
+        {
+          "candidate_id": "run-aba3513f54a677d8",
+          "match_id": "run-0df45accf0b2c4a5",
+          "classification": "new_discovery",
+          "score": 0.061,
+          "basis": "low_overlap",
+          "confidence": "medium",
+          "rationale": "Little shared mechanism (0.10) or entities (0.00).",
+          "comparator": {
+            "name": "structured",
+            "version": "2"
+          },
+          "shared": [
+            "call",
+            "patrons",
+            "staff",
+            "trained",
+            "volunteers"
+          ],
+          "distinguishing": [
+            "+browse",
+            "+catalog",
+            "+content",
+            "+formats",
+            "+genres",
+            "+items",
+            "-about",
+            "-aloud",
+            "-blocked",
+            "-books",
+            "-caller",
+            "-courier"
+          ]
+        },
+        {
+          "candidate_id": "run-aba3513f54a677d8",
+          "match_id": "run-43e804cba8d71b6a",
+          "classification": "new_discovery",
+          "score": 0.049,
+          "basis": "scope_mismatch",
+          "confidence": "medium",
+          "rationale": "Scope differs or is unknown (channel: 'phone' vs 'partner-organization'); never treated as equivalent.",
+          "comparator": {
+            "name": "structured",
+            "version": "2"
+          },
+          "shared": [
+            "patrons",
+            "scheduling",
+            "staff",
+            "volunteers"
+          ],
+          "distinguishing": [
+            "+browse",
+            "+call",
+            "+catalog",
+            "+content",
+            "+formats",
+            "+genres",
+            "-already",
+            "-bags",
+            "-collect",
+            "-delivery",
+            "-drop",
+            "-existing",
+            "channel: 'phone' vs 'partner-organization'"
+          ]
+        }
+      ]
+    },
+    {
+      "candidate": "run-a08567dff0eb3319",
+      "title": "Playback device lending kits",
+      "comparisons": [
+        {
+          "candidate_id": "run-a08567dff0eb3319",
+          "match_id": "run-8ec8268e7ead0dbb",
+          "classification": "new_discovery",
+          "score": 0.067,
+          "basis": "scope_mismatch",
+          "confidence": "medium",
+          "rationale": "Scope differs or is unknown (channel: 'other' vs 'phone'); never treated as equivalent.",
+          "comparator": {
+            "name": "structured",
+            "version": "2"
+          },
+          "shared": [
+            "audio",
+            "cd",
+            "large",
+            "print"
+          ],
+          "distinguishing": [
+            "+audiobook",
+            "+basic",
+            "+can",
+            "+collection",
+            "+devices",
+            "+donated",
+            "-ahead",
+            "-books",
+            "-bridge",
+            "-conference",
+            "-couriered",
+            "-dial",
+            "channel: 'other' vs 'phone'"
+          ]
+        },
+        {
+          "candidate_id": "run-a08567dff0eb3319",
+          "match_id": "run-6ad5fe0cd149bc36",
+          "classification": "new_discovery",
+          "score": 0.06,
+          "basis": "scope_mismatch",
+          "confidence": "medium",
+          "rationale": "Scope differs or is unknown (channel: 'other' vs 'mail'); never treated as equivalent.",
+          "comparator": {
+            "name": "structured",
+            "version": "2"
+          },
+          "shared": [
+            "can",
+            "cd",
+            "large",
+            "print"
+          ],
+          "distinguishing": [
+            "+audio",
+            "+audiobook",
+            "+basic",
+            "+collection",
+            "+devices",
+            "+donated",
+            "-captures",
+            "-cycle",
+            "-envelope",
+            "-format",
+            "-interview",
+            "-mail",
+            "channel: 'other' vs 'mail'"
+          ]
+        },
+        {
+          "candidate_id": "run-a08567dff0eb3319",
+          "match_id": "run-aa845a54ea033c8e",
+          "classification": "new_discovery",
+          "score": 0.043,
+          "basis": "scope_mismatch",
+          "confidence": "medium",
+          "rationale": "Scope differs or is unknown (channel: 'other' vs 'phone'); never treated as equivalent.",
+          "comparator": {
+            "name": "structured",
+            "version": "2"
+          },
+          "shared": [
+            "audiobook",
+            "cd",
+            "large",
+            "patrons",
+            "print"
+          ],
+          "distinguishing": [
+            "+audio",
+            "+basic",
+            "+can",
+            "+collection",
+            "+devices",
+            "+donated",
+            "-barcodes",
+            "-book",
+            "-call",
+            "-callback",
+            "-carrier",
+            "-cycle",
+            "channel: 'other' vs 'phone'"
+          ]
+        }
+      ]
+    },
+    {
+      "candidate": "run-7bb0561edbecbee2",
+      "title": "Community radio reading slot",
+      "comparisons": [
+        {
+          "candidate_id": "run-7bb0561edbecbee2",
+          "match_id": "run-c89f85b9c7bda0e4",
+          "classification": "new_discovery",
+          "score": 0.083,
+          "basis": "scope_mismatch",
+          "confidence": "medium",
+          "rationale": "Scope differs or is unknown (channel: 'partner-organization' vs 'phone'); never treated as equivalent.",
+          "comparator": {
+            "name": "structured",
+            "version": "2"
+          },
+          "shared": [
+            "history",
+            "library",
+            "local",
+            "record",
+            "volunteers"
+          ],
+          "distinguishing": [
+            "+borrowing",
+            "+built",
+            "+community",
+            "+created",
+            "+news",
+            "+no",
+            "-about",
+            "-alongside",
+            "-collection",
+            "-contact",
+            "-contributing",
+            "-conversations",
+            "channel: 'partner-organization' vs 'phone'"
+          ]
+        },
+        {
+          "candidate_id": "run-7bb0561edbecbee2",
+          "match_id": "run-0df45accf0b2c4a5",
+          "classification": "new_discovery",
+          "score": 0.077,
+          "basis": "scope_mismatch",
+          "confidence": "medium",
+          "rationale": "Scope differs or is unknown (channel: 'partner-organization' vs 'phone'); never treated as equivalent.",
+          "comparator": {
+            "name": "structured",
+            "version": "2"
+          },
+          "shared": [
+            "library",
+            "no",
+            "read",
+            "short",
+            "volunteers",
+            "weekly"
+          ],
+          "distinguishing": [
+            "+borrowing",
+            "+built",
+            "+community",
+            "+created",
+            "+history",
+            "+local",
+            "-about",
+            "-aloud",
+            "-blocked",
+            "-books",
+            "-call",
+            "-caller",
+            "channel: 'partner-organization' vs 'phone'"
+          ]
+        },
+        {
+          "candidate_id": "run-7bb0561edbecbee2",
+          "match_id": "run-837c8a143f9cd6de",
+          "classification": "new_discovery",
+          "score": 0.055,
+          "basis": "scope_mismatch",
+          "confidence": "medium",
+          "rationale": "Scope differs or is unknown (channel: 'partner-organization' vs 'volunteer'); never treated as equivalent.",
+          "comparator": {
+            "name": "structured",
+            "version": "2"
+          },
+          "shared": [
+            "library",
+            "privacy",
+            "reading",
+            "record",
+            "volunteers"
+          ],
+          "distinguishing": [
+            "+borrowing",
+            "+built",
+            "+community",
+            "+created",
+            "+history",
+            "+local",
+            "-bag",
+            "-bags",
+            "-briefly",
+            "-collect",
+            "-deliver",
+            "-each",
+            "channel: 'partner-organization' vs 'volunteer'"
+          ]
+        }
+      ]
+    },
+    {
+      "candidate": "run-f679cda4cb4e1aca",
+      "title": "Caregiver grab-bag deposit bins",
+      "comparisons": [
+        {
+          "candidate_id": "run-f679cda4cb4e1aca",
+          "match_id": "run-2aa0a9a90cf2c750",
+          "classification": "new_discovery",
+          "score": 0.049,
+          "basis": "scope_mismatch",
+          "confidence": "medium",
+          "rationale": "Scope differs or is unknown (channel: 'partner-organization' vs 'volunteer'); never treated as equivalent.",
+          "comparator": {
+            "name": "structured",
+            "version": "2"
+          },
+          "shared": [
+            "already",
+            "no",
+            "out"
+          ],
+          "distinguishing": [
+            "+bins",
+            "+caregivers",
+            "+clinic",
+            "+deposit",
+            "+go",
+            "+grange",
+            "-areas",
+            "-bags",
+            "-between",
+            "-call",
+            "-check",
+            "-collect",
+            "channel: 'partner-organization' vs 'volunteer'"
+          ]
+        },
+        {
+          "candidate_id": "run-f679cda4cb4e1aca",
+          "match_id": "run-6480cbbaf292fdff",
+          "classification": "new_discovery",
+          "score": 0.047,
+          "basis": "low_overlap",
+          "confidence": "medium",
+          "rationale": "Little shared mechanism (0.08) or entities (0.00).",
+          "comparator": {
+            "name": "structured",
+            "version": "2"
+          },
+          "shared": [
+            "clinic",
+            "go",
+            "no"
+          ],
+          "distinguishing": [
+            "+already",
+            "+bins",
+            "+caregivers",
+            "+deposit",
+            "+grange",
+            "+hall",
+            "-delivery",
+            "-discharge",
+            "-health",
+            "-hospital",
+            "-includes",
+            "-information"
+          ]
+        },
+        {
+          "candidate_id": "run-f679cda4cb4e1aca",
+          "match_id": "run-9e64403de4c7d211",
+          "classification": "new_discovery",
+          "score": 0.044,
+          "basis": "low_overlap",
+          "confidence": "medium",
+          "rationale": "Little shared mechanism (0.07) or entities (0.00).",
+          "comparator": {
+            "name": "structured",
+            "version": "2"
+          },
+          "shared": [
+            "already",
+            "numbered",
+            "pharmacy",
+            "titles"
+          ],
+          "distinguishing": [
+            "+bins",
+            "+caregivers",
+            "+clinic",
+            "+deposit",
+            "+go",
+            "+grange",
+            "-aides",
+            "-back",
+            "-bag",
+            "-bags",
+            "-book",
+            "-carry"
+          ]
+        }
+      ]
+    },
+    {
+      "candidate": "run-9f660694c2428b09",
+      "title": "Supervised student phone readers",
+      "comparisons": [
+        {
+          "candidate_id": "run-9f660694c2428b09",
+          "match_id": "run-0df45accf0b2c4a5",
+          "classification": "new_discovery",
+          "score": 0.091,
+          "basis": "scope_mismatch",
+          "confidence": "medium",
+          "rationale": "Scope differs or is unknown (channel: 'volunteer' vs 'phone'); never treated as equivalent.",
+          "comparator": {
+            "name": "structured",
+            "version": "2"
+          },
+          "shared": [
+            "home",
+            "library",
+            "no",
+            "patrons",
+            "read",
+            "there",
+            "visits"
+          ],
+          "distinguishing": [
+            "+chat",
+            "+during",
+            "+earning",
+            "+exchanged",
+            "+high",
+            "+hours",
+            "-about",
+            "-aloud",
+            "-blocked",
+            "-books",
+            "-call",
+            "-caller",
+            "channel: 'volunteer' vs 'phone'"
+          ]
+        },
+        {
+          "candidate_id": "run-9f660694c2428b09",
+          "match_id": "run-43e804cba8d71b6a",
+          "classification": "new_discovery",
+          "score": 0.064,
+          "basis": "scope_mismatch",
+          "confidence": "medium",
+          "rationale": "Scope differs or is unknown (channel: 'volunteer' vs 'partner-organization'); never treated as equivalent.",
+          "comparator": {
+            "name": "structured",
+            "version": "2"
+          },
+          "shared": [
+            "home",
+            "library",
+            "patrons",
+            "service",
+            "visits"
+          ],
+          "distinguishing": [
+            "+chat",
+            "+during",
+            "+earning",
+            "+exchanged",
+            "+high",
+            "+hours",
+            "-already",
+            "-bags",
+            "-collect",
+            "-delivery",
+            "-drop",
+            "-existing",
+            "channel: 'volunteer' vs 'partner-organization'"
+          ]
+        },
+        {
+          "candidate_id": "run-9f660694c2428b09",
+          "match_id": "run-7bb0561edbecbee2",
+          "classification": "new_discovery",
+          "score": 0.063,
+          "basis": "scope_mismatch",
+          "confidence": "medium",
+          "rationale": "Scope differs or is unknown (channel: 'volunteer' vs 'partner-organization'); never treated as equivalent.",
+          "comparator": {
+            "name": "structured",
+            "version": "2"
+          },
+          "shared": [
+            "library",
+            "no",
+            "read",
+            "school"
+          ],
+          "distinguishing": [
+            "+chat",
+            "+during",
+            "+earning",
+            "+exchanged",
+            "+high",
+            "+home",
+            "-borrowing",
+            "-built",
+            "-community",
+            "-created",
+            "-history",
+            "-local",
+            "channel: 'volunteer' vs 'partner-organization'"
+          ]
+        }
+      ]
+    },
+    {
+      "candidate": "run-0dc49864a06bd6dc",
+      "title": "Postage-exempt mail lending",
+      "comparisons": [
+        {
+          "candidate_id": "run-0dc49864a06bd6dc",
+          "match_id": "run-a4d17e5943d43350",
+          "classification": "new_discovery",
+          "score": 0.08,
+          "basis": "low_overlap",
+          "confidence": "medium",
+          "rationale": "Little shared mechanism (0.13) or entities (0.00).",
+          "comparator": {
+            "name": "structured",
+            "version": "2"
+          },
+          "shared": [
+            "items",
+            "patrons",
+            "phone",
+            "postage",
+            "return",
+            "reusable"
+          ],
+          "distinguishing": [
+            "+addressed",
+            "+applies",
+            "+carry",
+            "+disability",
+            "+eligible",
+            "+exemption",
+            "-arrive",
+            "-bags",
+            "-code",
+            "-included",
+            "-list",
+            "-mailer"
+          ]
+        },
+        {
+          "candidate_id": "run-0dc49864a06bd6dc",
+          "match_id": "run-aa845a54ea033c8e",
+          "classification": "new_discovery",
+          "score": 0.075,
+          "basis": "scope_mismatch",
+          "confidence": "medium",
+          "rationale": "Scope differs or is unknown (channel: 'mail' vs 'phone'); never treated as equivalent.",
+          "comparator": {
+            "name": "structured",
+            "version": "2"
+          },
+          "shared": [
+            "items",
+            "label",
+            "mailers",
+            "opaque",
+            "patrons",
+            "phone",
+            "return",
+            "reusable",
+            "staff"
+          ],
+          "distinguishing": [
+            "+addressed",
+            "+applies",
+            "+carry",
+            "+disability",
+            "+eligible",
+            "+exemption",
+            "-audiobook",
+            "-barcodes",
+            "-book",
+            "-call",
+            "-callback",
+            "-carrier",
+            "channel: 'mail' vs 'phone'"
+          ]
+        },
+        {
+          "candidate_id": "run-0dc49864a06bd6dc",
+          "match_id": "run-6ad5fe0cd149bc36",
+          "classification": "new_discovery",
+          "score": 0.051,
+          "basis": "low_overlap",
+          "confidence": "medium",
+          "rationale": "Little shared mechanism (0.09) or entities (0.00).",
+          "comparator": {
+            "name": "structured",
+            "version": "2"
+          },
+          "shared": [
+            "mail",
+            "phone",
+            "return",
+            "staff"
+          ],
+          "distinguishing": [
+            "+addressed",
+            "+applies",
+            "+carry",
+            "+disability",
+            "+eligible",
+            "+exemption",
+            "-can",
+            "-captures",
+            "-cd",
+            "-cycle",
+            "-envelope",
+            "-format"
+          ]
+        }
+      ]
+    },
+    {
+      "candidate": "run-5b5734f88d2f200b",
+      "title": "Piggyback on existing home visitors",
+      "comparisons": [
+        {
+          "candidate_id": "run-5b5734f88d2f200b",
+          "match_id": "run-9e64403de4c7d211",
+          "classification": "related_but_distinct",
+          "score": 0.233,
+          "basis": "partial_overlap",
+          "confidence": "low",
+          "rationale": "Partial overlap (mechanism 0.39, entities 0.00).",
+          "comparator": {
+            "name": "structured",
+            "version": "2"
+          },
+          "shared": [
+            "aides",
+            "back",
+            "bag",
+            "bags",
+            "carry",
+            "delivery",
+            "health",
+            "home",
+            "library",
+            "meal"
+          ],
+          "distinguishing": [
+            "+card",
+            "+community",
+            "+couriers",
+            "+drivers",
+            "+faith",
+            "+go",
+            "-already",
+            "-book",
+            "-each",
+            "-existing",
+            "-homebound",
+            "-logs"
+          ]
+        },
+        {
+          "candidate_id": "run-5b5734f88d2f200b",
+          "match_id": "run-9e7fb3140aa8e06b",
+          "classification": "related_but_distinct",
+          "score": 0.195,
+          "basis": "partial_overlap",
+          "confidence": "low",
+          "rationale": "Partial overlap (mechanism 0.33, entities 0.00).",
+          "comparator": {
+            "name": "structured",
+            "version": "2"
+          },
+          "shared": [
+            "back",
+            "bags",
+            "delivery",
+            "health",
+            "home",
+            "labeled",
+            "library",
+            "meal",
+            "partners",
+            "pharmacy"
+          ],
+          "distinguishing": [
+            "+aides",
+            "+bag",
+            "+card",
+            "+carry",
+            "+community",
+            "+couriers",
+            "-already",
+            "-come",
+            "-homebound",
+            "-items",
+            "-opaque",
+            "-people"
+          ]
+        },
+        {
+          "candidate_id": "run-5b5734f88d2f200b",
+          "match_id": "run-837c8a143f9cd6de",
+          "classification": "new_discovery",
+          "score": 0.103,
+          "basis": "scope_mismatch",
+          "confidence": "medium",
+          "rationale": "Scope differs or is unknown (channel: 'partner-organization' vs 'volunteer'); never treated as equivalent.",
+          "comparator": {
+            "name": "structured",
+            "version": "2"
+          },
+          "shared": [
+            "bag",
+            "bags",
+            "labeled",
+            "library",
+            "never",
+            "record",
+            "returns",
+            "sealed",
+            "see",
+            "titles"
+          ],
+          "distinguishing": [
+            "+aides",
+            "+back",
+            "+card",
+            "+carry",
+            "+community",
+            "+couriers",
+            "-briefly",
+            "-collect",
+            "-deliver",
+            "-each",
+            "-if",
+            "-into",
+            "channel: 'partner-organization' vs 'volunteer'"
+          ]
+        }
+      ]
+    },
+    {
+      "candidate": "run-dea3993e53f89af0",
+      "title": "Serial-by-phone read-aloud",
+      "comparisons": [
+        {
+          "candidate_id": "run-dea3993e53f89af0",
+          "match_id": "run-a0222a7ae4062179",
+          "classification": "new_discovery",
+          "score": 0.133,
+          "basis": "low_overlap",
+          "confidence": "medium",
+          "rationale": "Little shared mechanism (0.22) or entities (0.00).",
+          "comparator": {
+            "name": "structured",
+            "version": "2"
+          },
+          "shared": [
+            "book",
+            "chapter",
+            "fixed",
+            "landline",
+            "reads",
+            "time",
+            "volunteer",
+            "weekly"
+          ],
+          "distinguishing": [
+            "+chat",
+            "+chosen",
+            "+conference",
+            "+contact",
+            "+doubles",
+            "+next",
+            "-announced",
+            "-anyone",
+            "-call",
+            "-can",
+            "-default",
+            "-discussion"
+          ]
+        },
+        {
+          "candidate_id": "run-dea3993e53f89af0",
+          "match_id": "run-0df45accf0b2c4a5",
+          "classification": "new_discovery",
+          "score": 0.075,
+          "basis": "low_overlap",
+          "confidence": "medium",
+          "rationale": "Little shared mechanism (0.12) or entities (0.00).",
+          "comparator": {
+            "name": "structured",
+            "version": "2"
+          },
+          "shared": [
+            "fixed",
+            "no",
+            "short",
+            "time",
+            "trained",
+            "weekly"
+          ],
+          "distinguishing": [
+            "+book",
+            "+chapter",
+            "+chat",
+            "+chosen",
+            "+conference",
+            "+contact",
+            "-about",
+            "-aloud",
+            "-blocked",
+            "-books",
+            "-call",
+            "-caller"
+          ]
+        },
+        {
+          "candidate_id": "run-dea3993e53f89af0",
+          "match_id": "run-aa845a54ea033c8e",
+          "classification": "new_discovery",
+          "score": 0.051,
+          "basis": "low_overlap",
+          "confidence": "medium",
+          "rationale": "Little shared mechanism (0.09) or entities (0.00).",
+          "comparator": {
+            "name": "structured",
+            "version": "2"
+          },
+          "shared": [
+            "book",
+            "landline",
+            "patron",
+            "their",
+            "trained",
+            "volunteer"
+          ],
+          "distinguishing": [
+            "+chapter",
+            "+chat",
+            "+chosen",
+            "+conference",
+            "+contact",
+            "+doubles",
+            "-audiobook",
+            "-barcodes",
+            "-call",
+            "-callback",
+            "-carrier",
+            "-cd"
+          ]
+        }
+      ]
+    },
+    {
+      "candidate": "run-5bd1ad884bb66731",
+      "title": "Postcard catalog and phone reader's advisory",
+      "comparisons": [
+        {
+          "candidate_id": "run-5bd1ad884bb66731",
+          "match_id": "run-a4d17e5943d43350",
+          "classification": "new_discovery",
+          "score": 0.086,
+          "basis": "low_overlap",
+          "confidence": "medium",
+          "rationale": "Little shared mechanism (0.14) or entities (0.00).",
+          "comparator": {
+            "name": "structured",
+            "version": "2"
+          },
+          "shared": [
+            "bags",
+            "monthly",
+            "order",
+            "patrons",
+            "phone",
+            "printed"
+          ],
+          "distinguishing": [
+            "+appointments",
+            "+assemble",
+            "+consented",
+            "+enrolled",
+            "+mailed",
+            "+minimal",
+            "-arrive",
+            "-code",
+            "-included",
+            "-items",
+            "-list",
+            "-mailer"
+          ]
+        },
+        {
+          "candidate_id": "run-5bd1ad884bb66731",
+          "match_id": "run-5d5c0074e44a68eb",
+          "classification": "new_discovery",
+          "score": 0.067,
+          "basis": "low_overlap",
+          "confidence": "medium",
+          "rationale": "Little shared mechanism (0.11) or entities (0.00).",
+          "comparator": {
+            "name": "structured",
+            "version": "2"
+          },
+          "shared": [
+            "off",
+            "phone",
+            "picks",
+            "tear"
+          ],
+          "distinguishing": [
+            "+appointments",
+            "+assemble",
+            "+bags",
+            "+consented",
+            "+enrolled",
+            "+mailed",
+            "-also",
+            "-annotated",
+            "-envelope",
+            "-large",
+            "-newsletter",
+            "-offered"
+          ]
+        },
+        {
+          "candidate_id": "run-5bd1ad884bb66731",
+          "match_id": "run-aa845a54ea033c8e",
+          "classification": "new_discovery",
+          "score": 0.05,
+          "basis": "scope_mismatch",
+          "confidence": "medium",
+          "rationale": "Scope differs or is unknown (channel: 'mail' vs 'phone'); never treated as equivalent.",
+          "comparator": {
+            "name": "structured",
+            "version": "2"
+          },
+          "shared": [
+            "optional",
+            "order",
+            "patrons",
+            "phone",
+            "profile",
+            "taste"
+          ],
+          "distinguishing": [
+            "+appointments",
+            "+assemble",
+            "+bags",
+            "+consented",
+            "+enrolled",
+            "+mailed",
+            "-audiobook",
+            "-barcodes",
+            "-book",
+            "-call",
+            "-callback",
+            "-carrier",
+            "channel: 'mail' vs 'phone'"
+          ]
+        }
+      ]
+    },
+    {
+      "candidate": "run-012bfdc0528d5886",
+      "title": "Designated proxy borrowers",
+      "comparisons": [
+        {
+          "candidate_id": "run-012bfdc0528d5886",
+          "match_id": "run-63687c5edf333049",
+          "classification": "related_but_distinct",
+          "score": 0.166,
+          "basis": "partial_overlap",
+          "confidence": "low",
+          "rationale": "Partial overlap (mechanism 0.28, entities 0.00).",
+          "comparator": {
+            "name": "structured",
+            "version": "2"
+          },
+          "shared": [
+            "card",
+            "caregiver",
+            "names",
+            "neighbor",
+            "patron",
+            "relative",
+            "s",
+            "trusted"
+          ],
+          "distinguishing": [
+            "+borrow",
+            "+callback",
+            "+happens",
+            "+homebound",
+            "+landline",
+            "+may",
+            "-can",
+            "-consent",
+            "-form",
+            "-holds",
+            "-items",
+            "-person"
+          ]
+        },
+        {
+          "candidate_id": "run-012bfdc0528d5886",
+          "match_id": "run-3f53b3df2632a371",
+          "classification": "new_discovery",
+          "score": 0.092,
+          "basis": "scope_mismatch",
+          "confidence": "medium",
+          "rationale": "Scope differs or is unknown (channel: 'other' vs 'volunteer'); never treated as equivalent.",
+          "comparator": {
+            "name": "structured",
+            "version": "2"
+          },
+          "shared": [
+            "borrow",
+            "caregiver",
+            "homebound",
+            "neighbor",
+            "patron",
+            "relative"
+          ],
+          "distinguishing": [
+            "+callback",
+            "+card",
+            "+happens",
+            "+landline",
+            "+may",
+            "+names",
+            "-authorizes",
+            "-bag",
+            "-bagged",
+            "-can",
+            "-items",
+            "-keeps",
+            "channel: 'other' vs 'volunteer'"
+          ]
+        },
+        {
+          "candidate_id": "run-012bfdc0528d5886",
+          "match_id": "run-c89f85b9c7bda0e4",
+          "classification": "new_discovery",
+          "score": 0.05,
+          "basis": "scope_mismatch",
+          "confidence": "medium",
+          "rationale": "Scope differs or is unknown (channel: 'other' vs 'phone'); never treated as equivalent.",
+          "comparator": {
+            "name": "structured",
+            "version": "2"
+          },
+          "shared": [
+            "homebound",
+            "phone",
+            "s"
+          ],
+          "distinguishing": [
+            "+borrow",
+            "+callback",
+            "+card",
+            "+caregiver",
+            "+happens",
+            "+landline",
+            "-about",
+            "-alongside",
+            "-collection",
+            "-contact",
+            "-contributing",
+            "-conversations",
+            "channel: 'other' vs 'phone'"
+          ]
+        }
+      ]
+    },
+    {
+      "candidate": "run-94440650f1d210a5",
+      "title": "Forwarded-letter reading circle",
+      "comparisons": [
+        {
+          "candidate_id": "run-94440650f1d210a5",
+          "match_id": "run-9f660694c2428b09",
+          "classification": "new_discovery",
+          "score": 0.077,
+          "basis": "scope_mismatch",
+          "confidence": "medium",
+          "rationale": "Scope differs or is unknown (channel: 'mail' vs 'volunteer'); never treated as equivalent.",
+          "comparator": {
+            "name": "structured",
+            "version": "2"
+          },
+          "shared": [
+            "home",
+            "library",
+            "patrons",
+            "read"
+          ],
+          "distinguishing": [
+            "+about",
+            "+addresses",
+            "+consenting",
+            "+disclosed",
+            "+exchange",
+            "+forwards",
+            "-chat",
+            "-during",
+            "-earning",
+            "-exchanged",
+            "-high",
+            "-hours",
+            "channel: 'mail' vs 'volunteer'"
+          ]
+        },
+        {
+          "candidate_id": "run-94440650f1d210a5",
+          "match_id": "run-0df45accf0b2c4a5",
+          "classification": "new_discovery",
+          "score": 0.073,
+          "basis": "scope_mismatch",
+          "confidence": "medium",
+          "rationale": "Scope differs or is unknown (channel: 'mail' vs 'phone'); never treated as equivalent.",
+          "comparator": {
+            "name": "structured",
+            "version": "2"
+          },
+          "shared": [
+            "about",
+            "home",
+            "library",
+            "patrons",
+            "read"
+          ],
+          "distinguishing": [
+            "+addresses",
+            "+consenting",
+            "+disclosed",
+            "+exchange",
+            "+forwards",
+            "+letters",
+            "-aloud",
+            "-blocked",
+            "-books",
+            "-call",
+            "-caller",
+            "-courier",
+            "channel: 'mail' vs 'phone'"
+          ]
+        },
+        {
+          "candidate_id": "run-94440650f1d210a5",
+          "match_id": "run-c89f85b9c7bda0e4",
+          "classification": "new_discovery",
+          "score": 0.058,
+          "basis": "scope_mismatch",
+          "confidence": "medium",
+          "rationale": "Scope differs or is unknown (channel: 'mail' vs 'phone'); never treated as equivalent.",
+          "comparator": {
+            "name": "structured",
+            "version": "2"
+          },
+          "shared": [
+            "about",
+            "library",
+            "patrons"
+          ],
+          "distinguishing": [
+            "+addresses",
+            "+consenting",
+            "+disclosed",
+            "+exchange",
+            "+forwards",
+            "+home",
+            "-alongside",
+            "-collection",
+            "-contact",
+            "-contributing",
+            "-conversations",
+            "-gives",
+            "channel: 'mail' vs 'phone'"
+          ]
+        }
+      ]
+    },
+    {
+      "candidate": "run-7f873cc4a74de4e8",
+      "title": "Community radio reading slot",
+      "comparisons": [
+        {
+          "candidate_id": "run-7f873cc4a74de4e8",
+          "match_id": "run-7bb0561edbecbee2",
+          "classification": "new_discovery",
+          "score": 0.141,
+          "basis": "low_overlap",
+          "confidence": "medium",
+          "rationale": "Little shared mechanism (0.24) or entities (0.00).",
+          "comparator": {
+            "name": "structured",
+            "version": "2"
+          },
+          "shared": [
+            "community",
+            "library",
+            "local",
+            "radio",
+            "read",
+            "slot",
+            "volunteers",
+            "weekly"
+          ],
+          "distinguishing": [
+            "+afterward",
+            "+author",
+            "+book",
+            "+can",
+            "+domain",
+            "+patrons",
+            "-borrowing",
+            "-built",
+            "-created",
+            "-history",
+            "-news",
+            "-no"
+          ]
+        },
+        {
+          "candidate_id": "run-7f873cc4a74de4e8",
+          "match_id": "run-c850829b03cc4029",
+          "classification": "new_discovery",
+          "score": 0.083,
+          "basis": "scope_mismatch",
+          "confidence": "medium",
+          "rationale": "Scope differs or is unknown (channel: 'partner-organization' vs 'phone'); never treated as equivalent.",
+          "comparator": {
+            "name": "structured",
+            "version": "2"
+          },
+          "shared": [
+            "domain",
+            "phone",
+            "public",
+            "request",
+            "weekly"
+          ],
+          "distinguishing": [
+            "+afterward",
+            "+author",
+            "+book",
+            "+can",
+            "+community",
+            "+library",
+            "-arrivals",
+            "-check",
+            "-daily",
+            "-existing",
+            "-extensions",
+            "-mailbox",
+            "channel: 'partner-organization' vs 'phone'"
+          ]
+        },
+        {
+          "candidate_id": "run-7f873cc4a74de4e8",
+          "match_id": "run-c89f85b9c7bda0e4",
+          "classification": "new_discovery",
+          "score": 0.083,
+          "basis": "scope_mismatch",
+          "confidence": "medium",
+          "rationale": "Scope differs or is unknown (channel: 'partner-organization' vs 'phone'); never treated as equivalent.",
+          "comparator": {
+            "name": "structured",
+            "version": "2"
+          },
+          "shared": [
+            "library",
+            "local",
+            "patrons",
+            "phone",
+            "volunteers"
+          ],
+          "distinguishing": [
+            "+afterward",
+            "+author",
+            "+book",
+            "+can",
+            "+community",
+            "+domain",
+            "-about",
+            "-alongside",
+            "-collection",
+            "-contact",
+            "-contributing",
+            "-conversations",
+            "channel: 'partner-organization' vs 'phone'"
+          ]
+        }
+      ]
+    },
+    {
+      "candidate": "run-b0140b224d3bc7ae",
+      "title": "Recovery and access kit lending",
+      "comparisons": [
+        {
+          "candidate_id": "run-b0140b224d3bc7ae",
+          "match_id": "run-a08567dff0eb3319",
+          "classification": "related_but_distinct",
+          "score": 0.176,
+          "basis": "scope_mismatch",
+          "confidence": "medium",
+          "rationale": "Scope differs or is unknown (channel: 'volunteer' vs 'other'); never treated as equivalent.",
+          "comparator": {
+            "name": "structured",
+            "version": "2"
+          },
+          "shared": [
+            "audiobook",
+            "can",
+            "cd",
+            "donated",
+            "large",
+            "lend",
+            "patrons",
+            "players",
+            "print",
+            "so"
+          ],
+          "distinguishing": [
+            "+actually",
+            "+book",
+            "+bundles",
+            "+cds",
+            "+channels",
+            "+doorstep",
+            "-audio",
+            "-basic",
+            "-collection",
+            "-devices",
+            "-existing",
+            "-instructions",
+            "channel: 'volunteer' vs 'other'"
+          ]
+        },
+        {
+          "candidate_id": "run-b0140b224d3bc7ae",
+          "match_id": "run-6ad5fe0cd149bc36",
+          "classification": "new_discovery",
+          "score": 0.07,
+          "basis": "scope_mismatch",
+          "confidence": "medium",
+          "rationale": "Scope differs or is unknown (channel: 'volunteer' vs 'mail'); never treated as equivalent.",
+          "comparator": {
+            "name": "structured",
+            "version": "2"
+          },
+          "shared": [
+            "can",
+            "cd",
+            "large",
+            "mail",
+            "print"
+          ],
+          "distinguishing": [
+            "+actually",
+            "+audiobook",
+            "+book",
+            "+bundles",
+            "+cds",
+            "+channels",
+            "-captures",
+            "-cycle",
+            "-envelope",
+            "-format",
+            "-interview",
+            "-pace",
+            "channel: 'volunteer' vs 'mail'"
+          ]
+        },
+        {
+          "candidate_id": "run-b0140b224d3bc7ae",
+          "match_id": "run-aa845a54ea033c8e",
+          "classification": "new_discovery",
+          "score": 0.059,
+          "basis": "scope_mismatch",
+          "confidence": "medium",
+          "rationale": "Scope differs or is unknown (channel: 'volunteer' vs 'phone'); never treated as equivalent.",
+          "comparator": {
+            "name": "structured",
+            "version": "2"
+          },
+          "shared": [
+            "audiobook",
+            "book",
+            "cd",
+            "items",
+            "large",
+            "patrons",
+            "print"
+          ],
+          "distinguishing": [
+            "+actually",
+            "+bundles",
+            "+can",
+            "+cds",
+            "+channels",
+            "+donated",
+            "-barcodes",
+            "-call",
+            "-callback",
+            "-carrier",
+            "-cycle",
+            "-discusses",
+            "channel: 'volunteer' vs 'phone'"
+          ]
+        }
+      ]
+    }
+  ],
+  "recorded": {
+    "added": [
+      "run-aa845a54ea033c8e",
+      "run-837c8a143f9cd6de",
+      "run-43e804cba8d71b6a",
+      "run-0df45accf0b2c4a5",
+      "run-c850829b03cc4029",
+      "run-8ec8268e7ead0dbb",
+      "run-9e7fb3140aa8e06b",
+      "run-63687c5edf333049",
+      "run-6ad5fe0cd149bc36",
+      "run-5d5c0074e44a68eb",
+      "run-6480cbbaf292fdff",
+      "run-c89f85b9c7bda0e4",
+      "run-2aa0a9a90cf2c750",
+      "run-9e64403de4c7d211",
+      "run-3f53b3df2632a371",
+      "run-a4d17e5943d43350",
+      "run-a0222a7ae4062179",
+      "run-e7e34d8abdb041a7",
+      "run-aba3513f54a677d8",
+      "run-a08567dff0eb3319",
+      "run-7bb0561edbecbee2",
+      "run-f679cda4cb4e1aca",
+      "run-9f660694c2428b09",
+      "run-0dc49864a06bd6dc",
+      "run-5b5734f88d2f200b",
+      "run-dea3993e53f89af0",
+      "run-5bd1ad884bb66731",
+      "run-012bfdc0528d5886",
+      "run-94440650f1d210a5",
+      "run-7f873cc4a74de4e8",
+      "run-b0140b224d3bc7ae"
+    ],
+    "revised": [],
+    "unchanged": [],
+    "proposed_relationships": [
+      "run-43e804cba8d71b6a|related_but_distinct|run-9e7fb3140aa8e06b",
+      "run-9e64403de4c7d211|related_but_distinct|run-9e7fb3140aa8e06b",
+      "run-5b5734f88d2f200b|related_but_distinct|run-9e64403de4c7d211",
+      "run-5b5734f88d2f200b|related_but_distinct|run-9e7fb3140aa8e06b",
+      "run-012bfdc0528d5886|related_but_distinct|run-63687c5edf333049",
+      "run-a08567dff0eb3319|related_but_distinct|run-b0140b224d3bc7ae"
+    ]
+  }
+}

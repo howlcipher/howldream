@@ -1,0 +1,127 @@
+{
+  "schema": "howldream.run/v1",
+  "run_id": "hd-20261205-175431-5c3b60b01017",
+  "experiment_id": "8b81773f5668d604b2e125198224a12c94f97731fafe84a0e6a3eebe41a826e2",
+  "version": "0.4.5",
+  "git_commit": "6304f46df6db745c8113f155a7bf9439886a5459",
+  "implementation_hash": "c000fe5e2e423e655f1ad29762669dc6a5d1c41b67317da8bb68834535b25318",
+  "mode": "dream",
+  "started_at": "2026-12-05T17:54:31.464125+00:00",
+  "provider": {
+    "kind": "command",
+    "model": "claude-opus-5-5",
+    "base_url": null,
+    "allow_remote": true,
+    "allow_local_inference": false,
+    "forbid_local_inference": true,
+    "timeout_seconds": 600,
+    "max_tokens": 4096
+  },
+  "capabilities": {
+    "supports_seed": false,
+    "supports_temperature": false,
+    "supports_top_p": false,
+    "supports_logprobs": false,
+    "supports_tool_calls": false,
+    "supports_structured_output": false,
+    "supports_token_usage": false,
+    "supports_local_instrumentation": false
+  },
+  "authority": "NONE",
+  "parent_run": null,
+  "status": "COMPLETE",
+  "errors": [],
+  "template_version": "line_experiment/v3",
+  "template_hash": "a81c2b67859b6b0bc8ad9ee0257b8ae5ebe6a7fb7b61e42b9cb9be5de29a28c4",
+  "structured_template": "structured/v1",
+  "resume": null,
+  "budget_enforcement": {
+    "max_calls": {
+      "limit": 5,
+      "enforcement": "hard_dream"
+    },
+    "per_call_timeout_seconds": {
+      "limit": 300,
+      "enforcement": "hard_provider",
+      "set_by": "operator_command_profile"
+    },
+    "max_tokens": {
+      "limit": 4096,
+      "enforcement": "advisory_not_sent"
+    },
+    "whole_run_deadline": {
+      "limit": null,
+      "enforcement": "none"
+    },
+    "structured_repairs": {
+      "limit": 1,
+      "enforcement": "hard_dream"
+    }
+  },
+  "source_hashes": {
+    "rural_library_context": "f52f7ab23d41ae140b1c0c54a96f5c920e4b41fcbfc2bb34a02e39f9e6d50149"
+  },
+  "replay": "CONFIGURATION_REPLAY_NOT_GUARANTEED",
+  "replay_available": true,
+  "warnings": [
+    "Verification is scoped to supplied evidence; generated text has no authority.",
+    "EXPERIMENT_CONTROL_NOT_APPLIED: inspect sampling requested/supported/applied; condition differences are confounded"
+  ],
+  "call_count": 4,
+  "call_count_basis": "attempted_calls",
+  "analysis": {
+    "version": "0.4.5",
+    "implementation_hash": "c000fe5e2e423e655f1ad29762669dc6a5d1c41b67317da8bb68834535b25318",
+    "analyzed_at": "2026-12-05T17:57:40.885751+00:00",
+    "git_commit": "6304f46df6db745c8113f155a7bf9439886a5459"
+  },
+  "participation": [
+    {
+      "operation": "GENERATED",
+      "transforming_component": "howldream",
+      "origin_component": "howldream",
+      "origin_provider": "claude",
+      "origin_model": "claude-opus-5-5",
+      "subject_count": 3,
+      "inference_occurred": true,
+      "note": "Dream prompted the provider; the provider authored the text."
+    },
+    {
+      "operation": "CLUSTERED",
+      "transforming_component": "howldream",
+      "origin_component": "howldream",
+      "origin_provider": null,
+      "origin_model": null,
+      "subject_count": 48,
+      "inference_occurred": false,
+      "note": "Deterministic concept-token clustering; no inference."
+    },
+    {
+      "operation": "RANKED",
+      "transforming_component": "howldream",
+      "origin_component": "howldream",
+      "origin_provider": null,
+      "origin_model": null,
+      "subject_count": 35,
+      "inference_occurred": false,
+      "note": "Advisory heuristic ranking; no execution authority."
+    }
+  ],
+  "observed_models": [
+    "claude-opus-5-5"
+  ],
+  "completed_at": "2026-12-05T17:57:41.057631+00:00",
+  "file_hashes": {
+    "baseline.jsonl": "d758a61a781bcf2678e4329ef0e903b1f94ed6826a920aaa84e5374d597e5375",
+    "candidates.jsonl": "63aece55d8c04aa30c1ce5c13c1a2007d0f460c4f9a200040e97240f601860b4",
+    "claims.jsonl": "47e76c31b53e4256c32682cd4bfdffab0333297f604e676ad7e687b9450cd0d4",
+    "discovery.json": "b0762879179e1b881a79359193a050264b3c7584717c9b9c4c301110229cdc89",
+    "experiment.json": "81540522ecf7b8ed2c5bff5cea7f20534a9a54d0a7997fe781e08cc6cd07e4c4",
+    "handoff.json": "fc6f90f20cb373212d0df3973937556348da9273bd3e52fc2582d2bdd981f5b3",
+    "metrics.json": "b077576493312733af0d2540927c9d68715fd26dbfce50618affe4220c53d525",
+    "report.md": "239db8949bfffe466f9ac4814e5eb3a3648833af351213097525f04f98e8355e",
+    "scores.json": "7afdad185da9d8c33638b8b706a460c3b047abc7cbc5171910dbe365c004e6bb",
+    "verification.jsonl": "dbbe3003a6d3f29422addf8770dbfb2096b42d73ff73b35f23463cc6f9b378e1",
+    "exploration_envelope.json": "7ce08618e013e0014737d171c4d0d96d0eb07c177c6dde2d4744b5bb97a594db"
+  }
+}

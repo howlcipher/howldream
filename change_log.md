@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- **Resume after failed slots:** `howldream resume` accepts a PARTIAL run with no
+  `stop_reason` whose calls failed without triggering a stop rule (for example rate limits
+  between successes). Found when an AGY run in Dogfood C could not be resumed.
+
 - **Evidence withheld warning:** a discovery-purpose run that was given evidence records
   `EVIDENCE_WITHHELD_FROM_GENERATION`. Discovery sends no evidence to generation by design;
   Dogfood A lost its talent sheet this way without notice.
