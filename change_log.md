@@ -2,6 +2,37 @@
 
 ## Unreleased
 
+- **Evidence withheld warning:** a discovery-purpose run that was given evidence records
+  `EVIDENCE_WITHHELD_FROM_GENERATION`. Discovery sends no evidence to generation by design;
+  Dogfood A lost its talent sheet this way without notice.
+
+- **Evidence registry review fixes:** `retrieved_at` must be ISO 8601 and `max_age_days`
+  must match its policy; an unparsable stored time gives `FRESHNESS_UNKNOWN` instead of
+  breaking runs; versions changed by secret scrubbing are marked `redacted` and refused by
+  `snapshot`; discovery-purpose runs record `evidence_status_scope` and add no evidence
+  warnings; the registry is opened before the run directory is created; re-supersession and
+  supersession cycles are refused; ambiguous prefixes, duplicate records and invalid record
+  files give clear results.
+
+- **Catalog steering for focused work:** `explore --catalog-filter key=v1,v2` and `--filter`
+  on `catalog families|gaps` restrict steering to discoveries whose metadata matches.
+  `catalog import-run|compare --promote KEY` copies a scalar structured item field into
+  metadata so it can serve as a scope key, dimension or filter. Reserved keys are refused.
+
+- **Budget transparency:** the run manifest's `budget_enforcement` states each limit and how
+  it is enforced. This includes the command profile's effective per-call timeout, and states
+  that there is no whole-run deadline.
+
+- **Novelty and resume review fixes:** catalog-derived questions go to an untrusted
+  `unverified_catalog_context` field and never to `constraints`; blank catalog entries are
+  skipped; comparator failures are `unresolved` and do not lower novelty shares; provenance
+  records the injected discovery ids and catalog sequence; duplicate cycle labels are refused
+  before anything is recorded. Resume carries accepted prior-art slots, counts repairs and
+  excludes carried records when estimating in-flight calls, charges a killed parent's or
+  child's in-flight call, refuses repeated resumes unless `--allow-repeat`, keeps the lock out
+  of the parent directory, keeps the original `carried_from`, and lists provider changes and
+  options it does not carry. The prompt template is now `line_experiment/v3`.
+
 - **Checkpoint resume (`howldream resume`, `engine.resume_run`; backlog #14):** continues a
   PARTIAL run (interrupted, budget-exhausted or provider-stopped) in a child run linked by
   `parent_run`, carrying completed slots without replay and generating only missing ones within

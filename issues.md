@@ -18,13 +18,17 @@ against the live repos before starting — this audit is a point-in-time snapsho
 | 5 | [Sibling `howl-provider-core` CLI adapter & timeout classification gaps](#5-sibling-howl-provider-core-cli-adapter--timeout-classification-gaps-from-2026-12-02-dogfooding) | Closed locally (`howl-provider-core@4931128`, unpushed) | howl-provider-core |
 | 6 | [Local environment `.venv` mount drift, dependency CVEs, & Playwright revision](#6-local-environment-venv-mount-drift-dependency-cves--playwright-revision-from-2026-12-02-dogfooding) | Closed (2026-12-03: root cause documented, `scripts/dev_env.py check/create`) | local env |
 | 7 | [Optional `explore --from-candidate` + request-file config merging](#7-optional-explore---from-candidate--request-file-config-merging) | Open | howldream |
-| 8 | [Persistent cross-session discovery catalog](#8-persistent-cross-session-discovery-catalog) | Open (P2) | howldream |
-| 9 | [Pluggable semantic/fingerprint comparator for clustering and dedup](#9-pluggable-semanticfingerprint-comparator-for-clustering-and-dedup) | Open (P2) | howldream |
-| 10 | [Per-idea origin in `cluster --external`](#10-per-idea-origin-in-cluster---external) | Open (P2) | howldream |
-| 11 | [Evidence freshness and supersession](#11-evidence-freshness-and-supersession) | Open (P2) | howldream |
-| 12 | [Structured candidate output mode](#12-structured-candidate-output-mode) | Open (P3) | howldream |
-| 13 | [Provider subprocess orphaned on hard kill; per-call cap and limit message](#13-provider-subprocess-orphaned-on-hard-kill-per-call-cap-and-limit-message) | Open (P2) | howl-provider-core |
-| 14 | [Resume a run from its checkpoint](#14-resume-a-run-from-its-checkpoint) | Open (P3) | howldream |
+| 8 | [Persistent cross-session discovery catalog](#8-persistent-cross-session-discovery-catalog) | Closed (2026-12-05, `feat/discovery-catalog`: `catalog`, `explore --catalog --novelty-policy`) | howldream |
+| 9 | [Pluggable semantic/fingerprint comparator for clustering and dedup](#9-pluggable-semanticfingerprint-comparator-for-clustering-and-dedup) | Partially implemented (comparators and comparebench landed; F1 above lexical on WoW labels and a CI benchmark are not met) | howldream |
+| 10 | [Per-idea origin in `cluster --external`](#10-per-idea-origin-in-cluster---external) | Closed (2026-12-05, per-idea origin in `cluster --external`) | howldream |
+| 11 | [Evidence freshness and supersession](#11-evidence-freshness-and-supersession) | Closed (2026-12-05, `evidence` registry; run warnings name the superseding version) | howldream |
+| 12 | [Structured candidate output mode](#12-structured-candidate-output-mode) | Closed (2026-12-05, `output_schema`, repairs, validators, exports) | howldream |
+| 13 | [Provider subprocess orphaned on hard kill; per-call cap and limit message](#13-provider-subprocess-orphaned-on-hard-kill-per-call-cap-and-limit-message) | Closed locally (`howl-provider-core` `fix/child-lifecycle` at `0836f02`; unmerged, unreleased; HowlDream pins v0.2.1) | howl-provider-core |
+| 14 | [Resume a run from its checkpoint](#14-resume-a-run-from-its-checkpoint) | Closed (2026-12-05, `howldream resume`) | howldream |
+| 15 | [Single call ledger and slot runner in the engine](#15-single-call-ledger-and-slot-runner-in-the-engine) | Open (P2) | howldream |
+| 16 | [Cap command calls at the exploration budget](#16-cap-command-calls-at-the-exploration-budget) | Open (P2) | howldream, howl-provider-core |
+| 17 | [Prompt template version guard](#17-prompt-template-version-guard) | Closed (2026-12-05, `tests/test_template_version.py`) | howldream |
+| 18 | [Minimum judged candidates before novelty trends](#18-minimum-judged-candidates-before-novelty-trends) | Open (P3) | howldream |
 
 ## Details
 
@@ -294,3 +298,51 @@ ends the child within a second and the limit error names its bounds.
 starting a new one. **Direction:** `howldream resume RUN_DIR` continues remaining slots with
 the recorded experiment, linking `parent_run`. **Done when:** resume after an interrupt
 yields the remaining candidates with identical configuration and honest call accounting.
+
+### 9 status note (2026-12-05)
+
+Landed: `comparators.py` (lexical, structured, provider), the comparebench fixture with a
+held-out split, and `scripts/eval_comparators.py`. Measured
+(`dogfood/engineering-cumulative-2026-12-04/HOWLDREAM_COMPARATOR_EVALUATION.md`):
+- The provider comparator scored equivalence precision and recall of 1.0 on comparebench.
+- The structured comparator made no false duplicates but has no recall. On WoW its F1 is 0,
+  below lexical (0.09 dev, 0.19 held-out).
+- The provider comparator was not run on the WoW labels.
+
+Still needed to close: provider or embedding F1 on both WoW label sets, and a comparator
+benchmark job in CI.
+
+## Cumulative creative intelligence mission (2026-12-04)
+
+Evidence: `dogfood/engineering-cumulative-2026-12-04/` (architecture audit in
+`HOWLDREAM_ARCHITECTURE.md`).
+
+### 15. Single call ledger and slot runner in the engine
+
+**Evidence:** call counts are derived three ways (live loop, `recover_run`, `resume_run`).
+The resume review found four accounting defects (R1–R4) and its verification found two more.
+**Direction:** a `CallLedger` (attempted, completed, possibly completed, carried) shared by
+run, recover and resume, and a `SlotRunner` for one slot's generate, prior-art, accept and
+repair steps. **Done when:** all three paths read counts from the ledger and the
+resume/recovery suites pass unchanged.
+
+### 16. Cap command calls at the exploration budget
+
+**Evidence:** `ExplorationBudget.max_duration_seconds` (≤600) is not applied to command
+calls. The operator profile timeout (now ≤3600 in provider-core) wins, and the manifest only
+discloses it (`budget_enforcement`). **Direction:** a per-call timeout argument in
+provider-core, with HowlDream passing `min(profile, budget)`. **Done when:**
+`budget_enforcement.per_call_timeout_seconds.limit` never exceeds the request budget.
+
+### 17. Prompt template version guard
+
+**Evidence:** the instruction text changed and `TEMPLATE_VERSION` stayed `v2` until a reviewer
+noticed. **Direction:** a test pinning the template hash to the version. **Done when:** a
+template change without a version bump fails CI.
+
+### 18. Minimum judged candidates before novelty trends
+
+**Evidence:** after unresolved comparisons are excluded, `new_share` can rest on one judged
+candidate. **Direction:** report `judged` and suppress trend advice below a minimum.
+**Done when:** a cycle with fewer than N judged candidates is reported but not trended.
+
