@@ -252,11 +252,15 @@ def test_deep_output_does_not_interrupt_a_run(tmp_path):
     provider = Scripted([block([GOOD]), deep])
     artifacts = load_run(run(_experiment(), tmp_path, provider_override=provider))
     assert artifacts["manifest"]["status"] == "COMPLETE"
-    rejected = artifacts["candidates"][0]["structured"]["invalid"][0]
-    assert (
-        rejected["item"] == "[omitted: nested too deeply]"
-        and "nested deeper" in rejected["errors"][0]
-    )
+    structured = artifacts["candidates"][0]["structured"]
+    if structured["invalid"]:  # Python 3.14+ parses it; the depth cap rejects the item
+        rejected = structured["invalid"][0]
+        assert rejected["item"] == "[omitted: nested too deeply]"
+        assert "nested deeper" in rejected["errors"][0]
+    else:  # Python <= 3.13: json.loads itself hits the recursion limit
+        assert structured["items"] == [] and structured["errors"] == [
+            "unusable JSON: RecursionError"
+        ]
 
 
 @pytest.mark.parametrize(

@@ -46,6 +46,11 @@ class Counting(MockProvider):
         return super().generate(*args, **kwargs)
 
 
+def _run_in(root):
+    """The run directory under an output root (which also holds resume lock files)."""
+    return next(p for p in sorted(root.iterdir()) if p.is_dir() and p.name.startswith("hd-"))
+
+
 def _interrupted(tmp_path, at=3, **extra):
     with pytest.raises(KeyboardInterrupt):
         run(
@@ -144,7 +149,7 @@ def test_a_resumed_run_can_itself_be_resumed(tmp_path):
     parent = _interrupted(tmp_path, at=2)
     with pytest.raises(KeyboardInterrupt):
         resume_run(parent, tmp_path / "out1", provider_override=Counting({2: KeyboardInterrupt()}))
-    child = next((tmp_path / "out1").iterdir())
+    child = _run_in(tmp_path / "out1")
     assert load_run(child)["manifest"]["status"] == "PARTIAL"
     grandchild = resume_run(child, tmp_path / "out2", max_calls=3)
     artifacts = load_run(grandchild)
@@ -165,7 +170,7 @@ def test_interrupted_resume_is_recoverable_and_does_not_count_carried_as_calls(
     with pytest.raises(Died):
         resume_run(parent, tmp_path / "out", provider_override=Counting(), max_calls=2)
     monkeypatch.undo()
-    child = next((tmp_path / "out").iterdir())
+    child = _run_in(tmp_path / "out")
     recover_run(child)
     manifest = load_run(child)["manifest"]
     assert manifest["call_count"] == 2  # carried records are not calls
@@ -231,7 +236,7 @@ def test_in_flight_count_ignores_carried_records_and_keeps_their_origin(tmp_path
     parent = _interrupted(tmp_path, at=2)
     with pytest.raises(KeyboardInterrupt):
         resume_run(parent, tmp_path / "out1", provider_override=Counting({2: KeyboardInterrupt()}))
-    child = next((tmp_path / "out1").iterdir())
+    child = _run_in(tmp_path / "out1")
     grandchild = resume_run(child, tmp_path / "out2", max_calls=3)
     artifacts = load_run(grandchild)
     assert artifacts["manifest"]["resume"]["possibly_completed_remotely"] == 1

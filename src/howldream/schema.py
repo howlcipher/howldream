@@ -106,9 +106,14 @@ class Experiment(StrictModel):
         if self.output_schema is not None:
             from howldream.structured import MAX_SCHEMA_CHARS, check_schema
 
-            if len(json.dumps(self.output_schema)) > MAX_SCHEMA_CHARS:
-                raise ValueError("output_schema is too large")
+            # Depth first: measuring the size of a hostile schema could itself recurse.
             check_schema(self.output_schema)
+            try:
+                size = len(json.dumps(self.output_schema))
+            except RecursionError:
+                raise ValueError("output_schema is nested too deeply") from None
+            if size > MAX_SCHEMA_CHARS:
+                raise ValueError("output_schema is too large")
         elif self.structured_repairs:
             raise ValueError("structured_repairs requires output_schema")
         return self
