@@ -31,6 +31,8 @@ jobs:
       - run: howldream validate examples/self_detection.yaml
       - run: howldream run examples/self_detection.yaml
       - run: python -m build
+      - name: Smoke-test the installed wheel outside the checkout
+        run: python scripts/smoke_wheel.py dist/howldream-*.whl
       - run: bandit -r src -ll
       - run: pip-audit --skip-editable
   pages-qa:

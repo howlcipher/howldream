@@ -30,7 +30,7 @@ cd howldream
 python3 -m venv .venv
 source .venv/bin/activate
 pip install -e .
-howldream validate examples/self_detection.yaml
+python -m howldream validate examples/self_detection.yaml
 howldream run examples/self_detection.yaml
 howldream explore --from-candidate examples/cache_candidate.json \
   --objective "Design fault-tolerant cache" --max-calls 3 --output .howldream/runs
@@ -52,6 +52,10 @@ budget covers one baseline and two divergent candidates from mock output. Use a
 request file or `--from-candidate` as input; `--objective` sets the candidate bridge's
 goal and `--max-calls` caps provider calls, rather than counting only divergent candidates.
 
+Both `howldream` and `python -m howldream` use the same CLI and exit codes.
+If the console launcher points to a moved or missing virtual environment, run
+`python -m howldream` with the interpreter where HowlDream is installed. If you moved
+the environment itself, create a fresh one and reinstall HowlDream there.
 The CLI prints its artifact directory. Use that path with `inspect`, `wake`,
 `replay`, `report`, and `compare`. `dream` and `nightmare` save generation for
 later WAKE; `run` executes the whole pipeline. `--output` selects artifact storage.
@@ -191,11 +195,17 @@ pytest -q
 howldream benchmark run dreambench --split development
 howldream evaluate dreamvalue
 python -m build
+python scripts/smoke_wheel.py dist/howldream-*.whl
 bandit -r src -ll
 pip-audit --skip-editable
 python -m playwright install chromium
 python scripts/check_site.py
 ```
+
+The wheel smoke test installs the built distribution and its dependencies into a fresh
+virtual environment and checks both CLI entry points from outside the source checkout.
+It checks valid and invalid experiment inputs and exercises the packaged DreamBench
+development fixture without provider inference.
 
 Artifacts can contain sensitive source material. Storage is local plaintext,
 redaction is best effort, and text retention can be disabled. Real-provider
