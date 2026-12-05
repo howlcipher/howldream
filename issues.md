@@ -29,6 +29,7 @@ against the live repos before starting — this audit is a point-in-time snapsho
 | 16 | [Cap command calls at the exploration budget](#16-cap-command-calls-at-the-exploration-budget) | Open (P2) | howldream, howl-provider-core |
 | 17 | [Prompt template version guard](#17-prompt-template-version-guard) | Closed (2026-12-05, `tests/test_template_version.py`) | howldream |
 | 18 | [Minimum judged candidates before novelty trends](#18-minimum-judged-candidates-before-novelty-trends) | Open (P3) | howldream |
+| 19 | [Cross-pollination novelty policy](#19-cross-pollination-novelty-policy) | Open (P3) | howldream |
 
 ## Details
 
@@ -345,4 +346,12 @@ template change without a version bump fails CI.
 **Evidence:** after unresolved comparisons are excluded, `new_share` can rest on one judged
 candidate. **Direction:** report `judged` and suppress trend advice below a minimum.
 **Done when:** a cycle with fewer than N judged candidates is reported but not trended.
+
+### 19. Cross-pollination novelty policy
+
+**Evidence:** the cumulative mission asked for cross-pollination. Only the diminishing-returns
+advice mentions it; no policy combines families from different domains or scopes.
+**Direction:** a `cross-pollinate` policy that injects untrusted summaries from a second domain
+or filter as material to transfer, recorded in novelty provenance. **Done when:** an explore
+can draw on another domain's catalog entries and the run records which ones.
 

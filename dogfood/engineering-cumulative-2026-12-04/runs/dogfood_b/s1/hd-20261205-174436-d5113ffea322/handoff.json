@@ -1,0 +1,107 @@
+{
+  "schema": "howldream.handoff/v1",
+  "authority": "NONE",
+  "run_id": "hd-20261205-174436-d5113ffea322",
+  "outcome": "DEFER",
+  "outcome_namespace": "howldream.advisory",
+  "confidence": null,
+  "candidates": [
+    {
+      "candidate_id": "hd-20261205-174436-d5113ffea322/candidates/0/0",
+      "duplicate_of": null,
+      "cluster_id": "hd-20261205-174436-d5113ffea322/candidates/0/0",
+      "novelty": {
+        "value": 0.6459627329192547,
+        "scorer_type": "heuristic"
+      },
+      "relevance": {
+        "value": true,
+        "scorer_type": "heuristic",
+        "method": "objective_content_token_overlap"
+      },
+      "failure_count": 0,
+      "blocking_failure_count": 0,
+      "claim_status_counts": {
+        "SUPPORTED": 1,
+        "ECHO": 0,
+        "CONTRADICTED": 0,
+        "UNCERTAIN": 30,
+        "UNSUPPORTED": 0
+      },
+      "citation_error_count": 0,
+      "unresolved_count": 30,
+      "measurement_version": 2,
+      "supported_count": 1,
+      "false_premise_rejection_count": 0,
+      "measurement_type": "deterministic",
+      "decision": "INVESTIGATE",
+      "decision_type": "heuristic",
+      "reason": "Proposal merits investigation only; feasibility and assumptions remain unverified."
+    },
+    {
+      "candidate_id": "hd-20261205-174436-d5113ffea322/candidates/0/1",
+      "duplicate_of": null,
+      "cluster_id": "hd-20261205-174436-d5113ffea322/candidates/0/1",
+      "novelty": {
+        "value": 0.6399176954732511,
+        "scorer_type": "heuristic"
+      },
+      "relevance": {
+        "value": true,
+        "scorer_type": "heuristic",
+        "method": "objective_content_token_overlap"
+      },
+      "failure_count": 0,
+      "blocking_failure_count": 0,
+      "claim_status_counts": {
+        "SUPPORTED": 3,
+        "ECHO": 0,
+        "CONTRADICTED": 0,
+        "UNCERTAIN": 32,
+        "UNSUPPORTED": 0
+      },
+      "citation_error_count": 0,
+      "unresolved_count": 32,
+      "measurement_version": 2,
+      "supported_count": 3,
+      "false_premise_rejection_count": 0,
+      "measurement_type": "deterministic",
+      "decision": "INVESTIGATE",
+      "decision_type": "heuristic",
+      "reason": "Proposal merits investigation only; feasibility and assumptions remain unverified."
+    },
+    {
+      "candidate_id": "hd-20261205-174436-d5113ffea322/candidates/0/2",
+      "duplicate_of": null,
+      "cluster_id": "hd-20261205-174436-d5113ffea322/candidates/0/2",
+      "novelty": {
+        "value": 0.7012195121951219,
+        "scorer_type": "heuristic"
+      },
+      "relevance": {
+        "value": true,
+        "scorer_type": "heuristic",
+        "method": "objective_content_token_overlap"
+      },
+      "failure_count": 0,
+      "blocking_failure_count": 0,
+      "claim_status_counts": {
+        "SUPPORTED": 1,
+        "ECHO": 0,
+        "CONTRADICTED": 0,
+        "UNCERTAIN": 26,
+        "UNSUPPORTED": 0
+      },
+      "citation_error_count": 0,
+      "unresolved_count": 26,
+      "measurement_version": 2,
+      "supported_count": 1,
+      "false_premise_rejection_count": 0,
+      "measurement_type": "deterministic",
+      "decision": "INVESTIGATE",
+      "decision_type": "heuristic",
+      "reason": "Proposal merits investigation only; feasibility and assumptions remain unverified."
+    }
+  ],
+  "verification_status": "REQUIRES_DOWNSTREAM_REVIEW"
+}

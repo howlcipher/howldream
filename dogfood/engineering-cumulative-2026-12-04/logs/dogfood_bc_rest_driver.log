@@ -1,0 +1,12 @@
+== b_s2_compare 2026-12-05T12:54:29-05:00
+{
+  "catalog": "/run/host/run/media/system/tallgeese/dev/howldream-eng2/dogfood/engineering-cumulative-2026-12-04/catalogs/library",
+  "workspace": "rural-library-outreach"
+}
+== c_claude 2026-12-05T12:54:31-05:00
+exit 0 c_claude
+== c_agy 2026-12-05T12:57:41-05:00
+exit 1 c_agy
+== c_claude_record 2026-12-05T12:58:40-05:00
+== c_agy_vs_claude 2026-12-05T12:58:40-05:00
+== done 2026-12-05T12:58:41-05:00

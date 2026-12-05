@@ -1,0 +1,75 @@
+{
+  "schema": "howldream.handoff/v1",
+  "authority": "NONE",
+  "run_id": "hd-20261205-180027-53916da76ded",
+  "outcome": "DEFER",
+  "outcome_namespace": "howldream.advisory",
+  "confidence": null,
+  "candidates": [
+    {
+      "candidate_id": "hd-20261205-175741-d5bd0551684d/candidates/0/1",
+      "duplicate_of": null,
+      "cluster_id": "hd-20261205-175741-d5bd0551684d/candidates/0/1",
+      "novelty": {
+        "value": 0.6729857819905214,
+        "scorer_type": "heuristic"
+      },
+      "relevance": {
+        "value": true,
+        "scorer_type": "heuristic",
+        "method": "objective_content_token_overlap"
+      },
+      "failure_count": 0,
+      "blocking_failure_count": 0,
+      "claim_status_counts": {
+        "SUPPORTED": 1,
+        "ECHO": 0,
+        "CONTRADICTED": 0,
+        "UNCERTAIN": 18,
+        "UNSUPPORTED": 0
+      },
+      "citation_error_count": 0,
+      "unresolved_count": 18,
+      "measurement_version": 2,
+      "supported_count": 1,
+      "false_premise_rejection_count": 0,
+      "measurement_type": "deterministic",
+      "decision": "INVESTIGATE",
+      "decision_type": "heuristic",
+      "reason": "Proposal merits investigation only; feasibility and assumptions remain unverified."
+    },
+    {
+      "candidate_id": "hd-20261205-175945-88e6c474da0b/candidates/0/2",
+      "duplicate_of": null,
+      "cluster_id": "hd-20261205-175945-88e6c474da0b/candidates/0/2",
+      "novelty": {
+        "value": 0.7425742574257426,
+        "scorer_type": "heuristic"
+      },
+      "relevance": {
+        "value": true,
+        "scorer_type": "heuristic",
+        "method": "objective_content_token_overlap"
+      },
+      "failure_count": 0,
+      "blocking_failure_count": 0,
+      "claim_status_counts": {
+        "SUPPORTED": 1,
+        "ECHO": 0,
+        "CONTRADICTED": 0,
+        "UNCERTAIN": 21,
+        "UNSUPPORTED": 0
+      },
+      "citation_error_count": 0,
+      "unresolved_count": 21,
+      "measurement_version": 2,
+      "supported_count": 1,
+      "false_premise_rejection_count": 0,
+      "measurement_type": "deterministic",
+      "decision": "INVESTIGATE",
+      "decision_type": "heuristic",
+      "reason": "Proposal merits investigation only; feasibility and assumptions remain unverified."
+    }
+  ],
+  "verification_status": "REQUIRES_DOWNSTREAM_REVIEW"
+}

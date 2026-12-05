@@ -1,0 +1,641 @@
+{
+  "context_echo_ratio": 0.6875,
+  "evidence_echo_ratio": 0.25,
+  "novel_concept_ratio": 0.9375,
+  "repeated_family_ratio": 0.125,
+  "phrase_only_merge_ratio": 1.0,
+  "idea_count": 16,
+  "cluster_count": 14,
+  "units": [
+    {
+      "id": "hd-20261205-174833-738ad912f2f3/candidates/0/0/idea/1",
+      "candidate_id": "hd-20261205-174833-738ad912f2f3/candidates/0/0",
+      "text": "IDEA: Use stdlib sqlite3 as an embedded transactional call ledger: a per-run `calls.sqlite` with `journal_mode=WAL` and `synchronous=FULL`, where every intent, outcome and budget decision is one ACID transaction, and finalize, recover and resume all read the same SQL view.",
+      "source_span": [
+        0,
+        273
+      ],
+      "source_hash": "dadb686392e0cace424d2a464f555f093fc6ba934537142827d8056cab9f8d58",
+      "merge_basis": null,
+      "cluster": "cluster-1",
+      "representative": "hd-20261205-174833-738ad912f2f3/candidates/0/0/idea/1",
+      "similar_to": null,
+      "similarity_to_representative": 1.0,
+      "evidence_token_overlap": 0.2,
+      "context_token_overlap": 0.5,
+      "evidence_family_echo": false,
+      "context_family_echo": false
+    },
+    {
+      "id": "hd-20261205-174833-738ad912f2f3/candidates/0/0/idea/2",
+      "candidate_id": "hd-20261205-174833-738ad912f2f3/candidates/0/0",
+      "text": "IDEA: Make each checkpoint record self-describing by embedding cumulative counters and a running hash. Every record carries {attempted, completed, failed, repairs, prior_art_retries, possibly_remote, budget_remaining, prev_sha256}. The truth is the last valid hash-chained record, and the counts are never recomputed by three different readers.",
+      "source_span": [
+        658,
+        1002
+      ],
+      "source_hash": "dadb686392e0cace424d2a464f555f093fc6ba934537142827d8056cab9f8d58",
+      "merge_basis": null,
+      "cluster": "cluster-2",
+      "representative": "hd-20261205-174833-738ad912f2f3/candidates/0/0/idea/2",
+      "similar_to": null,
+      "similarity_to_representative": 1.0,
+      "evidence_token_overlap": 0.4,
+      "context_token_overlap": 0.6857142857142857,
+      "evidence_family_echo": false,
+      "context_family_echo": false
+    },
+    {
+      "id": "hd-20261205-174833-738ad912f2f3/candidates/0/0/idea/3",
+      "candidate_id": "hd-20261205-174833-738ad912f2f3/candidates/0/0",
+      "text": "IDEA: Represent accounting as intervals rather than scalars. Each counter is a pair [lower, upper], where lower counts proven completions and upper counts attempts that may have executed remotely. Budget checks use upper, and reports show both, so ambiguity from SIGKILL is never collapsed into a single number.",
+      "source_span": [
+        1231,
+        1542
+      ],
+      "source_hash": "dadb686392e0cace424d2a464f555f093fc6ba934537142827d8056cab9f8d58",
+      "merge_basis": null,
+      "cluster": "cluster-3",
+      "representative": "hd-20261205-174833-738ad912f2f3/candidates/0/0/idea/3",
+      "similar_to": null,
+      "similarity_to_representative": 1.0,
+      "evidence_token_overlap": 0.21212121212121213,
+      "context_token_overlap": 0.36363636363636365,
+      "evidence_family_echo": false,
+      "context_family_echo": false
+    },
+    {
+      "id": "hd-20261205-174833-738ad912f2f3/candidates/0/0/idea/4",
+      "candidate_id": "hd-20261205-174833-738ad912f2f3/candidates/0/0",
+      "text": "IDEA: Use a fixed-width positional attempt file. `attempts.bin` is preallocated at run creation to max_calls fixed-size records. Claiming attempt n means a pwrite of an INTENT record at offset n*W, followed by fsync. The outcome is written as a single-byte status flip within the same record. Attempted count is the highest claimed index, and budget is exhausted when the file positions are full.",
+      "source_span": [
+        1727,
+        2123
+      ],
+      "source_hash": "dadb686392e0cace424d2a464f555f093fc6ba934537142827d8056cab9f8d58",
+      "merge_basis": null,
+      "cluster": "cluster-4",
+      "representative": "hd-20261205-174833-738ad912f2f3/candidates/0/0/idea/4",
+      "similar_to": null,
+      "similarity_to_representative": 1.0,
+      "evidence_token_overlap": 0.21951219512195122,
+      "context_token_overlap": 0.6097560975609756,
+      "evidence_family_echo": true,
+      "context_family_echo": true
+    },
+    {
+      "id": "hd-20261205-174833-738ad912f2f3/candidates/0/0/idea/5",
+      "candidate_id": "hd-20261205-174833-738ad912f2f3/candidates/0/0",
+      "text": "IDEA: Use the provider as an external reconciliation store. Every call is tagged with a deterministic client request id where the provider CLI supports it. On recover or resume, possibly-completed calls are resolved by querying provider usage or billing records, and the result is appended as a RECONCILED record. If the provider cannot answer, the call stays UNKNOWN.",
+      "source_span": [
+        2362,
+        2730
+      ],
+      "source_hash": "dadb686392e0cace424d2a464f555f093fc6ba934537142827d8056cab9f8d58",
+      "merge_basis": null,
+      "cluster": "cluster-5",
+      "representative": "hd-20261205-174833-738ad912f2f3/candidates/0/0/idea/5",
+      "similar_to": null,
+      "similarity_to_representative": 1.0,
+      "evidence_token_overlap": 0.30303030303030304,
+      "context_token_overlap": 0.5454545454545454,
+      "evidence_family_echo": false,
+      "context_family_echo": true
+    },
+    {
+      "id": "hd-20261205-174833-738ad912f2f3/candidates/0/1/idea/1",
+      "candidate_id": "hd-20261205-174833-738ad912f2f3/candidates/0/1",
+      "text": "IDEA: Running-totals checkpoint. Every checkpoint.jsonl record carries cumulative counters for that point in the run, so recover and resume read only the last valid line instead of folding history.",
+      "source_span": [
+        0,
+        197
+      ],
+      "source_hash": "69acbf3982a12312ce7dec643ea52da7d42bb95df04f2dd9f9eabcc3d3db7c2b",
+      "merge_basis": null,
+      "cluster": "cluster-6",
+      "representative": "hd-20261205-174833-738ad912f2f3/candidates/0/1/idea/1",
+      "similar_to": null,
+      "similarity_to_representative": 1.0,
+      "evidence_token_overlap": 0.35,
+      "context_token_overlap": 0.6,
+      "evidence_family_echo": true,
+      "context_family_echo": true
+    },
+    {
+      "id": "hd-20261205-174833-738ad912f2f3/candidates/0/1/idea/2",
+      "candidate_id": "hd-20261205-174833-738ad912f2f3/candidates/0/1",
+      "text": "IDEA: Orphan-surviving call wrappers. Each provider call runs inside a stdlib Python wrapper started in a new session. The wrapper holds an fcntl.flock on its own per-call file and records the outcome even if the run loop is SIGKILLed.",
+      "source_span": [
+        712,
+        947
+      ],
+      "source_hash": "69acbf3982a12312ce7dec643ea52da7d42bb95df04f2dd9f9eabcc3d3db7c2b",
+      "merge_basis": null,
+      "cluster": "cluster-7",
+      "representative": "hd-20261205-174833-738ad912f2f3/candidates/0/1/idea/2",
+      "similar_to": null,
+      "similarity_to_representative": 1.0,
+      "evidence_token_overlap": 0.3076923076923077,
+      "context_token_overlap": 0.6153846153846154,
+      "evidence_family_echo": false,
+      "context_family_echo": true
+    },
+    {
+      "id": "hd-20261205-174833-738ad912f2f3/candidates/0/1/idea/3",
+      "candidate_id": "hd-20261205-174833-738ad912f2f3/candidates/0/1",
+      "text": "IDEA: Sealed per-run SQLite store via the stdlib sqlite3 module. Calls are recorded as insert-only event rows, with a trigger that enforces the budget. The run seals the store with VACUUM INTO, makes it read-only, and records the sha256 at finalize. A child run attaches the parent's sealed file read-only to copy carried slots.",
+      "source_span": [
+        1259,
+        1587
+      ],
+      "source_hash": "69acbf3982a12312ce7dec643ea52da7d42bb95df04f2dd9f9eabcc3d3db7c2b",
+      "merge_basis": null,
+      "cluster": "cluster-8",
+      "representative": "hd-20261205-174833-738ad912f2f3/candidates/0/1/idea/3",
+      "similar_to": null,
+      "similarity_to_representative": 1.0,
+      "evidence_token_overlap": 0.3125,
+      "context_token_overlap": 0.59375,
+      "evidence_family_echo": false,
+      "context_family_echo": false
+    },
+    {
+      "id": "hd-20261205-174833-738ad912f2f3/candidates/0/1/idea/4",
+      "candidate_id": "hd-20261205-174833-738ad912f2f3/candidates/0/1",
+      "text": "IDEA: Lineage-root shared ledger. All runs descended from the same root append to one ledger file outside the run directories, under fcntl.flock. Each run is a view filtered by run_id and closed by a seal record. Nested resume therefore never copies or re-derives counts from a parent.",
+      "source_span": [
+        2120,
+        2405
+      ],
+      "source_hash": "69acbf3982a12312ce7dec643ea52da7d42bb95df04f2dd9f9eabcc3d3db7c2b",
+      "merge_basis": null,
+      "cluster": "cluster-9",
+      "representative": "hd-20261205-174833-738ad912f2f3/candidates/0/1/idea/4",
+      "similar_to": null,
+      "similarity_to_representative": 1.0,
+      "evidence_token_overlap": 0.28125,
+      "context_token_overlap": 0.59375,
+      "evidence_family_echo": false,
+      "context_family_echo": true
+    },
+    {
+      "id": "hd-20261205-174833-738ad912f2f3/candidates/0/1/idea/5",
+      "candidate_id": "hd-20261205-174833-738ad912f2f3/candidates/0/1",
+      "text": "IDEA: Provider-side reconciliation. Each attempt sends a client-generated request tag. UNKNOWN in-flight calls are resolved later by querying the provider's usage or billing records for that tag, which makes the provider the external system of record.",
+      "source_span": [
+        2678,
+        2929
+      ],
+      "source_hash": "69acbf3982a12312ce7dec643ea52da7d42bb95df04f2dd9f9eabcc3d3db7c2b",
+      "merge_basis": null,
+      "cluster": "cluster-10",
+      "representative": "hd-20261205-174833-738ad912f2f3/candidates/0/1/idea/5",
+      "similar_to": null,
+      "similarity_to_representative": 1.0,
+      "evidence_token_overlap": 0.3333333333333333,
+      "context_token_overlap": 0.5,
+      "evidence_family_echo": false,
+      "context_family_echo": true
+    },
+    {
+      "id": "hd-20261205-174833-738ad912f2f3/candidates/0/2/idea/1",
+      "candidate_id": "hd-20261205-174833-738ad912f2f3/candidates/0/2",
+      "text": "IDEA: Use stdlib sqlite3 as an embedded transactional ledger, with append-only behavior enforced by triggers and the budget enforced by an insert trigger, so no Python code path can count differently.",
+      "source_span": [
+        0,
+        200
+      ],
+      "source_hash": "a24aa7f4cc9046fcfb464e193af08d57abce623e338f963a9c2c5ee28950e0fd",
+      "merge_basis": "phrase_link",
+      "cluster": "cluster-1",
+      "representative": "hd-20261205-174833-738ad912f2f3/candidates/0/0/idea/1",
+      "similar_to": "hd-20261205-174833-738ad912f2f3/candidates/0/0/idea/1",
+      "similarity_to_representative": 0.5,
+      "evidence_token_overlap": 0.23809523809523808,
+      "context_token_overlap": 0.5714285714285714,
+      "evidence_family_echo": true,
+      "context_family_echo": true
+    },
+    {
+      "id": "hd-20261205-174833-738ad912f2f3/candidates/0/2/idea/2",
+      "candidate_id": "hd-20261205-174833-738ad912f2f3/candidates/0/2",
+      "text": "IDEA: Keep one lineage-scoped ledger file, written under an exclusive fcntl.flock, outside all run directories. Every run in a lineage appends to it, so run directories stay immutable and the budget becomes a property of the lineage, not of each run.",
+      "source_span": [
+        710,
+        960
+      ],
+      "source_hash": "a24aa7f4cc9046fcfb464e193af08d57abce623e338f963a9c2c5ee28950e0fd",
+      "merge_basis": null,
+      "cluster": "cluster-11",
+      "representative": "hd-20261205-174833-738ad912f2f3/candidates/0/2/idea/2",
+      "similar_to": null,
+      "similarity_to_representative": 1.0,
+      "evidence_token_overlap": 0.17391304347826086,
+      "context_token_overlap": 0.5652173913043478,
+      "evidence_family_echo": false,
+      "context_family_echo": true
+    },
+    {
+      "id": "hd-20261205-174833-738ad912f2f3/candidates/0/2/idea/3",
+      "candidate_id": "hd-20261205-174833-738ad912f2f3/candidates/0/2",
+      "text": "IDEA: Make every checkpoint record carry materialized running totals plus its delta, and check totals(n) == totals(n-1) + delta(n). Recovery and resume then read the last valid line in O(1) and can detect reducer drift, instead of each re-deriving the counts.",
+      "source_span": [
+        1199,
+        1458
+      ],
+      "source_hash": "a24aa7f4cc9046fcfb464e193af08d57abce623e338f963a9c2c5ee28950e0fd",
+      "merge_basis": "phrase_link",
+      "cluster": "cluster-6",
+      "representative": "hd-20261205-174833-738ad912f2f3/candidates/0/1/idea/1",
+      "similar_to": "hd-20261205-174833-738ad912f2f3/candidates/0/1/idea/1",
+      "similarity_to_representative": 0.5,
+      "evidence_token_overlap": 0.18518518518518517,
+      "context_token_overlap": 0.5555555555555556,
+      "evidence_family_echo": false,
+      "context_family_echo": false
+    },
+    {
+      "id": "hd-20261205-174833-738ad912f2f3/candidates/0/2/idea/4",
+      "candidate_id": "hd-20261205-174833-738ad912f2f3/candidates/0/2",
+      "text": "IDEA: Model the budget as double-entry bookkeeping. Every call event is a balanced transfer of one unit between accounts: available, reserved, accepted, rejected_prior_art, invalid_json, repaired, failed, unknown_remote. The account balances must always sum to the opening budget, so any drift shows up as a detectable imbalance.",
+      "source_span": [
+        1632,
+        1961
+      ],
+      "source_hash": "a24aa7f4cc9046fcfb464e193af08d57abce623e338f963a9c2c5ee28950e0fd",
+      "merge_basis": null,
+      "cluster": "cluster-12",
+      "representative": "hd-20261205-174833-738ad912f2f3/candidates/0/2/idea/4",
+      "similar_to": null,
+      "similarity_to_representative": 1.0,
+      "evidence_token_overlap": 0.3157894736842105,
+      "context_token_overlap": 0.47368421052631576,
+      "evidence_family_echo": false,
+      "context_family_echo": false
+    },
+    {
+      "id": "hd-20261205-174833-738ad912f2f3/candidates/0/2/idea/5",
+      "candidate_id": "hd-20261205-174833-738ad912f2f3/candidates/0/2",
+      "text": "IDEA: Turn \"possibly completed remotely\" into \"harvested\" by launching each provider call through a detached wrapper. The wrapper uses start_new_session and redirects stdout to a spool file, then atomically renames an exit marker into place. A SIGKILLed parent's in-flight call can then finish, and resume can collect its result.",
+      "source_span": [
+        2104,
+        2433
+      ],
+      "source_hash": "a24aa7f4cc9046fcfb464e193af08d57abce623e338f963a9c2c5ee28950e0fd",
+      "merge_basis": null,
+      "cluster": "cluster-13",
+      "representative": "hd-20261205-174833-738ad912f2f3/candidates/0/2/idea/5",
+      "similar_to": null,
+      "similarity_to_representative": 1.0,
+      "evidence_token_overlap": 0.2777777777777778,
+      "context_token_overlap": 0.5,
+      "evidence_family_echo": true,
+      "context_family_echo": true
+    },
+    {
+      "id": "hd-20261205-174833-738ad912f2f3/candidates/0/2/idea/6",
+      "candidate_id": "hd-20261205-174833-738ad912f2f3/candidates/0/2",
+      "text": "IDEA: Run a prefix-closure verification harness alongside any chosen design. For every byte prefix of a recorded ledger, the single accounting function must return monotone counts, never exceed the budget, and agree with the recovery and resume entry points.",
+      "source_span": [
+        2919,
+        3177
+      ],
+      "source_hash": "a24aa7f4cc9046fcfb464e193af08d57abce623e338f963a9c2c5ee28950e0fd",
+      "merge_basis": null,
+      "cluster": "cluster-14",
+      "representative": "hd-20261205-174833-738ad912f2f3/candidates/0/2/idea/6",
+      "similar_to": null,
+      "similarity_to_representative": 1.0,
+      "evidence_token_overlap": 0.25925925925925924,
+      "context_token_overlap": 0.7037037037037037,
+      "evidence_family_echo": false,
+      "context_family_echo": true
+    }
+  ],
+  "clusters": [
+    {
+      "id": "cluster-1",
+      "representative": "hd-20261205-174833-738ad912f2f3/candidates/0/0/idea/1",
+      "representative_text": "IDEA: Use stdlib sqlite3 as an embedded transactional call ledger: a per-run `calls.sqlite` with `journal_mode=WAL` and `synchronous=FULL`, where every intent, outcome and budget decision is one ACID transaction, and finalize, recover and resume all read the same SQL view.",
+      "label": "stdlib, sqlite3, embedded, transactional, call, ledger, run, calls",
+      "members": [
+        "hd-20261205-174833-738ad912f2f3/candidates/0/0/idea/1",
+        "hd-20261205-174833-738ad912f2f3/candidates/0/2/idea/1"
+      ]
+    },
+    {
+      "id": "cluster-2",
+      "representative": "hd-20261205-174833-738ad912f2f3/candidates/0/0/idea/2",
+      "representative_text": "IDEA: Make each checkpoint record self-describing by embedding cumulative counters and a running hash. Every record carries {attempted, completed, failed, repairs, prior_art_retries, possibly_remote, budget_remaining, prev_sha256}. The truth is the last valid hash-chained record, and the counts are never recomputed by three different readers.",
+      "label": "each, checkpoint, record, self, describing, embedding, cumulative, counters",
+      "members": [
+        "hd-20261205-174833-738ad912f2f3/candidates/0/0/idea/2"
+      ]
+    },
+    {
+      "id": "cluster-3",
+      "representative": "hd-20261205-174833-738ad912f2f3/candidates/0/0/idea/3",
+      "representative_text": "IDEA: Represent accounting as intervals rather than scalars. Each counter is a pair [lower, upper], where lower counts proven completions and upper counts attempts that may have executed remotely. Budget checks use upper, and reports show both, so ambiguity from SIGKILL is never collapsed into a single number.",
+      "label": "represent, accounting, intervals, rather, than, scalars, each, counter",
+      "members": [
+        "hd-20261205-174833-738ad912f2f3/candidates/0/0/idea/3"
+      ]
+    },
+    {
+      "id": "cluster-4",
+      "representative": "hd-20261205-174833-738ad912f2f3/candidates/0/0/idea/4",
+      "representative_text": "IDEA: Use a fixed-width positional attempt file. `attempts.bin` is preallocated at run creation to max_calls fixed-size records. Claiming attempt n means a pwrite of an INTENT record at offset n*W, followed by fsync. The outcome is written as a single-byte status flip within the same record. Attempted count is the highest claimed index, and budget is exhausted when the file positions are full.",
+      "label": "fixed, width, positional, attempt, file, attempts, bin, preallocated",
+      "members": [
+        "hd-20261205-174833-738ad912f2f3/candidates/0/0/idea/4"
+      ]
+    },
+    {
+      "id": "cluster-5",
+      "representative": "hd-20261205-174833-738ad912f2f3/candidates/0/0/idea/5",
+      "representative_text": "IDEA: Use the provider as an external reconciliation store. Every call is tagged with a deterministic client request id where the provider CLI supports it. On recover or resume, possibly-completed calls are resolved by querying provider usage or billing records, and the result is appended as a RECONCILED record. If the provider cannot answer, the call stays UNKNOWN.",
+      "label": "provider, external, reconciliation, store, every, call, tagged, deterministic",
+      "members": [
+        "hd-20261205-174833-738ad912f2f3/candidates/0/0/idea/5"
+      ]
+    },
+    {
+      "id": "cluster-6",
+      "representative": "hd-20261205-174833-738ad912f2f3/candidates/0/1/idea/1",
+      "representative_text": "IDEA: Running-totals checkpoint. Every checkpoint.jsonl record carries cumulative counters for that point in the run, so recover and resume read only the last valid line instead of folding history.",
+      "label": "running, totals, checkpoint, every, jsonl, record, carries, cumulative",
+      "members": [
+        "hd-20261205-174833-738ad912f2f3/candidates/0/1/idea/1",
+        "hd-20261205-174833-738ad912f2f3/candidates/0/2/idea/3"
+      ]
+    },
+    {
+      "id": "cluster-7",
+      "representative": "hd-20261205-174833-738ad912f2f3/candidates/0/1/idea/2",
+      "representative_text": "IDEA: Orphan-surviving call wrappers. Each provider call runs inside a stdlib Python wrapper started in a new session. The wrapper holds an fcntl.flock on its own per-call file and records the outcome even if the run loop is SIGKILLed.",
+      "label": "orphan, surviving, call, wrappers, each, provider, runs, inside",
+      "members": [
+        "hd-20261205-174833-738ad912f2f3/candidates/0/1/idea/2"
+      ]
+    },
+    {
+      "id": "cluster-8",
+      "representative": "hd-20261205-174833-738ad912f2f3/candidates/0/1/idea/3",
+      "representative_text": "IDEA: Sealed per-run SQLite store via the stdlib sqlite3 module. Calls are recorded as insert-only event rows, with a trigger that enforces the budget. The run seals the store with VACUUM INTO, makes it read-only, and records the sha256 at finalize. A child run attaches the parent's sealed file read-only to copy carried slots.",
+      "label": "sealed, run, sqlite, store, stdlib, sqlite3, module, calls",
+      "members": [
+        "hd-20261205-174833-738ad912f2f3/candidates/0/1/idea/3"
+      ]
+    },
+    {
+      "id": "cluster-9",
+      "representative": "hd-20261205-174833-738ad912f2f3/candidates/0/1/idea/4",
+      "representative_text": "IDEA: Lineage-root shared ledger. All runs descended from the same root append to one ledger file outside the run directories, under fcntl.flock. Each run is a view filtered by run_id and closed by a seal record. Nested resume therefore never copies or re-derives counts from a parent.",
+      "label": "lineage, root, shared, ledger, all, runs, descended, same",
+      "members": [
+        "hd-20261205-174833-738ad912f2f3/candidates/0/1/idea/4"
+      ]
+    },
+    {
+      "id": "cluster-10",
+      "representative": "hd-20261205-174833-738ad912f2f3/candidates/0/1/idea/5",
+      "representative_text": "IDEA: Provider-side reconciliation. Each attempt sends a client-generated request tag. UNKNOWN in-flight calls are resolved later by querying the provider's usage or billing records for that tag, which makes the provider the external system of record.",
+      "label": "provider, side, reconciliation, each, attempt, sends, client, generated",
+      "members": [
+        "hd-20261205-174833-738ad912f2f3/candidates/0/1/idea/5"
+      ]
+    },
+    {
+      "id": "cluster-11",
+      "representative": "hd-20261205-174833-738ad912f2f3/candidates/0/2/idea/2",
+      "representative_text": "IDEA: Keep one lineage-scoped ledger file, written under an exclusive fcntl.flock, outside all run directories. Every run in a lineage appends to it, so run directories stay immutable and the budget becomes a property of the lineage, not of each run.",
+      "label": "keep, lineage, scoped, ledger, file, written, under, exclusive",
+      "members": [
+        "hd-20261205-174833-738ad912f2f3/candidates/0/2/idea/2"
+      ]
+    },
+    {
+      "id": "cluster-12",
+      "representative": "hd-20261205-174833-738ad912f2f3/candidates/0/2/idea/4",
+      "representative_text": "IDEA: Model the budget as double-entry bookkeeping. Every call event is a balanced transfer of one unit between accounts: available, reserved, accepted, rejected_prior_art, invalid_json, repaired, failed, unknown_remote. The account balances must always sum to the opening budget, so any drift shows up as a detectable imbalance.",
+      "label": "model, budget, double, entry, bookkeeping, every, call, event",
+      "members": [
+        "hd-20261205-174833-738ad912f2f3/candidates/0/2/idea/4"
+      ]
+    },
+    {
+      "id": "cluster-13",
+      "representative": "hd-20261205-174833-738ad912f2f3/candidates/0/2/idea/5",
+      "representative_text": "IDEA: Turn \"possibly completed remotely\" into \"harvested\" by launching each provider call through a detached wrapper. The wrapper uses start_new_session and redirects stdout to a spool file, then atomically renames an exit marker into place. A SIGKILLed parent's in-flight call can then finish, and resume can collect its result.",
+      "label": "turn, possibly, completed, remotely, into, harvested, launching, each",
+      "members": [
+        "hd-20261205-174833-738ad912f2f3/candidates/0/2/idea/5"
+      ]
+    },
+    {
+      "id": "cluster-14",
+      "representative": "hd-20261205-174833-738ad912f2f3/candidates/0/2/idea/6",
+      "representative_text": "IDEA: Run a prefix-closure verification harness alongside any chosen design. For every byte prefix of a recorded ledger, the single accounting function must return monotone counts, never exceed the budget, and agree with the recovery and resume entry points.",
+      "label": "run, prefix, closure, verification, harness, alongside, any, chosen",
+      "members": [
+        "hd-20261205-174833-738ad912f2f3/candidates/0/2/idea/6"
+      ]
+    }
+  ],
+  "ranking": [
+    {
+      "cluster": "cluster-13",
+      "representative": "hd-20261205-174833-738ad912f2f3/candidates/0/2/idea/5",
+      "score": 0.5327812756638379,
+      "criteria": {
+        "novelty": 0.9501779359430605,
+        "objective_fit": 0.11538461538461539
+      },
+      "rationale": "Equal-weight concept-token overlap/distance; no execution authority"
+    },
+    {
+      "cluster": "cluster-14",
+      "representative": "hd-20261205-174833-738ad912f2f3/candidates/0/2/idea/6",
+      "score": 0.5275132275132275,
+      "criteria": {
+        "novelty": 0.9407407407407408,
+        "objective_fit": 0.11428571428571428
+      },
+      "rationale": "Equal-weight concept-token overlap/distance; no execution authority"
+    },
+    {
+      "cluster": "cluster-3",
+      "representative": "hd-20261205-174833-738ad912f2f3/candidates/0/0/idea/3",
+      "score": 0.5183787331801772,
+      "criteria": {
+        "novelty": 0.9458483754512635,
+        "objective_fit": 0.09090909090909091
+      },
+      "rationale": "Equal-weight concept-token overlap/distance; no execution authority"
+    },
+    {
+      "cluster": "cluster-7",
+      "representative": "hd-20261205-174833-738ad912f2f3/candidates/0/1/idea/2",
+      "score": 0.5164232628241776,
+      "criteria": {
+        "novelty": 0.948339483394834,
+        "objective_fit": 0.08450704225352113
+      },
+      "rationale": "Equal-weight concept-token overlap/distance; no execution authority"
+    },
+    {
+      "cluster": "cluster-5",
+      "representative": "hd-20261205-174833-738ad912f2f3/candidates/0/0/idea/5",
+      "score": 0.515164047422112,
+      "criteria": {
+        "novelty": 0.953405017921147,
+        "objective_fit": 0.07692307692307693
+      },
+      "rationale": "Equal-weight concept-token overlap/distance; no execution authority"
+    },
+    {
+      "cluster": "cluster-11",
+      "representative": "hd-20261205-174833-738ad912f2f3/candidates/0/2/idea/2",
+      "score": 0.5063492063492063,
+      "criteria": {
+        "novelty": 0.9555555555555556,
+        "objective_fit": 0.05714285714285714
+      },
+      "rationale": "Equal-weight concept-token overlap/distance; no execution authority"
+    },
+    {
+      "cluster": "cluster-2",
+      "representative": "hd-20261205-174833-738ad912f2f3/candidates/0/0/idea/2",
+      "score": 0.505842259006816,
+      "criteria": {
+        "novelty": 0.9230769230769231,
+        "objective_fit": 0.08860759493670886
+      },
+      "rationale": "Equal-weight concept-token overlap/distance; no execution authority"
+    },
+    {
+      "cluster": "cluster-10",
+      "representative": "hd-20261205-174833-738ad912f2f3/candidates/0/1/idea/5",
+      "score": 0.5044099756690997,
+      "criteria": {
+        "novelty": 0.9671532846715328,
+        "objective_fit": 0.041666666666666664
+      },
+      "rationale": "Equal-weight concept-token overlap/distance; no execution authority"
+    },
+    {
+      "cluster": "cluster-6",
+      "representative": "hd-20261205-174833-738ad912f2f3/candidates/0/1/idea/1",
+      "score": 0.5015364354697103,
+      "criteria": {
+        "novelty": 0.9589552238805971,
+        "objective_fit": 0.04411764705882353
+      },
+      "rationale": "Equal-weight concept-token overlap/distance; no execution authority"
+    },
+    {
+      "cluster": "cluster-9",
+      "representative": "hd-20261205-174833-738ad912f2f3/candidates/0/1/idea/4",
+      "score": 0.4990842490842491,
+      "criteria": {
+        "novelty": 0.9340659340659341,
+        "objective_fit": 0.0641025641025641
+      },
+      "rationale": "Equal-weight concept-token overlap/distance; no execution authority"
+    },
+    {
+      "cluster": "cluster-4",
+      "representative": "hd-20261205-174833-738ad912f2f3/candidates/0/0/idea/4",
+      "score": 0.497249312328082,
+      "criteria": {
+        "novelty": 0.9247311827956989,
+        "objective_fit": 0.06976744186046512
+      },
+      "rationale": "Equal-weight concept-token overlap/distance; no execution authority"
+    },
+    {
+      "cluster": "cluster-1",
+      "representative": "hd-20261205-174833-738ad912f2f3/candidates/0/0/idea/1",
+      "score": 0.4937156323644933,
+      "criteria": {
+        "novelty": 0.9216417910447761,
+        "objective_fit": 0.06578947368421052
+      },
+      "rationale": "Equal-weight concept-token overlap/distance; no execution authority"
+    },
+    {
+      "cluster": "cluster-12",
+      "representative": "hd-20261205-174833-738ad912f2f3/candidates/0/2/idea/4",
+      "score": 0.4793983822042467,
+      "criteria": {
+        "novelty": 0.9239130434782609,
+        "objective_fit": 0.03488372093023256
+      },
+      "rationale": "Equal-weight concept-token overlap/distance; no execution authority"
+    },
+    {
+      "cluster": "cluster-8",
+      "representative": "hd-20261205-174833-738ad912f2f3/candidates/0/1/idea/3",
+      "score": 0.26875,
+      "criteria": {
+        "novelty": 0.5,
+        "objective_fit": 0.0375
+      },
+      "rationale": "Equal-weight concept-token overlap/distance; no execution authority"
+    }
+  ],
+  "warnings": [
+    "DISCOVERY_ANCHORING_HIGH"
+  ],
+  "explored_families": [
+    "stdlib, sqlite3, embedded, transactional, call, ledger, run, calls",
+    "each, checkpoint, record, self, describing, embedding, cumulative, counters",
+    "represent, accounting, intervals, rather, than, scalars, each, counter",
+    "fixed, width, positional, attempt, file, attempts, bin, preallocated",
+    "provider, external, reconciliation, store, every, call, tagged, deterministic",
+    "running, totals, checkpoint, every, jsonl, record, carries, cumulative",
+    "orphan, surviving, call, wrappers, each, provider, runs, inside",
+    "sealed, run, sqlite, store, stdlib, sqlite3, module, calls",
+    "lineage, root, shared, ledger, all, runs, descended, same",
+    "provider, side, reconciliation, each, attempt, sends, client, generated",
+    "keep, lineage, scoped, ledger, file, written, under, exclusive",
+    "model, budget, double, entry, bookkeeping, every, call, event",
+    "turn, possibly, completed, remotely, into, harvested, launching, each",
+    "run, prefix, closure, verification, harness, alongside, any, chosen"
+  ],
+  "method": "concept_tokens_and_leading_phrases/v3; Jaccard cluster threshold 0.5 or first-8-content-word phrase link; echo coverage 0.6 or first-16-word phrase link",
+  "measurement_type": "ADVISORY_HEURISTIC",
+  "limitations": "Not semantic equivalence, calibrated novelty, entailment or usefulness",
+  "participation": [
+    {
+      "operation": "GENERATED",
+      "transforming_component": "howldream",
+      "origin_component": "howldream",
+      "origin_provider": "claude",
+      "origin_model": "claude-opus-5-5",
+      "subject_count": 3,
+      "inference_occurred": true,
+      "note": "Dream prompted the provider; the provider authored the text."
+    },
+    {
+      "operation": "CLUSTERED",
+      "transforming_component": "howldream",
+      "origin_component": "howldream",
+      "origin_provider": null,
+      "origin_model": null,
+      "subject_count": 16,
+      "inference_occurred": false,
+      "note": "Deterministic concept-token clustering; no inference."
+    },
+    {
+      "operation": "RANKED",
+      "transforming_component": "howldream",
+      "origin_component": "howldream",
+      "origin_provider": null,
+      "origin_model": null,
+      "subject_count": 14,
+      "inference_occurred": false,
+      "note": "Advisory heuristic ranking; no execution authority."
+    }
+  ]
+}

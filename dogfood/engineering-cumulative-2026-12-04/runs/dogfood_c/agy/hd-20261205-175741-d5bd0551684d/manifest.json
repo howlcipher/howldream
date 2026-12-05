@@ -1,0 +1,210 @@
+{
+  "schema": "howldream.run/v1",
+  "run_id": "hd-20261205-175741-d5bd0551684d",
+  "experiment_id": "992c23e4f4f001d5f20fe25b86fcfa3e12665755d0bb8bcfdb7e30cd1ae0aa33",
+  "version": "0.4.5",
+  "git_commit": "6304f46df6db745c8113f155a7bf9439886a5459",
+  "implementation_hash": "c000fe5e2e423e655f1ad29762669dc6a5d1c41b67317da8bb68834535b25318",
+  "mode": "dream",
+  "started_at": "2026-12-05T17:57:41.585671+00:00",
+  "provider": {
+    "kind": "command",
+    "model": "gemini-4-hydrogen-medium",
+    "base_url": null,
+    "allow_remote": true,
+    "allow_local_inference": false,
+    "forbid_local_inference": true,
+    "timeout_seconds": 600,
+    "max_tokens": 4096
+  },
+  "capabilities": {
+    "supports_seed": false,
+    "supports_temperature": false,
+    "supports_top_p": false,
+    "supports_logprobs": false,
+    "supports_tool_calls": false,
+    "supports_structured_output": false,
+    "supports_token_usage": false,
+    "supports_local_instrumentation": false
+  },
+  "authority": "NONE",
+  "parent_run": null,
+  "status": "PARTIAL",
+  "errors": [
+    {
+      "candidate_id": "hd-20261205-175741-d5bd0551684d/candidates/0/0",
+      "code": "PROVIDER_FAILURE",
+      "failure": {
+        "category": "RATE_LIMIT",
+        "recovery": "RETRYABLE",
+        "retryable": true,
+        "exit_code": 3,
+        "sanitized_message": "rate limit reached",
+        "provider": "agy",
+        "model": null
+      },
+      "execution": {
+        "requested_provider": "command",
+        "selected_provider": "command",
+        "actual_provider": "agy",
+        "adapter": "agy-json",
+        "model": null,
+        "requested_model": "gemini-4-hydrogen-medium",
+        "deterministic": false,
+        "mocked": false,
+        "inference_occurred": null,
+        "remote": true,
+        "remote_observation": "OPERATOR_DECLARED",
+        "fallback_reason": null,
+        "elapsed_seconds": 2.630976761924103,
+        "usage": {
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "thinking_tokens": 0,
+          "cache_read_tokens": 0,
+          "total_tokens": 0
+        },
+        "cost": null,
+        "request_id": "3a401068-a9fe-4563-916e-2af2ea4d4d28",
+        "raw_output_received": true,
+        "parse_status": "FAILED",
+        "repair_attempted": false,
+        "sampling": null
+      }
+    },
+    {
+      "candidate_id": "hd-20261205-175741-d5bd0551684d/candidates/0/2",
+      "code": "PROVIDER_FAILURE",
+      "failure": {
+        "category": "RATE_LIMIT",
+        "recovery": "RETRYABLE",
+        "retryable": true,
+        "exit_code": 3,
+        "sanitized_message": "rate limit reached",
+        "provider": "agy",
+        "model": null
+      },
+      "execution": {
+        "requested_provider": "command",
+        "selected_provider": "command",
+        "actual_provider": "agy",
+        "adapter": "agy-json",
+        "model": null,
+        "requested_model": "gemini-4-hydrogen-medium",
+        "deterministic": false,
+        "mocked": false,
+        "inference_occurred": null,
+        "remote": true,
+        "remote_observation": "OPERATOR_DECLARED",
+        "fallback_reason": null,
+        "elapsed_seconds": 2.470156401162967,
+        "usage": {
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "thinking_tokens": 0,
+          "cache_read_tokens": 0,
+          "total_tokens": 0
+        },
+        "cost": null,
+        "request_id": "58e9d892-23e0-4b51-9240-be13aae89b32",
+        "raw_output_received": true,
+        "parse_status": "FAILED",
+        "repair_attempted": false,
+        "sampling": null
+      }
+    }
+  ],
+  "template_version": "line_experiment/v3",
+  "template_hash": "a81c2b67859b6b0bc8ad9ee0257b8ae5ebe6a7fb7b61e42b9cb9be5de29a28c4",
+  "structured_template": "structured/v1",
+  "resume": null,
+  "budget_enforcement": {
+    "max_calls": {
+      "limit": 5,
+      "enforcement": "hard_dream"
+    },
+    "per_call_timeout_seconds": {
+      "limit": 300,
+      "enforcement": "hard_provider",
+      "set_by": "operator_command_profile"
+    },
+    "max_tokens": {
+      "limit": 4096,
+      "enforcement": "advisory_not_sent"
+    },
+    "whole_run_deadline": {
+      "limit": null,
+      "enforcement": "none"
+    },
+    "structured_repairs": {
+      "limit": 1,
+      "enforcement": "hard_dream"
+    }
+  },
+  "source_hashes": {
+    "rural_library_context": "f52f7ab23d41ae140b1c0c54a96f5c920e4b41fcbfc2bb34a02e39f9e6d50149"
+  },
+  "replay": "CONFIGURATION_REPLAY_NOT_GUARANTEED",
+  "replay_available": true,
+  "warnings": [
+    "Verification is scoped to supplied evidence; generated text has no authority.",
+    "EXPERIMENT_CONTROL_NOT_APPLIED: inspect sampling requested/supported/applied; condition differences are confounded"
+  ],
+  "call_count": 4,
+  "call_count_basis": "attempted_calls",
+  "analysis": {
+    "version": "0.4.5",
+    "implementation_hash": "c000fe5e2e423e655f1ad29762669dc6a5d1c41b67317da8bb68834535b25318",
+    "analyzed_at": "2026-12-05T17:58:40.043310+00:00",
+    "git_commit": "6304f46df6db745c8113f155a7bf9439886a5459"
+  },
+  "participation": [
+    {
+      "operation": "GENERATED",
+      "transforming_component": "howldream",
+      "origin_component": "howldream",
+      "origin_provider": "agy",
+      "origin_model": "unknown",
+      "subject_count": 1,
+      "inference_occurred": true,
+      "note": "Dream prompted the provider; the provider authored the text."
+    },
+    {
+      "operation": "CLUSTERED",
+      "transforming_component": "howldream",
+      "origin_component": "howldream",
+      "origin_provider": null,
+      "origin_model": null,
+      "subject_count": 5,
+      "inference_occurred": false,
+      "note": "Deterministic concept-token clustering; no inference."
+    },
+    {
+      "operation": "RANKED",
+      "transforming_component": "howldream",
+      "origin_component": "howldream",
+      "origin_provider": null,
+      "origin_model": null,
+      "subject_count": 4,
+      "inference_occurred": false,
+      "note": "Advisory heuristic ranking; no execution authority."
+    }
+  ],
+  "observed_models": [
+    "unknown"
+  ],
+  "completed_at": "2026-12-05T17:58:40.070100+00:00",
+  "file_hashes": {
+    "baseline.jsonl": "56a4cece12bc8ab05692a2110997e0452a0ad16594f5da8d775044ba9bad033a",
+    "candidates.jsonl": "c6d21fbcff5261bfd90500462efdcb58f101d77bcc2a266ce7298a3f17d2c69f",
+    "claims.jsonl": "2cb40f4582b0cbeff7ca0099c62311909f51727a38a5ea92082b7ecfadfb3627",
+    "discovery.json": "e57cdc388068093ce085d76d5bd8b41f5e407b00d0cf2668772e3021a6319ab8",
+    "experiment.json": "85928a178c770ce19bfbdf51b644bf9e9522cc6e49024b448f4a679dd42b595c",
+    "handoff.json": "9ae26cbf7d407191abe541ff31220590446aad03fa51bdcc12c754920e2c4eea",
+    "metrics.json": "ff3716eaba64121db9b8bcee61ff2d8fc1162bdde49939ea6004565f8e6756d9",
+    "report.md": "bf17b644bdea3a7abeffdd30a2f0e454a3a7a44e27c85a16a37db26aa84882e5",
+    "scores.json": "926d89bbcd92353f2493f71af477fd5aa2037d4077527e773fecfe1bfba3f7ec",
+    "verification.jsonl": "814c3639bdb1d9418f9cf5a70869cf453eac119363ea84cbd3c7c97042529efb",
+    "exploration_envelope.json": "940611e8f796106a368c81c13ab969db0d87c8d7b4cb2e4e429aa859f6b8e9db"
+  }
+}

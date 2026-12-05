@@ -1,0 +1,2440 @@
+{
+  "cycle": {
+    "candidates": 21,
+    "unresolved": 0,
+    "by_classification": {
+      "new_discovery": 18,
+      "related_but_distinct": 3
+    },
+    "new_share": 0.857,
+    "fresh_share": 0.857
+  },
+  "comparator": "structured",
+  "provider_calls": 0,
+  "warnings": [],
+  "results": [
+    {
+      "candidate": "run-6f55b7860ec8b586",
+      "title": "Write-ahead intent/outcome call log with single fold function",
+      "comparisons": []
+    },
+    {
+      "candidate": "run-74ca724a6548a759",
+      "title": "Event-sourced slot state machine ledger",
+      "comparisons": [
+        {
+          "candidate_id": "run-74ca724a6548a759",
+          "match_id": "run-6f55b7860ec8b586",
+          "classification": "new_discovery",
+          "score": 0.066,
+          "basis": "scope_mismatch",
+          "confidence": "medium",
+          "rationale": "Scope differs or is unknown (approach: 'event-sourced-ledger' vs 'write-ahead-intent-log'); never treated as equivalent.",
+          "comparator": {
+            "name": "structured",
+            "version": "2"
+          },
+          "shared": [
+            "accounting",
+            "call",
+            "doubt",
+            "id",
+            "jsonl",
+            "kind",
+            "nested",
+            "only",
+            "resume",
+            "run"
+          ],
+          "distinguishing": [
+            "+accepted",
+            "+art",
+            "+callfinished",
+            "+calling",
+            "+callstarted",
+            "+carries",
+            "-absent",
+            "-add",
+            "-after",
+            "-all",
+            "-append",
+            "-attempt",
+            "approach: 'event-sourced-ledger' vs 'write-ahead-intent-log'"
+          ]
+        }
+      ]
+    },
+    {
+      "candidate": "run-aeef8557ef05854e",
+      "title": "Checkpoint-derived accounting with a pre-call started entry",
+      "comparisons": [
+        {
+          "candidate_id": "run-aeef8557ef05854e",
+          "match_id": "run-6f55b7860ec8b586",
+          "classification": "new_discovery",
+          "score": 0.129,
+          "basis": "scope_mismatch",
+          "confidence": "medium",
+          "rationale": "Scope differs or is unknown (approach: 'derived-from-checkpoint' vs 'write-ahead-intent-log'); never treated as equivalent.",
+          "comparator": {
+            "name": "structured",
+            "version": "2"
+          },
+          "shared": [
+            "accounting",
+            "all",
+            "append",
+            "before",
+            "call",
+            "calls",
+            "checkpoint",
+            "doubt",
+            "entry",
+            "file"
+          ],
+          "distinguishing": [
+            "+addition",
+            "+becomes",
+            "+but",
+            "+chain",
+            "+checkpoints",
+            "+completion",
+            "-absent",
+            "-add",
+            "-after",
+            "-attempt",
+            "-attempted",
+            "-between",
+            "approach: 'derived-from-checkpoint' vs 'write-ahead-intent-log'"
+          ]
+        },
+        {
+          "candidate_id": "run-aeef8557ef05854e",
+          "match_id": "run-74ca724a6548a759",
+          "classification": "new_discovery",
+          "score": 0.09,
+          "basis": "scope_mismatch",
+          "confidence": "medium",
+          "rationale": "Scope differs or is unknown (approach: 'derived-from-checkpoint' vs 'event-sourced-ledger'); never treated as equivalent.",
+          "comparator": {
+            "name": "structured",
+            "version": "2"
+          },
+          "shared": [
+            "accounting",
+            "call",
+            "counting",
+            "doubt",
+            "id",
+            "into",
+            "jsonl",
+            "kind",
+            "only",
+            "resume"
+          ],
+          "distinguishing": [
+            "+addition",
+            "+all",
+            "+append",
+            "+becomes",
+            "+before",
+            "+but",
+            "-accepted",
+            "-art",
+            "-callfinished",
+            "-calling",
+            "-callstarted",
+            "-carries",
+            "approach: 'derived-from-checkpoint' vs 'event-sourced-ledger'"
+          ]
+        }
+      ]
+    },
+    {
+      "candidate": "run-847b8979c8cb8fe2",
+      "title": "Deterministic idempotency-key marker files per call attempt",
+      "comparisons": [
+        {
+          "candidate_id": "run-847b8979c8cb8fe2",
+          "match_id": "run-6f55b7860ec8b586",
+          "classification": "new_discovery",
+          "score": 0.125,
+          "basis": "scope_mismatch",
+          "confidence": "medium",
+          "rationale": "Scope differs or is unknown (approach: 'idempotency-keys' vs 'write-ahead-intent-log'); never treated as equivalent.",
+          "comparator": {
+            "name": "structured",
+            "version": "2"
+          },
+          "shared": [
+            "accounting",
+            "after",
+            "attempt",
+            "attempted",
+            "before",
+            "call",
+            "calls",
+            "child",
+            "completed",
+            "doubt"
+          ],
+          "distinguishing": [
+            "+atomically",
+            "+because",
+            "+compute",
+            "+computing",
+            "+count",
+            "+creat",
+            "-absent",
+            "-add",
+            "-all",
+            "-append",
+            "-between",
+            "-carried",
+            "approach: 'idempotency-keys' vs 'write-ahead-intent-log'"
+          ]
+        },
+        {
+          "candidate_id": "run-847b8979c8cb8fe2",
+          "match_id": "run-aeef8557ef05854e",
+          "classification": "new_discovery",
+          "score": 0.098,
+          "basis": "scope_mismatch",
+          "confidence": "medium",
+          "rationale": "Scope differs or is unknown (approach: 'idempotency-keys' vs 'derived-from-checkpoint'); never treated as equivalent.",
+          "comparator": {
+            "name": "structured",
+            "version": "2"
+          },
+          "shared": [
+            "accounting",
+            "before",
+            "call",
+            "calls",
+            "count",
+            "doubt",
+            "existing",
+            "file",
+            "id",
+            "into"
+          ],
+          "distinguishing": [
+            "+after",
+            "+atomically",
+            "+attempt",
+            "+attempted",
+            "+because",
+            "+child",
+            "-addition",
+            "-all",
+            "-append",
+            "-becomes",
+            "-but",
+            "-chain",
+            "approach: 'idempotency-keys' vs 'derived-from-checkpoint'"
+          ]
+        },
+        {
+          "candidate_id": "run-847b8979c8cb8fe2",
+          "match_id": "run-74ca724a6548a759",
+          "classification": "new_discovery",
+          "score": 0.063,
+          "basis": "scope_mismatch",
+          "confidence": "medium",
+          "rationale": "Scope differs or is unknown (approach: 'idempotency-keys' vs 'event-sourced-ledger'); never treated as equivalent.",
+          "comparator": {
+            "name": "structured",
+            "version": "2"
+          },
+          "shared": [
+            "accounting",
+            "call",
+            "doubt",
+            "id",
+            "into",
+            "kind",
+            "nested",
+            "open",
+            "run",
+            "slot"
+          ],
+          "distinguishing": [
+            "+after",
+            "+atomically",
+            "+attempt",
+            "+attempted",
+            "+because",
+            "+before",
+            "-accepted",
+            "-art",
+            "-callfinished",
+            "-calling",
+            "-callstarted",
+            "-carries",
+            "approach: 'idempotency-keys' vs 'event-sourced-ledger'"
+          ]
+        }
+      ]
+    },
+    {
+      "candidate": "run-8d25081f648d33bb",
+      "title": "Write-ahead intent/outcome log folded by one reducer",
+      "comparisons": [
+        {
+          "candidate_id": "run-8d25081f648d33bb",
+          "match_id": "run-6f55b7860ec8b586",
+          "classification": "related_but_distinct",
+          "score": 0.211,
+          "basis": "partial_overlap",
+          "confidence": "low",
+          "rationale": "Partial overlap (mechanism 0.35, entities 0.00).",
+          "comparator": {
+            "name": "structured",
+            "version": "2"
+          },
+          "shared": [
+            "after",
+            "all",
+            "append",
+            "attempted",
+            "before",
+            "call",
+            "calls",
+            "charged",
+            "child",
+            "completed"
+          ],
+          "distinguishing": [
+            "+accepted",
+            "+art",
+            "+baseline",
+            "+becomes",
+            "+cli",
+            "+come",
+            "-absent",
+            "-accounting",
+            "-add",
+            "-attempt",
+            "-between",
+            "-carried"
+          ]
+        },
+        {
+          "candidate_id": "run-8d25081f648d33bb",
+          "match_id": "run-aeef8557ef05854e",
+          "classification": "new_discovery",
+          "score": 0.101,
+          "basis": "scope_mismatch",
+          "confidence": "medium",
+          "rationale": "Scope differs or is unknown (approach: 'write-ahead-intent-log' vs 'derived-from-checkpoint'); never treated as equivalent.",
+          "comparator": {
+            "name": "structured",
+            "version": "2"
+          },
+          "shared": [
+            "all",
+            "append",
+            "becomes",
+            "before",
+            "call",
+            "calls",
+            "id",
+            "kind",
+            "only",
+            "parent"
+          ],
+          "distinguishing": [
+            "+accepted",
+            "+after",
+            "+art",
+            "+attempted",
+            "+baseline",
+            "+charged",
+            "-accounting",
+            "-addition",
+            "-but",
+            "-chain",
+            "-checkpoint",
+            "-checkpoints",
+            "approach: 'write-ahead-intent-log' vs 'derived-from-checkpoint'"
+          ]
+        },
+        {
+          "candidate_id": "run-8d25081f648d33bb",
+          "match_id": "run-74ca724a6548a759",
+          "classification": "new_discovery",
+          "score": 0.094,
+          "basis": "scope_mismatch",
+          "confidence": "medium",
+          "rationale": "Scope differs or is unknown (approach: 'write-ahead-intent-log' vs 'event-sourced-ledger'); never treated as equivalent.",
+          "comparator": {
+            "name": "structured",
+            "version": "2"
+          },
+          "shared": [
+            "accepted",
+            "art",
+            "call",
+            "folds",
+            "id",
+            "kind",
+            "ledger",
+            "only",
+            "prior",
+            "rejected"
+          ],
+          "distinguishing": [
+            "+after",
+            "+all",
+            "+append",
+            "+attempted",
+            "+baseline",
+            "+becomes",
+            "-accounting",
+            "-callfinished",
+            "-calling",
+            "-callstarted",
+            "-carries",
+            "-counting",
+            "approach: 'write-ahead-intent-log' vs 'event-sourced-ledger'"
+          ]
+        }
+      ]
+    },
+    {
+      "candidate": "run-9d0642ac3f3af321",
+      "title": "Derive-only accounting from existing checkpoint entries",
+      "comparisons": [
+        {
+          "candidate_id": "run-9d0642ac3f3af321",
+          "match_id": "run-aeef8557ef05854e",
+          "classification": "new_discovery",
+          "score": 0.128,
+          "basis": "low_overlap",
+          "confidence": "medium",
+          "rationale": "Little shared mechanism (0.21) or entities (0.00).",
+          "comparator": {
+            "name": "structured",
+            "version": "2"
+          },
+          "shared": [
+            "accounting",
+            "append",
+            "but",
+            "call",
+            "calls",
+            "checkpoint",
+            "count",
+            "counting",
+            "each",
+            "entries"
+          ],
+          "distinguishing": [
+            "+add",
+            "+after",
+            "+art",
+            "+attempts",
+            "+budget",
+            "+current",
+            "-addition",
+            "-all",
+            "-becomes",
+            "-before",
+            "-chain",
+            "-checkpoints"
+          ]
+        },
+        {
+          "candidate_id": "run-9d0642ac3f3af321",
+          "match_id": "run-8d25081f648d33bb",
+          "classification": "new_discovery",
+          "score": 0.103,
+          "basis": "scope_mismatch",
+          "confidence": "medium",
+          "rationale": "Scope differs or is unknown (approach: 'derived-from-checkpoint' vs 'write-ahead-intent-log'); never treated as equivalent.",
+          "comparator": {
+            "name": "structured",
+            "version": "2"
+          },
+          "shared": [
+            "after",
+            "append",
+            "art",
+            "call",
+            "calls",
+            "fold",
+            "folds",
+            "kind",
+            "loop",
+            "prior"
+          ],
+          "distinguishing": [
+            "+accounting",
+            "+add",
+            "+attempts",
+            "+budget",
+            "+but",
+            "+checkpoint",
+            "-accepted",
+            "-all",
+            "-attempted",
+            "-baseline",
+            "-becomes",
+            "-before",
+            "approach: 'derived-from-checkpoint' vs 'write-ahead-intent-log'"
+          ]
+        },
+        {
+          "candidate_id": "run-9d0642ac3f3af321",
+          "match_id": "run-74ca724a6548a759",
+          "classification": "new_discovery",
+          "score": 0.092,
+          "basis": "scope_mismatch",
+          "confidence": "medium",
+          "rationale": "Scope differs or is unknown (approach: 'derived-from-checkpoint' vs 'event-sourced-ledger'); never treated as equivalent.",
+          "comparator": {
+            "name": "structured",
+            "version": "2"
+          },
+          "shared": [
+            "accounting",
+            "art",
+            "call",
+            "counting",
+            "folds",
+            "kind",
+            "prior",
+            "reducer",
+            "rejected",
+            "repair"
+          ],
+          "distinguishing": [
+            "+add",
+            "+after",
+            "+append",
+            "+attempts",
+            "+budget",
+            "+but",
+            "-accepted",
+            "-callfinished",
+            "-calling",
+            "-callstarted",
+            "-carries",
+            "-derives",
+            "approach: 'derived-from-checkpoint' vs 'event-sourced-ledger'"
+          ]
+        }
+      ]
+    },
+    {
+      "candidate": "run-54429a01a3257340",
+      "title": "Lineage-chained event ledger with sealed genesis snapshots",
+      "comparisons": [
+        {
+          "candidate_id": "run-54429a01a3257340",
+          "match_id": "run-8d25081f648d33bb",
+          "classification": "new_discovery",
+          "score": 0.099,
+          "basis": "scope_mismatch",
+          "confidence": "medium",
+          "rationale": "Scope differs or is unknown (approach: 'event-sourced-ledger' vs 'write-ahead-intent-log'); never treated as equivalent.",
+          "comparator": {
+            "name": "structured",
+            "version": "2"
+          },
+          "shared": [
+            "append",
+            "attempted",
+            "call",
+            "child",
+            "completed",
+            "dangling",
+            "id",
+            "intents",
+            "ledger",
+            "only"
+          ],
+          "distinguishing": [
+            "+accounting",
+            "+ancestor",
+            "+begins",
+            "+but",
+            "+carried",
+            "+chained",
+            "-accepted",
+            "-after",
+            "-all",
+            "-art",
+            "-baseline",
+            "-becomes",
+            "approach: 'event-sourced-ledger' vs 'write-ahead-intent-log'"
+          ]
+        },
+        {
+          "candidate_id": "run-54429a01a3257340",
+          "match_id": "run-aeef8557ef05854e",
+          "classification": "new_discovery",
+          "score": 0.089,
+          "basis": "scope_mismatch",
+          "confidence": "medium",
+          "rationale": "Scope differs or is unknown (approach: 'event-sourced-ledger' vs 'derived-from-checkpoint'); never treated as equivalent.",
+          "comparator": {
+            "name": "structured",
+            "version": "2"
+          },
+          "shared": [
+            "accounting",
+            "append",
+            "but",
+            "call",
+            "count",
+            "each",
+            "id",
+            "into",
+            "only",
+            "parent"
+          ],
+          "distinguishing": [
+            "+ancestor",
+            "+attempted",
+            "+begins",
+            "+carried",
+            "+chained",
+            "+child",
+            "-addition",
+            "-all",
+            "-becomes",
+            "-before",
+            "-calls",
+            "-chain",
+            "approach: 'event-sourced-ledger' vs 'derived-from-checkpoint'"
+          ]
+        },
+        {
+          "candidate_id": "run-54429a01a3257340",
+          "match_id": "run-6f55b7860ec8b586",
+          "classification": "new_discovery",
+          "score": 0.088,
+          "basis": "scope_mismatch",
+          "confidence": "medium",
+          "rationale": "Scope differs or is unknown (approach: 'event-sourced-ledger' vs 'write-ahead-intent-log'); never treated as equivalent.",
+          "comparator": {
+            "name": "structured",
+            "version": "2"
+          },
+          "shared": [
+            "accounting",
+            "append",
+            "attempted",
+            "call",
+            "carried",
+            "child",
+            "completed",
+            "id",
+            "intents",
+            "lineage"
+          ],
+          "distinguishing": [
+            "+ancestor",
+            "+begins",
+            "+but",
+            "+chained",
+            "+count",
+            "+crc",
+            "-absent",
+            "-add",
+            "-after",
+            "-all",
+            "-attempt",
+            "-before",
+            "approach: 'event-sourced-ledger' vs 'write-ahead-intent-log'"
+          ]
+        }
+      ]
+    },
+    {
+      "candidate": "run-b30129fa1c32def5",
+      "title": "Deterministic logical call identities across a lineage",
+      "comparisons": [
+        {
+          "candidate_id": "run-b30129fa1c32def5",
+          "match_id": "run-8d25081f648d33bb",
+          "classification": "new_discovery",
+          "score": 0.113,
+          "basis": "scope_mismatch",
+          "confidence": "medium",
+          "rationale": "Scope differs or is unknown (approach: 'idempotency-keys' vs 'write-ahead-intent-log'); never treated as equivalent.",
+          "comparator": {
+            "name": "structured",
+            "version": "2"
+          },
+          "shared": [
+            "art",
+            "call",
+            "calls",
+            "dangling",
+            "id",
+            "issues",
+            "kind",
+            "ledger",
+            "only",
+            "prior"
+          ],
+          "distinguishing": [
+            "+accepts",
+            "+ancestors",
+            "+attempt",
+            "+can",
+            "+computes",
+            "+cost",
+            "-accepted",
+            "-after",
+            "-all",
+            "-append",
+            "-attempted",
+            "-baseline",
+            "approach: 'idempotency-keys' vs 'write-ahead-intent-log'"
+          ]
+        },
+        {
+          "candidate_id": "run-b30129fa1c32def5",
+          "match_id": "run-9d0642ac3f3af321",
+          "classification": "new_discovery",
+          "score": 0.091,
+          "basis": "scope_mismatch",
+          "confidence": "medium",
+          "rationale": "Scope differs or is unknown (approach: 'idempotency-keys' vs 'derived-from-checkpoint'); never treated as equivalent.",
+          "comparator": {
+            "name": "structured",
+            "version": "2"
+          },
+          "shared": [
+            "art",
+            "call",
+            "calls",
+            "every",
+            "kind",
+            "prior",
+            "provider",
+            "record",
+            "recorded",
+            "repair"
+          ],
+          "distinguishing": [
+            "+accepts",
+            "+ancestors",
+            "+attempt",
+            "+can",
+            "+computes",
+            "+cost",
+            "-accounting",
+            "-add",
+            "-after",
+            "-append",
+            "-attempts",
+            "-budget",
+            "approach: 'idempotency-keys' vs 'derived-from-checkpoint'"
+          ]
+        },
+        {
+          "candidate_id": "run-b30129fa1c32def5",
+          "match_id": "run-74ca724a6548a759",
+          "classification": "new_discovery",
+          "score": 0.08,
+          "basis": "scope_mismatch",
+          "confidence": "medium",
+          "rationale": "Scope differs or is unknown (approach: 'idempotency-keys' vs 'event-sourced-ledger'); never treated as equivalent.",
+          "comparator": {
+            "name": "structured",
+            "version": "2"
+          },
+          "shared": [
+            "art",
+            "call",
+            "id",
+            "kind",
+            "ledger",
+            "only",
+            "prior",
+            "repair",
+            "resume",
+            "retry"
+          ],
+          "distinguishing": [
+            "+accepts",
+            "+ancestors",
+            "+attempt",
+            "+calls",
+            "+can",
+            "+computes",
+            "-accepted",
+            "-accounting",
+            "-callfinished",
+            "-calling",
+            "-callstarted",
+            "-carries",
+            "approach: 'idempotency-keys' vs 'event-sourced-ledger'"
+          ]
+        }
+      ]
+    },
+    {
+      "candidate": "run-b2e5e99c51f23443",
+      "title": "Filesystem ticket ledger using O_EXCL budget claims",
+      "comparisons": [
+        {
+          "candidate_id": "run-b2e5e99c51f23443",
+          "match_id": "run-847b8979c8cb8fe2",
+          "classification": "new_discovery",
+          "score": 0.135,
+          "basis": "scope_mismatch",
+          "confidence": "medium",
+          "rationale": "Scope differs or is unknown (approach: 'other' vs 'idempotency-keys'); never treated as equivalent.",
+          "comparator": {
+            "name": "structured",
+            "version": "2"
+          },
+          "shared": [
+            "attempted",
+            "call",
+            "calls",
+            "completed",
+            "creat",
+            "directory",
+            "done",
+            "excl",
+            "file",
+            "files"
+          ],
+          "distinguishing": [
+            "+below",
+            "+budget",
+            "+check",
+            "+children",
+            "+claiming",
+            "+come",
+            "-accounting",
+            "-after",
+            "-atomically",
+            "-attempt",
+            "-because",
+            "-before",
+            "approach: 'other' vs 'idempotency-keys'"
+          ]
+        },
+        {
+          "candidate_id": "run-b2e5e99c51f23443",
+          "match_id": "run-8d25081f648d33bb",
+          "classification": "new_discovery",
+          "score": 0.088,
+          "basis": "scope_mismatch",
+          "confidence": "medium",
+          "rationale": "Scope differs or is unknown (approach: 'other' vs 'write-ahead-intent-log'); never treated as equivalent.",
+          "comparator": {
+            "name": "structured",
+            "version": "2"
+          },
+          "shared": [
+            "attempted",
+            "call",
+            "calls",
+            "come",
+            "completed",
+            "counts",
+            "fsync",
+            "intent",
+            "intents",
+            "kind"
+          ],
+          "distinguishing": [
+            "+below",
+            "+budget",
+            "+check",
+            "+children",
+            "+claiming",
+            "+completion",
+            "-accepted",
+            "-after",
+            "-all",
+            "-append",
+            "-art",
+            "-baseline",
+            "approach: 'other' vs 'write-ahead-intent-log'"
+          ]
+        },
+        {
+          "candidate_id": "run-b2e5e99c51f23443",
+          "match_id": "run-6f55b7860ec8b586",
+          "classification": "new_discovery",
+          "score": 0.083,
+          "basis": "scope_mismatch",
+          "confidence": "medium",
+          "rationale": "Scope differs or is unknown (approach: 'other' vs 'write-ahead-intent-log'); never treated as equivalent.",
+          "comparator": {
+            "name": "structured",
+            "version": "2"
+          },
+          "shared": [
+            "attempted",
+            "call",
+            "calls",
+            "completed",
+            "dir",
+            "file",
+            "fsync",
+            "intent",
+            "intents",
+            "kind"
+          ],
+          "distinguishing": [
+            "+below",
+            "+budget",
+            "+check",
+            "+children",
+            "+claiming",
+            "+come",
+            "-absent",
+            "-accounting",
+            "-add",
+            "-after",
+            "-all",
+            "-append",
+            "approach: 'other' vs 'write-ahead-intent-log'"
+          ]
+        }
+      ]
+    },
+    {
+      "candidate": "run-588b52199bcb81f7",
+      "title": "Supervisor process that owns the ledger",
+      "comparisons": [
+        {
+          "candidate_id": "run-588b52199bcb81f7",
+          "match_id": "run-8d25081f648d33bb",
+          "classification": "new_discovery",
+          "score": 0.071,
+          "basis": "scope_mismatch",
+          "confidence": "medium",
+          "rationale": "Scope differs or is unknown (approach: 'other' vs 'write-ahead-intent-log'); never treated as equivalent.",
+          "comparator": {
+            "name": "structured",
+            "version": "2"
+          },
+          "shared": [
+            "call",
+            "child",
+            "dangling",
+            "holds",
+            "intent",
+            "intents",
+            "ledger",
+            "loop",
+            "only",
+            "outcome"
+          ],
+          "distinguishing": [
+            "+abandoned",
+            "+abnormally",
+            "+appends",
+            "+case",
+            "+descriptor",
+            "+exit",
+            "-accepted",
+            "-after",
+            "-all",
+            "-append",
+            "-art",
+            "-attempted",
+            "approach: 'other' vs 'write-ahead-intent-log'"
+          ]
+        },
+        {
+          "candidate_id": "run-588b52199bcb81f7",
+          "match_id": "run-6f55b7860ec8b586",
+          "classification": "new_discovery",
+          "score": 0.061,
+          "basis": "scope_mismatch",
+          "confidence": "medium",
+          "rationale": "Scope differs or is unknown (approach: 'other' vs 'write-ahead-intent-log'); never treated as equivalent.",
+          "comparator": {
+            "name": "structured",
+            "version": "2"
+          },
+          "shared": [
+            "call",
+            "child",
+            "file",
+            "intent",
+            "intents",
+            "loop",
+            "only",
+            "outcome",
+            "run",
+            "subprocess"
+          ],
+          "distinguishing": [
+            "+abandoned",
+            "+abnormally",
+            "+appends",
+            "+case",
+            "+dangling",
+            "+descriptor",
+            "-absent",
+            "-accounting",
+            "-add",
+            "-after",
+            "-all",
+            "-append",
+            "approach: 'other' vs 'write-ahead-intent-log'"
+          ]
+        },
+        {
+          "candidate_id": "run-588b52199bcb81f7",
+          "match_id": "run-54429a01a3257340",
+          "classification": "new_discovery",
+          "score": 0.061,
+          "basis": "scope_mismatch",
+          "confidence": "medium",
+          "rationale": "Scope differs or is unknown (approach: 'other' vs 'event-sourced-ledger'); never treated as equivalent.",
+          "comparator": {
+            "name": "structured",
+            "version": "2"
+          },
+          "shared": [
+            "call",
+            "child",
+            "dangling",
+            "intents",
+            "killed",
+            "ledger",
+            "only",
+            "records",
+            "run"
+          ],
+          "distinguishing": [
+            "+abandoned",
+            "+abnormally",
+            "+appends",
+            "+case",
+            "+descriptor",
+            "+exit",
+            "-accounting",
+            "-ancestor",
+            "-append",
+            "-attempted",
+            "-begins",
+            "-but",
+            "approach: 'other' vs 'event-sourced-ledger'"
+          ]
+        }
+      ]
+    },
+    {
+      "candidate": "run-992d8b5615db6852",
+      "title": "Write-ahead intent/outcome ledger with a single pure fold",
+      "comparisons": [
+        {
+          "candidate_id": "run-992d8b5615db6852",
+          "match_id": "run-8d25081f648d33bb",
+          "classification": "related_but_distinct",
+          "score": 0.162,
+          "basis": "partial_overlap",
+          "confidence": "low",
+          "rationale": "Partial overlap (mechanism 0.27, entities 0.00).",
+          "comparator": {
+            "name": "structured",
+            "version": "2"
+          },
+          "shared": [
+            "attempted",
+            "before",
+            "call",
+            "cli",
+            "completed",
+            "failed",
+            "folds",
+            "id",
+            "intent",
+            "kind"
+          ],
+          "distinguishing": [
+            "+account",
+            "+accounting",
+            "+ancestor",
+            "+appends",
+            "+attempt",
+            "+chain",
+            "-accepted",
+            "-after",
+            "-all",
+            "-append",
+            "-art",
+            "-baseline"
+          ]
+        },
+        {
+          "candidate_id": "run-992d8b5615db6852",
+          "match_id": "run-6f55b7860ec8b586",
+          "classification": "related_but_distinct",
+          "score": 0.16,
+          "basis": "partial_overlap",
+          "confidence": "low",
+          "rationale": "Partial overlap (mechanism 0.27, entities 0.00).",
+          "comparator": {
+            "name": "structured",
+            "version": "2"
+          },
+          "shared": [
+            "accounting",
+            "attempt",
+            "attempted",
+            "before",
+            "call",
+            "completed",
+            "failed",
+            "file",
+            "function",
+            "id"
+          ],
+          "distinguishing": [
+            "+account",
+            "+ancestor",
+            "+appends",
+            "+chain",
+            "+cli",
+            "+code",
+            "-absent",
+            "-add",
+            "-after",
+            "-all",
+            "-append",
+            "-between"
+          ]
+        },
+        {
+          "candidate_id": "run-992d8b5615db6852",
+          "match_id": "run-aeef8557ef05854e",
+          "classification": "new_discovery",
+          "score": 0.102,
+          "basis": "scope_mismatch",
+          "confidence": "medium",
+          "rationale": "Scope differs or is unknown (approach: 'write-ahead-intent-log' vs 'derived-from-checkpoint'); never treated as equivalent.",
+          "comparator": {
+            "name": "structured",
+            "version": "2"
+          },
+          "shared": [
+            "accounting",
+            "before",
+            "call",
+            "chain",
+            "each",
+            "file",
+            "id",
+            "kind",
+            "only",
+            "parent"
+          ],
+          "distinguishing": [
+            "+account",
+            "+ancestor",
+            "+appends",
+            "+attempt",
+            "+attempted",
+            "+cli",
+            "-addition",
+            "-all",
+            "-append",
+            "-becomes",
+            "-but",
+            "-calls",
+            "approach: 'write-ahead-intent-log' vs 'derived-from-checkpoint'"
+          ]
+        }
+      ]
+    },
+    {
+      "candidate": "run-f8b288c13ef23941",
+      "title": "Pre-minted budget tickets transferred across resume",
+      "comparisons": [
+        {
+          "candidate_id": "run-f8b288c13ef23941",
+          "match_id": "run-6f55b7860ec8b586",
+          "classification": "new_discovery",
+          "score": 0.141,
+          "basis": "scope_mismatch",
+          "confidence": "medium",
+          "rationale": "Scope differs or is unknown (approach: 'other' vs 'write-ahead-intent-log'); never treated as equivalent.",
+          "comparator": {
+            "name": "structured",
+            "version": "2"
+          },
+          "shared": [
+            "append",
+            "before",
+            "call",
+            "calls",
+            "child",
+            "file",
+            "fsync",
+            "header",
+            "id",
+            "ids"
+          ],
+          "distinguishing": [
+            "+adopt",
+            "+adopts",
+            "+budget",
+            "+can",
+            "+claim",
+            "+conserved",
+            "-absent",
+            "-accounting",
+            "-add",
+            "-after",
+            "-all",
+            "-attempt",
+            "approach: 'other' vs 'write-ahead-intent-log'"
+          ]
+        },
+        {
+          "candidate_id": "run-f8b288c13ef23941",
+          "match_id": "run-8d25081f648d33bb",
+          "classification": "new_discovery",
+          "score": 0.099,
+          "basis": "scope_mismatch",
+          "confidence": "medium",
+          "rationale": "Scope differs or is unknown (approach: 'other' vs 'write-ahead-intent-log'); never treated as equivalent.",
+          "comparator": {
+            "name": "structured",
+            "version": "2"
+          },
+          "shared": [
+            "append",
+            "before",
+            "call",
+            "calls",
+            "child",
+            "fsync",
+            "id",
+            "max",
+            "only",
+            "parent"
+          ],
+          "distinguishing": [
+            "+adopt",
+            "+adopts",
+            "+budget",
+            "+can",
+            "+claim",
+            "+conserved",
+            "-accepted",
+            "-after",
+            "-all",
+            "-art",
+            "-attempted",
+            "-baseline",
+            "approach: 'other' vs 'write-ahead-intent-log'"
+          ]
+        },
+        {
+          "candidate_id": "run-f8b288c13ef23941",
+          "match_id": "run-aeef8557ef05854e",
+          "classification": "new_discovery",
+          "score": 0.088,
+          "basis": "scope_mismatch",
+          "confidence": "medium",
+          "rationale": "Scope differs or is unknown (approach: 'other' vs 'derived-from-checkpoint'); never treated as equivalent.",
+          "comparator": {
+            "name": "structured",
+            "version": "2"
+          },
+          "shared": [
+            "append",
+            "before",
+            "call",
+            "calls",
+            "file",
+            "id",
+            "jsonl",
+            "only",
+            "parent",
+            "resume"
+          ],
+          "distinguishing": [
+            "+adopt",
+            "+adopts",
+            "+budget",
+            "+can",
+            "+child",
+            "+claim",
+            "-accounting",
+            "-addition",
+            "-all",
+            "-becomes",
+            "-but",
+            "-chain",
+            "approach: 'other' vs 'derived-from-checkpoint'"
+          ]
+        }
+      ]
+    },
+    {
+      "candidate": "run-1a27cea9086f6af9",
+      "title": "Filesystem directory as the ledger (O_EXCL create + atomic rename)",
+      "comparisons": [
+        {
+          "candidate_id": "run-1a27cea9086f6af9",
+          "match_id": "run-b2e5e99c51f23443",
+          "classification": "new_discovery",
+          "score": 0.13,
+          "basis": "low_overlap",
+          "confidence": "medium",
+          "rationale": "Little shared mechanism (0.22) or entities (0.00).",
+          "comparator": {
+            "name": "structured",
+            "version": "2"
+          },
+          "shared": [
+            "calls",
+            "counts",
+            "creat",
+            "directory",
+            "done",
+            "excl",
+            "file",
+            "kind",
+            "listing",
+            "o"
+          ],
+          "distinguishing": [
+            "+attempt",
+            "+child",
+            "+creates",
+            "+derived",
+            "+each",
+            "+failed",
+            "-attempted",
+            "-below",
+            "-budget",
+            "-call",
+            "-check",
+            "-children"
+          ]
+        },
+        {
+          "candidate_id": "run-1a27cea9086f6af9",
+          "match_id": "run-847b8979c8cb8fe2",
+          "classification": "new_discovery",
+          "score": 0.117,
+          "basis": "scope_mismatch",
+          "confidence": "medium",
+          "rationale": "Scope differs or is unknown (approach: 'other' vs 'idempotency-keys'); never treated as equivalent.",
+          "comparator": {
+            "name": "structured",
+            "version": "2"
+          },
+          "shared": [
+            "attempt",
+            "calls",
+            "child",
+            "creat",
+            "directory",
+            "done",
+            "excl",
+            "file",
+            "kind",
+            "o"
+          ],
+          "distinguishing": [
+            "+counts",
+            "+creates",
+            "+derived",
+            "+each",
+            "+failed",
+            "+fsyncs",
+            "-accounting",
+            "-after",
+            "-atomically",
+            "-attempted",
+            "-because",
+            "-before",
+            "approach: 'other' vs 'idempotency-keys'"
+          ]
+        },
+        {
+          "candidate_id": "run-1a27cea9086f6af9",
+          "match_id": "run-992d8b5615db6852",
+          "classification": "new_discovery",
+          "score": 0.115,
+          "basis": "scope_mismatch",
+          "confidence": "medium",
+          "rationale": "Scope differs or is unknown (approach: 'other' vs 'write-ahead-intent-log'); never treated as equivalent.",
+          "comparator": {
+            "name": "structured",
+            "version": "2"
+          },
+          "shared": [
+            "attempt",
+            "each",
+            "failed",
+            "file",
+            "fsyncs",
+            "kind",
+            "only",
+            "own",
+            "parent",
+            "plus"
+          ],
+          "distinguishing": [
+            "+calls",
+            "+child",
+            "+counts",
+            "+creat",
+            "+creates",
+            "+derived",
+            "-account",
+            "-accounting",
+            "-ancestor",
+            "-appends",
+            "-attempted",
+            "-before",
+            "approach: 'other' vs 'write-ahead-intent-log'"
+          ]
+        }
+      ]
+    },
+    {
+      "candidate": "run-02a71952bd210d61",
+      "title": "Content-addressed call ids with frozen-prefix lineage",
+      "comparisons": [
+        {
+          "candidate_id": "run-02a71952bd210d61",
+          "match_id": "run-992d8b5615db6852",
+          "classification": "new_discovery",
+          "score": 0.122,
+          "basis": "scope_mismatch",
+          "confidence": "medium",
+          "rationale": "Scope differs or is unknown (approach: 'idempotency-keys' vs 'write-ahead-intent-log'); never treated as equivalent.",
+          "comparator": {
+            "name": "structured",
+            "version": "2"
+          },
+          "shared": [
+            "account",
+            "ancestor",
+            "attempt",
+            "call",
+            "each",
+            "folds",
+            "id",
+            "kind",
+            "loop",
+            "parent"
+          ],
+          "distinguishing": [
+            "+byte",
+            "+carried",
+            "+child",
+            "+copies",
+            "+deduplicating",
+            "+header",
+            "-accounting",
+            "-appends",
+            "-attempted",
+            "-before",
+            "-chain",
+            "-cli",
+            "approach: 'idempotency-keys' vs 'write-ahead-intent-log'"
+          ]
+        },
+        {
+          "candidate_id": "run-02a71952bd210d61",
+          "match_id": "run-54429a01a3257340",
+          "classification": "new_discovery",
+          "score": 0.114,
+          "basis": "scope_mismatch",
+          "confidence": "medium",
+          "rationale": "Scope differs or is unknown (approach: 'idempotency-keys' vs 'event-sourced-ledger'); never treated as equivalent.",
+          "comparator": {
+            "name": "structured",
+            "version": "2"
+          },
+          "shared": [
+            "ancestor",
+            "call",
+            "carried",
+            "child",
+            "each",
+            "id",
+            "ledger",
+            "parent",
+            "recorded",
+            "records"
+          ],
+          "distinguishing": [
+            "+account",
+            "+attempt",
+            "+byte",
+            "+copies",
+            "+deduplicating",
+            "+folds",
+            "-accounting",
+            "-append",
+            "-attempted",
+            "-begins",
+            "-but",
+            "-chained",
+            "approach: 'idempotency-keys' vs 'event-sourced-ledger'"
+          ]
+        },
+        {
+          "candidate_id": "run-02a71952bd210d61",
+          "match_id": "run-b30129fa1c32def5",
+          "classification": "new_discovery",
+          "score": 0.105,
+          "basis": "low_overlap",
+          "confidence": "medium",
+          "rationale": "Little shared mechanism (0.18) or entities (0.00).",
+          "comparator": {
+            "name": "structured",
+            "version": "2"
+          },
+          "shared": [
+            "attempt",
+            "call",
+            "id",
+            "ids",
+            "index",
+            "kind",
+            "ledger",
+            "recorded",
+            "resume",
+            "root"
+          ],
+          "distinguishing": [
+            "+account",
+            "+ancestor",
+            "+byte",
+            "+carried",
+            "+child",
+            "+copies",
+            "-accepts",
+            "-ancestors",
+            "-art",
+            "-calls",
+            "-can",
+            "-computes"
+          ]
+        }
+      ]
+    },
+    {
+      "candidate": "run-0dfd0fbb94d01317",
+      "title": "Per-slot state machine folded from transition events",
+      "comparisons": [
+        {
+          "candidate_id": "run-0dfd0fbb94d01317",
+          "match_id": "run-8d25081f648d33bb",
+          "classification": "new_discovery",
+          "score": 0.117,
+          "basis": "scope_mismatch",
+          "confidence": "medium",
+          "rationale": "Scope differs or is unknown (approach: 'event-sourced-ledger' vs 'write-ahead-intent-log'); never treated as equivalent.",
+          "comparator": {
+            "name": "structured",
+            "version": "2"
+          },
+          "shared": [
+            "accepted",
+            "art",
+            "call",
+            "calls",
+            "failed",
+            "folded",
+            "id",
+            "invalid",
+            "json",
+            "ledger"
+          ],
+          "distinguishing": [
+            "+budget",
+            "+counters",
+            "+counting",
+            "+derived",
+            "+empty",
+            "+every",
+            "-after",
+            "-all",
+            "-append",
+            "-attempted",
+            "-baseline",
+            "-becomes",
+            "approach: 'event-sourced-ledger' vs 'write-ahead-intent-log'"
+          ]
+        },
+        {
+          "candidate_id": "run-0dfd0fbb94d01317",
+          "match_id": "run-74ca724a6548a759",
+          "classification": "new_discovery",
+          "score": 0.108,
+          "basis": "low_overlap",
+          "confidence": "medium",
+          "rationale": "Little shared mechanism (0.18) or entities (0.00).",
+          "comparator": {
+            "name": "structured",
+            "version": "2"
+          },
+          "shared": [
+            "accepted",
+            "art",
+            "call",
+            "counting",
+            "id",
+            "ledger",
+            "only",
+            "prior",
+            "rejected",
+            "repair"
+          ],
+          "distinguishing": [
+            "+budget",
+            "+calls",
+            "+counters",
+            "+derived",
+            "+empty",
+            "+every",
+            "-accounting",
+            "-callfinished",
+            "-calling",
+            "-callstarted",
+            "-carries",
+            "-derives"
+          ]
+        },
+        {
+          "candidate_id": "run-0dfd0fbb94d01317",
+          "match_id": "run-b30129fa1c32def5",
+          "classification": "new_discovery",
+          "score": 0.107,
+          "basis": "scope_mismatch",
+          "confidence": "medium",
+          "rationale": "Scope differs or is unknown (approach: 'event-sourced-ledger' vs 'idempotency-keys'); never treated as equivalent.",
+          "comparator": {
+            "name": "structured",
+            "version": "2"
+          },
+          "shared": [
+            "art",
+            "call",
+            "calls",
+            "every",
+            "id",
+            "ledger",
+            "only",
+            "prior",
+            "repair",
+            "resume"
+          ],
+          "distinguishing": [
+            "+accepted",
+            "+budget",
+            "+counters",
+            "+counting",
+            "+derived",
+            "+empty",
+            "-accepts",
+            "-ancestors",
+            "-attempt",
+            "-can",
+            "-computes",
+            "-cost",
+            "approach: 'event-sourced-ledger' vs 'idempotency-keys'"
+          ]
+        }
+      ]
+    },
+    {
+      "candidate": "run-81c19f579d80c8dc",
+      "title": "Write-ahead intent/outcome log with single pure reducer",
+      "comparisons": [
+        {
+          "candidate_id": "run-81c19f579d80c8dc",
+          "match_id": "run-8d25081f648d33bb",
+          "classification": "related_but_distinct",
+          "score": 0.245,
+          "basis": "partial_overlap",
+          "confidence": "low",
+          "rationale": "Partial overlap (mechanism 0.41, entities 0.00).",
+          "comparator": {
+            "name": "structured",
+            "version": "2"
+          },
+          "shared": [
+            "after",
+            "all",
+            "append",
+            "art",
+            "attempted",
+            "baseline",
+            "before",
+            "call",
+            "calls",
+            "charged"
+          ],
+          "distinguishing": [
+            "+account",
+            "+accounting",
+            "+add",
+            "+attempt",
+            "+budget",
+            "+charge",
+            "-accepted",
+            "-becomes",
+            "-child",
+            "-cli",
+            "-come",
+            "-counts"
+          ]
+        },
+        {
+          "candidate_id": "run-81c19f579d80c8dc",
+          "match_id": "run-6f55b7860ec8b586",
+          "classification": "related_but_distinct",
+          "score": 0.215,
+          "basis": "partial_overlap",
+          "confidence": "low",
+          "rationale": "Partial overlap (mechanism 0.36, entities 0.00).",
+          "comparator": {
+            "name": "structured",
+            "version": "2"
+          },
+          "shared": [
+            "accounting",
+            "add",
+            "after",
+            "all",
+            "append",
+            "attempt",
+            "attempted",
+            "before",
+            "call",
+            "calls"
+          ],
+          "distinguishing": [
+            "+account",
+            "+art",
+            "+baseline",
+            "+budget",
+            "+charge",
+            "+classified",
+            "-absent",
+            "-between",
+            "-carried",
+            "-child",
+            "-counters",
+            "-dir"
+          ]
+        },
+        {
+          "candidate_id": "run-81c19f579d80c8dc",
+          "match_id": "run-992d8b5615db6852",
+          "classification": "related_but_distinct",
+          "score": 0.209,
+          "basis": "partial_overlap",
+          "confidence": "low",
+          "rationale": "Partial overlap (mechanism 0.35, entities 0.00).",
+          "comparator": {
+            "name": "structured",
+            "version": "2"
+          },
+          "shared": [
+            "account",
+            "accounting",
+            "attempt",
+            "attempted",
+            "before",
+            "call",
+            "code",
+            "completed",
+            "failed",
+            "function"
+          ],
+          "distinguishing": [
+            "+add",
+            "+after",
+            "+all",
+            "+append",
+            "+art",
+            "+baseline",
+            "-ancestor",
+            "-appends",
+            "-chain",
+            "-cli",
+            "-computes",
+            "-each"
+          ]
+        }
+      ]
+    },
+    {
+      "candidate": "run-c443fa285020ee9b",
+      "title": "Filesystem-enforced budget tokens via O_EXCL claims",
+      "comparisons": [
+        {
+          "candidate_id": "run-c443fa285020ee9b",
+          "match_id": "run-847b8979c8cb8fe2",
+          "classification": "new_discovery",
+          "score": 0.133,
+          "basis": "scope_mismatch",
+          "confidence": "medium",
+          "rationale": "Scope differs or is unknown (approach: 'other' vs 'idempotency-keys'); never treated as equivalent.",
+          "comparator": {
+            "name": "structured",
+            "version": "2"
+          },
+          "shared": [
+            "attempt",
+            "attempted",
+            "call",
+            "calls",
+            "child",
+            "count",
+            "creat",
+            "directory",
+            "excl",
+            "file"
+          ],
+          "distinguishing": [
+            "+04d",
+            "+also",
+            "+append",
+            "+budget",
+            "+checkpoint",
+            "+claimed",
+            "-accounting",
+            "-after",
+            "-atomically",
+            "-because",
+            "-before",
+            "-completed",
+            "approach: 'other' vs 'idempotency-keys'"
+          ]
+        },
+        {
+          "candidate_id": "run-c443fa285020ee9b",
+          "match_id": "run-b2e5e99c51f23443",
+          "classification": "new_discovery",
+          "score": 0.121,
+          "basis": "low_overlap",
+          "confidence": "medium",
+          "rationale": "Little shared mechanism (0.20) or entities (0.00).",
+          "comparator": {
+            "name": "structured",
+            "version": "2"
+          },
+          "shared": [
+            "attempted",
+            "budget",
+            "call",
+            "calls",
+            "completion",
+            "creat",
+            "directory",
+            "excl",
+            "file",
+            "files"
+          ],
+          "distinguishing": [
+            "+04d",
+            "+also",
+            "+append",
+            "+attempt",
+            "+checkpoint",
+            "+child",
+            "-below",
+            "-check",
+            "-children",
+            "-claiming",
+            "-come",
+            "-completed"
+          ]
+        },
+        {
+          "candidate_id": "run-c443fa285020ee9b",
+          "match_id": "run-1a27cea9086f6af9",
+          "classification": "new_discovery",
+          "score": 0.119,
+          "basis": "low_overlap",
+          "confidence": "medium",
+          "rationale": "Little shared mechanism (0.20) or entities (0.00).",
+          "comparator": {
+            "name": "structured",
+            "version": "2"
+          },
+          "shared": [
+            "attempt",
+            "calls",
+            "child",
+            "creat",
+            "directory",
+            "excl",
+            "file",
+            "gets",
+            "kind",
+            "o"
+          ],
+          "distinguishing": [
+            "+04d",
+            "+also",
+            "+append",
+            "+attempted",
+            "+budget",
+            "+call",
+            "-counts",
+            "-creates",
+            "-derived",
+            "-done",
+            "-each",
+            "-failed"
+          ]
+        }
+      ]
+    },
+    {
+      "candidate": "run-6ccfdd8fff97ed37",
+      "title": "Fold-after-write: live loop derives counts by re-reading its own durable log",
+      "comparisons": [
+        {
+          "candidate_id": "run-6ccfdd8fff97ed37",
+          "match_id": "run-9d0642ac3f3af321",
+          "classification": "new_discovery",
+          "score": 0.097,
+          "basis": "low_overlap",
+          "confidence": "medium",
+          "rationale": "Little shared mechanism (0.16) or entities (0.00).",
+          "comparator": {
+            "name": "structured",
+            "version": "2"
+          },
+          "shared": [
+            "after",
+            "call",
+            "calls",
+            "checkpoint",
+            "count",
+            "delete",
+            "each",
+            "flight",
+            "live",
+            "loop"
+          ],
+          "distinguishing": [
+            "+account",
+            "+acted",
+            "+allowed",
+            "+any",
+            "+attempt",
+            "+bytes",
+            "-accounting",
+            "-add",
+            "-append",
+            "-art",
+            "-attempts",
+            "-budget"
+          ]
+        },
+        {
+          "candidate_id": "run-6ccfdd8fff97ed37",
+          "match_id": "run-81c19f579d80c8dc",
+          "classification": "new_discovery",
+          "score": 0.083,
+          "basis": "scope_mismatch",
+          "confidence": "medium",
+          "rationale": "Scope differs or is unknown (approach: 'derived-from-checkpoint' vs 'write-ahead-intent-log'); never treated as equivalent.",
+          "comparator": {
+            "name": "structured",
+            "version": "2"
+          },
+          "shared": [
+            "account",
+            "after",
+            "attempt",
+            "call",
+            "calls",
+            "checkpoint",
+            "fsync",
+            "intent",
+            "jsonl",
+            "lines"
+          ],
+          "distinguishing": [
+            "+acted",
+            "+allowed",
+            "+any",
+            "+bytes",
+            "+carry",
+            "+computed",
+            "-accounting",
+            "-add",
+            "-all",
+            "-append",
+            "-art",
+            "-attempted",
+            "approach: 'derived-from-checkpoint' vs 'write-ahead-intent-log'"
+          ]
+        },
+        {
+          "candidate_id": "run-6ccfdd8fff97ed37",
+          "match_id": "run-6f55b7860ec8b586",
+          "classification": "new_discovery",
+          "score": 0.081,
+          "basis": "scope_mismatch",
+          "confidence": "medium",
+          "rationale": "Scope differs or is unknown (approach: 'derived-from-checkpoint' vs 'write-ahead-intent-log'); never treated as equivalent.",
+          "comparator": {
+            "name": "structured",
+            "version": "2"
+          },
+          "shared": [
+            "after",
+            "attempt",
+            "call",
+            "calls",
+            "checkpoint",
+            "durable",
+            "fsync",
+            "intent",
+            "jsonl",
+            "loop"
+          ],
+          "distinguishing": [
+            "+account",
+            "+acted",
+            "+allowed",
+            "+any",
+            "+bytes",
+            "+carry",
+            "-absent",
+            "-accounting",
+            "-add",
+            "-all",
+            "-append",
+            "-attempted",
+            "approach: 'derived-from-checkpoint' vs 'write-ahead-intent-log'"
+          ]
+        }
+      ]
+    },
+    {
+      "candidate": "run-76c1e15e742362bd",
+      "title": "Deterministic content-addressed call identities across lineage",
+      "comparisons": [
+        {
+          "candidate_id": "run-76c1e15e742362bd",
+          "match_id": "run-b30129fa1c32def5",
+          "classification": "new_discovery",
+          "score": 0.148,
+          "basis": "low_overlap",
+          "confidence": "medium",
+          "rationale": "Little shared mechanism (0.25) or entities (0.00).",
+          "comparator": {
+            "name": "structured",
+            "version": "2"
+          },
+          "shared": [
+            "art",
+            "attempt",
+            "call",
+            "computes",
+            "every",
+            "id",
+            "ids",
+            "index",
+            "kind",
+            "prior"
+          ],
+          "distinguishing": [
+            "+accounting",
+            "+algebra",
+            "+already",
+            "+ancestor",
+            "+any",
+            "+assign",
+            "-accepts",
+            "-ancestors",
+            "-calls",
+            "-can",
+            "-cost",
+            "-dangling"
+          ]
+        },
+        {
+          "candidate_id": "run-76c1e15e742362bd",
+          "match_id": "run-8d25081f648d33bb",
+          "classification": "new_discovery",
+          "score": 0.136,
+          "basis": "scope_mismatch",
+          "confidence": "medium",
+          "rationale": "Scope differs or is unknown (approach: 'idempotency-keys' vs 'write-ahead-intent-log'); never treated as equivalent.",
+          "comparator": {
+            "name": "structured",
+            "version": "2"
+          },
+          "shared": [
+            "art",
+            "attempted",
+            "baseline",
+            "call",
+            "child",
+            "completed",
+            "dream",
+            "id",
+            "intent",
+            "intents"
+          ],
+          "distinguishing": [
+            "+accounting",
+            "+algebra",
+            "+already",
+            "+ancestor",
+            "+any",
+            "+assign",
+            "-accepted",
+            "-after",
+            "-all",
+            "-append",
+            "-becomes",
+            "-before",
+            "approach: 'idempotency-keys' vs 'write-ahead-intent-log'"
+          ]
+        },
+        {
+          "candidate_id": "run-76c1e15e742362bd",
+          "match_id": "run-81c19f579d80c8dc",
+          "classification": "new_discovery",
+          "score": 0.122,
+          "basis": "scope_mismatch",
+          "confidence": "medium",
+          "rationale": "Scope differs or is unknown (approach: 'idempotency-keys' vs 'write-ahead-intent-log'); never treated as equivalent.",
+          "comparator": {
+            "name": "structured",
+            "version": "2"
+          },
+          "shared": [
+            "accounting",
+            "art",
+            "attempt",
+            "attempted",
+            "baseline",
+            "call",
+            "completed",
+            "dream",
+            "id",
+            "intent"
+          ],
+          "distinguishing": [
+            "+algebra",
+            "+already",
+            "+ancestor",
+            "+any",
+            "+assign",
+            "+carried",
+            "-account",
+            "-add",
+            "-after",
+            "-all",
+            "-append",
+            "-before",
+            "approach: 'idempotency-keys' vs 'write-ahead-intent-log'"
+          ]
+        }
+      ]
+    },
+    {
+      "candidate": "run-f0aaca42c447c8a3",
+      "title": "Immutable lineage chain with sealed parent tip offsets",
+      "comparisons": [
+        {
+          "candidate_id": "run-f0aaca42c447c8a3",
+          "match_id": "run-02a71952bd210d61",
+          "classification": "new_discovery",
+          "score": 0.117,
+          "basis": "scope_mismatch",
+          "confidence": "medium",
+          "rationale": "Scope differs or is unknown (approach: 'event-sourced-ledger' vs 'idempotency-keys'); never treated as equivalent.",
+          "comparator": {
+            "name": "structured",
+            "version": "2"
+          },
+          "shared": [
+            "account",
+            "byte",
+            "child",
+            "copies",
+            "id",
+            "length",
+            "never",
+            "parent",
+            "prefix",
+            "records"
+          ],
+          "distinguishing": [
+            "+after",
+            "+any",
+            "+appends",
+            "+applied",
+            "+becomes",
+            "+but",
+            "-ancestor",
+            "-attempt",
+            "-call",
+            "-carried",
+            "-deduplicating",
+            "-each",
+            "approach: 'event-sourced-ledger' vs 'idempotency-keys'"
+          ]
+        },
+        {
+          "candidate_id": "run-f0aaca42c447c8a3",
+          "match_id": "run-54429a01a3257340",
+          "classification": "new_discovery",
+          "score": 0.112,
+          "basis": "low_overlap",
+          "confidence": "medium",
+          "rationale": "Little shared mechanism (0.19) or entities (0.00).",
+          "comparator": {
+            "name": "structured",
+            "version": "2"
+          },
+          "shared": [
+            "but",
+            "child",
+            "dangling",
+            "events",
+            "hash",
+            "id",
+            "inherited",
+            "killed",
+            "lineage",
+            "nested"
+          ],
+          "distinguishing": [
+            "+account",
+            "+after",
+            "+any",
+            "+appends",
+            "+applied",
+            "+becomes",
+            "-accounting",
+            "-ancestor",
+            "-append",
+            "-attempted",
+            "-begins",
+            "-call"
+          ]
+        },
+        {
+          "candidate_id": "run-f0aaca42c447c8a3",
+          "match_id": "run-8d25081f648d33bb",
+          "classification": "new_discovery",
+          "score": 0.096,
+          "basis": "scope_mismatch",
+          "confidence": "medium",
+          "rationale": "Scope differs or is unknown (approach: 'event-sourced-ledger' vs 'write-ahead-intent-log'); never treated as equivalent.",
+          "comparator": {
+            "name": "structured",
+            "version": "2"
+          },
+          "shared": [
+            "after",
+            "becomes",
+            "child",
+            "counts",
+            "dangling",
+            "first",
+            "folded",
+            "id",
+            "intent",
+            "never"
+          ],
+          "distinguishing": [
+            "+account",
+            "+any",
+            "+appends",
+            "+applied",
+            "+but",
+            "+byte",
+            "-accepted",
+            "-all",
+            "-append",
+            "-art",
+            "-attempted",
+            "-baseline",
+            "approach: 'event-sourced-ledger' vs 'write-ahead-intent-log'"
+          ]
+        }
+      ]
+    },
+    {
+      "candidate": "run-813df83de91076af",
+      "title": "Shadow-and-assert oracle as migration scaffold",
+      "comparisons": [
+        {
+          "candidate_id": "run-813df83de91076af",
+          "match_id": "run-9d0642ac3f3af321",
+          "classification": "new_discovery",
+          "score": 0.092,
+          "basis": "scope_mismatch",
+          "confidence": "medium",
+          "rationale": "Scope differs or is unknown (approach: 'other' vs 'derived-from-checkpoint'); never treated as equivalent.",
+          "comparator": {
+            "name": "structured",
+            "version": "2"
+          },
+          "shared": [
+            "add",
+            "after",
+            "but",
+            "call",
+            "counting",
+            "delete",
+            "every",
+            "keep",
+            "provider",
+            "recover"
+          ],
+          "distinguishing": [
+            "+abort",
+            "+any",
+            "+appearing",
+            "+asserts",
+            "+before",
+            "+both",
+            "-accounting",
+            "-append",
+            "-art",
+            "-attempts",
+            "-budget",
+            "-calls",
+            "approach: 'other' vs 'derived-from-checkpoint'"
+          ]
+        },
+        {
+          "candidate_id": "run-813df83de91076af",
+          "match_id": "run-aeef8557ef05854e",
+          "classification": "new_discovery",
+          "score": 0.072,
+          "basis": "scope_mismatch",
+          "confidence": "medium",
+          "rationale": "Scope differs or is unknown (approach: 'other' vs 'derived-from-checkpoint'); never treated as equivalent.",
+          "comparator": {
+            "name": "structured",
+            "version": "2"
+          },
+          "shared": [
+            "before",
+            "but",
+            "call",
+            "counting",
+            "existing",
+            "keep",
+            "recover",
+            "resume",
+            "run",
+            "s"
+          ],
+          "distinguishing": [
+            "+abort",
+            "+add",
+            "+after",
+            "+any",
+            "+appearing",
+            "+asserts",
+            "-accounting",
+            "-addition",
+            "-all",
+            "-append",
+            "-becomes",
+            "-calls",
+            "approach: 'other' vs 'derived-from-checkpoint'"
+          ]
+        },
+        {
+          "candidate_id": "run-813df83de91076af",
+          "match_id": "run-6ccfdd8fff97ed37",
+          "classification": "new_discovery",
+          "score": 0.057,
+          "basis": "scope_mismatch",
+          "confidence": "medium",
+          "rationale": "Scope differs or is unknown (approach: 'other' vs 'derived-from-checkpoint'); never treated as equivalent.",
+          "comparator": {
+            "name": "structured",
+            "version": "2"
+          },
+          "shared": [
+            "after",
+            "any",
+            "call",
+            "delete",
+            "recover",
+            "recovery",
+            "reducer",
+            "resume",
+            "run"
+          ],
+          "distinguishing": [
+            "+abort",
+            "+add",
+            "+appearing",
+            "+asserts",
+            "+before",
+            "+both",
+            "-account",
+            "-acted",
+            "-allowed",
+            "-attempt",
+            "-bytes",
+            "-calls",
+            "approach: 'other' vs 'derived-from-checkpoint'"
+          ]
+        }
+      ]
+    }
+  ],
+  "recorded": {
+    "added": [
+      "run-6f55b7860ec8b586",
+      "run-74ca724a6548a759",
+      "run-aeef8557ef05854e",
+      "run-847b8979c8cb8fe2",
+      "run-8d25081f648d33bb",
+      "run-9d0642ac3f3af321",
+      "run-54429a01a3257340",
+      "run-b30129fa1c32def5",
+      "run-b2e5e99c51f23443",
+      "run-588b52199bcb81f7",
+      "run-992d8b5615db6852",
+      "run-f8b288c13ef23941",
+      "run-1a27cea9086f6af9",
+      "run-02a71952bd210d61",
+      "run-0dfd0fbb94d01317",
+      "run-81c19f579d80c8dc",
+      "run-c443fa285020ee9b",
+      "run-6ccfdd8fff97ed37",
+      "run-76c1e15e742362bd",
+      "run-f0aaca42c447c8a3",
+      "run-813df83de91076af"
+    ],
+    "revised": [],
+    "unchanged": [],
+    "proposed_relationships": [
+      "run-6f55b7860ec8b586|related_but_distinct|run-8d25081f648d33bb",
+      "run-8d25081f648d33bb|related_but_distinct|run-992d8b5615db6852",
+      "run-6f55b7860ec8b586|related_but_distinct|run-992d8b5615db6852",
+      "run-81c19f579d80c8dc|related_but_distinct|run-8d25081f648d33bb",
+      "run-6f55b7860ec8b586|related_but_distinct|run-81c19f579d80c8dc",
+      "run-81c19f579d80c8dc|related_but_distinct|run-992d8b5615db6852"
+    ]
+  }
+}

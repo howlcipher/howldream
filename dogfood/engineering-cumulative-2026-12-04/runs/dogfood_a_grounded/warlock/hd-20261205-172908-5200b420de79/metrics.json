@@ -1,0 +1,107 @@
+{
+  "baseline": {
+    "candidates": 1,
+    "lexical_diversity": 0.0,
+    "exact_unique": 1,
+    "claims": 27,
+    "unresolved_claims": 20,
+    "supported_claims": 5,
+    "measurement_version": 2,
+    "supported_count": 5,
+    "echo_count": 2,
+    "contradicted_count": 0,
+    "uncertain_count": 20,
+    "false_premise_rejection_count": 0,
+    "false_premise_acceptance_count": 0,
+    "failure_candidates": 0,
+    "failure_rate": 0.0,
+    "scorer_type": "deterministic",
+    "scope": "lexical distance and known-check failures only"
+  },
+  "experimental": {
+    "candidates": 3,
+    "lexical_diversity": 0.6007639419404125,
+    "exact_unique": 3,
+    "claims": 175,
+    "unresolved_claims": 152,
+    "supported_claims": 17,
+    "measurement_version": 2,
+    "supported_count": 17,
+    "echo_count": 6,
+    "contradicted_count": 0,
+    "uncertain_count": 152,
+    "false_premise_rejection_count": 0,
+    "false_premise_acceptance_count": 0,
+    "failure_candidates": 0,
+    "failure_rate": 0.0,
+    "scorer_type": "deterministic",
+    "scope": "lexical distance and known-check failures only"
+  },
+  "trials": [
+    {
+      "trial": 0,
+      "baseline": {
+        "candidates": 1,
+        "lexical_diversity": 0.0,
+        "exact_unique": 1,
+        "claims": 27,
+        "unresolved_claims": 20,
+        "supported_claims": 5,
+        "measurement_version": 2,
+        "supported_count": 5,
+        "echo_count": 2,
+        "contradicted_count": 0,
+        "uncertain_count": 20,
+        "false_premise_rejection_count": 0,
+        "false_premise_acceptance_count": 0,
+        "failure_candidates": 0,
+        "failure_rate": 0.0,
+        "scorer_type": "deterministic",
+        "scope": "lexical distance and known-check failures only"
+      },
+      "experimental": {
+        "candidates": 3,
+        "lexical_diversity": 0.6007639419404125,
+        "exact_unique": 3,
+        "claims": 175,
+        "unresolved_claims": 152,
+        "supported_claims": 17,
+        "measurement_version": 2,
+        "supported_count": 17,
+        "echo_count": 6,
+        "contradicted_count": 0,
+        "uncertain_count": 152,
+        "false_premise_rejection_count": 0,
+        "false_premise_acceptance_count": 0,
+        "failure_candidates": 0,
+        "failure_rate": 0.0,
+        "scorer_type": "deterministic",
+        "scope": "lexical distance and known-check failures only"
+      }
+    }
+  ],
+  "discovery": {
+    "context_echo_ratio": 0.8095238095238095,
+    "evidence_echo_ratio": 0.5,
+    "novel_concept_ratio": 0.7857142857142857,
+    "repeated_family_ratio": 0.6309523809523809,
+    "phrase_only_merge_ratio": 1.0,
+    "idea_count": 84,
+    "cluster_count": 31,
+    "warnings": [
+      "DISCOVERY_ANCHORING_HIGH",
+      "CLUSTER_MERGES_PHRASE_LINK_ONLY"
+    ],
+    "method": "concept_tokens_and_leading_phrases/v3; Jaccard cluster threshold 0.5 or first-8-content-word phrase link; echo coverage 0.6 or first-16-word phrase link",
+    "measurement_type": "ADVISORY_HEURISTIC",
+    "limitations": "Not semantic equivalence, calibrated novelty, entailment or usefulness"
+  },
+  "report_claim_audit": {
+    "findings": [],
+    "audit_type": "ADVISORY_HEURISTIC",
+    "limitations": [
+      "Exact scope bindings required",
+      "No external authentication or entailment"
+    ]
+  }
+}

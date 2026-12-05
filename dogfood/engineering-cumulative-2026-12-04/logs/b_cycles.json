@@ -1,0 +1,41 @@
+{
+  "cycles": [
+    {
+      "label": "b-s1",
+      "summary": {
+        "candidates": 21,
+        "unresolved": 0,
+        "by_classification": {
+          "new_discovery": 18,
+          "related_but_distinct": 3
+        },
+        "new_share": 0.857,
+        "fresh_share": 0.857
+      },
+      "seq": 28,
+      "at": "2026-12-05T17:48:32.975061+00:00"
+    },
+    {
+      "label": "b-s2",
+      "summary": {
+        "candidates": 21,
+        "unresolved": 0,
+        "by_classification": {
+          "related_but_distinct": 8,
+          "new_discovery": 13
+        },
+        "new_share": 0.619,
+        "fresh_share": 0.619
+      },
+      "seq": 64,
+      "at": "2026-12-05T17:54:30.369902+00:00"
+    }
+  ],
+  "new_share_by_cycle": [
+    0.857,
+    0.619
+  ],
+  "diminishing_returns": false,
+  "low_novelty": false,
+  "advice": null
+}
