@@ -529,7 +529,8 @@ def test_cli_persists_partial_run_on_termination_signal(tmp_path, signame):
                     time.sleep(60)
                 return original(self, *a, **k)
             MockProvider.generate = slow
-            sys.argv = ["howldream", "dream", {str(Path("examples/self_detection.yaml").resolve())!r},
+            sys.argv = ["howldream", "dream",
+                        {str(Path("examples/self_detection.yaml").resolve())!r},
                         "--output", {str(runs)!r}]
             raise SystemExit(cli.main())
             """

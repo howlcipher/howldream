@@ -284,7 +284,9 @@ class CommandValidator:
                 or not isinstance(verdict.get("valid"), bool)
                 or not isinstance(errors, list)
             ):
-                raise ValueError('validator must print {"valid": bool, "errors": [...]}')  # noqa: TRY004
+                raise ValueError(  # noqa: TRY004
+                    'validator must print {"valid": bool, "errors": [...]}'
+                )
             return {"valid": verdict["valid"], "errors": [str(e)[:500] for e in errors][:50]}
         except Exception as error:  # noqa: BLE001 - a validator can never abort a run
             return {"valid": False, "errors": [f"validator unavailable: {type(error).__name__}"]}

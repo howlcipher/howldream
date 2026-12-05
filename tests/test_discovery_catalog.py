@@ -325,13 +325,16 @@ def test_generation_credit_uses_the_shared_rule():
 def test_relate_cli_defaults_to_a_proposal_not_a_confirmation(tmp_path):
     env = {**os.environ, "PYTHONPATH": os.pathsep.join(sys.path)}
     cat = str(tmp_path / "c")
-    run_cli = lambda *a: subprocess.run(
-        [sys.executable, "-m", "howldream.cli", "catalog", *a],
-        capture_output=True,
-        text=True,
-        env=env,
-        check=False,
-    )
+
+    def run_cli(*a):
+        return subprocess.run(
+            [sys.executable, "-m", "howldream.cli", "catalog", *a],
+            capture_output=True,
+            text=True,
+            env=env,
+            check=False,
+        )
+
     run_cli("init", cat, "--workspace", "ws")
     (tmp_path / "d.json").write_text(
         json.dumps([{"id": i, "title": i, "origin": AGY} for i in ("A", "B")])

@@ -125,7 +125,8 @@ class LexicalComparator:
                 score,
                 basis,
                 "low",
-                f"Lexical similarity {score:.2f} via {basis}; may reflect shared vocabulary or templates rather than the same idea.",
+                f"Lexical similarity {score:.2f} via {basis}; may reflect shared vocabulary or "
+                "templates rather than the same idea.",
                 identity,
                 shared,
             )
@@ -230,7 +231,8 @@ class StructuredComparator:
                 1.0,
                 "normalized_text",
                 "high",
-                "Identical normalized title, mechanism, description and entities within the same scope.",
+                "Identical normalized title, mechanism, description and entities within the "
+                "same scope.",
                 identity,
                 shared,
             )
@@ -262,7 +264,8 @@ class StructuredComparator:
                     score,
                     "shared_entities_different_mechanism",
                     "low",
-                    f"Same subject (entity overlap {ents:.2f}) with a different mechanism (overlap {mech:.2f}).",
+                    f"Same subject (entity overlap {ents:.2f}) with a different mechanism "
+                    f"(overlap {mech:.2f}).",
                     identity,
                     shared,
                     distinguishing,
@@ -396,7 +399,8 @@ class ProviderComparator:
                 _strings(verdict.get("shared")),
                 _strings(verdict.get("distinguishing")),
             )
-        except Exception as error:  # noqa: BLE001 - a provider failure must never abort a comparison run
+        # A provider failure must never abort a comparison run.
+        except Exception as error:  # noqa: BLE001
             return Comparison(
                 candidate.id,
                 prior.id,
