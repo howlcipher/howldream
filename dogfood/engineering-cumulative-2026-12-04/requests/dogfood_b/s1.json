@@ -1,0 +1,106 @@
+{
+  "schema_version": "howl.exploration/v1",
+  "request_id": "dogfood-b-call-ledger-s1",
+  "objective": "Design a single source of truth for provider-call accounting in HowlDream so that the run loop, crash recovery and resume can never disagree about how many calls were attempted, completed, possibly completed remotely, or remain in budget. Propose distinct designs, not variations of one. For each IDEA give the mechanism, the invariants it guarantees, how it behaves when the process is SIGKILLed mid-call, how resume and nested resume use it, its failure modes, and its migration cost from the current code. ASSUMPTION lines for anything unverified.",
+  "originating_component": "howldream-dogfood-engineering-cumulative",
+  "requested_mode": "dream",
+  "purpose": "development",
+  "ranking_criteria": [
+    "novelty",
+    "objective_fit"
+  ],
+  "constraints": [
+    "Python standard library only; no database service",
+    "Append-only files; persisted runs are immutable",
+    "Must stay correct under SIGKILL at any instruction",
+    "Do not claim exactly-once remote execution"
+  ],
+  "evidence_refs": [
+    {
+      "id": "howldream_call_accounting_2026_12_04",
+      "text": "HowlDream is a Python CLI. A run makes bounded provider calls (max_calls) to remote model CLIs. Each completed call is appended to checkpoint.jsonl (fsynced) before the next call; final artifacts are written once at the end. Calls are counted in three places that have drifted: (1) the live call_count in the run loop; (2) recover_run, which rebuilds counts from checkpoint entries after a SIGKILL; (3) resume_run, which derives attempted, completed and possibly-completed-remotely counts from records, error entries and repair markers. Kinds of call: baseline and dream generations, prior-art retries (a rejected attempt is recorded, then retried in the same slot), structured-output repair calls (one extra call for a candidate whose JSON was invalid), and failed calls (provider errors). A call in flight at a crash may have completed remotely and cost money; exactly-once is impossible. Reviews found four accounting bugs in resume (accepted prior-art slots regenerated; repairs, carried records and killed parents miscounted). Constraints: standard library only, no database service, append-only JSONL files, must survive SIGKILL at any point, runs are immutable once persisted, and resume creates a child run that carries completed slots from its parent.",
+      "facts": {}
+    }
+  ],
+  "explored_families": [],
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "name",
+      "approach",
+      "mechanism",
+      "invariants",
+      "failure_modes",
+      "migration_cost"
+    ],
+    "properties": {
+      "name": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 200
+      },
+      "approach": {
+        "enum": [
+          "event-sourced-ledger",
+          "write-ahead-intent-log",
+          "derived-from-checkpoint",
+          "external-transactional-store",
+          "idempotency-keys",
+          "other"
+        ]
+      },
+      "mechanism": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 2000
+      },
+      "invariants": {
+        "type": "array",
+        "minItems": 1,
+        "maxItems": 8,
+        "items": {
+          "type": "string",
+          "maxLength": 400
+        }
+      },
+      "failure_modes": {
+        "type": "array",
+        "minItems": 1,
+        "maxItems": 8,
+        "items": {
+          "type": "string",
+          "maxLength": 400
+        }
+      },
+      "migration_cost": {
+        "enum": [
+          "low",
+          "medium",
+          "high"
+        ]
+      },
+      "tradeoffs": {
+        "type": "array",
+        "maxItems": 8,
+        "items": {
+          "type": "string",
+          "maxLength": 400
+        }
+      }
+    }
+  },
+  "structured_repairs": 1,
+  "budget": {
+    "max_calls": 5,
+    "max_candidates": 3,
+    "max_trials": 1,
+    "max_tokens": 4096,
+    "max_duration_seconds": 600,
+    "provider_allowlist": [
+      "command"
+    ],
+    "local_only": false,
+    "forbid_local_inference": true
+  }
+}
