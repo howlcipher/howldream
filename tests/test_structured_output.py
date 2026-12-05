@@ -242,7 +242,12 @@ def test_catalog_imports_structured_items_as_discoveries(tmp_path):
 def test_deeply_nested_model_output_cannot_abort_parsing():
     """Blocker: a RecursionError escaped and interrupted the run."""
     result = parse("```json\n" + "[" * 100000 + "]" * 100000 + "\n```", SCHEMA)
-    assert result["items"] == [] and result["errors"]
+    # Depending on the interpreter, json.loads either hits the recursion limit (an error) or
+    # parses it and the depth cap rejects the item (invalid, body omitted). Never accepted.
+    assert result["items"] == []
+    assert result["errors"] == ["unusable JSON: RecursionError"] or (
+        result["invalid"][0]["item"] == "[omitted: nested too deeply]"
+    )
     big = parse("```json\n[" + '"x",' * 100000 + '"x"]\n```', SCHEMA)
     assert "longer than" in big["errors"][0]
 
