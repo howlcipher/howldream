@@ -364,3 +364,19 @@ def test_a_recovered_killed_child_is_charged_its_in_flight_call(tmp_path, monkey
     second = resume_run(parent, tmp_path / "out", allow_repeat=True)
     # 6 - 2 (parent) - 1 completed - 1 in flight in the killed child
     assert load_run(second)["manifest"]["resume"]["call_budget"] == 2
+
+
+def test_a_partial_run_with_failed_slots_and_no_stop_reason_is_resumable(tmp_path):
+    """Dogfood C: AGY rate limits between successes left two slots empty and no stop_reason."""
+    flaky = Counting(
+        {2: ProviderError("429 rate limit reached"), 4: ProviderError("429 rate limit reached")}
+    )
+    parent = run(_experiment(max_calls=6), tmp_path / "runs", provider_override=flaky)
+    manifest = load_run(parent)["manifest"]
+    assert manifest["status"] == "PARTIAL" and not manifest.get("stop_reason")
+    provider = Counting()
+    child = resume_run(parent, tmp_path / "out", provider_override=provider, max_calls=2)
+    artifacts = load_run(child)
+    assert artifacts["manifest"]["status"] == "COMPLETE" and provider.calls == 2
+    assert artifacts["manifest"]["resume"]["possibly_completed_remotely"] == 0
+    assert len(artifacts["candidates"]) == 3

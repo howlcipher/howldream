@@ -1333,7 +1333,12 @@ def resume_run(
     if manifest.get("status") != "PARTIAL":
         raise ValueError("nothing to resume: the run is not PARTIAL")
     stop = manifest.get("stop_reason") or ""
-    if not (stop in RESUMABLE_STOPS or stop.startswith("PROVIDER_")):
+    # A run can also end PARTIAL without a stop: every slot was attempted, but some calls
+    # failed without triggering a stop rule (for example rate limits between successes).
+    failed_slots = not stop and any(
+        e.get("code") == "PROVIDER_FAILURE" for e in manifest.get("errors", [])
+    )
+    if not (stop in RESUMABLE_STOPS or stop.startswith("PROVIDER_") or failed_slots):
         raise ValueError(
             f"run stopped for {stop or 'an unrecorded reason'}; resume is not supported"
         )
