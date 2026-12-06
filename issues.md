@@ -23,7 +23,7 @@ against the live repos before starting — this audit is a point-in-time snapsho
 | 10 | [Per-idea origin in `cluster --external`](#10-per-idea-origin-in-cluster---external) | Closed (2026-12-05, per-idea origin in `cluster --external`) | howldream |
 | 11 | [Evidence freshness and supersession](#11-evidence-freshness-and-supersession) | Closed (2026-12-05, `evidence` registry; run warnings name the superseding version) | howldream |
 | 12 | [Structured candidate output mode](#12-structured-candidate-output-mode) | Closed (2026-12-05, `output_schema`, repairs, validators, exports) | howldream |
-| 13 | [Provider subprocess orphaned on hard kill; per-call cap and limit message](#13-provider-subprocess-orphaned-on-hard-kill-per-call-cap-and-limit-message) | Closed locally (`howl-provider-core` `fix/child-lifecycle` at `0836f02`; unmerged, unreleased; HowlDream pins v0.2.1) | howl-provider-core |
+| 13 | [Provider subprocess orphaned on hard kill; per-call cap and limit message](#13-provider-subprocess-orphaned-on-hard-kill-per-call-cap-and-limit-message) | Closed (released in howl-provider-core v0.3.0; HowlDream pins v0.3.0) | howl-provider-core |
 | 14 | [Resume a run from its checkpoint](#14-resume-a-run-from-its-checkpoint) | Closed (2026-12-05, `howldream resume`) | howldream |
 | 15 | [Single call ledger and slot runner in the engine](#15-single-call-ledger-and-slot-runner-in-the-engine) | Open (P2) | howldream |
 | 16 | [Cap command calls at the exploration budget](#16-cap-command-calls-at-the-exploration-budget) | Open (P2) | howldream, howl-provider-core |
@@ -330,9 +330,9 @@ resume/recovery suites pass unchanged.
 ### 16. Cap command calls at the exploration budget
 
 **Evidence:** `ExplorationBudget.max_duration_seconds` (≤600) is not applied to command
-calls. The operator profile timeout (now ≤3600 in provider-core) wins, and the manifest only
+calls. The operator profile timeout (≤3600 in the released provider-core v0.3.0, which HowlDream now pins) wins, and the manifest only
 discloses it (`budget_enforcement`). **Direction:** a per-call timeout argument in
-provider-core, with HowlDream passing `min(profile, budget)`. **Done when:**
+provider-core, with HowlDream passing `min(profile, budget)`. The release with the 3600 cap exists, but the per-call timeout argument is not yet implemented. **Done when:**
 `budget_enforcement.per_call_timeout_seconds.limit` never exceeds the request budget.
 
 ### 17. Prompt template version guard

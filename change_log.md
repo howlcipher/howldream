@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Pinned `howl-provider-core` to `v0.3.0` (was `v0.2.1`). A fresh install now gets the child reaper,
+  which prevents orphaned `claude -p` and `agy` calls after a hard kill, plus the `agy-json`
+  adapter and `prompt_mode: argv`, and the profile timeout cap is now 3600 seconds.
 - Added `python -m howldream` as a second entry point for the existing CLI.
 - Added a wheel smoke test from a fresh environment and working directory, including the
   packaged DreamBench fixture.
