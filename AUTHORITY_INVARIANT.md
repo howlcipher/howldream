@@ -57,7 +57,7 @@ free. This is what the HowlFrame Go contract test exercises.
   payload as equivalent to an actual HowlProof run; genuine verification
   requires invoking HowlProof directly against the target artifact. (Wiring
   HowlProof to actively challenge this boundary is deferred — see
-  `issues.md`.)
+  [the historical backlog](https://github.com/howlcipher/howldream/blob/3986a333a75979b8fb87018fbc5f2561151ecb14/issues.md).)
 - **Cross-field validators that aren't visible as a single JSON Schema
   keyword.** `ExplorationAuthority.fail_closed_on_authority` re-checks both
   `type` and `executable` together after individual field validation. In

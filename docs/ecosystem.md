@@ -36,15 +36,15 @@ merely because of age. Repository existence alone is not a maturity guarantee.
 *contracts* for a bounded ecosystem exploration loop, and real, merged harness code
 on all four sides. As of 2026-09-12: HowlDream's own CI genuinely exercises the real
 HowlCreate import; HowlPlane's own CI now also genuinely exercises the real HowlDream
-import via a pinned, `live`-marked test (`issues.md` item 2, closed); and HowlFrame's
+import via a pinned, `live`-marked test ([the historical backlog](https://github.com/howlcipher/howldream/blob/3986a333a75979b8fb87018fbc5f2561151ecb14/issues.md) item 2, closed); and HowlFrame's
 evaluator, found merged to `main` mid-session and independently re-verified rather
-than trusted from a stale report, is real (`issues.md` item 3, closed). HowlRelay
+than trusted from a stale report, is real ([the historical backlog](https://github.com/howlcipher/howldream/blob/3986a333a75979b8fb87018fbc5f2561151ecb14/issues.md) item 3, closed). HowlRelay
 remains merged and exercised end-to-end without qualification. All five `howl.*`
-envelope families now also have generated, drift-checked JSON Schema (`issues.md`
+envelope families now also have generated, drift-checked JSON Schema ([the historical backlog](https://github.com/howlcipher/howldream/blob/3986a333a75979b8fb87018fbc5f2561151ecb14/issues.md)
 item 1, closed), with a real cross-language (Go) consumer in howlframe. The diagram
 below shows the designed loop; every arrow in it now has at least one side's CI
 genuinely exercising it, though not necessarily as a single unbroken run across all
-four repos in one CI job — that end-to-end reproduction is `issues.md` item 4,
+four repos in one CI job — that end-to-end reproduction is [the historical backlog](https://github.com/howlcipher/howldream/blob/3986a333a75979b8fb87018fbc5f2561151ecb14/issues.md) item 4,
 still open:
 
 ```mermaid
@@ -93,7 +93,7 @@ The exploration lineage is recorded in a bounded Directed Acyclic Graph (`Descen
 The native exploration loop is strictly bounded:
 1. **HowlPlane** dispatches exploration requests within strict token/candidate budgets and circuit breakers.
 2. **HowlDream** explores divergent options (DREAM/NIGHTMARE/WAKE) and outputs an exploration envelope.
-3. **HowlFrame** runs compiled bytecode (`candidate_evaluator.hfbc`) to verify structural invariants and claim bounds — the `.howl` source and its Go test are merged to howlframe `main` (verified 2026-09-12; see `issues.md` item 3), but neither HowlDream nor HowlPlane build/exercise the compiled `.hfbc` automatically today: both still use it only when a build is provided out-of-band (e.g. `HOWLFRAME_HFBC_PATH`/`HOWLFRAME_CANDIDATE_EVALUATOR_BC`), falling back to an in-process Python evaluator implementing the same rules otherwise. Making that a portable, reproducible step (not a manual env var pointing at a locally-built artifact) is `issues.md` item 4, still open.
+3. **HowlFrame** runs compiled bytecode (`candidate_evaluator.hfbc`) to verify structural invariants and claim bounds — the `.howl` source and its Go test are merged to howlframe `main` (verified 2026-09-12; see [the historical backlog](https://github.com/howlcipher/howldream/blob/3986a333a75979b8fb87018fbc5f2561151ecb14/issues.md) item 3), but neither HowlDream nor HowlPlane build/exercise the compiled `.hfbc` automatically today: both still use it only when a build is provided out-of-band (e.g. `HOWLFRAME_HFBC_PATH`/`HOWLFRAME_CANDIDATE_EVALUATOR_BC`), falling back to an in-process Python evaluator implementing the same rules otherwise. Making that a portable, reproducible step (not a manual env var pointing at a locally-built artifact) is [the historical backlog](https://github.com/howlcipher/howldream/blob/3986a333a75979b8fb87018fbc5f2561151ecb14/issues.md) item 4, still open.
 4. **HowlCreate** ingests evaluated candidates with outcome `PURSUE` and synthesizes sandbox prototype specifications.
 5. **HowlPlane** receives the development result and **HALTS**.
 

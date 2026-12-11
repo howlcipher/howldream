@@ -19,7 +19,7 @@ python scripts/generate_schemas.py
 CI runs `python scripts/generate_schemas.py --check` and fails the build if
 `schemas/` has drifted from `contracts.py` (i.e. someone changed a model
 without regenerating). This is the drift-detection mechanism referenced in
-`howldream/issues.md`.
+[the historical HowlDream backlog](https://github.com/howlcipher/howldream/blob/3986a333a75979b8fb87018fbc5f2561151ecb14/issues.md).
 
 ## Current contract families
 
