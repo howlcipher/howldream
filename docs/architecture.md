@@ -135,7 +135,7 @@ re-verify against live repo state before relying on it):
   `main`, 5/5 pass). Neither HowlDream's nor HowlPlane's pipeline builds/invokes the
   compiled `.hfbc` automatically yet, though — both use it only when
   `HOWLFRAME_HFBC_PATH`/`HOWLFRAME_CANDIDATE_EVALUATOR_BC` points at one, falling back
-  to an in-process Python reimplementation of the same rules otherwise. `issues.md`
+  to an in-process Python reimplementation of the same rules otherwise. [the historical backlog](https://github.com/howlcipher/howldream/blob/3986a333a75979b8fb87018fbc5f2561151ecb14/issues.md)
   item 3 (the merge) is closed; item 4 (a portable, reproducible run through the real
   bytecode, not a manual env var) is still open.
 * `HF_ASSESS --> HC_INGEST[develop_candidate()]`: the HowlCreate side is real and
@@ -147,7 +147,7 @@ re-verify against live repo state before relying on it):
   `howldream` is still not a declared dependency there (by design — see
   `schemas/README.md`), but as of 2026-09-12 howlplane's own CI installs it pinned to
   a specific commit and runs a real-import (`live`-marked) test against it, verified
-  in an actual GitHub Actions run (`issues.md` item 2, closed).
+  in an actual GitHub Actions run ([the historical backlog](https://github.com/howlcipher/howldream/blob/3986a333a75979b8fb87018fbc5f2561151ecb14/issues.md) item 2, closed).
 * HowlRelay's collector (not shown in this diagram) remains merged and genuinely
   exercised end-to-end without qualification.
 
@@ -159,7 +159,7 @@ history.
 this diagram) now have generated, drift-checked JSON Schema in `schemas/` — see
 `schemas/README.md` and `AUTHORITY_INVARIANT.md`. howlframe vendored these schemas and
 added a pure-Go test validating a real envelope and rejecting forged ones, without
-importing `howldream` (`issues.md` item 1, closed). The only remaining open item is 4
+importing `howldream` ([the historical backlog](https://github.com/howlcipher/howldream/blob/3986a333a75979b8fb87018fbc5f2561151ecb14/issues.md) item 1, closed). The only remaining open item is 4
 (portable dogfood reproduction).
 
 ### Invariants and Boundaries

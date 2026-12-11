@@ -109,7 +109,7 @@ than restated from memory:
 | HowlFrame | **Update 2026-09-12**: `candidate_evaluator.howl` and its Go integration test merged to howlframe `main` on 2026-09-11 (PR #40) — this session found that report stale and re-verified directly: `go test ./apps/candidate_evaluator/...` passes fresh from howlframe `main` (5/5 subtests, including both authority-escalation rejections). HowlDream's own in-process Python reimplementation remains as a fallback path, not the sole implementation. |
 | HowlRelay | Real, tested, and self-contained: `HowlDreamCollector` reads exploration envelopes off disk with no package dependency on HowlDream. This one is accurately described below. |
 
-**Update 2026-09-12** (see `issues.md` items 1–3, now closed): generated,
+**Update 2026-09-12** (see [the historical backlog](https://github.com/howlcipher/howldream/blob/3986a333a75979b8fb87018fbc5f2561151ecb14/issues.md) items 1–3, now closed): generated,
 drift-checked JSON Schema for all five `howl.*` envelopes exists in `schemas/` (see
 `schemas/README.md` for the generation/versioning/vendoring policy, and
 `AUTHORITY_INVARIANT.md` for exactly which authority claims schema validation
@@ -178,10 +178,10 @@ scores; new runs record the corrected implementation hash.
 * [Milestone Three evaluation report](docs/milestone_three_report.md)
 * [Milestone Two evaluation report](docs/milestone_two_report.md)
 * [Ecosystem audit and contracts](docs/ecosystem.md)
-* [Roadmap](ROADMAP.md)
+* Canonical project planning is identified by the root `.howlproject` marker.
 * [Verification evidence](docs/validation.md)
 * [Dogfood studies](docs/dogfood.md)
-* [Open backlog](issues.md)
+* [Historical engineering backlog](https://github.com/howlcipher/howldream/blob/3986a333a75979b8fb87018fbc5f2561151ecb14/issues.md)
 
 ## Development
 

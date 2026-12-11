@@ -1,5 +1,10 @@
 # Changelog
 
+## Planning placement
+
+The root marker identifies canonical HowlDream planning. The historical
+[roadmap](https://github.com/howlcipher/howldream/blob/3986a333a75979b8fb87018fbc5f2561151ecb14/ROADMAP.md) and [backlog](https://github.com/howlcipher/howldream/blob/3986a333a75979b8fb87018fbc5f2561151ecb14/issues.md) remain available at their source revision.
+
 ## Unreleased
 
 - Pinned `howl-provider-core` to `v0.3.0` (was `v0.2.1`). A fresh install now gets the child reaper,
