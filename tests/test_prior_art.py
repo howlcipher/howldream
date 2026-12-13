@@ -937,3 +937,29 @@ def test_an_absent_or_empty_source_still_falls_back():
         MATCHING_QUERY
     )
     assert empty.match is not None and empty.match.source_ref == "https://u"
+
+
+# -- the verdict must be a JSON boolean --------------------------------------------------------
+@pytest.mark.parametrize("verdict", ["false", "true", "no", "yes", 1, 0, 1.5, None, [], [0], {}])
+@pytest.mark.parametrize("key", ["matched", "captured"])
+def test_a_non_boolean_verdict_is_never_a_match(key, verdict):
+    fields = {"title": "T", key: verdict, **({"matched": False} if key == "captured" else {})}
+    outcome = _command_json(fields).research_report(FIVE_IDEAS)
+    assert outcome.match is None
+    assert (outcome.queries_run, outcome.complete) == (5, True)
+
+
+def test_a_boolean_verdict_decides_the_match():
+    assert _command_json({"title": "T"}).research_report(MATCHING_QUERY).match is not None
+    captured = _command_json({"title": "T", "matched": False, "captured": True})
+    assert captured.research_report(MATCHING_QUERY).match is not None
+    assert _command_json({"title": "T", "matched": False}).research_report(FIVE_IDEAS).match is None
+    both_false = _command_json({"title": "T", "matched": False, "captured": False})
+    assert both_false.research_report(FIVE_IDEAS).match is None
+
+
+def test_a_non_boolean_verdict_beside_a_true_one_is_a_failed_query():
+    fields = {"title": "T", "matched": True, "captured": "false"}
+    assert _command_json(fields).research_report(FIVE_IDEAS).match is None
+    fields = {"title": "T", "matched": "no", "captured": True}
+    assert _command_json(fields).research_report(FIVE_IDEAS).match is None

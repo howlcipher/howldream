@@ -43,7 +43,8 @@ The root marker identifies canonical HowlDream planning. The historical
   command match whose fields are not strings (or `matched_terms` not a list of strings) are
   failed queries as well; checkpoint recovery ignores non-integer research counts. Conflicting or invalid
   duplicate Content-Length headers and a supplied non-string `source_ref` or `url` (even a
-  falsy one) are failed queries too. No schema change.
+  falsy one) are failed queries too, and a command's `matched`/`captured` verdict must be a JSON
+  boolean (the string "false" or the number 1 no longer counts as a match). No schema change.
 - **Fix: provider probes use the concrete type.** `explore`, replay, resume and the remote
   checks read built-in transport state (`config`, `adapter`, `base`) only when
   `type(provider)` is, or derives from, the built-in class. `isinstance()` honours

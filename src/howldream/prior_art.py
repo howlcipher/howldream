@@ -298,7 +298,7 @@ class CommandPriorArt:
                 if res.returncode != 0 or not res.stdout.strip():
                     continue
                 data = json.loads(res.stdout)
-                if isinstance(data, dict) and (data.get("captured") or data.get("matched")):
+                if isinstance(data, dict) and _verdict(data):
                     match = _command_match(data, query)
                     if match is None:
                         continue  # fields of the wrong type: a failed query
@@ -475,6 +475,18 @@ def _text(value: Any) -> bool:
     except UnicodeEncodeError:
         return False
     return True
+
+
+def _verdict(data: dict[str, Any]) -> bool:
+    """True only when a verdict field is the JSON boolean true and none is a non-boolean.
+
+    ``captured`` and ``matched`` must each be a boolean when present; "false", 1 or [0] are
+    not verdicts, so they are a failed query rather than a match.
+    """
+    for key in ("captured", "matched"):
+        if key in data and not isinstance(data[key], bool):
+            return False
+    return data.get("captured") is True or data.get("matched") is True
 
 
 def _command_match(data: dict[str, Any], query: str) -> PriorArtMatch | None:

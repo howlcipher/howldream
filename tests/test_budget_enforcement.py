@@ -1807,3 +1807,19 @@ def test_a_command_match_with_a_falsy_non_string_source_is_not_a_wheel_reinvente
         ("UNVERIFIED", None)
     ]
     assert not any("PRIOR_ART:" in json.dumps(artifacts["discovery"]) for _ in [0])
+
+
+def test_a_string_false_verdict_is_not_a_wheel_reinvented(tmp_path):
+    code = "import json; print(json.dumps({{'matched': 'false', 'title': 'T'}}))"
+    researcher = CommandPriorArt(f'{sys.executable} -c "{code}" {{query}}', timeout_seconds=10)
+    path = run(
+        _experiment(max_calls=5),
+        tmp_path / "r",
+        provider_override=_Scripted(FIVE_IDEAS),
+        prior_art_researcher=researcher,
+    )
+    artifacts = load_run(path)
+    assert [(c["status"], c["prior_art_match"]) for c in artifacts["candidates"]] == [
+        ("UNVERIFIED", None)
+    ]
+    assert "PRIOR_ART:" not in json.dumps(artifacts["discovery"])
