@@ -501,11 +501,12 @@ def test_advice_wording_names_eligible_cycles_when_latest_is_skipped():
     skipped = trend(cycles)
     assert skipped["latest_cycle_skipped"] is True
     assert skipped["advice"] == (
-        "Low novelty in the latest eligible cycle; consider a different method or perspective."
+        "Low novelty in the latest cycle with a usable share; consider a different method "
+        "or perspective."
     )
     falling = trend([_cycle("c1", 0.8, 9), _cycle("c2", 0.6, 9), _cycle("c3", 0.4, 9)])
     assert falling["latest_cycle_skipped"] is False
-    assert "consecutive eligible cycles" in falling["advice"]
+    assert "consecutive cycles with usable shares" in falling["advice"]
 
 
 def test_suppressed_reason_is_set_whenever_cycles_exist_but_none_contributes():
@@ -557,4 +558,46 @@ def test_latest_cycle_skipped_means_the_latest_cycle_gave_no_share():
     # Eligible (legacy, unknown size) but no share: the advice is not about this cycle either.
     no_share = trend([_cycle("c1", 0.1, 9), _raw("c2", {"new_share": None})])
     assert no_share["latest_cycle_skipped"] is True
-    assert no_share["advice"].startswith("Low novelty in the latest eligible cycle")
+    assert no_share["advice"].startswith("Low novelty in the latest cycle with a usable share")
+
+
+@pytest.mark.parametrize("huge", [10**400, -(10**400)], ids=["huge-positive", "huge-negative"])
+def test_huge_int_share_is_invalid_not_a_crash(huge):
+    report = trend([_raw("c1", {"new_share": huge, "judged": 1})])
+    assert report["below_floor_cycles"] == [{"label": "c1", "seq": 1, "judged": 1}]
+    assert [c["label"] for c in report["invalid_cycles"]] == ["c1"]
+    assert trend([_raw("c2", {"new_share": huge, "judged": 9})])["new_share_by_cycle"] == []
+
+
+def test_huge_int_counts_never_crash():
+    big = 10**400
+    summary = {
+        "new_share": 0.5,
+        "candidates": big,
+        "unresolved": 1,
+        "by_classification": {"x": big},
+    }
+    assert trend([_raw("c1", summary)])["new_share_by_cycle"] == [0.5]
+    assert trend([_raw("c2", {"new_share": 0.5, "judged": big})])["new_share_by_cycle"] == [0.5]
+
+
+def test_cycles_cli_output_is_strict_json_even_with_a_non_finite_stored_share(tmp_path):
+    catalog = DiscoveryCatalog.create(tmp_path / "cat", "ws")
+    catalog.record_cycle("c1", {"new_share": 0.5, "judged": 9}, "t")
+    catalog.record_cycle(
+        "c2", {"new_share": float("nan"), "fresh_share": float("inf"), "judged": 9}, "t"
+    )
+    proc = _cli("catalog", "cycles", str(tmp_path / "cat"))
+    assert proc.returncode == 0, proc.stderr
+
+    def refuse(token):
+        raise AssertionError(f"non-strict JSON constant {token}")
+
+    out = json.loads(proc.stdout, parse_constant=refuse)
+    assert out["new_share_by_cycle"] == [0.5]
+    assert [c["label"] for c in out["invalid_cycles"]] == ["c2"]
+    emitted = out["cycles"][1]
+    assert emitted["summary"]["new_share"] is None and emitted["summary"]["fresh_share"] is None
+    assert emitted["non_finite_replaced"] is True and "non_finite_replaced" not in out["cycles"][0]
+    # Stored data is untouched.
+    assert str(catalog.cycles()[1]["summary"]["new_share"]) == "nan"

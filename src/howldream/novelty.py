@@ -263,7 +263,8 @@ def _judged_of(summary: dict) -> tuple[int | None, str | None]:
     unresolved label). Earlier summaries have no ``unresolved`` field and computed the share
     over every candidate, so ``judged`` is ``candidates`` (or all of ``by_classification``).
     The derivation cannot see which candidates a hand-edited or foreign summary counted, so
-    a count that is smaller than the true denominator can only hide advice, never show it.
+    a derived count that is too small can wrongly floor a cycle. That mostly hides advice, but
+    it can also surface advice from an older cycle when a newer high-share one is skipped.
     """
     if "judged" in summary:
         value = summary["judged"]
@@ -295,14 +296,44 @@ def _share_problem(summary: dict) -> str | None:
     share = summary.get("new_share")
     if share is None:
         return None
-    if (
-        isinstance(share, bool)
-        or not isinstance(share, int | float)
-        or not math.isfinite(share)
-        or not 0 <= share <= 1
-    ):
-        return "new_share is not a number between 0 and 1"
-    return None
+    # Check the type first and compare ints directly: math.isfinite() raises OverflowError on
+    # an int too large for a float.
+    if isinstance(share, bool) or not isinstance(share, int | float):
+        ok = False
+    elif isinstance(share, int):
+        ok = 0 <= share <= 1
+    else:
+        ok = math.isfinite(share) and 0 <= share <= 1
+    return None if ok else "new_share is not a number between 0 and 1"
+
+
+def strict_json_safe(value: Any) -> tuple[Any, bool]:
+    """Copy ``value`` with non-finite floats replaced by None; True if any was replaced.
+
+    Stored data is never changed. This only keeps emitted JSON strict (no NaN or Infinity).
+    """
+    if isinstance(value, float):
+        return (value, False) if math.isfinite(value) else (None, True)
+    if isinstance(value, dict):
+        out, hit = {}, False
+        for key, item in value.items():
+            out[key], changed = strict_json_safe(item)
+            hit = hit or changed
+        return out, hit
+    if isinstance(value, list):
+        pairs = [strict_json_safe(item) for item in value]
+        return [p[0] for p in pairs], any(p[1] for p in pairs)
+    return value, False
+
+
+def strict_cycles(cycles: list[dict]) -> list[dict]:
+    """Cycles as emitted by ``catalog cycles``: non-finite numbers become null and the cycle
+    is flagged with ``non_finite_replaced``."""
+    out = []
+    for cycle in cycles:
+        clean, hit = strict_json_safe(cycle)
+        out.append({**clean, "non_finite_replaced": True} if hit else clean)
+    return out
 
 
 def trend(
@@ -322,7 +353,7 @@ def trend(
     ``new_share`` is listed in ``invalid_cycles`` and ignored; a known below-floor count is
     still reported in ``below_floor_cycles`` even when the share is also malformed.
     ``latest_cycle_skipped`` is true when the latest recorded cycle gave no share, so the
-    advice's "latest eligible cycle" is not the latest recorded one.
+    advice's "latest cycle with a usable share" is not the latest recorded one.
     """
     below: list[dict[str, Any]] = []
     invalid: list[dict[str, Any]] = []
@@ -358,13 +389,14 @@ def trend(
     advice = None
     if falling:
         advice = (
-            "Diminishing returns: the share of new ideas fell for consecutive eligible cycles. "
-            "Change perspective, methodology, provider or constraints (for example gap-directed "
-            "policy or cross-pollination) rather than repeating the prompt."
+            "Diminishing returns: the share of new ideas fell for consecutive cycles with usable "
+            "shares. Change perspective, methodology, provider or constraints (for example "
+            "gap-directed policy or cross-pollination) rather than repeating the prompt."
         )
     elif low:
         advice = (
-            "Low novelty in the latest eligible cycle; consider a different method or perspective."
+            "Low novelty in the latest cycle with a usable share; consider a different method "
+            "or perspective."
         )
     return {
         "new_share_by_cycle": shares,

@@ -757,7 +757,7 @@ def run_cli(args: Any) -> tuple[Any, int]:
                 )
                 return {**report, "directives": novelty.directives(report)}, 0
             cycles = catalog.cycles()
-            return {"cycles": cycles, **novelty.trend(cycles)}, 0
+            return {"cycles": novelty.strict_cycles(cycles), **novelty.trend(cycles)}, 0
         if action == "verify":
             result = catalog.store.verify()
             return result, 0 if result["valid"] else 1

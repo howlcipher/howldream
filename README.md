@@ -437,24 +437,27 @@ howldream catalog compare cat/ --run .howldream/runs/hd-... --scope-key class --
 howldream catalog cycles cat/          # new-idea share per cycle, diminishing-returns advice
 ```
 
-`catalog cycles` only reads a share from a cycle that judged at least 5 candidates
-(`min_judged`; unresolved comparisons do not count as judged). Smaller cycles are listed in
-`below_floor_cycles` (label, seq, judged) and left out of `new_share_by_cycle` and the advice;
-they are skipped, so they do not break a run of larger cycles. `judged` is read from the
-summary or, for cycles recorded before it existed, derived to match the denominator that cycle's
-`new_share` used: `candidates - unresolved` (or `by_classification` without the unresolved
-label) for summaries that record `unresolved`, and `candidates` (or all of `by_classification`)
-for the oldest summaries, which computed the share over every candidate. Known limit: the
-derivation cannot see what a hand-edited or foreign summary counted; a derived count that is too
-small can only hide advice, never wrongly show it. A cycle whose `judged` cannot be derived
+`catalog cycles` only reads a share from a cycle that judged at least 5 candidates (`min_judged`;
+unresolved comparisons do not count as judged). Smaller cycles are listed in `below_floor_cycles`
+(label, seq, judged) and left out of `new_share_by_cycle` and the advice; they are skipped, so
+they do not break a run of larger cycles. `judged` is read from the summary or, for cycles
+recorded before it existed, derived to match the denominator that cycle's `new_share` used:
+`candidates - unresolved` (or `by_classification` without the unresolved label) for summaries that
+record `unresolved`, and `candidates` (or all of `by_classification`) for the oldest summaries,
+which computed the share over every candidate. Known limit: the derivation cannot see what a
+hand-edited or foreign summary counted, so a derived count that is too small can wrongly floor a
+cycle. That mostly hides advice, but it can also surface advice from an older cycle when a newer
+high-share cycle is skipped (the older low share becomes the latest usable one). Non-finite
+numbers in stored summaries are emitted as null in `cycles` (flagged `non_finite_replaced`), so
+the output stays strict JSON; stored data is not changed. A cycle whose `judged` cannot be derived
 stays eligible and is counted in `legacy_cycles_unjudged`, whether or not it has a share. A
 malformed `judged`, a `new_share` that is not a finite number from 0 to 1, or a malformed summary
-is listed in `invalid_cycles` (label, seq, reason) and ignored; a known below-floor count is
-still listed in `below_floor_cycles` even when its share is malformed. `latest_cycle_skipped` is
-true when the most recent recorded cycle gave no share (below floor, invalid, or eligible with no
-share), in which case the advice refers to the latest eligible cycle, not the latest recorded
-one. `advice_suppressed_reason` is set whenever cycles exist but none contributes a share, and is
-null for an empty catalog or when any cycle does.
+is listed in `invalid_cycles` (label, seq, reason) and ignored; a known below-floor count is still
+listed in `below_floor_cycles` even when its share is malformed. `latest_cycle_skipped` is true
+when the most recent recorded cycle gave no share (below floor, invalid, or eligible with no
+share), in which case the advice refers to the latest cycle with a usable share, not the latest
+recorded one. `advice_suppressed_reason` is set whenever cycles exist but none contributes a
+share, and is null for an empty catalog or when any cycle does.
 
 Structured item fields are stored under `metadata.item`. To use one as a scope key,
 dimension or filter, promote it on import: `catalog import-run ... --promote class` or
