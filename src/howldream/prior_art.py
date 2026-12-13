@@ -21,6 +21,7 @@ from typing import Any, Protocol
 
 from howldream.discovery import concept_tokens
 from howldream.scoring import STOP_WORDS
+from howldream.timeouts import check_cap
 
 
 @dataclass(frozen=True)
@@ -192,7 +193,10 @@ class CommandPriorArt:
 
     def capped(self, seconds: float | None) -> CommandPriorArt:
         """A copy limited to min(own timeout, seconds) per query; self when unchanged."""
-        if seconds is None or seconds >= self.timeout_seconds:
+        if seconds is None:
+            return self
+        check_cap(seconds)
+        if seconds >= self.timeout_seconds:
             return self
         clone = copy.copy(self)
         clone.timeout_seconds = seconds
@@ -238,6 +242,21 @@ class WebSearchPriorArt:
             raise ValueError(f"prior art endpoint must be an http(s) URL: {endpoint_url!r}")
         self.endpoint_url = endpoint_url
         self.timeout_seconds = timeout_seconds
+
+    def capped(self, seconds: float | None) -> WebSearchPriorArt:
+        """A copy limited to min(own timeout, seconds); self when unchanged.
+
+        urllib applies the timeout to each socket operation (connect, every read), not to
+        a whole request, so a slow endpoint can still take longer than this value.
+        """
+        if seconds is None:
+            return self
+        check_cap(seconds)
+        if seconds >= self.timeout_seconds:
+            return self
+        clone = copy.copy(self)
+        clone.timeout_seconds = seconds
+        return clone
 
     def research(self, text: str, objective: str = "") -> PriorArtMatch | None:
         for query in _unique_idea_queries(text):

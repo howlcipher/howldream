@@ -25,6 +25,7 @@ from howl_provider_core import (
 )
 
 from howldream.schema import ProviderConfig
+from howldream.timeouts import check_cap
 
 
 @dataclass
@@ -147,6 +148,19 @@ class HTTPProvider:
         }
         # Ignore ambient HTTP proxies: local-only experiments stay on loopback.
         self.opener = guarded_opener(self.policy)
+
+    def capped(self, seconds: float | None) -> "HTTPProvider":
+        """A copy whose request timeout is min(own, seconds); the original is untouched."""
+        if seconds is None:
+            return self
+        check_cap(seconds)
+        effective = min(self.config.timeout_seconds, seconds)
+        if effective == self.config.timeout_seconds:
+            return self
+        clone = copy.copy(self)
+        clone.config = self.config.model_copy(update={"timeout_seconds": effective})
+        clone.capabilities = dict(self.capabilities)
+        return clone
 
     def generate(self, prompt, condition, index, temperature, seed):
         config = self.config
@@ -292,6 +306,7 @@ class RemoteCommandProvider:
         """
         if seconds is None:
             return self
+        check_cap(seconds)
         effective = min(self.profile_timeout_seconds, seconds)
         if effective == self.adapter.config.timeout_seconds:
             return self

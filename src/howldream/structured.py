@@ -22,6 +22,8 @@ import subprocess
 from pathlib import Path
 from typing import Any
 
+from howldream.timeouts import check_cap
+
 STRUCTURED_TEMPLATE = "structured/v1"
 MAX_ITEMS = 50
 MAX_SCHEMA_CHARS = 20000
@@ -258,7 +260,10 @@ class CommandValidator:
 
     def capped(self, seconds: float | None) -> CommandValidator:
         """A copy limited to min(own timeout, seconds) per item; self when unchanged."""
-        if seconds is None or seconds >= self.timeout:
+        if seconds is None:
+            return self
+        check_cap(seconds)
+        if seconds >= self.timeout:
             return self
         clone = copy.copy(self)
         clone.timeout = seconds

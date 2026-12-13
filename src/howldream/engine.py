@@ -41,7 +41,7 @@ from howldream.discovery import analyze_discovery, compact_families
 from howldream.evidence import ReportEvidence, audit_report
 from howldream.interop import candidate_participation
 from howldream.participation import run_participation
-from howldream.prior_art import CommandPriorArt, PriorArtResearcher
+from howldream.prior_art import CommandPriorArt, PriorArtResearcher, WebSearchPriorArt
 from howldream.providers import (
     HTTPProvider,
     MockProvider,
@@ -778,13 +778,15 @@ def budget_enforcement(
     """
     kind = experiment.provider.kind
     command = isinstance(provider, RemoteCommandProvider) or kind == "command"
-    timeout = (
-        getattr(
+    if command:
+        timeout = getattr(
             getattr(getattr(provider, "adapter", None), "config", None), "timeout_seconds", None
         )
-        if command
-        else experiment.provider.timeout_seconds
-    )
+    elif isinstance(provider, HTTPProvider):
+        # What the provider will actually apply, which a Python API override may set itself.
+        timeout = provider.config.timeout_seconds
+    else:
+        timeout = experiment.provider.timeout_seconds
     per_call: dict[str, Any] = {
         "limit": timeout,
         "enforcement": "hard_provider" if command or kind != "mock" else "not_applicable",
@@ -792,9 +794,17 @@ def budget_enforcement(
     }
     if command:
         profile = getattr(provider, "profile_timeout_seconds", timeout)
-        if budget_seconds is not None and profile is not None and budget_seconds < profile:
-            per_call["set_by"] = "exploration_budget"
+        if timeout is not None and profile is not None and timeout < profile:
+            # Lowered below the operator's profile: by this run's budget, or by a provider
+            # the caller had already capped. Never call that the operator profile.
+            per_call["set_by"] = (
+                "exploration_budget" if timeout == budget_seconds else "caller_capped_provider"
+            )
         per_call["profile_seconds"] = profile
+        per_call["budget_seconds"] = budget_seconds
+    elif budget_seconds is not None:
+        # Recorded for every provider kind so replay and resume keep the budget when the
+        # provider changes (for example a mock exploration replayed with a command profile).
         per_call["budget_seconds"] = budget_seconds
     return {
         "max_calls": {"limit": experiment.max_calls, "enforcement": "hard_dream"},
@@ -818,44 +828,45 @@ PRIOR_ART_TIMEOUT_NOTE = (
     "The limit applies per query, not to the whole check: one research call can run up "
     "to 25 queries, and a rejected idea is regenerated and checked again."
 )
+WEB_SEARCH_TIMEOUT_NOTE = (
+    "The limit applies per query (up to 25 queries per research call). urllib applies it "
+    "to each socket operation (connect and every read), not to a whole request, so a slow "
+    "endpoint can take longer than the limit."
+)
 VALIDATOR_TIMEOUT_NOTE = "The limit applies to each validated item, not to the whole run."
 
 
 def _cap_helper(
     helper: Any,
-    kind: type[CommandPriorArt] | type[CommandValidator],
+    kinds: dict[type, tuple[str, str]],
     attribute: str,
     cap: int | None,
     config_set_by: str,
-    note: str,
 ) -> tuple[Any, dict[str, Any]]:
-    """Cap an operator-configured subprocess helper and describe what is in effect.
+    """Cap a known timeout-carrying helper and describe what is in effect.
 
-    Only the known command helpers are capped. An object supplied through the Python API
-    may enforce any limit (or none), so it is disclosed as unknown and never given a number.
+    ``kinds`` maps each known helper class to its honest enforcement label and note. An
+    object supplied through the Python API may enforce any limit (or none), so it is
+    disclosed as unknown and never given a number.
     """
+    shape: dict[str, Any] = {
+        "limit": None,
+        "set_by": None,
+        "configured_seconds": None,
+        "budget_seconds": cap,
+    }
     if helper is None:
-        return helper, {
-            "limit": None,
-            "enforcement": "not_configured",
-            "set_by": None,
-            "configured_seconds": None,
-            "budget_seconds": cap,
-        }
-    if not isinstance(helper, kind):
-        return helper, {
-            "limit": None,
-            "enforcement": "unknown_api_supplied",
-            "set_by": None,
-            "configured_seconds": None,
-            "budget_seconds": cap,
-        }
+        return helper, {**shape, "enforcement": "not_configured"}
+    known = next((k for k in kinds if isinstance(helper, k)), None)
+    if known is None:
+        return helper, {**shape, "enforcement": "unknown_api_supplied"}
+    enforcement, note = kinds[known]
     configured = getattr(helper, attribute)
     capped = helper.capped(cap)
     limit = getattr(capped, attribute)
     return capped, {
         "limit": limit,
-        "enforcement": "hard_subprocess",
+        "enforcement": enforcement,
         "set_by": "exploration_budget" if limit < configured else config_set_by,
         "configured_seconds": configured,
         "budget_seconds": cap,
@@ -910,21 +921,24 @@ def run(
     if isinstance(provider, RemoteCommandProvider):
         # A per-run copy: the operator's provider object is never changed.
         provider = provider.capped(per_call_timeout_cap)
+    elif isinstance(provider, HTTPProvider):
+        provider = provider.capped(per_call_timeout_cap)
     prior_art_researcher, prior_art_timeout = _cap_helper(
         prior_art_researcher,
-        CommandPriorArt,
+        {
+            CommandPriorArt: ("hard_subprocess", PRIOR_ART_TIMEOUT_NOTE),
+            WebSearchPriorArt: ("per_socket_operation", WEB_SEARCH_TIMEOUT_NOTE),
+        },
         "timeout_seconds",
         per_call_timeout_cap,
         "prior_art_command_config",
-        PRIOR_ART_TIMEOUT_NOTE,
     )
     structured_validator, validator_timeout = _cap_helper(
         structured_validator,
-        CommandValidator,
+        {CommandValidator: ("hard_subprocess", VALIDATOR_TIMEOUT_NOTE)},
         "timeout",
         per_call_timeout_cap,
         "validator_command_config",
-        VALIDATOR_TIMEOUT_NOTE,
     )
     evidence_report = None
     if evidence_registry is not None:

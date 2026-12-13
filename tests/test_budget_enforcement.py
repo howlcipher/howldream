@@ -1,5 +1,6 @@
 """The manifest states how each budget is actually enforced, never overstated."""
 
+import io
 import json
 import subprocess
 import sys
@@ -10,10 +11,11 @@ from howl_provider_core import CommandConfig
 
 from howldream.artifacts import load_run
 from howldream.contracts import ExplorationRequest
-from howldream.engine import budget_enforcement, explore, run
-from howldream.prior_art import CommandPriorArt, MockPriorArt
-from howldream.providers import MockProvider, RemoteCommandProvider
+from howldream.engine import budget_enforcement, explore, replay, resume_run, run
+from howldream.prior_art import CommandPriorArt, MockPriorArt, WebSearchPriorArt
+from howldream.providers import HTTPProvider, MockProvider, RemoteCommandProvider
 from howldream.schema import Evidence, Experiment, Generation, ProviderConfig
+from howldream.structured import CommandValidator
 
 
 def _experiment(**extra):
@@ -205,23 +207,33 @@ def test_a_command_override_without_config_is_still_reported_as_enforced():
     assert report["per_call_timeout_seconds"]["enforcement"] == "hard_provider"
 
 
-def test_http_and_mock_entries_keep_their_existing_shape(tmp_path):
+def test_http_and_mock_entries_keep_their_shape_and_only_add_the_budget(tmp_path):
     http = _experiment(
         provider=ProviderConfig(
             kind="openai_compatible", base_url="https://x", allow_remote=True, timeout_seconds=77
         )
     )
-    assert budget_enforcement(http, None, 30)["per_call_timeout_seconds"] == {
+    expected = {
         "limit": 77,
         "enforcement": "hard_provider",
         "set_by": "experiment_provider_config",
     }
-    assert budget_enforcement(_experiment(), MockProvider(), 30)["per_call_timeout_seconds"] == {
+    assert budget_enforcement(http, None)["per_call_timeout_seconds"] == expected
+    assert budget_enforcement(http, None, 30)["per_call_timeout_seconds"] == {
+        **expected,
+        "budget_seconds": 30,
+    }
+    mock = {
         "limit": 120,
         "enforcement": "not_applicable",
         "set_by": "experiment_provider_config",
     }
-    # A cap passed with a mock provider has nothing to cap and changes nothing.
+    assert budget_enforcement(_experiment(), MockProvider())["per_call_timeout_seconds"] == mock
+    assert budget_enforcement(_experiment(), MockProvider(), 30)["per_call_timeout_seconds"] == {
+        **mock,
+        "budget_seconds": 30,
+    }
+    # A cap passed with a mock provider has nothing to cap and changes nothing else.
     path = run(_experiment(), tmp_path / "m", per_call_timeout_cap=5)
     assert load_run(path)["manifest"]["status"] == "COMPLETE"
 
@@ -395,3 +407,288 @@ def test_explore_cli_rejects_a_non_integer_duration(tmp_path):
     done = _cli_explore(tmp_path, "--max-duration-seconds", "soon")
     assert done.returncode == 2
     assert "max-duration-seconds" in done.stderr
+
+
+# -- the budget is recorded for every provider kind, so it survives a provider change ------
+def _partial_mock_explore(tmp_path, budget_seconds, name="src"):
+    run_dir, _ = explore(
+        ExplorationRequest(
+            request_id=name,
+            objective="o",
+            budget={"max_candidates": 3, "max_calls": 2, "max_duration_seconds": budget_seconds},
+        ),
+        tmp_path / name,
+    )
+    assert load_run(run_dir)["manifest"]["status"] == "PARTIAL"
+    return run_dir
+
+
+def _per_call(path):
+    return load_run(path)["manifest"]["budget_enforcement"]["per_call_timeout_seconds"]
+
+
+def test_a_mock_exploration_records_its_budget_and_a_command_replay_inherits_it(tmp_path):
+    parent = _partial_mock_explore(tmp_path, 60)
+    assert _per_call(parent)["budget_seconds"] == 60
+    child = replay(
+        parent,
+        tmp_path / "out",
+        allow_remote=True,
+        provider_override=_command_provider(300, IDEA_SCRIPT, adapter="generic-json"),
+    )
+    entry = _per_call(child)
+    assert (entry["limit"], entry["set_by"], entry["profile_seconds"]) == (
+        60,
+        "exploration_budget",
+        300,
+    )
+
+
+def test_a_command_resume_of_a_mock_exploration_inherits_its_budget(tmp_path):
+    parent = _partial_mock_explore(tmp_path, 60)
+    child = resume_run(
+        parent,
+        tmp_path / "out",
+        provider_override=_command_provider(300, IDEA_SCRIPT, adapter="generic-json"),
+        allow_remote=True,
+        max_calls=2,
+    )
+    assert _per_call(child)["limit"] == 60
+
+
+def test_the_budget_survives_a_command_mock_command_chain(tmp_path):
+    provider = _command_provider(300, IDEA_SCRIPT, adapter="generic-json")
+    first, _ = explore(
+        ExplorationRequest(
+            request_id="chain",
+            objective="o",
+            budget=_explore_budget(max_duration_seconds=60),
+        ),
+        tmp_path / "a",
+        provider_override=provider,
+    )
+    assert _per_call(first)["limit"] == 60
+    via_mock = replay(first, tmp_path / "b", allow_remote=True, provider_override=MockProvider())
+    assert _per_call(via_mock)["budget_seconds"] == 60
+    last = replay(via_mock, tmp_path / "c", allow_remote=True, provider_override=provider)
+    assert _per_call(last)["limit"] == 60
+
+
+def test_replay_of_a_mock_exploration_enforces_the_recorded_cap_on_a_slow_command(tmp_path):
+    parent = _partial_mock_explore(tmp_path, 1)
+    slow = _command_provider(450, "import time; time.sleep(5); print('{}')", adapter="generic-json")
+    started = time.monotonic()
+    child = replay(parent, tmp_path / "out", allow_remote=True, provider_override=slow)
+    elapsed = time.monotonic() - started
+    manifest = load_run(child)["manifest"]
+    failures = [e["failure"]["category"] for e in manifest["errors"] if "failure" in e]
+    assert set(failures) == {"TIMEOUT"}
+    assert elapsed < 6  # the experiment has several calls; uncapped each would take 5 s
+
+
+def test_resume_of_a_mock_exploration_enforces_the_recorded_cap_on_a_slow_command(tmp_path):
+    parent = _partial_mock_explore(tmp_path, 1)
+    slow = _command_provider(450, "import time; time.sleep(5); print('{}')", adapter="generic-json")
+    started = time.monotonic()
+    child = resume_run(
+        parent, tmp_path / "out", provider_override=slow, allow_remote=True, max_calls=2
+    )
+    elapsed = time.monotonic() - started
+    manifest = load_run(child)["manifest"]
+    failures = [e["failure"]["category"] for e in manifest["errors"] if "failure" in e]
+    assert set(failures) == {"TIMEOUT"}
+    assert elapsed < 4.5  # two calls at 1 s; uncapped they would take 10 s
+
+
+# -- built-in web search prior art ---------------------------------------------------------
+def test_web_search_prior_art_is_capped_and_honestly_labelled(tmp_path, monkeypatch):
+    seen = []
+
+    def fake_urlopen(request, timeout=None):
+        seen.append(timeout)
+        raise OSError("no network in tests")
+
+    monkeypatch.setattr("urllib.request.urlopen", fake_urlopen)
+    researcher = WebSearchPriorArt("https://search.example/api", timeout_seconds=5)
+    manifest = _manifest(tmp_path, prior_art_researcher=researcher, per_call_timeout_cap=1)
+    assert seen and set(seen) == {1}
+    entry = manifest["prior_art_command_timeout_seconds"]
+    assert (entry["limit"], entry["enforcement"], entry["set_by"]) == (
+        1,
+        "per_socket_operation",
+        "exploration_budget",
+    )
+    assert (entry["configured_seconds"], entry["budget_seconds"]) == (5, 1)
+    assert "socket" in entry["note"] and "per query" in entry["note"]
+    assert researcher.timeout_seconds == 5
+
+
+def test_web_search_prior_art_without_a_cap_keeps_its_timeout(tmp_path, monkeypatch):
+    monkeypatch.setattr("urllib.request.urlopen", lambda *a, **k: (_ for _ in ()).throw(OSError()))
+    manifest = _manifest(
+        tmp_path, prior_art_researcher=WebSearchPriorArt("https://s.example/api", 5)
+    )
+    entry = manifest["prior_art_command_timeout_seconds"]
+    assert (entry["limit"], entry["set_by"], entry["budget_seconds"]) == (
+        5,
+        "prior_art_command_config",
+        None,
+    )
+
+
+# -- HTTP providers supplied through the Python API ---------------------------------------
+def _http_provider(monkeypatch, timeout, seen):
+    monkeypatch.setenv("HOWLDREAM_API_KEY", "fixture-secret")
+    provider = HTTPProvider(
+        ProviderConfig(
+            kind="openai_compatible",
+            base_url="https://provider.example/v1",
+            allow_remote=True,
+            timeout_seconds=timeout,
+        )
+    )
+
+    def respond(request, timeout=None):
+        seen.append(timeout)
+        body = {"choices": [{"message": {"content": "IDEA: a proposal"}}]}
+        return io.BytesIO(json.dumps(body).encode())
+
+    provider.opener.open = respond
+    return provider
+
+
+def _http_explore(tmp_path, provider, budget_seconds, name):
+    run_dir, _ = explore(
+        ExplorationRequest(
+            request_id=name,
+            objective="o",
+            budget={
+                "max_candidates": 1,
+                "max_calls": 2,
+                "max_duration_seconds": budget_seconds,
+                "local_only": False,
+                "provider_allowlist": ["mock", "openai_compatible"],
+            },
+        ),
+        tmp_path / name,
+        provider_override=provider,
+    )
+    return run_dir
+
+
+def test_an_http_provider_override_is_enforced_at_the_budget_it_is_disclosed_at(
+    tmp_path, monkeypatch
+):
+    seen: list = []
+    provider = _http_provider(monkeypatch, 300, seen)
+    run_dir = _http_explore(tmp_path, provider, 60, "http-long")
+    assert set(seen) == {60}
+    assert _per_call(run_dir)["limit"] == 60
+    assert provider.config.timeout_seconds == 300  # the caller's provider is untouched
+
+
+def test_an_http_provider_with_a_lower_own_timeout_is_disclosed_at_what_it_enforces(
+    tmp_path, monkeypatch
+):
+    seen: list = []
+    provider = _http_provider(monkeypatch, 30, seen)
+    run_dir = _http_explore(tmp_path, provider, 120, "http-short")
+    assert set(seen) == {30}
+    assert _per_call(run_dir)["limit"] == 30
+
+
+# -- engine paths, not only manifest values -------------------------------------------------
+class _Scripted:
+    def __init__(self, text):
+        from howldream.providers import CAPABILITIES
+
+        self.text = text
+        self.capabilities = dict(CAPABILITIES)
+
+    def generate(self, prompt, condition, index, temperature, seed):
+        from howldream.providers import Response
+
+        return Response(
+            text=self.text, model="fake", execution={"inference_occurred": True, "mocked": False}
+        )
+
+
+def test_a_slow_structured_validator_is_cut_off_by_the_budget_inside_explore(tmp_path):
+    item = {"title": "t"}
+    text = "IDEA: something\n```json\n" + json.dumps([item]) + "\n```"
+    validator = CommandValidator(f'{sys.executable} -c "import time; time.sleep(3)"', timeout=30)
+    started = time.monotonic()
+    run_dir, _ = explore(
+        ExplorationRequest(
+            request_id="validator-cap",
+            objective="o",
+            budget={"max_candidates": 1, "max_calls": 2, "max_duration_seconds": 1},
+            output_schema={
+                "type": "object",
+                "required": ["title"],
+                "properties": {"title": {"type": "string"}},
+            },
+            structured_repairs=0,
+        ),
+        tmp_path / "runs",
+        provider_override=_Scripted(text),
+        structured_validator=validator,
+    )
+    elapsed = time.monotonic() - started
+    artifacts = load_run(run_dir)
+    verdicts = [
+        entry["domain_validation"]
+        for group in ("baseline", "candidates")
+        for record in artifacts[group]
+        for entry in (record.get("structured") or {}).get("items", [])
+    ]
+    assert verdicts
+    assert all(
+        v == {"valid": False, "errors": ["validator unavailable: TimeoutExpired"]} for v in verdicts
+    )
+    manifest = artifacts["manifest"]
+    assert manifest["structured_validator_timeout_seconds"]["limit"] == 1
+    assert elapsed < 2 * len(verdicts) + 2  # uncapped each verdict would take 3 s
+
+
+# -- argument validation and truthful labels ------------------------------------------------
+def _cappables():
+    return [
+        _command_provider(30),
+        CommandPriorArt("x {query}", timeout_seconds=10),
+        WebSearchPriorArt("https://s.example/api", 5),
+        CommandValidator("check", timeout=30),
+    ]
+
+
+@pytest.mark.parametrize("bad", [0, -1, -0.5, True, False, float("nan"), "5"])
+def test_capped_rejects_non_positive_boolean_and_non_numeric_seconds(bad, monkeypatch):
+    for target in _cappables():
+        with pytest.raises(ValueError, match="cap"):
+            target.capped(bad)
+    with pytest.raises(ValueError, match="cap"):
+        _http_provider(monkeypatch, 60, []).capped(bad)
+
+
+def test_capped_http_provider_returns_self_or_a_lower_copy(monkeypatch):
+    provider = _http_provider(monkeypatch, 60, [])
+    assert provider.capped(None) is provider
+    assert provider.capped(60) is provider
+    assert provider.capped(600) is provider
+    short = provider.capped(10)
+    assert short.config.timeout_seconds == 10
+    assert provider.config.timeout_seconds == 60
+    assert short.capabilities == provider.capabilities
+    assert short.base == provider.base
+
+
+def test_a_provider_the_caller_already_capped_is_not_called_the_operator_profile():
+    experiment = _experiment(provider=ProviderConfig(kind="command", allow_remote=True))
+    provider = _command_provider(450).capped(60)
+    entry = budget_enforcement(experiment, provider)["per_call_timeout_seconds"]
+    assert (entry["limit"], entry["profile_seconds"]) == (60, 450)
+    assert entry["set_by"] == "caller_capped_provider"
+    assert entry["budget_seconds"] is None
+    # With a budget that is the one in effect, the budget is named.
+    entry = budget_enforcement(experiment, provider, 60)["per_call_timeout_seconds"]
+    assert entry["set_by"] == "exploration_budget"
