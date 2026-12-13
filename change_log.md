@@ -7,6 +7,26 @@ The root marker identifies canonical HowlDream planning. The historical
 
 ## Unreleased
 
+- **Behavior change: the exploration duration budget now caps command timeouts.**
+  `explore` previously applied `budget.max_duration_seconds` (default 120) only to HTTP
+  providers, so a command profile with a longer `timeout_seconds` (for example 450 or up to
+  3600) was both enforced and disclosed above the request budget. Each explore run now uses
+  min(profile, budget) for the command provider, `--prior-art-command` (10 s default, per
+  query) and `--structured-validator` (30 s default, per item). The operator's provider
+  object is never changed. A long-running profile therefore times out at 120 s unless the
+  request sets `max_duration_seconds` (up to 600) or the CLI passes the new
+  `explore --max-duration-seconds`. The budget is a per-call limit, not a whole-run
+  deadline. Runs and commands other than `explore` (and replay or resume of runs recorded
+  without a budget) keep the profile timeout unchanged.
+- The manifest `budget_enforcement.per_call_timeout_seconds` for command providers now also
+  records `profile_seconds` and `budget_seconds`, and `set_by` is `exploration_budget` when
+  the budget lowered the limit. New manifest entries `prior_art_command_timeout_seconds` and
+  `structured_validator_timeout_seconds` disclose the helper limits (`hard_subprocess`,
+  `not_configured`, or `unknown_api_supplied` for objects supplied through the Python API,
+  where no limit is claimed). Replay and resume carry the recorded budget; runs recorded
+  before this change stay uncapped. Manifests are not a schema-checked contract; no JSON
+  schema changed.
+- README no longer states a 600 second maximum for command profile timeouts (it is 3600).
 - Pinned `howl-provider-core` to `v0.3.0` (was `v0.2.1`). A fresh install now gets the child reaper,
   which prevents orphaned `claude -p` and `agy` calls after a hard kill, plus the `agy-json`
   adapter and `prompt_mode: argv`, and the profile timeout cap is now 3600 seconds.

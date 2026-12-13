@@ -31,7 +31,9 @@ Constraints are prompt guidance and preserved in candidate provenance as
 into its hard-constraint gate. `context_refs` has no safe resolver and is rejected
 with `UNSUPPORTED_CONTROL`; attach snapshotted `evidence_refs`. Arbitrary risk
 policies are unsupported; only `EXPLORATORY` is accepted. Unknown fields fail schema
-validation. Budget timeout is per request, not total-run wall time. Command sampling
+validation. Budget timeout is a per-call limit, not total-run wall time: it caps the HTTP
+timeout and every command timeout (provider, prior-art command, validator command) at the
+smaller of the operator value and the budget. Command sampling
 and token ceilings remain explicitly unsupported controls; transport limits differ.
 
 With `diversity_memory`, later experimental calls receive compact normalized labels
