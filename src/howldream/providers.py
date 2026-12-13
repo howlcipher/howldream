@@ -1,5 +1,7 @@
 """Observable provider seam; no tools or private reasoning are requested."""
 
+import copy
+import dataclasses
 import http.client
 import ipaddress
 import json
@@ -279,6 +281,27 @@ class RemoteCommandProvider:
     def __init__(self, config: CommandConfig, policy: Policy | None = None):
         self.adapter = CommandProvider(config, policy)
         self.capabilities = dict(CAPABILITIES)
+        # The operator's own limit. A cap derived from it is never allowed to exceed it.
+        self.profile_timeout_seconds = config.timeout_seconds
+
+    def capped(self, seconds: float | None) -> "RemoteCommandProvider":
+        """A copy whose per-call timeout is min(profile, seconds); the original is untouched.
+
+        Returns self when there is nothing to change, so a provider is never rebuilt needlessly.
+        The copy goes through CommandConfig again, so every provider-core check re-runs.
+        """
+        if seconds is None:
+            return self
+        effective = min(self.profile_timeout_seconds, seconds)
+        if effective == self.adapter.config.timeout_seconds:
+            return self
+        clone = copy.copy(self)
+        clone.capabilities = dict(self.capabilities)
+        clone.adapter = CommandProvider(
+            dataclasses.replace(self.adapter.config, timeout_seconds=effective),
+            self.adapter.policy,
+        )
+        return clone
 
     def generate(self, prompt, condition, index, temperature, seed):
         text, execution = self.adapter.generate(prompt)

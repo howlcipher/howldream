@@ -765,8 +765,15 @@ def apply_provider_override(experiment: Experiment, provider_override: Provider 
     experiment.provider = resolve_provider_config(experiment.provider, provider_override)
 
 
-def budget_enforcement(experiment: Experiment, provider: Any) -> dict[str, Any]:
-    """How each budget is actually enforced for this run's provider (never overstated)."""
+def budget_enforcement(
+    experiment: Experiment, provider: Any, budget_seconds: int | None = None
+) -> dict[str, Any]:
+    """How each budget is actually enforced for this run's provider (never overstated).
+
+    For a command provider ``limit`` is the timeout actually in effect: the operator
+    profile, lowered to ``budget_seconds`` when an exploration budget is lower. The
+    profile and the budget are both recorded so the cap is visible, not implied.
+    """
     kind = experiment.provider.kind
     command = isinstance(provider, RemoteCommandProvider) or kind == "command"
     timeout = (
@@ -776,13 +783,20 @@ def budget_enforcement(experiment: Experiment, provider: Any) -> dict[str, Any]:
         if command
         else experiment.provider.timeout_seconds
     )
+    per_call: dict[str, Any] = {
+        "limit": timeout,
+        "enforcement": "hard_provider" if command or kind != "mock" else "not_applicable",
+        "set_by": "operator_command_profile" if command else "experiment_provider_config",
+    }
+    if command:
+        profile = getattr(provider, "profile_timeout_seconds", timeout)
+        if budget_seconds is not None and profile is not None and budget_seconds < profile:
+            per_call["set_by"] = "exploration_budget"
+        per_call["profile_seconds"] = profile
+        per_call["budget_seconds"] = budget_seconds
     return {
         "max_calls": {"limit": experiment.max_calls, "enforcement": "hard_dream"},
-        "per_call_timeout_seconds": {
-            "limit": timeout,
-            "enforcement": "hard_provider" if command or kind != "mock" else "not_applicable",
-            "set_by": "operator_command_profile" if command else "experiment_provider_config",
-        },
+        "per_call_timeout_seconds": per_call,
         "max_tokens": {
             "limit": experiment.provider.max_tokens,
             "enforcement": (
@@ -839,8 +853,12 @@ def run(
     structured_validator: Any | None = None,
     carried: dict[tuple[str, int, int], dict] | None = None,
     resume_info: dict | None = None,
+    per_call_timeout_cap: int | None = None,
 ) -> Path:
     provider = provider_override or make_provider(experiment.provider)
+    if isinstance(provider, RemoteCommandProvider):
+        # A per-run copy: the operator's provider object is never changed.
+        provider = provider.capped(per_call_timeout_cap)
     evidence_report = None
     if evidence_registry is not None:
         # Before creating the run directory: a missing or broken registry leaves no orphan.
@@ -874,7 +892,7 @@ def run(
             "template_hash": digest(INSTRUCTIONS),
             "structured_template": STRUCTURED_TEMPLATE if experiment.output_schema else None,
             "resume": resume_info,
-            "budget_enforcement": budget_enforcement(experiment, provider),
+            "budget_enforcement": budget_enforcement(experiment, provider, per_call_timeout_cap),
             "source_hashes": {s.id: digest(s.model_dump_json()) for s in experiment.evidence},
             "replay": "EXACT_OUTPUT_REPLAY"
             if experiment.provider.kind == "mock"
@@ -1579,6 +1597,7 @@ def explore(
         progress=progress,
         evidence_registry=evidence_registry,
         structured_validator=structured_validator,
+        per_call_timeout_cap=request.budget.max_duration_seconds,
     )
     artifacts = load_run(run_dir)
 

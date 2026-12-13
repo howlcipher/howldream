@@ -1,11 +1,13 @@
 """The manifest states how each budget is actually enforced, never overstated."""
 
 import sys
+import time
 
 from howl_provider_core import CommandConfig
 
 from howldream.artifacts import load_run
-from howldream.engine import budget_enforcement, run
+from howldream.contracts import ExplorationRequest
+from howldream.engine import budget_enforcement, explore, run
 from howldream.providers import MockProvider, RemoteCommandProvider
 from howldream.schema import Evidence, Experiment, Generation, ProviderConfig
 
@@ -26,21 +28,155 @@ def _experiment(**extra):
     return Experiment(**values)
 
 
+def _command_provider(timeout=450, script="print(1)", **extra):
+    return RemoteCommandProvider(
+        CommandConfig((sys.executable, "-c", script), True, timeout_seconds=timeout, **extra)
+    )
+
+
+IDEA_SCRIPT = "import json; print(json.dumps({'text': 'IDEA: X'}))"
+
+
+def _explore_budget(**extra):
+    return {
+        "max_candidates": 1,
+        "max_calls": 2,
+        "local_only": False,
+        "provider_allowlist": ["mock", "command"],
+        **extra,
+    }
+
+
 def test_command_runs_record_the_profile_timeout_actually_in_effect():
+    """A plain run with no exploration budget enforces and discloses the profile as is."""
     experiment = _experiment(
         provider=ProviderConfig(kind="command", allow_remote=True, timeout_seconds=120)
     )
-    provider = RemoteCommandProvider(
-        CommandConfig((sys.executable, "-c", "print(1)"), True, timeout_seconds=450)
-    )
-    report = budget_enforcement(experiment, provider)
+    report = budget_enforcement(experiment, _command_provider(450))
     assert report["per_call_timeout_seconds"] == {
         "limit": 450,
         "enforcement": "hard_provider",
         "set_by": "operator_command_profile",
+        "profile_seconds": 450,
+        "budget_seconds": None,
     }
     assert report["max_tokens"]["enforcement"] == "advisory_not_sent"
     assert report["whole_run_deadline"] == {"limit": None, "enforcement": "none"}
+
+
+def test_a_lower_budget_is_the_disclosed_limit_and_names_its_source():
+    experiment = _experiment(provider=ProviderConfig(kind="command", allow_remote=True))
+    provider = _command_provider(450).capped(120)
+    entry = budget_enforcement(experiment, provider, 120)["per_call_timeout_seconds"]
+    assert entry == {
+        "limit": 120,
+        "enforcement": "hard_provider",
+        "set_by": "exploration_budget",
+        "profile_seconds": 450,
+        "budget_seconds": 120,
+    }
+
+
+def test_a_profile_below_the_budget_stays_the_limit():
+    experiment = _experiment(provider=ProviderConfig(kind="command", allow_remote=True))
+    provider = _command_provider(30).capped(120)
+    entry = budget_enforcement(experiment, provider, 120)["per_call_timeout_seconds"]
+    assert entry["limit"] == 30
+    assert entry["set_by"] == "operator_command_profile"
+    assert (entry["profile_seconds"], entry["budget_seconds"]) == (30, 120)
+
+
+def test_capped_returns_self_when_nothing_changes_and_never_raises_the_profile():
+    provider = _command_provider(300)
+    assert provider.capped(None) is provider
+    assert provider.capped(300) is provider
+    assert provider.capped(600) is provider
+    short = provider.capped(60)
+    assert short is not provider
+    assert short.adapter.config.timeout_seconds == 60
+    # Capping a capped copy back up can only return to the profile, never past it.
+    assert short.capped(600).adapter.config.timeout_seconds == 300
+    assert short.profile_timeout_seconds == 300
+
+
+def test_capped_leaves_the_callers_provider_and_every_other_field_untouched():
+    provider = _command_provider(
+        300, model="m", adapter="generic-json", env_allowlist=("FOO",), max_output_bytes=1000
+    )
+    short = provider.capped(60)
+    assert provider.adapter.config.timeout_seconds == 300
+    assert short.capabilities == provider.capabilities
+    assert short.capabilities is not provider.capabilities
+    before, after = provider.adapter.config, short.adapter.config
+    for field in ("argv", "remote", "env_allowlist", "max_output_bytes", "model", "adapter"):
+        assert getattr(after, field) == getattr(before, field)
+    assert short.adapter.policy is provider.adapter.policy
+
+
+def test_explore_caps_a_long_profile_at_the_budget_and_leaves_the_provider_alone(tmp_path):
+    provider = _command_provider(450, IDEA_SCRIPT, adapter="generic-json")
+    run_dir, _ = explore(
+        ExplorationRequest(request_id="cap", objective="o", budget=_explore_budget()),
+        tmp_path / "runs",
+        provider_override=provider,
+    )
+    entry = load_run(run_dir)["manifest"]["budget_enforcement"]["per_call_timeout_seconds"]
+    assert entry["limit"] == 120  # the default exploration budget
+    assert entry["set_by"] == "exploration_budget"
+    assert (entry["profile_seconds"], entry["budget_seconds"]) == (450, 120)
+    assert provider.adapter.config.timeout_seconds == 450
+
+
+def test_one_provider_reused_across_budgets_is_capped_per_run(tmp_path):
+    provider = _command_provider(300, IDEA_SCRIPT, adapter="generic-json")
+    limits = []
+    for name, seconds in (("short", 60), ("long", 600)):
+        run_dir, _ = explore(
+            ExplorationRequest(
+                request_id=name, objective="o", budget=_explore_budget(max_duration_seconds=seconds)
+            ),
+            tmp_path / name,
+            provider_override=provider,
+        )
+        manifest = load_run(run_dir)["manifest"]
+        limits.append(manifest["budget_enforcement"]["per_call_timeout_seconds"]["limit"])
+    assert limits == [60, 300]
+    assert provider.adapter.config.timeout_seconds == 300
+
+
+def test_run_with_an_override_applies_the_cap_it_is_given(tmp_path):
+    provider = _command_provider(450, IDEA_SCRIPT, adapter="generic-json")
+    experiment = _experiment(provider=ProviderConfig(kind="command", allow_remote=True))
+    path = run(experiment, tmp_path / "r", provider_override=provider, per_call_timeout_cap=30)
+    entry = load_run(path)["manifest"]["budget_enforcement"]["per_call_timeout_seconds"]
+    assert entry["limit"] == 30
+    assert entry["budget_seconds"] == 30
+    uncapped = run(experiment, tmp_path / "u", provider_override=provider)
+    entry = load_run(uncapped)["manifest"]["budget_enforcement"]["per_call_timeout_seconds"]
+    assert (entry["limit"], entry["budget_seconds"]) == (450, None)
+
+
+def test_the_cap_is_actually_enforced_on_a_slow_command(tmp_path):
+    """Disclosure must equal enforcement: a 5 s command under a 1 s budget times out."""
+    provider = _command_provider(
+        450, "import time; time.sleep(5); print('{}')", adapter="generic-json"
+    )
+    started = time.monotonic()
+    run_dir, _ = explore(
+        ExplorationRequest(
+            request_id="slow", objective="o", budget=_explore_budget(max_duration_seconds=1)
+        ),
+        tmp_path / "runs",
+        provider_override=provider,
+    )
+    elapsed = time.monotonic() - started
+    manifest = load_run(run_dir)["manifest"]
+    assert manifest["status"] == "PARTIAL"
+    assert manifest["errors"]
+    assert {e["failure"]["category"] for e in manifest["errors"]} == {"TIMEOUT"}
+    assert manifest["budget_enforcement"]["per_call_timeout_seconds"]["limit"] == 1
+    # Two calls at 1 s each; uncapped they would take 10 s.
+    assert elapsed < 4.5
 
 
 def test_http_runs_send_max_tokens_and_mock_runs_have_no_timeout():
@@ -63,3 +199,24 @@ def test_a_command_override_without_config_is_still_reported_as_enforced():
     )
     report = budget_enforcement(_experiment(), provider)  # kind is still "mock"
     assert report["per_call_timeout_seconds"]["enforcement"] == "hard_provider"
+
+
+def test_http_and_mock_entries_keep_their_existing_shape(tmp_path):
+    http = _experiment(
+        provider=ProviderConfig(
+            kind="openai_compatible", base_url="https://x", allow_remote=True, timeout_seconds=77
+        )
+    )
+    assert budget_enforcement(http, None, 30)["per_call_timeout_seconds"] == {
+        "limit": 77,
+        "enforcement": "hard_provider",
+        "set_by": "experiment_provider_config",
+    }
+    assert budget_enforcement(_experiment(), MockProvider(), 30)["per_call_timeout_seconds"] == {
+        "limit": 120,
+        "enforcement": "not_applicable",
+        "set_by": "experiment_provider_config",
+    }
+    # A cap passed with a mock provider has nothing to cap and changes nothing.
+    path = run(_experiment(), tmp_path / "m", per_call_timeout_cap=5)
+    assert load_run(path)["manifest"]["status"] == "COMPLETE"
