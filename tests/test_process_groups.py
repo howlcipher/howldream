@@ -159,3 +159,46 @@ def test_a_killed_leader_that_never_reaps_cannot_block_the_call_forever(monkeypa
     with pytest.raises(subprocess.TimeoutExpired):
         run_group([sys.executable, "-c", "import time; time.sleep(30)"], timeout=0.4)
     assert time.monotonic() - started < 5
+
+
+EXITING_PARENT = """\
+import subprocess
+import sys
+
+# A worker in the same group that keeps stdout open and writes the marker after the interrupt,
+# while the leader itself exits at once.
+subprocess.Popen(
+    [
+        sys.executable,
+        "-c",
+        "import pathlib, sys, time; time.sleep(2); pathlib.Path(sys.argv[1]).write_text('x')",
+        sys.argv[1],
+    ]
+)
+"""
+
+
+@posix_only
+def test_an_interrupt_after_the_leader_was_reaped_still_kills_its_workers(tmp_path, monkeypatch):
+    import subprocess
+
+    from howldream.process import run_group
+
+    script = tmp_path / "parent.py"
+    script.write_text(EXITING_PARENT)
+    marker = tmp_path / "marker"
+    real_communicate = subprocess.Popen.communicate
+    calls = []
+
+    def interrupted(self, input=None, timeout=None):
+        if not calls:
+            calls.append(1)
+            self.wait()  # the leader is reaped; its worker still runs in the group
+            raise KeyboardInterrupt
+        return real_communicate(self, input, timeout)
+
+    monkeypatch.setattr(subprocess.Popen, "communicate", interrupted)
+    with pytest.raises(KeyboardInterrupt):
+        run_group([sys.executable, str(script), str(marker)], timeout=10)
+    time.sleep(3.5)  # well past the moment the worker would have written the marker
+    assert not marker.exists()

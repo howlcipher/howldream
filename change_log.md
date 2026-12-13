@@ -54,7 +54,9 @@ The root marker identifies canonical HowlDream planning. The historical
   JSON keys at any depth, or when a web response has Transfer-Encoding beside Content-Length.
   Helper commands are read as UTF-8 on stdout only (stderr is discarded, so non-UTF-8 stderr
   no longer fails a call), a denied group kill falls back to killing the direct child so the
-  timeout is still reported as a cut, and a reaped leader is never signalled. Limits: on
+  timeout is still reported as a cut, and an interruption (Ctrl+C) after the leader was reaped still kills the workers it
+  started (a process group id is not reused while the group has members), while the
+  direct-child fallback never signals a reaped pid. Limits: on
   Windows, after a direct-child kill the cleanup can still block until a descendant that
   inherited the output pipes exits, because CPython's Windows pipe reader threads cannot be
   interrupted. Separately, a wrapper that delegates to a built-in provider without

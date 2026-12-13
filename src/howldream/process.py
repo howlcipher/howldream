@@ -25,9 +25,16 @@ def enforcement_label() -> str:
 
 
 def _kill(process: subprocess.Popen) -> None:
-    """Kill the command; never raise, so cleanup runs and the original error propagates."""
-    if process.returncode is not None:
-        return  # reaped: its pid may belong to another process now, so signal nothing
+    """Kill the command; never raise, so cleanup runs and the original error propagates.
+
+    On POSIX the group is always signalled, even when the leader was already reaped (an
+    interruption can reap it while workers it started still run in the group): a process
+    group id is not reused while the group has members, so ``killpg`` either reaches the
+    surviving members or fails with ProcessLookupError because the group is empty.
+    howl-provider-core's command runtime does the same. Only the direct-child kill, used
+    where there are no process groups, is guarded by ``returncode``: a reaped pid may belong
+    to another process by now.
+    """
     if GROUP_KILL:
         try:
             os.killpg(process.pid, signal.SIGKILL)
@@ -36,8 +43,9 @@ def _kill(process: subprocess.Popen) -> None:
             return
         except OSError:
             pass  # for example PermissionError: fall back to the direct child
-    with contextlib.suppress(OSError):
-        process.kill()
+    if process.returncode is None:
+        with contextlib.suppress(OSError):
+            process.kill()
 
 
 # Longest the cleanup after a kill may take, whatever descendants survive.
