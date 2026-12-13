@@ -726,13 +726,31 @@ def installed_commit() -> str | None:
     return commit if isinstance(commit, str) else None
 
 
+def _transport(provider: Any, name: str) -> Any:
+    """A built-in provider's transport state, or None when a subclass never initialised it.
+
+    A subclass may implement generate() and capabilities itself without running the
+    built-in __init__; such an object is treated as an unknown provider, not a crash.
+    """
+    return getattr(provider, name, None)
+
+
+def _command_config(provider: Any) -> Any:
+    return getattr(_transport(provider, "adapter"), "config", None)
+
+
 def _provider_is_remote(provider_override: Provider | None) -> bool:
     if isinstance(provider_override, RemoteCommandProvider):
-        return bool(provider_override.adapter.config.remote)
+        config = _command_config(provider_override)
+        return bool(config.remote) if config is not None else False
     if isinstance(provider_override, HTTPProvider):
-        return bool(
-            provider_override.config.allow_remote or not local_endpoint(provider_override.base)
+        config, base = (
+            _transport(provider_override, "config"),
+            _transport(provider_override, "base"),
         )
+        if config is None:
+            return False
+        return bool(config.allow_remote or (base is not None and not local_endpoint(base)))
     return False
 
 
@@ -743,14 +761,16 @@ def resolve_provider_config(
     config = base_config.model_copy()
     if provider_override is None:
         return config
-    if isinstance(provider_override, RemoteCommandProvider):
+    command_config = _command_config(provider_override)
+    if isinstance(provider_override, RemoteCommandProvider) and command_config is not None:
         config.kind = "command"
-        config.allow_remote = bool(provider_override.adapter.config.remote)
-        config.model = provider_override.adapter.config.model or "command"
+        config.allow_remote = bool(command_config.remote)
+        config.model = command_config.model or "command"
         config.base_url = None
         return config
-    if isinstance(provider_override, HTTPProvider):
-        return provider_override.config.model_copy()
+    http_config = _transport(provider_override, "config")
+    if isinstance(provider_override, HTTPProvider) and http_config is not None:
+        return http_config.model_copy()
     if isinstance(provider_override, MockProvider):
         config.kind = "mock"
         config.allow_remote = False
@@ -773,6 +793,7 @@ def budget_enforcement(
     provider: Any,
     budget_seconds: int | None = None,
     configured_seconds: float | None = None,
+    lowered_by_budget: bool | None = None,
 ) -> dict[str, Any]:
     """How each budget is actually enforced for this run's provider (never overstated).
 
@@ -837,7 +858,12 @@ def budget_enforcement(
         # The value this provider would have used without the budget: the caller passes it
         # for an HTTP provider (already capped by then); a mock's is the experiment's own.
         before = configured_seconds if http else experiment.provider.timeout_seconds
-        if before is not None and timeout is not None and timeout < before:
+        lowered = (
+            lowered_by_budget
+            if http and lowered_by_budget is not None
+            else before is not None and timeout is not None and timeout < before
+        )
+        if lowered and before is not None:
             per_call["set_by"] = "exploration_budget"
             per_call["configured_seconds"] = before
     if http:
@@ -850,9 +876,12 @@ def budget_enforcement(
         if timeout is not None and profile is not None and timeout < profile:
             # Lowered below the operator's profile: by this run's budget, or by a provider
             # the caller had already capped. Never call that the operator profile.
-            per_call["set_by"] = (
-                "exploration_budget" if timeout == budget_seconds else "caller_capped_provider"
+            # run() says whether capping really changed the provider; a direct caller cannot,
+            # so equality with the budget is the best available guess there.
+            by_budget = (
+                timeout == budget_seconds if lowered_by_budget is None else lowered_by_budget
             )
+            per_call["set_by"] = "exploration_budget" if by_budget else "caller_capped_provider"
         per_call["profile_seconds"] = profile
         per_call["budget_seconds"] = budget_seconds
     elif budget_seconds is not None:
@@ -992,11 +1021,12 @@ def run(
     )
     # Value the provider would apply before this run's budget, to attribute a lowered limit.
     configured_timeout = provider.config.timeout_seconds if type(provider) is HTTPProvider else None
-    if type(provider) is RemoteCommandProvider:
+    lowered_by_budget: bool | None = None
+    if type(provider) is RemoteCommandProvider or type(provider) is HTTPProvider:
         # A per-run copy: the operator's provider object is never changed.
+        before_cap = provider
         provider = provider.capped(per_call_timeout_cap)
-    elif type(provider) is HTTPProvider:
-        provider = provider.capped(per_call_timeout_cap)
+        lowered_by_budget = provider is not before_cap
     prior_art_researcher, prior_art_timeout = _cap_helper(
         prior_art_researcher,
         {
@@ -1048,13 +1078,15 @@ def run(
             "structured_template": STRUCTURED_TEMPLATE if experiment.output_schema else None,
             "resume": resume_info,
             "budget_enforcement": budget_enforcement(
-                experiment, provider, per_call_timeout_cap, configured_timeout
+                experiment, provider, per_call_timeout_cap, configured_timeout, lowered_by_budget
             ),
             "prior_art_command_timeout_seconds": prior_art_timeout,
             "structured_validator_timeout_seconds": validator_timeout,
             "source_hashes": {s.id: digest(s.model_dump_json()) for s in experiment.evidence},
+            # Exact only for the built-in fixture mock: any other object (including a falsy or
+            # subclassed one) may be non-deterministic.
             "replay": "EXACT_OUTPUT_REPLAY"
-            if experiment.provider.kind == "mock"
+            if experiment.provider.kind == "mock" and type(provider) is MockProvider
             else "CONFIGURATION_REPLAY_NOT_GUARANTEED",
             "replay_available": experiment.retain_text and sanitized == snapshot,
             "warnings": [
@@ -1437,9 +1469,10 @@ RESUMABLE_STOPS = {"INTERRUPTED", "BUDGET_EXHAUSTED"}
 def _recorded_timeout_cap(manifest: dict) -> int | None:
     """The per-call timeout budget a run recorded, to carry through replay and resume.
 
-    Only a plain integer in the exploration budget range is trusted. Anything else (a
-    run from before the cap existed, a hand-edited value) means no cap; a bad value can
-    never raise a limit, since the cap only ever lowers the operator profile.
+    Only a plain integer in the exploration budget range is trusted. A missing or invalid
+    recorded budget (a run from before the cap existed, a hand-edited value) drops the cap:
+    the child then discloses ``budget_seconds`` null and a command profile can run at its
+    full value.
     """
     enforcement = manifest.get("budget_enforcement")
     entry = enforcement.get("per_call_timeout_seconds") if isinstance(enforcement, dict) else None
@@ -1716,6 +1749,7 @@ def explore(
     provider_kind = provider_config.kind
     if (
         isinstance(provider_override, HTTPProvider)
+        and _transport(provider_override, "base") is not None
         and request.budget.forbid_local_inference
         and local_endpoint(provider_override.base)
     ):

@@ -52,6 +52,11 @@ The root marker identifies canonical HowlDream planning. The historical
   use a provider or researcher that is falsy (`__bool__`) instead of replacing it. For HTTP
   and mock entries a limit the budget lowered now reports `set_by` `exploration_budget` with
   `configured_seconds` (the value before the budget).
+  `exploration_budget` is named only when the budget actually lowered the limit (a provider
+  the caller capped to exactly the budget stays `caller_capped_provider`). A provider subclass
+  that never initialises the built-in transport runs and is disclosed as `unknown_api_supplied`
+  instead of crashing. `manifest.replay` is `EXACT_OUTPUT_REPLAY` only for the built-in mock,
+  not for a custom, falsy or subclassed provider on a mock experiment.
   `capped()` on providers and helpers rejects non-positive, boolean and non-numeric values.
   The request budget maximum is 600 s, so under `explore` a profile between 601 and 3600 s
   never runs its full time. New manifest entries `prior_art_command_timeout_seconds` and

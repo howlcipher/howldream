@@ -1223,3 +1223,89 @@ def test_an_http_limit_lowered_by_the_budget_names_the_budget_and_the_configured
         "experiment_provider_config",
         False,
     )
+
+
+# -- subclasses that never initialise the built-in transport still run -----------------------
+class _BareHTTP(HTTPProvider):
+    """Implements generate and capabilities itself; HTTPProvider.__init__ is never run."""
+
+    def __init__(self):
+        from howldream.providers import CAPABILITIES
+
+        self.capabilities = dict(CAPABILITIES)
+
+    def generate(self, prompt, condition, index, temperature, seed):
+        from howldream.providers import Response
+
+        return Response(text="IDEA: bare", model="bare", execution={"inference_occurred": True})
+
+
+class _BareCommand(RemoteCommandProvider):
+    def __init__(self):
+        from howldream.providers import CAPABILITIES
+
+        self.capabilities = dict(CAPABILITIES)
+
+    def generate(self, prompt, condition, index, temperature, seed):
+        from howldream.providers import Response
+
+        return Response(text="IDEA: bare", model="bare", execution={"inference_occurred": True})
+
+
+@pytest.mark.parametrize("make", [_BareHTTP, _BareCommand])
+def test_a_provider_subclass_without_transport_state_runs_through_every_path(tmp_path, make):
+    provider = make()
+    run_dir, _ = explore(
+        ExplorationRequest(
+            request_id="bare", objective="o", budget={"max_candidates": 3, "max_calls": 2}
+        ),
+        tmp_path / "e",
+        provider_override=provider,
+    )
+    entry = _per_call(run_dir)
+    assert (entry["enforcement"], entry["limit"]) == ("unknown_api_supplied", None)
+    assert entry["budget_seconds"] == 120
+    # replay and resume inspect the override too.
+    child = replay(run_dir, tmp_path / "r", provider_override=provider)
+    assert _per_call(child)["enforcement"] == "unknown_api_supplied"
+    assert load_run(run_dir)["manifest"]["status"] == "PARTIAL"
+    resumed = resume_run(run_dir, tmp_path / "s", provider_override=provider, max_calls=2)
+    assert _per_call(resumed)["enforcement"] == "unknown_api_supplied"
+
+
+# -- attribution says "budget" only when the budget actually lowered the limit --------------
+def test_a_provider_capped_exactly_to_the_budget_is_not_attributed_to_the_budget(tmp_path):
+    provider = _command_provider(300, IDEA_SCRIPT, adapter="generic-json").capped(50)
+    experiment = _experiment(provider=ProviderConfig(kind="command", allow_remote=True))
+    path = run(experiment, tmp_path / "r", provider_override=provider, per_call_timeout_cap=50)
+    entry = _per_call(path)
+    assert (entry["limit"], entry["budget_seconds"]) == (50, 50)
+    assert entry["set_by"] == "caller_capped_provider"
+    # When the budget really lowered it, it is named.
+    fresh = _command_provider(300, IDEA_SCRIPT, adapter="generic-json")
+    path = run(experiment, tmp_path / "f", provider_override=fresh, per_call_timeout_cap=50)
+    assert _per_call(path)["set_by"] == "exploration_budget"
+
+
+def test_an_http_provider_already_at_the_budget_is_not_attributed_to_it(tmp_path, monkeypatch):
+    at_budget = _http_provider(monkeypatch, 60, [])
+    experiment = _experiment(provider=at_budget.config.model_copy(), max_calls=1)
+    path = run(experiment, tmp_path / "r", provider_override=at_budget, per_call_timeout_cap=60)
+    entry = _per_call(path)
+    assert (entry["limit"], entry["set_by"], "configured_seconds" in entry) == (
+        60,
+        "experiment_provider_config",
+        False,
+    )
+
+
+# -- replayability is only advertised for the built-in mock ---------------------------------
+def test_a_custom_provider_run_is_not_advertised_as_exactly_replayable(tmp_path):
+    custom = run(_experiment(), tmp_path / "c", provider_override=_FalsyProvider())
+    assert load_run(custom)["manifest"]["replay"] == "CONFIGURATION_REPLAY_NOT_GUARANTEED"
+    sub = run(_experiment(), tmp_path / "s", provider_override=_SubMock())
+    assert load_run(sub)["manifest"]["replay"] == "CONFIGURATION_REPLAY_NOT_GUARANTEED"
+    plain = run(_experiment(), tmp_path / "p")
+    assert load_run(plain)["manifest"]["replay"] == "EXACT_OUTPUT_REPLAY"
+    mock = run(_experiment(), tmp_path / "m", provider_override=MockProvider())
+    assert load_run(mock)["manifest"]["replay"] == "EXACT_OUTPUT_REPLAY"
