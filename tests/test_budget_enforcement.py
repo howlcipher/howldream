@@ -104,9 +104,12 @@ def test_capped_returns_self_when_nothing_changes_and_never_raises_the_profile()
     short = provider.capped(60)
     assert short is not provider
     assert short.adapter.config.timeout_seconds == 60
-    # Capping a capped copy back up can only return to the profile, never past it.
-    assert short.capped(600).adapter.config.timeout_seconds == 300
+    # A cap only ever lowers what is in effect: capping a capped copy never loosens it.
+    assert short.capped(600) is short
+    assert short.capped(30).adapter.config.timeout_seconds == 30
+    # The original operator profile stays on every clone, for disclosure.
     assert short.profile_timeout_seconds == 300
+    assert short.capped(30).profile_timeout_seconds == 300
 
 
 def test_capped_leaves_the_callers_provider_and_every_other_field_untouched():
@@ -258,12 +261,25 @@ def test_mock_entry_discloses_no_limit_above_the_budget(tmp_path):
     assert budget_enforcement(_experiment(), MockProvider(), 30)["per_call_timeout_seconds"] == {
         **mock,
         "limit": 30,
+        "set_by": "exploration_budget",
+        "configured_seconds": 120,
         "budget_seconds": 30,
         "within_budget": True,
     }
+    # A budget at or above the configured value changes nothing about who set it.
+    above = budget_enforcement(_experiment(), MockProvider(), 600)["per_call_timeout_seconds"]
+    assert (above["limit"], above["set_by"], "configured_seconds" in above) == (
+        120,
+        "experiment_provider_config",
+        False,
+    )
     # Direct run: experiment timeout 120, budget 30.
     path = run(_experiment(), tmp_path / "m", per_call_timeout_cap=30)
     assert (_per_call(path)["limit"], _per_call(path)["budget_seconds"]) == (30, 30)
+    assert (_per_call(path)["set_by"], _per_call(path)["configured_seconds"]) == (
+        "exploration_budget",
+        120,
+    )
     # A budget above the experiment timeout leaves the configured value.
     path = run(_experiment(), tmp_path / "n", per_call_timeout_cap=600)
     assert (_per_call(path)["limit"], _per_call(path)["budget_seconds"]) == (120, 600)
@@ -1044,3 +1060,166 @@ def test_run_accepts_the_budget_range_and_reads_it_back(tmp_path, ok):
     from howldream.engine import _recorded_timeout_cap
 
     assert _recorded_timeout_cap(load_run(path)["manifest"]) == ok
+
+
+# -- a provider the caller already capped is never loosened by a later, larger cap ----------
+def test_a_provider_capped_at_50_stays_at_50_under_a_cap_of_120(tmp_path):
+    provider = _command_provider(300, IDEA_SCRIPT, adapter="generic-json").capped(50)
+    experiment = _experiment(provider=ProviderConfig(kind="command", allow_remote=True))
+    path = run(experiment, tmp_path / "r", provider_override=provider, per_call_timeout_cap=120)
+    entry = _per_call(path)
+    assert (entry["limit"], entry["profile_seconds"], entry["budget_seconds"]) == (50, 300, 120)
+    assert entry["set_by"] == "caller_capped_provider"
+    assert entry["within_budget"] is True
+    assert provider.adapter.config.timeout_seconds == 50
+
+
+def test_a_provider_capped_at_50_stays_at_50_through_explore(tmp_path):
+    provider = _command_provider(300, IDEA_SCRIPT, adapter="generic-json").capped(50)
+    run_dir, _ = explore(
+        ExplorationRequest(request_id="pre-capped", objective="o", budget=_explore_budget()),
+        tmp_path / "e",
+        provider_override=provider,
+    )
+    entry = _per_call(run_dir)
+    assert (entry["limit"], entry["budget_seconds"]) == (50, 120)
+    assert entry["set_by"] == "caller_capped_provider"
+
+
+# -- only the exact built-in types are classified and capped; subclasses are unknown -----------
+class _SubMock(MockProvider):
+    def generate(self, *args, **kwargs):
+        return super().generate(*args, **kwargs)
+
+
+class _SubHTTP(HTTPProvider):
+    def generate(self, *args, **kwargs):
+        raise AssertionError("not called in this test")
+
+
+class _SubCommand(RemoteCommandProvider):
+    pass
+
+
+def test_subclasses_of_the_builtin_providers_are_disclosed_as_unknown(monkeypatch):
+    http = _http_provider(monkeypatch, 300, [])
+    sub_http = _SubHTTP(http.config)
+    sub_command = _SubCommand(_command_provider(300).adapter.config)
+    for provider in (_SubMock(), sub_http, sub_command):
+        report = budget_enforcement(_experiment(), provider, 30)
+        entry = report["per_call_timeout_seconds"]
+        assert (entry["limit"], entry["enforcement"], entry["set_by"]) == (
+            None,
+            "unknown_api_supplied",
+            "caller_supplied_provider",
+        ), type(provider)
+        assert report["max_tokens"]["enforcement"] == "unknown_api_supplied"
+
+
+def test_a_subclass_is_used_as_given_not_replaced_by_a_capped_copy(tmp_path):
+    used = []
+
+    class Recording(_SubMock):
+        def generate(self, *args, **kwargs):
+            used.append(self)
+            return super().generate(*args, **kwargs)
+
+    provider = Recording()
+    path = run(_experiment(), tmp_path / "r", provider_override=provider, per_call_timeout_cap=30)
+    assert used and all(item is provider for item in used)
+    assert _per_call(path)["enforcement"] == "unknown_api_supplied"
+
+
+def test_a_command_subclass_is_not_capped(tmp_path):
+    inner = _command_provider(300, IDEA_SCRIPT, adapter="generic-json")
+    provider = _SubCommand(inner.adapter.config)
+    experiment = _experiment(provider=ProviderConfig(kind="command", allow_remote=True))
+    path = run(experiment, tmp_path / "r", provider_override=provider, per_call_timeout_cap=30)
+    assert provider.adapter.config.timeout_seconds == 300
+    assert _per_call(path)["enforcement"] == "unknown_api_supplied"
+    assert _per_call(path)["limit"] is None
+
+
+def test_subclasses_of_the_helpers_are_disclosed_as_unknown_and_not_capped(tmp_path):
+    from howldream.structured import CommandValidator
+
+    class MyPriorArt(CommandPriorArt):
+        pass
+
+    class MyWeb(WebSearchPriorArt):
+        pass
+
+    class MyValidator(CommandValidator):
+        pass
+
+    for researcher in (
+        MyPriorArt("x {query}", timeout_seconds=10),
+        MyWeb("https://s.example/api", 5),
+    ):
+        manifest = _manifest(tmp_path, prior_art_researcher=researcher, per_call_timeout_cap=1)
+        entry = manifest["prior_art_command_timeout_seconds"]
+        assert (entry["enforcement"], entry["limit"]) == ("unknown_api_supplied", None)
+        assert researcher.timeout_seconds in (10, 5)
+    validator = MyValidator("check", timeout=30)
+    manifest = _manifest(tmp_path, structured_validator=validator, per_call_timeout_cap=1)
+    entry = manifest["structured_validator_timeout_seconds"]
+    assert (entry["enforcement"], entry["limit"]) == ("unknown_api_supplied", None)
+    assert validator.timeout == 30
+
+
+# -- a falsy but valid override is used, not silently replaced ---------------------------------
+class _FalsyProvider(_CustomProvider):
+    def __bool__(self):
+        return False
+
+
+def test_a_falsy_custom_provider_is_still_used(tmp_path):
+    calls = []
+
+    class Counting(_FalsyProvider):
+        def generate(self, *args, **kwargs):
+            calls.append(1)
+            return super().generate(*args, **kwargs)
+
+    path = run(_experiment(), tmp_path / "r", provider_override=Counting())
+    assert calls
+    assert _per_call(path)["enforcement"] == "unknown_api_supplied"
+    assert load_run(path)["candidates"][0]["model"] == "custom"
+
+
+def test_a_falsy_prior_art_researcher_is_still_consulted(tmp_path):
+    asked = []
+
+    class Falsy:
+        def __bool__(self):
+            return False
+
+        def research(self, text, objective=""):
+            asked.append(text)
+
+    manifest = _manifest(tmp_path, prior_art_researcher=Falsy())
+    assert asked
+    assert manifest["prior_art_command_timeout_seconds"]["enforcement"] == "unknown_api_supplied"
+
+
+# -- who set an HTTP or mock limit ------------------------------------------------------------
+def test_an_http_limit_lowered_by_the_budget_names_the_budget_and_the_configured_value(
+    tmp_path, monkeypatch
+):
+    seen: list = []
+    provider = _http_provider(monkeypatch, 300, seen)
+    run_dir = _http_explore(tmp_path, provider, 60, "http-set-by")
+    entry = _per_call(run_dir)
+    assert (entry["limit"], entry["set_by"], entry["configured_seconds"]) == (
+        60,
+        "exploration_budget",
+        300,
+    )
+    # A provider already at or below the budget keeps the original attribution.
+    low = _http_provider(monkeypatch, 30, [])
+    entry = _per_call(_http_explore(tmp_path, low, 120, "http-low"))
+    assert (entry["limit"], entry["set_by"], "configured_seconds" in entry) == (
+        30,
+        "experiment_provider_config",
+        False,
+    )

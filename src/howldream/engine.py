@@ -769,7 +769,10 @@ def apply_provider_override(experiment: Experiment, provider_override: Provider 
 
 
 def budget_enforcement(
-    experiment: Experiment, provider: Any, budget_seconds: int | None = None
+    experiment: Experiment,
+    provider: Any,
+    budget_seconds: int | None = None,
+    configured_seconds: float | None = None,
 ) -> dict[str, Any]:
     """How each budget is actually enforced for this run's provider (never overstated).
 
@@ -780,11 +783,13 @@ def budget_enforcement(
     kind = experiment.provider.kind
     # A known concrete provider decides the semantics; only an unknown object or no provider
     # at all falls back to the experiment's configured kind.
-    if isinstance(provider, RemoteCommandProvider):
+    # Exact built-in types only: a subclass may override generate(), so nothing is known
+    # about what it enforces.
+    if type(provider) is RemoteCommandProvider:
         mode = "command"
-    elif isinstance(provider, HTTPProvider):
+    elif type(provider) is HTTPProvider:
         mode = "http"
-    elif isinstance(provider, MockProvider):
+    elif type(provider) is MockProvider:
         mode = "mock"
     elif provider is not None:
         mode = "unknown"
@@ -800,7 +805,7 @@ def budget_enforcement(
         timeout = getattr(
             getattr(getattr(provider, "adapter", None), "config", None), "timeout_seconds", None
         )
-    elif isinstance(provider, HTTPProvider):
+    elif type(provider) is HTTPProvider:
         # What the provider will actually apply, which a Python API override may set itself.
         timeout = provider.config.timeout_seconds
     else:
@@ -828,6 +833,13 @@ def budget_enforcement(
             None if budget_seconds is None or timeout is None else timeout <= budget_seconds
         ),
     }
+    if http or mode == "mock":
+        # The value this provider would have used without the budget: the caller passes it
+        # for an HTTP provider (already capped by then); a mock's is the experiment's own.
+        before = configured_seconds if http else experiment.provider.timeout_seconds
+        if before is not None and timeout is not None and timeout < before:
+            per_call["set_by"] = "exploration_budget"
+            per_call["configured_seconds"] = before
     if http:
         per_call["note"] = HTTP_TIMEOUT_NOTE
     if mode == "unknown":
@@ -908,7 +920,8 @@ def _cap_helper(
     }
     if helper is None:
         return helper, {**shape, "enforcement": "not_configured"}
-    known = next((k for k in kinds if isinstance(helper, k)), None)
+    # Exact types only: a subclass may change how (or whether) it enforces its timeout.
+    known = next((k for k in kinds if type(helper) is k), None)
     if known is None:
         return helper, {**shape, "enforcement": "unknown_api_supplied"}
     enforcement, note = kinds[known]
@@ -973,11 +986,16 @@ def run(
             "per_call_timeout_cap must be a whole number of seconds from 1 to 600, "
             f"got {per_call_timeout_cap!r}"
         )
-    provider = provider_override or make_provider(experiment.provider)
-    if isinstance(provider, RemoteCommandProvider):
+    # `is not None`, not truthiness: a valid custom provider may define __bool__ or __len__.
+    provider = (
+        provider_override if provider_override is not None else make_provider(experiment.provider)
+    )
+    # Value the provider would apply before this run's budget, to attribute a lowered limit.
+    configured_timeout = provider.config.timeout_seconds if type(provider) is HTTPProvider else None
+    if type(provider) is RemoteCommandProvider:
         # A per-run copy: the operator's provider object is never changed.
         provider = provider.capped(per_call_timeout_cap)
-    elif isinstance(provider, HTTPProvider):
+    elif type(provider) is HTTPProvider:
         provider = provider.capped(per_call_timeout_cap)
     prior_art_researcher, prior_art_timeout = _cap_helper(
         prior_art_researcher,
@@ -1029,7 +1047,9 @@ def run(
             "template_hash": digest(INSTRUCTIONS),
             "structured_template": STRUCTURED_TEMPLATE if experiment.output_schema else None,
             "resume": resume_info,
-            "budget_enforcement": budget_enforcement(experiment, provider, per_call_timeout_cap),
+            "budget_enforcement": budget_enforcement(
+                experiment, provider, per_call_timeout_cap, configured_timeout
+            ),
             "prior_art_command_timeout_seconds": prior_art_timeout,
             "structured_validator_timeout_seconds": validator_timeout,
             "source_hashes": {s.id: digest(s.model_dump_json()) for s in experiment.evidence},
@@ -1208,7 +1228,7 @@ def run(
                         )
 
                         prior_art_match = None
-                        if prior_art_researcher and group == "candidates":
+                        if prior_art_researcher is not None and group == "candidates":
                             prior_art_match = prior_art_researcher.research(
                                 response.text, experiment.objective
                             )
@@ -1918,7 +1938,7 @@ def explore(
                     "novelty_status": "WHEEL_REINVENTED"
                     if c.get("prior_art_match")
                     else "UNCAPTURED_PRIOR_ART"
-                    if prior_art_researcher
+                    if prior_art_researcher is not None
                     else "NOT_CHECKED",
                     # legacy/context keys, retained as unvalidated extras
                     "request_id": request.request_id,

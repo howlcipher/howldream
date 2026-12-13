@@ -44,6 +44,14 @@ The root marker identifies canonical HowlDream planning. The historical
   recorded budget back). A known concrete provider (command, HTTP or mock) decides how the entry is
   classified, whatever kind the experiment names; only a call with no provider object falls
   back to the experiment's kind.
+  A cap only ever lowers what is in effect: `RemoteCommandProvider.capped()` compares with
+  the provider's current timeout, not its original profile, so a provider the caller capped at
+  50 s stays at 50 s under a later 120 s budget (`profile_seconds` still shows the original
+  profile). Only the exact built-in provider and helper types are classified and capped; a
+  subclass is used as given and disclosed as `unknown_api_supplied`. `run()` and `explore()`
+  use a provider or researcher that is falsy (`__bool__`) instead of replacing it. For HTTP
+  and mock entries a limit the budget lowered now reports `set_by` `exploration_budget` with
+  `configured_seconds` (the value before the budget).
   `capped()` on providers and helpers rejects non-positive, boolean and non-numeric values.
   The request budget maximum is 600 s, so under `explore` a profile between 601 and 3600 s
   never runs its full time. New manifest entries `prior_art_command_timeout_seconds` and

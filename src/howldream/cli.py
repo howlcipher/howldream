@@ -478,7 +478,7 @@ def main() -> int:
                 for warning in injected["warnings"]:
                     print(json.dumps({"warning": warning}), file=sys.stderr)
                 req = ExplorationRequest.model_validate(req.model_dump())
-            if provider_override:
+            if provider_override is not None:
                 if req.budget.local_only or "command" not in req.budget.provider_allowlist:
                     raise ValueError(
                         "command requires remote budget permission and command allowlist"

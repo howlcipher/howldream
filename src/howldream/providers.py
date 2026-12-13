@@ -299,16 +299,20 @@ class RemoteCommandProvider:
         self.profile_timeout_seconds = config.timeout_seconds
 
     def capped(self, seconds: float | None) -> "RemoteCommandProvider":
-        """A copy whose per-call timeout is min(profile, seconds); the original is untouched.
+        """A copy with per-call timeout min(current timeout, seconds); the original is untouched.
 
-        Returns self when there is nothing to change, so a provider is never rebuilt needlessly.
+        ``profile_timeout_seconds`` stays the operator's original profile on every copy, for
+        disclosure only. Returns self when there is nothing to change.
         The copy goes through CommandConfig again, so every provider-core check re-runs.
         """
         if seconds is None:
             return self
         check_cap(seconds)
-        effective = min(self.profile_timeout_seconds, seconds)
-        if effective == self.adapter.config.timeout_seconds:
+        # Relative to what is in effect now, never the profile: a cap only ever lowers, so a
+        # provider the caller already capped is not loosened by a larger cap later.
+        current = self.adapter.config.timeout_seconds
+        effective = min(current, seconds)
+        if effective == current:
             return self
         clone = copy.copy(self)
         clone.capabilities = dict(self.capabilities)

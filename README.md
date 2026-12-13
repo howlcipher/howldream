@@ -289,17 +289,22 @@ No retries occur in Dream. Session/authentication/cancellation failures stop fur
 requests; remote timeout stays profile-specific rather than globally increased.
 The default exploration allowlist is now mock only. A command profile can explicitly
 choose up to 3600 seconds per call. An exploration's `max_duration_seconds` (1 to 600,
-default 120) is a per-call budget, not a whole-run deadline: it sets the HTTP per-call
-timeout and caps every command timeout at min(profile or default, budget). The manifest's
+default 120) is a per-call budget, not a whole-run deadline. Without a provider override
+it is the HTTP per-call timeout; it caps every command timeout at min(profile or default,
+budget), and an `HTTPProvider` passed through the Python API at min(its own timeout,
+budget). A cap only ever lowers what is already in effect. The manifest's
 `budget_enforcement.per_call_timeout_seconds` records the limit in effect with
-`profile_seconds`, `budget_seconds`, and `set_by` (`exploration_budget` when the budget
-lowered it, `caller_capped_provider` when a provider the caller already capped is lower).
-The budget is recorded for every provider kind, and an `HTTPProvider` passed through the
-Python API is capped the same way. HTTP timeouts are disclosed as `per_socket_operation`
-(urllib applies them to each socket operation, not to a whole request); only command
-timeouts are `hard_provider`. A mock run never discloses a limit above its budget. The same budget caps
-`--prior-art-command` (per query), the built-in web-search prior art (urllib applies its timeout per socket
-operation, so it is disclosed as `per_socket_operation`, not as a hard limit) and
+`budget_seconds`, `within_budget`, and `set_by` (`exploration_budget` when the budget
+lowered it, with `configured_seconds` for HTTP and mock entries and `profile_seconds` for
+command entries; `caller_capped_provider` when a provider the caller already capped is
+lower). The budget is recorded for every provider kind. HTTP timeouts are disclosed as
+`per_socket_operation` (urllib applies them to each socket operation, not to a whole
+request); only command timeouts are `hard_provider`. A mock run never discloses a limit
+above its budget. Only the exact built-in provider and helper types are capped; a subclass
+or other caller-supplied object is accepted unchanged and disclosed as
+`unknown_api_supplied`, with no limit claimed. The same budget caps
+`--prior-art-command` (per query), the built-in web-search prior art (urllib applies its
+timeout per socket operation, so it is disclosed as `per_socket_operation`) and
 `--structured-validator` (per item), disclosed in the manifest as
 `prior_art_command_timeout_seconds` and `structured_validator_timeout_seconds`. Replay
 and resume carry the recorded budget, whatever provider recorded it; runs from before the
