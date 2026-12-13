@@ -514,6 +514,12 @@ def _close_checkpoint(target: Checkpoint | None, remove: bool = True) -> None:
         target.close(remove)
 
 
+def _count(record: dict, key: str) -> int:
+    """A recorded count; anything that is not a plain non-negative int counts as 0."""
+    value = record.get(key)
+    return value if isinstance(value, int) and not isinstance(value, bool) and value > 0 else 0
+
+
 def _finalize(artifacts: dict, experiment: Experiment, wake_now: bool) -> None:
     """Analyse collected generations and set the run status (shared by run and recovery)."""
     capabilities = artifacts["manifest"].get("capabilities") or {}
@@ -545,8 +551,8 @@ def _finalize(artifacts: dict, experiment: Experiment, wake_now: bool) -> None:
         and c["prior_art_research"].get("complete") is False
     ]
     if incomplete:
-        skipped = sum(r.get("queries_skipped", 0) for r in incomplete)
-        cut = sum(r.get("queries_cut_by_deadline", 0) for r in incomplete)
+        skipped = sum(_count(r, "queries_skipped") for r in incomplete)
+        cut = sum(_count(r, "queries_cut_by_deadline") for r in incomplete)
         cut_text = f" and {cut} cut off" if cut else ""
         warn = (
             f"PRIOR_ART_RESEARCH_INCOMPLETE: {len(incomplete)} candidate record(s) stopped at "

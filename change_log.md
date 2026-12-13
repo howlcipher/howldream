@@ -38,7 +38,11 @@ The root marker identifies canonical HowlDream planning. The historical
   one, deeply nested JSON (`RecursionError`) and non-UTF-8 command output are failed queries
   too, for both built-in researchers. `forbid_local_inference` now also rejects a proxied
   command provider, and the incomplete-research warning counts cut queries as well as skipped
-  ones. No schema change.
+  ones. A declared Content-Length above the read cap, a present non-string `title`,
+  `content`, `snippet` or `url`, any text a UTF-8 store cannot hold (lone surrogates), and a
+  command match whose fields are not strings (or `matched_terms` not a list of strings) are
+  failed queries as well; checkpoint recovery ignores non-integer research counts. No schema
+  change.
 - **Fix: provider probes use the concrete type.** `explore`, replay, resume and the remote
   checks read built-in transport state (`config`, `adapter`, `base`) only when
   `type(provider)` is, or derives from, the built-in class. `isinstance()` honours

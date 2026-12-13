@@ -1777,3 +1777,17 @@ def test_research_notes_state_the_query_cap_from_the_constant():
         WEB_SEARCH_NO_DEADLINE_NOTE,
     ):
         assert f"{MAX_RESEARCH_QUERIES} " in text or f"{MAX_RESEARCH_QUERIES})" in text
+
+
+def test_a_command_match_with_a_non_string_title_cannot_abort_a_run_with_retries_left(tmp_path):
+    code = "import json; print(json.dumps({{'matched': True, 'title': 42}}))"
+    researcher = CommandPriorArt(f'{sys.executable} -c "{code}" {{query}}', timeout_seconds=10)
+    path = run(
+        _experiment(max_calls=5),
+        tmp_path / "r",
+        provider_override=_Scripted(FIVE_IDEAS),
+        prior_art_researcher=researcher,
+    )
+    artifacts = load_run(path)
+    assert artifacts["manifest"]["status"] == "COMPLETE"
+    assert [c["prior_art_match"] for c in artifacts["candidates"]] == [None]

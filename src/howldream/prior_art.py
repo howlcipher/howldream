@@ -299,13 +299,9 @@ class CommandPriorArt:
                     continue
                 data = json.loads(res.stdout)
                 if isinstance(data, dict) and (data.get("captured") or data.get("matched")):
-                    match = PriorArtMatch(
-                        title=data.get("title", "Prior Art"),
-                        source_ref=data.get("source_ref") or data.get("url", "unknown"),
-                        summary=data.get("summary", ""),
-                        matched_terms=data.get("matched_terms", query.split()),
-                        confidence=data.get("confidence", "HIGH"),
-                    )
+                    match = _command_match(data, query)
+                    if match is None:
+                        continue  # fields of the wrong type: a failed query
                     return PriorArtResearch(match, len(queries), run, 0, 0, deadline)
             except subprocess.TimeoutExpired:
                 if deadline_bound:
@@ -427,10 +423,12 @@ class WebSearchPriorArt:
         for hit in results:
             if not isinstance(hit, dict):
                 return None
+            # Raw fields are validated before any default applies: a present key must be
+            # encodable text, only an absent key may default.
+            if not all(_text(hit[k]) for k in ("title", "content", "snippet", "url") if k in hit):
+                return None
             title = hit.get("title", "")
             snippet = hit.get("content") or hit.get("snippet", "")
-            if not isinstance(title, str) or not isinstance(snippet, str):
-                return None
             hits.append((hit, title, snippet))
         q_terms = set(query.lower().split())
         for hit, title, snippet in hits[:5]:
@@ -451,6 +449,35 @@ class WebSearchPriorArt:
 MAX_RESPONSE_BYTES = 100_000
 
 
+def _text(value: Any) -> bool:
+    """True for a string that can be stored as UTF-8 (no lone surrogates)."""
+    if not isinstance(value, str):
+        return False
+    try:
+        value.encode("utf-8")
+    except UnicodeEncodeError:
+        return False
+    return True
+
+
+def _command_match(data: dict[str, Any], query: str) -> PriorArtMatch | None:
+    """A match from a command's JSON verdict, or None when a field has the wrong type."""
+    source = data.get("source_ref") or data.get("url", "unknown")
+    terms = data.get("matched_terms", query.split())
+    fields = (
+        data.get("title", "Prior Art"),
+        source,
+        data.get("summary", ""),
+        data.get("confidence", "HIGH"),
+    )
+    if not all(_text(f) for f in fields):
+        return None
+    if not isinstance(terms, list) or not all(_text(t) for t in terms):
+        return None
+    title, source_ref, summary, confidence = fields
+    return PriorArtMatch(title, source_ref, summary, terms, confidence)
+
+
 def _read_whole_body(resp: Any) -> bytes:
     """The response body, or an error when it is visibly truncated.
 
@@ -465,7 +492,9 @@ def _read_whole_body(resp: Any) -> bytes:
         expected = int(declared) if declared is not None else None
     except (TypeError, ValueError):
         expected = None
-    if expected is not None and len(body) < min(expected, MAX_RESPONSE_BYTES):
+    if expected is not None and expected > MAX_RESPONSE_BYTES:
+        raise ValueError("declared Content-Length exceeds the read cap; body cannot be verified")
+    if expected is not None and len(body) < expected:
         raise ValueError("response body shorter than its declared Content-Length")
     if len(body) >= MAX_RESPONSE_BYTES and resp.read(1):
         raise ValueError("response body exceeds the read cap")

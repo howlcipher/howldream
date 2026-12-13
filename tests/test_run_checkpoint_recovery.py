@@ -675,3 +675,35 @@ def test_recovery_keeps_incomplete_prior_art_research_and_its_warning(tmp_path, 
             "deadline; 2 queries skipped and 1 cut off; a no-match result there is inconclusive"
         )
     ]
+
+
+@pytest.mark.parametrize(
+    "research",
+    [
+        {"complete": False, "queries_skipped": "2", "queries_cut_by_deadline": None},
+        {"complete": False, "queries_skipped": True, "queries_cut_by_deadline": [1]},
+        {"complete": False},
+    ],
+)
+def test_recovery_ignores_non_integer_research_counts(tmp_path, monkeypatch, research):
+    path = _leave_checkpoint(tmp_path, monkeypatch, MockProvider())
+    ck = path / CHECKPOINT_NAME
+    lines = ck.read_text().splitlines()
+    for number, raw in enumerate(lines):
+        entry = json.loads(raw)
+        if entry.get("kind") == "generation" and entry.get("group") == "candidates":
+            entry["record"]["prior_art_research"] = research
+            lines[number] = json.dumps(entry)
+            break
+    else:
+        pytest.fail("no candidate record in the checkpoint")
+    ck.write_text("\n".join(lines) + "\n")
+    recover_run(path)
+    artifacts = load_run(path)
+    assert artifacts["candidates"][0]["prior_art_research"] == research
+    warnings = [
+        w
+        for w in artifacts["manifest"]["warnings"]
+        if w.startswith("PRIOR_ART_RESEARCH_INCOMPLETE")
+    ]
+    assert warnings and "0 queries skipped" in warnings[0]

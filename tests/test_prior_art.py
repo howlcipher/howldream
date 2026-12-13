@@ -784,3 +784,106 @@ def test_non_utf8_command_output_is_a_failed_query_not_a_crash():
     outcome = _command_printing(code).research_report(FIVE_IDEAS)
     assert outcome.match is None
     assert (outcome.queries_run, outcome.complete) == (5, True)
+
+
+# -- declared length, raw field types and unencodable text ------------------------------------
+def test_a_declared_content_length_above_the_cap_is_a_failed_query(monkeypatch):
+    # The server declared one byte more than the cap, then closed after the cap: the full
+    # body cannot be verified even though the bytes received are valid matching JSON.
+    body = _capped_body()
+    outcome = _web(monkeypatch, _Stream(body, content_length=len(body) + 1))
+    assert outcome.match is None and outcome.queries_run == 1
+
+
+@pytest.mark.parametrize(
+    "later",
+    [
+        {"title": "other", "content": []},
+        {"title": "other", "content": None},
+        {"title": "other", "snippet": 5},
+        {"title": "other", "content": "", "snippet": []},
+        {"title": None, "snippet": "x"},
+        {"snippet": "x", "title": ["t"]},
+    ],
+    ids=[
+        "content-list",
+        "content-null",
+        "snippet-int",
+        "empty-content-bad-snippet",
+        "title-null",
+        "title-list",
+    ],
+)
+def test_a_present_but_non_string_field_fails_the_whole_response(monkeypatch, later):
+    payload = {"results": [MATCHING_HIT, later]}
+    assert _web(monkeypatch, _Stream(json.dumps(payload).encode())).match is None
+
+
+def test_absent_fields_still_default_to_empty_strings(monkeypatch):
+    payload = {"results": [MATCHING_HIT, {"title": "other"}, {"snippet": "x"}, {}]}
+    assert _web(monkeypatch, _Stream(json.dumps(payload).encode())).match is not None
+
+
+@pytest.mark.parametrize("field", ["title", "snippet", "content", "url"])
+def test_a_lone_surrogate_in_a_search_hit_is_a_failed_query(monkeypatch, field):
+    hit = {**MATCHING_HIT, field: "bad \ud800 text"}
+    # json.dumps escapes the surrogate, so the body is plain ASCII JSON.
+    body = json.dumps({"results": [hit]}).encode()
+    assert b"\\ud800" in body
+    assert _web(monkeypatch, _Stream(body)).match is None
+
+
+def _command_json(fields):
+    code = f"import json; print(json.dumps({{'matched': True, **{fields!r}}}))"
+    # The template is str.format()ed per query, so literal braces are doubled.
+    escaped = code.replace("{", "{{").replace("}", "}}")
+    return CommandPriorArt(f'{sys.executable} -c "{escaped}" {{query}}', timeout_seconds=10)
+
+
+def test_a_well_formed_command_match_still_matches():
+    outcome = _command_json(
+        {
+            "title": "T",
+            "url": "https://u",
+            "summary": "S",
+            "matched_terms": ["a"],
+            "confidence": "LOW",
+        }
+    ).research_report(MATCHING_QUERY)
+    assert outcome.match is not None and outcome.match.title == "T"
+    assert outcome.match.source_ref == "https://u" and outcome.match.matched_terms == ["a"]
+
+
+@pytest.mark.parametrize(
+    "fields",
+    [
+        {"title": 42},
+        {"title": None},
+        {"title": "T", "source_ref": 7},
+        {"title": "T", "url": ["u"]},
+        {"title": "T", "summary": {"s": 1}},
+        {"title": "T", "matched_terms": "terms"},
+        {"title": "T", "matched_terms": ["a", 3]},
+        {"title": "T", "confidence": 1},
+        {"title": "bad \ud800 title"},
+        {"title": "T", "matched_terms": ["\ud800"]},
+        {"title": "T", "summary": "x \ud800"},
+    ],
+    ids=[
+        "title-int",
+        "title-null",
+        "source-ref-int",
+        "url-list",
+        "summary-dict",
+        "terms-string",
+        "terms-mixed",
+        "confidence-int",
+        "title-surrogate",
+        "term-surrogate",
+        "summary-surrogate",
+    ],
+)
+def test_a_malformed_command_match_is_a_failed_query(fields):
+    outcome = _command_json(fields).research_report(FIVE_IDEAS)
+    assert outcome.match is None
+    assert (outcome.queries_run, outcome.complete) == (5, True)
