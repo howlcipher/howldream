@@ -62,5 +62,11 @@ Discovery catalogs and evidence registries are plaintext 0600 event logs; export
 untrusted data. With a remote provider that catalog text leaves the machine. Catalog text
 never enters `constraints`; only operator-declared dimension values do.
 
+Prior-art research is evidence of a match, never proof of novelty. When a research call stops
+at its deadline without a match, the candidate is marked `PRIOR_ART_INCONCLUSIVE`
+(`prior_art_research.complete` is false, and the run carries a
+`PRIOR_ART_RESEARCH_INCOMPLETE` warning): the absence of a match there is inconclusive. Query
+text and timings are not recorded, only counts.
+
 Report security issues privately through the repository's GitHub security reporting
 mechanism when available. Do not put secrets into public issues.

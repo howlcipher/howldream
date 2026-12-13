@@ -69,7 +69,9 @@ def test_command_runs_record_the_profile_timeout_actually_in_effect():
         "within_budget": None,
     }
     assert report["max_tokens"]["enforcement"] == "advisory_not_sent"
-    assert report["whole_run_deadline"] == {"limit": None, "enforcement": "none"}
+    whole = report["whole_run_deadline"]
+    assert (whole["limit"], whole["enforcement"]) == (None, "none")
+    assert "no whole-run deadline" in whole["note"]
 
 
 def test_a_lower_budget_is_the_disclosed_limit_and_names_its_source():
@@ -328,6 +330,9 @@ def test_prior_art_command_limit_is_capped_disclosed_and_per_query(tmp_path):
         "set_by": "exploration_budget",
         "configured_seconds": 10,
         "budget_seconds": 1,
+        "research_deadline_seconds": 1,
+        "research_deadline_enforcement": "hard_subprocess",
+        "max_queries_per_research_call": 25,
     }
     assert "per query" in entry["note"]
     assert "25" in entry["note"]
@@ -581,7 +586,7 @@ def test_web_search_prior_art_is_capped_and_honestly_labelled(tmp_path, monkeypa
     monkeypatch.setattr("urllib.request.urlopen", fake_urlopen)
     researcher = WebSearchPriorArt("https://search.example/api", timeout_seconds=5)
     manifest = _manifest(tmp_path, prior_art_researcher=researcher, per_call_timeout_cap=1)
-    assert seen and set(seen) == {1}
+    assert seen and max(seen) <= 1  # min(limit, time left in the research call)
     entry = manifest["prior_art_command_timeout_seconds"]
     assert (entry["limit"], entry["enforcement"], entry["set_by"]) == (
         1,
@@ -1427,3 +1432,211 @@ def test_probe_helpers_use_the_concrete_type(monkeypatch):
     assert _provider_is_remote(_SubHTTP(real.config)) is True
     assert _provider_is_remote(_command_provider(300)) is True
     assert resolve_provider_config(ProviderConfig(), MockProvider()).model == "fixture-v1"
+
+
+# -- the prior-art research deadline: the budget bounds each research call -----------------------
+FIVE_IDEAS = "\n".join(
+    f"IDEA: {topic}"
+    for topic in (
+        "bloom filter triage cache",
+        "gossip consensus ledger",
+        "lattice compaction scheduler",
+        "zero copy page mapper",
+        "vector clock arbiter",
+    )
+)
+
+
+def _slow_research(monkeypatch, work):
+    """Fake clock and subprocess for CommandPriorArt only: each query takes ``work`` seconds."""
+    from types import SimpleNamespace
+
+    clock = SimpleNamespace(now=0.0)
+
+    def fake_run(argv, capture_output, text, timeout, check):
+        if work > timeout:
+            clock.now += timeout
+            raise subprocess.TimeoutExpired(argv, timeout)
+        clock.now += work
+        return subprocess.CompletedProcess(argv, 0, stdout="{}", stderr="")
+
+    monkeypatch.setattr("howldream.prior_art.time", SimpleNamespace(monotonic=lambda: clock.now))
+    monkeypatch.setattr(
+        "howldream.prior_art.subprocess",
+        SimpleNamespace(run=fake_run, TimeoutExpired=subprocess.TimeoutExpired),
+    )
+
+
+def _research_run(tmp_path, name="r", **extra):
+    experiment = _experiment()
+    path = run(
+        experiment,
+        tmp_path / name,
+        provider_override=_Scripted(FIVE_IDEAS),
+        per_call_timeout_cap=20,
+        **extra,
+    )
+    return load_run(path)
+
+
+def test_research_deadline_is_disclosed_per_research_call(tmp_path):
+    def entry(researcher, cap):
+        kwargs = {} if cap is None else {"per_call_timeout_cap": cap}
+        name = f"{type(researcher).__name__}{cap}"
+        manifest = _manifest(tmp_path, name, prior_art_researcher=researcher, **kwargs)
+        return manifest["prior_art_command_timeout_seconds"]
+
+    command = entry(CommandPriorArt("x {query}", timeout_seconds=10), 30)
+    assert (command["research_deadline_seconds"], command["max_queries_per_research_call"]) == (
+        30,
+        25,
+    )
+    assert command["research_deadline_enforcement"] == "hard_subprocess"
+    assert "research call" in command["note"] and "per query" in command["note"]
+    assert "25" in command["note"]
+
+    web = entry(WebSearchPriorArt("https://s.example/api", 5), 30)
+    assert web["research_deadline_seconds"] == 30
+    assert web["research_deadline_enforcement"] == "checked_between_queries"
+    assert "socket" in web["note"] and "per query" in web["note"]
+
+    for researcher in (
+        CommandPriorArt("x {query}", timeout_seconds=10),
+        WebSearchPriorArt("https://s.example/api", 5),
+    ):
+        uncapped = entry(researcher, None)
+        assert uncapped["research_deadline_seconds"] is None
+        assert uncapped["research_deadline_enforcement"] == "none"
+        assert uncapped["max_queries_per_research_call"] == 25
+
+    absent = _manifest(tmp_path, "absent")["prior_art_command_timeout_seconds"]
+    assert absent["research_deadline_seconds"] is None
+    assert absent["research_deadline_enforcement"] == "not_configured"
+
+    class SubClass(CommandPriorArt):
+        pass
+
+    for custom in (MockPriorArt(), SubClass("x {query}")):
+        unknown = entry(custom, 30)
+        assert unknown["research_deadline_seconds"] is None
+        assert unknown["research_deadline_enforcement"] == "unknown_api_supplied"
+
+
+def test_incomplete_research_is_recorded_and_never_reported_as_no_prior_art(tmp_path, monkeypatch):
+    _slow_research(monkeypatch, work=8)
+    researcher = CommandPriorArt("search {query}", timeout_seconds=10)
+    artifacts = _research_run(tmp_path, prior_art_researcher=researcher)
+    assert len(artifacts["candidates"]) == 1  # no retry
+    record = artifacts["candidates"][0]
+    assert record["status"] == "UNVERIFIED" and record["prior_art_match"] is None
+    assert record["prior_art_research"] == {
+        "queries_planned": 5,
+        "queries_run": 3,
+        "queries_skipped": 2,
+        "queries_cut_by_deadline": 1,
+        "deadline_seconds": 20,
+        "complete": False,
+        "stopped_by": "deadline",
+    }
+    assert "PRIOR_ART:" not in json.dumps(artifacts["discovery"])
+    warnings = [
+        w
+        for w in artifacts["manifest"]["warnings"]
+        if w.startswith("PRIOR_ART_RESEARCH_INCOMPLETE")
+    ]
+    assert warnings == [
+        (
+            "PRIOR_ART_RESEARCH_INCOMPLETE: 1 candidate record(s) stopped at the research "
+            "deadline; 2 queries skipped; a no-match result there is inconclusive"
+        )
+    ]
+    assert researcher.research_deadline_seconds is None  # the caller's object is untouched
+
+
+def test_complete_research_records_its_outcome_without_a_warning(tmp_path, monkeypatch):
+    _slow_research(monkeypatch, work=1)
+    researcher = CommandPriorArt("search {query}", timeout_seconds=10)
+    artifacts = _research_run(tmp_path, prior_art_researcher=researcher)
+    research = artifacts["candidates"][0]["prior_art_research"]
+    assert (research["complete"], research["queries_run"], research["stopped_by"]) == (
+        True,
+        5,
+        "all_queries_run",
+    )
+    assert not any(w.startswith("PRIOR_ART_RESEARCH") for w in artifacts["manifest"]["warnings"])
+
+
+def test_a_custom_researcher_leaves_no_research_record(tmp_path):
+    artifacts = _research_run(tmp_path, prior_art_researcher=MockPriorArt())
+    assert "prior_art_research" not in artifacts["candidates"][0]
+    assert not any(w.startswith("PRIOR_ART_RESEARCH") for w in artifacts["manifest"]["warnings"])
+
+
+def _explore_with_research(tmp_path, monkeypatch, work, researcher=None):
+    _slow_research(monkeypatch, work=work)
+    researcher = researcher or CommandPriorArt("search {query}", timeout_seconds=10)
+    _, result = explore(
+        ExplorationRequest(
+            request_id="research",
+            objective="o",
+            budget={"max_candidates": 1, "max_calls": 2, "max_duration_seconds": 20},
+        ),
+        tmp_path / "e",
+        provider_override=_Scripted(FIVE_IDEAS),
+        prior_art_researcher=researcher,
+    )
+    return result
+
+
+def test_explore_marks_incomplete_research_inconclusive_not_uncaptured(tmp_path, monkeypatch):
+    result = _explore_with_research(tmp_path, monkeypatch, work=8)
+    candidate = result.candidates[0]
+    extra = candidate.provenance.model_extra
+    assert extra["novelty_status"] == "PRIOR_ART_INCONCLUSIVE"
+    assert extra["prior_art_checked"] is True
+    assert extra["prior_art_research"]["complete"] is False
+    assert extra["prior_art_match"] is None
+    assert (
+        "Prior-art research incomplete: 2 of 5 queries skipped at the research deadline "
+        "and 1 cut off; absence of a match is inconclusive."
+    ) in candidate.unresolved_issues
+    node = result.descent_dag.nodes[candidate.candidate_id]
+    assert node.details["prior_art_research"]["complete"] is False
+    assert candidate.status != "REJECTED"
+
+
+def test_explore_keeps_uncaptured_for_complete_research_and_mock_researchers(tmp_path, monkeypatch):
+    result = _explore_with_research(tmp_path, monkeypatch, work=1)
+    extra = result.candidates[0].provenance.model_extra
+    assert extra["novelty_status"] == "UNCAPTURED_PRIOR_ART"
+    assert extra["prior_art_research"]["complete"] is True
+    assert not any("research incomplete" in i for i in result.candidates[0].unresolved_issues)
+
+    mock = _explore_with_research(tmp_path / "m", monkeypatch, 1, researcher=MockPriorArt())
+    mock_extra = mock.candidates[0].provenance.model_extra
+    assert mock_extra["novelty_status"] == "UNCAPTURED_PRIOR_ART"
+    assert mock_extra.get("prior_art_research") is None
+
+
+def test_the_budget_really_bounds_a_research_call_in_wall_clock_time(tmp_path):
+    researcher = CommandPriorArt(PRIOR_ART_SLEEPER, timeout_seconds=10)
+    started = time.monotonic()
+    path = run(
+        _experiment(),
+        tmp_path / "r",
+        provider_override=_Scripted(FIVE_IDEAS),
+        prior_art_researcher=researcher,
+        per_call_timeout_cap=1,
+    )
+    # Five queries at the 1 s per-query cap would take 5 s; the 1 s deadline stops after one.
+    assert time.monotonic() - started < 3
+    research = load_run(path)["candidates"][0]["prior_art_research"]
+    assert (research["queries_run"], research["complete"]) == (1, False)
+
+
+def test_whole_run_deadline_states_the_owner_decision():
+    report = budget_enforcement(_experiment(), MockProvider())
+    entry = report["whole_run_deadline"]
+    assert (entry["limit"], entry["enforcement"]) == (None, "none")
+    assert "per call" in entry["note"] or "each" in entry["note"]
+    assert "research call" in entry["note"] and "max_calls" in entry["note"]

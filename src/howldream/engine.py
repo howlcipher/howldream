@@ -41,7 +41,12 @@ from howldream.discovery import analyze_discovery, compact_families
 from howldream.evidence import ReportEvidence, audit_report
 from howldream.interop import candidate_participation
 from howldream.participation import run_participation
-from howldream.prior_art import CommandPriorArt, PriorArtResearcher, WebSearchPriorArt
+from howldream.prior_art import (
+    MAX_RESEARCH_QUERIES,
+    CommandPriorArt,
+    PriorArtResearcher,
+    WebSearchPriorArt,
+)
 from howldream.providers import (
     HTTPProvider,
     MockProvider,
@@ -533,6 +538,20 @@ def _finalize(artifacts: dict, experiment: Experiment, wake_now: bool) -> None:
         }
         for row in artifacts["metrics"].values():
             row["failure_rate"] = None
+    incomplete = [
+        c["prior_art_research"]
+        for c in artifacts["candidates"]
+        if isinstance(c.get("prior_art_research"), dict)
+        and c["prior_art_research"].get("complete") is False
+    ]
+    if incomplete:
+        warn = (
+            f"PRIOR_ART_RESEARCH_INCOMPLETE: {len(incomplete)} candidate record(s) stopped at "
+            f"the research deadline; {sum(r.get('queries_skipped', 0) for r in incomplete)} "
+            "queries skipped; a no-match result there is inconclusive"
+        )
+        if warn not in artifacts["manifest"]["warnings"]:
+            artifacts["manifest"]["warnings"].append(warn)
     completed_slots = {
         (c["trial"], c["index"]) for c in artifacts["candidates"] if _slot_completed(c)
     }
@@ -918,7 +937,11 @@ def budget_enforcement(
                 else "not_applicable"
             ),
         },
-        "whole_run_deadline": {"limit": None, "enforcement": "none"},
+        "whole_run_deadline": {
+            "limit": None,
+            "enforcement": "none",
+            "note": WHOLE_RUN_DEADLINE_NOTE,
+        },
         "structured_repairs": {"limit": experiment.structured_repairs, "enforcement": "hard_dream"},
     }
 
@@ -931,14 +954,34 @@ HTTP_TIMEOUT_NOTE = (
     "urllib applies this timeout to each socket operation (connect and every read), not to a "
     "whole request, so it is not a hard per-call limit and a slow endpoint can take longer."
 )
-PRIOR_ART_TIMEOUT_NOTE = (
+WHOLE_RUN_DEADLINE_NOTE = (
+    "There is no whole-run deadline, by owner decision. The exploration budget bounds each "
+    "provider call, each helper call and each prior-art research call; total time is bounded "
+    "only by max_calls, retries and those per-call limits."
+)
+_QUERIES_NOTE = (
+    "The limit applies per query. All queries of one research call (up to 25) share "
+    "research_deadline_seconds: each query gets the smaller of the limit and the time left; "
+    "queries left when it passes are skipped and that candidate's prior-art result is "
+    "recorded as incomplete. A rejected idea is regenerated and checked again in a new "
+    "research call."
+)
+PRIOR_ART_TIMEOUT_NOTE = _QUERIES_NOTE
+PRIOR_ART_NO_DEADLINE_NOTE = (
     "The limit applies per query, not to the whole check: one research call can run up "
-    "to 25 queries, and a rejected idea is regenerated and checked again."
+    "to 25 queries, and a rejected idea is regenerated and checked again in a new research "
+    "call. No research deadline is set because there is no exploration budget."
 )
 WEB_SEARCH_TIMEOUT_NOTE = (
-    "The limit applies per query (up to 25 queries per research call). urllib applies it "
-    "to each socket operation (connect and every read), not to a whole request, so a slow "
-    "endpoint can take longer than the limit."
+    _QUERIES_NOTE
+    + " The deadline is checked between queries and urllib applies the socket timeout to "
+    "each socket operation (connect and every read), not to DNS resolution or a whole "
+    "request, so a slow endpoint can still overrun it."
+)
+WEB_SEARCH_NO_DEADLINE_NOTE = (
+    "The limit applies per query (up to 25 queries per research call, no research deadline "
+    "without an exploration budget). urllib applies it to each socket operation (connect and "
+    "every read), not to a whole request, so a slow endpoint can take longer than the limit."
 )
 VALIDATOR_TIMEOUT_NOTE = "The limit applies to each validated item, not to the whole run."
 
@@ -980,6 +1023,55 @@ def _cap_helper(
         "budget_seconds": cap,
         "note": note,
     }
+
+
+def _bound_research(
+    researcher: Any, entry: dict[str, Any], cap: int | None
+) -> tuple[Any, dict[str, Any]]:
+    """Bound one prior-art research call by the exploration budget and disclose it.
+
+    Only the exact built-in researchers are bounded; a subclass or API-supplied object may
+    enforce anything, so it is disclosed as unknown and used as given.
+    """
+    exact = type(researcher) is CommandPriorArt or type(researcher) is WebSearchPriorArt
+    if researcher is None:
+        return researcher, {
+            **entry,
+            "research_deadline_seconds": None,
+            "research_deadline_enforcement": "not_configured",
+            "max_queries_per_research_call": None,
+        }
+    if not exact:
+        return researcher, {
+            **entry,
+            "research_deadline_seconds": None,
+            "research_deadline_enforcement": "unknown_api_supplied",
+            "max_queries_per_research_call": None,
+        }
+    researcher = researcher.with_research_deadline(cap)
+    command = type(researcher) is CommandPriorArt
+    bounded = researcher.research_deadline_seconds is not None
+    if bounded:
+        enforcement = "hard_subprocess" if command else "checked_between_queries"
+        note = PRIOR_ART_TIMEOUT_NOTE if command else WEB_SEARCH_TIMEOUT_NOTE
+    else:
+        enforcement = "none"
+        note = PRIOR_ART_NO_DEADLINE_NOTE if command else WEB_SEARCH_NO_DEADLINE_NOTE
+    return researcher, {
+        **entry,
+        "research_deadline_seconds": researcher.research_deadline_seconds,
+        "research_deadline_enforcement": enforcement,
+        "max_queries_per_research_call": MAX_RESEARCH_QUERIES,
+        "note": note,
+    }
+
+
+def _research(researcher: Any, text: str, objective: str) -> tuple[Any, dict[str, Any] | None]:
+    """(match, research record) for one call; built-ins report how far they got."""
+    if type(researcher) is CommandPriorArt or type(researcher) is WebSearchPriorArt:
+        outcome = researcher.research_report(text, objective)
+        return outcome.match, outcome.to_dict()
+    return researcher.research(text, objective), None
 
 
 def _structured_first_pass(experiment: Experiment, text: str, validator: Any | None) -> dict:
@@ -1051,6 +1143,9 @@ def run(
         "timeout_seconds",
         per_call_timeout_cap,
         "prior_art_command_config",
+    )
+    prior_art_researcher, prior_art_timeout = _bound_research(
+        prior_art_researcher, prior_art_timeout, per_call_timeout_cap
     )
     structured_validator, validator_timeout = _cap_helper(
         structured_validator,
@@ -1275,9 +1370,10 @@ def run(
                         )
 
                         prior_art_match = None
+                        prior_art_research = None
                         if prior_art_researcher is not None and group == "candidates":
-                            prior_art_match = prior_art_researcher.research(
-                                response.text, experiment.objective
+                            prior_art_match, prior_art_research = _research(
+                                prior_art_researcher, response.text, experiment.objective
                             )
 
                         cand_rec = {
@@ -1309,6 +1405,8 @@ def run(
                             "usage": response.usage,
                             "retries": attempt,
                         }
+                        if prior_art_research is not None:
+                            cand_rec["prior_art_research"] = prior_art_research
 
                         if (
                             prior_art_match
@@ -1871,6 +1969,7 @@ def explore(
                 "index": c["index"],
                 "status": c.get("status"),
                 "prior_art_match": c.get("prior_art_match"),
+                "prior_art_research": c.get("prior_art_research"),
             },
         )
         dag.add_node(cand_node)
@@ -1950,6 +2049,20 @@ def explore(
             cand_status = "UNRESOLVED"
         else:
             cand_status = "CHALLENGED"
+        research = c.get("prior_art_research")
+        research_incomplete = (
+            not c.get("prior_art_match")
+            and isinstance(research, dict)
+            and research.get("complete") is False
+        )
+        if research_incomplete:
+            note = (
+                f"Prior-art research incomplete: {research['queries_skipped']} of "
+                f"{research['queries_planned']} queries skipped at the research deadline"
+            )
+            if research["queries_cut_by_deadline"]:
+                note += f" and {research['queries_cut_by_deadline']} cut off"
+            unresolved_issues.append(note + "; absence of a match is inconclusive.")
 
         handoff = CandidateHandoff(
             schema_version="howl.candidate/v1",
@@ -1988,9 +2101,12 @@ def explore(
                     "prior_art_match": c.get("prior_art_match"),
                     "novelty_status": "WHEEL_REINVENTED"
                     if c.get("prior_art_match")
+                    else "PRIOR_ART_INCONCLUSIVE"
+                    if research_incomplete
                     else "UNCAPTURED_PRIOR_ART"
                     if prior_art_researcher is not None
                     else "NOT_CHECKED",
+                    "prior_art_research": research,
                     # legacy/context keys, retained as unvalidated extras
                     "request_id": request.request_id,
                     "originating_component": request.originating_component,

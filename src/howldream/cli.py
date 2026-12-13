@@ -121,7 +121,11 @@ def build_parser() -> argparse.ArgumentParser:
     explore_parser.add_argument("--evidence", type=Path)
     explore_parser.add_argument(
         "--prior-art-command",
-        help="command template for researching prior art, e.g. 'search_tool {query}'",
+        help=(
+            "command template for researching prior art, e.g. 'search_tool {query}'; "
+            "time limit is per query, and each research call is bounded by the "
+            "exploration duration budget"
+        ),
     )
     explore_parser.add_argument("--catalog", type=Path, help="discovery catalog to steer by")
     explore_parser.add_argument(

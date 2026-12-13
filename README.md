@@ -306,7 +306,17 @@ or other caller-supplied object is accepted unchanged and disclosed as
 `--prior-art-command` (per query), the built-in web-search prior art (urllib applies its
 timeout per socket operation, so it is disclosed as `per_socket_operation`) and
 `--structured-validator` (per item), disclosed in the manifest as
-`prior_art_command_timeout_seconds` and `structured_validator_timeout_seconds`. Replay
+`prior_art_command_timeout_seconds` and `structured_validator_timeout_seconds`. The budget
+also bounds each prior-art research call: the up to 25 queries of one call share it as
+`research_deadline_seconds`, each query gets the smaller of its limit and the time left,
+and queries still waiting are skipped (`hard_subprocess` for the command; the web search
+checks it between queries and urllib has no DNS timeout, so it can overrun). A candidate
+whose research stopped at the deadline without a match records `prior_art_research` with
+`complete: false`, gets novelty status `PRIOR_ART_INCONCLUSIVE` and a
+`PRIOR_ART_RESEARCH_INCOMPLETE` run warning: no match there is inconclusive, not novelty.
+A failed query still reads as no match. By owner decision there is no whole-run deadline
+(`whole_run_deadline` says so); total time is bounded by `max_calls`, retries and the
+per-call limits. Replay
 and resume carry the recorded budget, whatever provider recorded it; runs from before the
 cap existed stay uncapped. The request budget maximum is 600 seconds, so under `explore` a
 profile between 601 and 3600 seconds never runs its full time. To allow a long profile,

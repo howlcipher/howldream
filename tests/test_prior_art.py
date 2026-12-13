@@ -2,15 +2,21 @@
 
 from __future__ import annotations
 
+import json
+import subprocess
 import sys
 import time
+from types import SimpleNamespace
 from typing import ClassVar
+
+import pytest
 
 from howldream.prior_art import (
     CommandPriorArt,
     LedgerPriorArt,
     MockPriorArt,
     PriorArtMatch,
+    WebSearchPriorArt,
     concept_query,
     extract_idea_line,
 )
@@ -302,3 +308,223 @@ def test_command_prior_art_cap_is_enforced_per_query():
     started = time.monotonic()
     assert researcher.research("IDEA: Holographic storage via optical interference") is None
     assert time.monotonic() - started < 4
+
+
+# -- per-research-call deadline --------------------------------------------------------------
+FIVE_IDEAS = "\n".join(
+    f"IDEA: {topic}"
+    for topic in (
+        "bloom filter triage cache",
+        "gossip consensus ledger",
+        "lattice compaction scheduler",
+        "zero copy page mapper",
+        "vector clock arbiter",
+    )
+)
+
+
+class _Clock:
+    """A fake monotonic clock; nothing here really sleeps."""
+
+    def __init__(self):
+        self.now = 0.0
+
+    def monotonic(self):
+        return self.now
+
+
+def _fake_command(monkeypatch, work, answer=None):
+    """Patch time and subprocess.run: each query takes ``work`` seconds of fake time."""
+    clock = _Clock()
+    timeouts: list[float] = []
+    monkeypatch.setattr("howldream.prior_art.time", SimpleNamespace(monotonic=clock.monotonic))
+
+    def fake_run(argv, capture_output, text, timeout, check):
+        timeouts.append(timeout)
+        if work > timeout:
+            clock.now += timeout
+            raise subprocess.TimeoutExpired(argv, timeout)
+        clock.now += work
+        out = answer(argv) if answer else "{}"
+        return subprocess.CompletedProcess(argv, 0, stdout=out, stderr="")
+
+    monkeypatch.setattr("howldream.prior_art.subprocess.run", fake_run)
+    return clock, timeouts
+
+
+def test_each_query_gets_at_most_the_time_left_in_the_research_call(monkeypatch):
+    _, timeouts = _fake_command(monkeypatch, work=8)
+    researcher = CommandPriorArt("search {query}", timeout_seconds=10).with_research_deadline(25)
+    outcome = researcher.research_report(FIVE_IDEAS)
+    assert timeouts == [10, 10, 9, 1]
+    assert outcome.match is None
+    assert (outcome.queries_planned, outcome.queries_run) == (5, 4)
+    assert (outcome.queries_cut_by_deadline, outcome.queries_skipped) == (1, 1)
+    assert outcome.complete is False
+    assert outcome.to_dict() == {
+        "queries_planned": 5,
+        "queries_run": 4,
+        "queries_skipped": 1,
+        "queries_cut_by_deadline": 1,
+        "deadline_seconds": 25,
+        "complete": False,
+        "stopped_by": "deadline",
+    }
+    assert researcher.research(FIVE_IDEAS) is None
+
+
+def test_a_match_before_the_deadline_is_complete_and_skips_nothing(monkeypatch):
+    hit = json.dumps({"captured": True, "title": "Known", "source_ref": "x"})
+    seen = []
+
+    def answer(argv):
+        seen.append(argv)
+        return hit if len(seen) == 2 else "{}"
+
+    _fake_command(monkeypatch, work=1, answer=answer)
+    researcher = CommandPriorArt("search {query}", timeout_seconds=10).with_research_deadline(25)
+    outcome = researcher.research_report(FIVE_IDEAS)
+    assert outcome.match is not None and outcome.match.title == "Known"
+    assert outcome.complete is True
+    assert (outcome.queries_run, outcome.queries_skipped, outcome.queries_cut_by_deadline) == (
+        2,
+        0,
+        0,
+    )
+    assert outcome.to_dict()["stopped_by"] == "match"
+
+
+def test_without_a_deadline_every_query_gets_its_full_limit(monkeypatch):
+    _, timeouts = _fake_command(monkeypatch, work=8)
+    researcher = CommandPriorArt("search {query}", timeout_seconds=10)
+    outcome = researcher.research_report(FIVE_IDEAS)
+    assert timeouts == [10] * 5
+    assert outcome.complete is True
+    assert outcome.to_dict()["deadline_seconds"] is None
+    assert outcome.to_dict()["stopped_by"] == "all_queries_run"
+
+
+def test_a_query_timing_out_on_its_own_limit_is_not_a_deadline_cut(monkeypatch):
+    _, timeouts = _fake_command(monkeypatch, work=8)
+    researcher = CommandPriorArt("search {query}", timeout_seconds=3).with_research_deadline(100)
+    outcome = researcher.research_report(FIVE_IDEAS)
+    assert timeouts == [3] * 5
+    assert outcome.match is None
+    assert (outcome.queries_run, outcome.queries_cut_by_deadline, outcome.queries_skipped) == (
+        5,
+        0,
+        0,
+    )
+    assert outcome.complete is True
+
+
+def test_with_research_deadline_only_lowers_and_leaves_the_original_untouched():
+    base = CommandPriorArt("search {query}", timeout_seconds=10)
+    assert base.with_research_deadline(None) is base
+    lowered = base.with_research_deadline(30)
+    assert lowered is not base
+    assert lowered.research_deadline_seconds == 30
+    assert base.research_deadline_seconds is None
+    assert lowered.with_research_deadline(60) is lowered
+    assert lowered.with_research_deadline(30) is lowered
+    assert lowered.with_research_deadline(5).research_deadline_seconds == 5
+    assert lowered.research_deadline_seconds == 30
+    web = WebSearchPriorArt("https://s.example/api", 5)
+    assert web.with_research_deadline(None) is web
+    assert web.with_research_deadline(20).with_research_deadline(40).research_deadline_seconds == 20
+    assert web.research_deadline_seconds is None
+
+
+@pytest.mark.parametrize("bad", [0, -1, -0.5, True, False, float("nan"), "5"])
+def test_research_deadlines_reject_bad_values(bad):
+    for target in (
+        CommandPriorArt("search {query}", timeout_seconds=10),
+        WebSearchPriorArt("https://s.example/api", 5),
+    ):
+        with pytest.raises(ValueError, match="cap"):
+            target.with_research_deadline(bad)
+        with pytest.raises(ValueError, match="cap"):
+            type(target)(
+                *(("search {query}",) if isinstance(target, CommandPriorArt) else ("https://s/",)),
+                research_deadline_seconds=bad,
+            )
+
+
+class _Page:
+    def __init__(self, body):
+        self.body = body
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, *exc):
+        return False
+
+    def read(self, limit=-1):
+        return self.body
+
+
+def test_web_search_deadline_bounds_socket_timeouts_and_skips_late_queries(monkeypatch):
+    clock = _Clock()
+    monkeypatch.setattr("howldream.prior_art.time", SimpleNamespace(monotonic=clock.monotonic))
+    timeouts = []
+
+    def fake_urlopen(request, timeout=None):
+        timeouts.append(timeout)
+        if 4 > timeout:
+            clock.now += timeout
+            raise TimeoutError("timed out")
+        clock.now += 4
+        return _Page(b'{"results": []}')
+
+    monkeypatch.setattr("urllib.request.urlopen", fake_urlopen)
+    researcher = WebSearchPriorArt("https://s.example/api", 5).with_research_deadline(7)
+    outcome = researcher.research_report(FIVE_IDEAS)
+    assert timeouts == [5, 3]
+    assert (outcome.queries_planned, outcome.queries_run) == (5, 2)
+    assert (outcome.queries_cut_by_deadline, outcome.queries_skipped) == (1, 3)
+    assert outcome.complete is False and outcome.to_dict()["stopped_by"] == "deadline"
+
+
+def test_web_search_url_error_wrapping_a_timeout_counts_as_a_deadline_cut(monkeypatch):
+    import urllib.error
+
+    clock = _Clock()
+    monkeypatch.setattr("howldream.prior_art.time", SimpleNamespace(monotonic=clock.monotonic))
+
+    def fake_urlopen(request, timeout=None):
+        clock.now += timeout
+        raise urllib.error.URLError(TimeoutError("timed out"))
+
+    monkeypatch.setattr("urllib.request.urlopen", fake_urlopen)
+    outcome = (
+        WebSearchPriorArt("https://s.example/api", 5)
+        .with_research_deadline(5)
+        .research_report(FIVE_IDEAS)
+    )
+    assert (outcome.queries_run, outcome.queries_cut_by_deadline) == (1, 1)
+    assert outcome.queries_skipped == 4 and outcome.complete is False
+
+
+def test_web_search_ignores_a_response_that_is_not_a_json_object(monkeypatch):
+    monkeypatch.setattr("urllib.request.urlopen", lambda *a, **k: _Page(b"[1, 2, 3]"))
+    researcher = WebSearchPriorArt("https://s.example/api", 5)
+    outcome = researcher.research_report(FIVE_IDEAS)
+    assert outcome.match is None and outcome.queries_run == 5 and outcome.complete is True
+
+
+def test_a_real_slow_command_is_bounded_by_the_research_deadline():
+    sleeper = f'{sys.executable} -c "import time; time.sleep(5)" {{query}}'
+    researcher = CommandPriorArt(sleeper, timeout_seconds=10).with_research_deadline(1)
+    started = time.monotonic()
+    outcome = researcher.research_report(
+        "IDEA: bloom filter triage cache\nIDEA: gossip consensus ledger\n"
+        "IDEA: lattice compaction scheduler"
+    )
+    assert time.monotonic() - started < 3
+    assert (outcome.queries_run, outcome.queries_cut_by_deadline, outcome.queries_skipped) == (
+        1,
+        1,
+        2,
+    )
+    assert outcome.complete is False

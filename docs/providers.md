@@ -70,6 +70,10 @@ stream). In `explore` the request's duration budget (`max_duration_seconds`, def
 or `--max-duration-seconds`) caps the profile: the timeout in effect is
 min(profile, budget), and the manifest records both with the limit. `run`, `dream`,
 `nightmare`, `replay` of a plain run and `resume` of one use the profile unchanged.
+The same budget bounds each prior-art research call (`--prior-art-command` and the built-in
+web search): the call's up to 25 queries share it, each query gets the smaller of its own
+limit and the time left, and queries left when it passes are skipped and recorded as an
+incomplete result. There is no whole-run deadline.
 The command receives the prompt through stdin in a private temporary directory.
 Audit authentication, tools, hooks, endpoint overrides and local fallback first.
 `remote` is an operator declaration, not proof of arbitrary executable behavior.

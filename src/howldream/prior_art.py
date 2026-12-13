@@ -13,6 +13,7 @@ import json
 import re
 import shlex
 import subprocess
+import time
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -22,6 +23,9 @@ from typing import Any, Protocol
 from howldream.discovery import concept_tokens
 from howldream.scoring import STOP_WORDS
 from howldream.timeouts import check_cap
+
+# Queries one research call may run; also the default for _unique_idea_queries.
+MAX_RESEARCH_QUERIES = 25
 
 
 @dataclass(frozen=True)
@@ -36,6 +40,46 @@ class PriorArtMatch:
 
     def to_dict(self) -> dict[str, Any]:
         return asdict(self)
+
+
+@dataclass(frozen=True)
+class PriorArtResearch:
+    """What one research call did: the match, if any, and whether it looked everywhere.
+
+    A call that stopped at its deadline without a match did not show the idea is novel, so
+    ``complete`` is False. The record carries counts only, never query text or timings.
+    """
+
+    match: PriorArtMatch | None
+    queries_planned: int
+    queries_run: int
+    queries_skipped: int
+    queries_cut_by_deadline: int
+    deadline_seconds: float | None
+
+    @property
+    def complete(self) -> bool:
+        return self.match is not None or (
+            self.queries_skipped == 0 and self.queries_cut_by_deadline == 0
+        )
+
+    def to_dict(self) -> dict[str, Any]:
+        stopped_by = (
+            "match"
+            if self.match is not None
+            else "all_queries_run"
+            if self.complete
+            else "deadline"
+        )
+        return {
+            "queries_planned": self.queries_planned,
+            "queries_run": self.queries_run,
+            "queries_skipped": self.queries_skipped,
+            "queries_cut_by_deadline": self.queries_cut_by_deadline,
+            "deadline_seconds": self.deadline_seconds,
+            "complete": self.complete,
+            "stopped_by": stopped_by,
+        }
 
 
 class PriorArtResearcher(Protocol):
@@ -87,7 +131,7 @@ def concept_query(text: str) -> str:
     return _query_from_idea(extract_idea_line(text))
 
 
-def _unique_idea_queries(text: str, limit: int = 25) -> list[str]:
+def _unique_idea_queries(text: str, limit: int = MAX_RESEARCH_QUERIES) -> list[str]:
     queries: list[str] = []
     for idea in extract_idea_lines(text)[:limit]:
         query = _query_from_idea(idea)
@@ -177,9 +221,18 @@ class CommandPriorArt:
     pipes, redirects and separators in it are passed literally rather than interpreted.
     ``{query}`` (or ``{raw_query}``) is replaced inside its argument, and the query is
     always passed as part of a single argument.
+
+    ``timeout_seconds`` limits each query. ``research_deadline_seconds`` (optional) limits
+    one whole research call: each query then gets the smaller of its own limit and the time
+    left, and queries still waiting when it passes are skipped.
     """
 
-    def __init__(self, command_template: str, timeout_seconds: float = 10.0):
+    def __init__(
+        self,
+        command_template: str,
+        timeout_seconds: float = 10.0,
+        research_deadline_seconds: float | None = None,
+    ):
         self.argv_template = shlex.split(command_template)
         if not self.argv_template:
             raise ValueError("prior art command template is empty")
@@ -188,8 +241,11 @@ class CommandPriorArt:
                 part.format(query="", raw_query="")
         except (IndexError, KeyError, ValueError) as exc:
             raise ValueError(f"prior art command template is invalid: {exc}") from exc
+        if research_deadline_seconds is not None:
+            check_cap(research_deadline_seconds)
         self.command_template = command_template
         self.timeout_seconds = timeout_seconds
+        self.research_deadline_seconds = research_deadline_seconds
 
     def capped(self, seconds: float | None) -> CommandPriorArt:
         """A copy limited to min(own timeout, seconds) per query; self when unchanged."""
@@ -202,31 +258,54 @@ class CommandPriorArt:
         clone.timeout_seconds = seconds
         return clone
 
+    def with_research_deadline(self, seconds: float | None) -> CommandPriorArt:
+        """A copy whose research call is limited to min(own deadline, seconds); self if lower."""
+        return _lowered_deadline(self, seconds)
+
     def research(self, text: str, objective: str = "") -> PriorArtMatch | None:
-        for query in _unique_idea_queries(text):
+        return self.research_report(text, objective).match
+
+    def research_report(self, text: str, objective: str = "") -> PriorArtResearch:
+        queries = _unique_idea_queries(text)
+        deadline = self.research_deadline_seconds
+        started = time.monotonic()
+        run = skipped = cut = 0
+        for position, query in enumerate(queries):
+            limit = self.timeout_seconds
+            if deadline is not None:
+                remaining = deadline - (time.monotonic() - started)
+                if remaining <= 0:
+                    skipped = len(queries) - position
+                    break
+                limit = min(limit, remaining)
             argv = [part.format(query=query, raw_query=query) for part in self.argv_template]
+            run += 1
             try:
                 res = subprocess.run(
                     argv,
                     capture_output=True,
                     text=True,
-                    timeout=self.timeout_seconds,
+                    timeout=limit,
                     check=False,
                 )
                 if res.returncode != 0 or not res.stdout.strip():
                     continue
                 data = json.loads(res.stdout)
                 if isinstance(data, dict) and (data.get("captured") or data.get("matched")):
-                    return PriorArtMatch(
+                    match = PriorArtMatch(
                         title=data.get("title", "Prior Art"),
                         source_ref=data.get("source_ref") or data.get("url", "unknown"),
                         summary=data.get("summary", ""),
                         matched_terms=data.get("matched_terms", query.split()),
                         confidence=data.get("confidence", "HIGH"),
                     )
-            except (subprocess.TimeoutExpired, json.JSONDecodeError, OSError):
+                    return PriorArtResearch(match, len(queries), run, 0, 0, deadline)
+            except subprocess.TimeoutExpired:
+                if deadline is not None and time.monotonic() - started >= deadline:
+                    cut += 1
+            except (json.JSONDecodeError, OSError):
                 continue
-        return None
+        return PriorArtResearch(None, len(queries), run, skipped, cut, deadline)
 
 
 class WebSearchPriorArt:
@@ -234,14 +313,27 @@ class WebSearchPriorArt:
 
     Only ``http`` and ``https`` endpoints are accepted. It does not block private or
     loopback addresses; the operator chooses the endpoint.
+
+    ``research_deadline_seconds`` (optional) limits one research call, checked between
+    queries: no query starts after it, and each request's socket timeout is the smaller of
+    the per-query limit and the time left. urllib applies that timeout to each socket
+    operation and not to DNS resolution, so a slow endpoint can still overrun it.
     """
 
-    def __init__(self, endpoint_url: str, timeout_seconds: float = 5.0):
+    def __init__(
+        self,
+        endpoint_url: str,
+        timeout_seconds: float = 5.0,
+        research_deadline_seconds: float | None = None,
+    ):
         parsed = urllib.parse.urlsplit(endpoint_url)
         if parsed.scheme not in ("http", "https") or not parsed.netloc:
             raise ValueError(f"prior art endpoint must be an http(s) URL: {endpoint_url!r}")
+        if research_deadline_seconds is not None:
+            check_cap(research_deadline_seconds)
         self.endpoint_url = endpoint_url
         self.timeout_seconds = timeout_seconds
+        self.research_deadline_seconds = research_deadline_seconds
 
     def capped(self, seconds: float | None) -> WebSearchPriorArt:
         """A copy limited to min(own timeout, seconds); self when unchanged.
@@ -258,8 +350,26 @@ class WebSearchPriorArt:
         clone.timeout_seconds = seconds
         return clone
 
+    def with_research_deadline(self, seconds: float | None) -> WebSearchPriorArt:
+        """A copy whose research call is limited to min(own deadline, seconds); self if lower."""
+        return _lowered_deadline(self, seconds)
+
     def research(self, text: str, objective: str = "") -> PriorArtMatch | None:
-        for query in _unique_idea_queries(text):
+        return self.research_report(text, objective).match
+
+    def research_report(self, text: str, objective: str = "") -> PriorArtResearch:
+        queries = _unique_idea_queries(text)
+        deadline = self.research_deadline_seconds
+        started = time.monotonic()
+        run = skipped = cut = 0
+        for position, query in enumerate(queries):
+            limit = self.timeout_seconds
+            if deadline is not None:
+                remaining = deadline - (time.monotonic() - started)
+                if remaining <= 0:
+                    skipped = len(queries) - position
+                    break
+                limit = min(limit, remaining)
             url = f"{self.endpoint_url}?q={urllib.parse.quote(query)}&format=json"
             req = urllib.request.Request(
                 url,
@@ -270,13 +380,14 @@ class WebSearchPriorArt:
                     "Accept": "application/json",
                 },
             )
+            run += 1
             try:
                 # Scheme is restricted to http(s) in __init__.
-                with urllib.request.urlopen(  # nosec B310
-                    req, timeout=self.timeout_seconds
-                ) as resp:
+                with urllib.request.urlopen(req, timeout=limit) as resp:  # nosec B310
                     body = resp.read(100_000)
                 data = json.loads(body.decode("utf-8"))
+                if not isinstance(data, dict):
+                    continue
                 results = data.get("results") or data.get("hits") or []
                 q_terms = set(query.lower().split())
                 for hit in results[:5]:
@@ -285,13 +396,37 @@ class WebSearchPriorArt:
                     hit_tokens = set(re.findall(r"[a-z0-9]+", (title + " " + snippet).lower()))
                     common = q_terms & hit_tokens
                     if len(common) >= max(2, len(q_terms) // 2):
-                        return PriorArtMatch(
+                        match = PriorArtMatch(
                             title=title[:120],
                             source_ref=hit.get("url", self.endpoint_url),
                             summary=snippet[:250],
                             matched_terms=sorted(common),
                             confidence="MEDIUM",
                         )
-            except (urllib.error.URLError, TimeoutError, json.JSONDecodeError, OSError):
-                continue
-        return None
+                        return PriorArtResearch(match, len(queries), run, 0, 0, deadline)
+            except (urllib.error.URLError, TimeoutError, json.JSONDecodeError, OSError) as exc:
+                if (
+                    deadline is not None
+                    and _is_timeout(exc)
+                    and time.monotonic() - started >= deadline
+                ):
+                    cut += 1
+        return PriorArtResearch(None, len(queries), run, skipped, cut, deadline)
+
+
+def _is_timeout(error: BaseException) -> bool:
+    reason = error.reason if isinstance(error, urllib.error.URLError) else error
+    return isinstance(reason, TimeoutError)
+
+
+def _lowered_deadline(researcher: Any, seconds: float | None) -> Any:
+    """The researcher with its research deadline lowered to ``seconds``; never raised."""
+    if seconds is None:
+        return researcher
+    check_cap(seconds)
+    current = researcher.research_deadline_seconds
+    if current is not None and current <= seconds:
+        return researcher
+    clone = copy.copy(researcher)
+    clone.research_deadline_seconds = seconds
+    return clone

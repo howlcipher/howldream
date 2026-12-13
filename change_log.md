@@ -7,6 +7,25 @@ The root marker identifies canonical HowlDream planning. The historical
 
 ## Unreleased
 
+- **Behavior change: the exploration budget now bounds each prior-art research call.** The
+  up to 25 queries of one research call (`--prior-art-command` or the built-in web search)
+  share the budget as a research deadline: each query gets the smaller of its own limit and
+  the time left, and queries still waiting when it passes are skipped. The manifest
+  `prior_art_command_timeout_seconds` gains `research_deadline_seconds`,
+  `research_deadline_enforcement` (`hard_subprocess`, `checked_between_queries`, `none`,
+  `not_configured` or `unknown_api_supplied`) and `max_queries_per_research_call`; its note
+  now explains the shared deadline. The web search checks the deadline between queries and
+  urllib has no DNS timeout, so it can overrun. Built-in researchers record a
+  `prior_art_research` summary (counts, deadline, `complete`, `stopped_by`; no query text or
+  timings) on each candidate record. A no-match result that stopped at the deadline is
+  `PRIOR_ART_INCONCLUSIVE` in `explore` provenance (an additive value in the existing
+  free-form `novelty_status` extra), adds an unresolved issue and one
+  `PRIOR_ART_RESEARCH_INCOMPLETE` run warning; it adds no `PRIOR_ART:` family, triggers no
+  retry and does not change candidate status. A query that fails for another reason still
+  reads as no match (scope limit). The budget is still per call: by owner decision there is
+  no whole-run deadline, and `budget_enforcement.whole_run_deadline` now carries a note
+  saying so. The built-in web search also no longer aborts a run when an endpoint returns
+  JSON that is not an object. No schema change.
 - **Fix: provider probes use the concrete type.** `explore`, replay, resume and the remote
   checks read built-in transport state (`config`, `adapter`, `base`) only when
   `type(provider)` is, or derives from, the built-in class. `isinstance()` honours
