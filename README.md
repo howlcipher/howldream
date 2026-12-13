@@ -315,8 +315,11 @@ whose research stopped at the deadline without a match records `prior_art_resear
 `complete: false`, gets novelty status `PRIOR_ART_INCONCLUSIVE` and a
 `PRIOR_ART_RESEARCH_INCOMPLETE` run warning: no match there is inconclusive, not novelty.
 A failed query still reads as no match. By owner decision there is no whole-run deadline
-(`whole_run_deadline` says so); total time is bounded by `max_calls`, retries and the
-per-call limits. Replay
+(`whole_run_deadline` says so, conditional on the provider). Total time is bounded by
+`max_calls`, retries and the per-call limits only as far as each is enforced: built-in
+command calls are hard-bounded, HTTP and web-search calls are bounded per socket operation
+and can overrun (DNS, repeated reads), and a caller-supplied provider's enforcement is
+unknown, so total time is not guaranteed. Replay
 and resume carry the recorded budget, whatever provider recorded it; runs from before the
 cap existed stay uncapped. The request budget maximum is 600 seconds, so under `explore` a
 profile between 601 and 3600 seconds never runs its full time. To allow a long profile,

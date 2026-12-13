@@ -528,3 +528,141 @@ def test_a_real_slow_command_is_bounded_by_the_research_deadline():
         2,
     )
     assert outcome.complete is False
+
+
+# -- which limit controlled a query decides whether a timeout was a deadline cut ---------------
+def _command_timeout_after(monkeypatch, advance):
+    """Every command query advances the fake clock by ``advance`` then times out."""
+    clock = _Clock()
+    clock.now = 1_000_000.0  # large offset: float subtraction loses precision here
+    monkeypatch.setattr("howldream.prior_art.time", SimpleNamespace(monotonic=clock.monotonic))
+    timeouts = []
+
+    def fake_run(argv, capture_output, text, timeout, check):
+        timeouts.append(timeout)
+        clock.now += advance
+        raise subprocess.TimeoutExpired(argv, timeout)
+
+    monkeypatch.setattr("howldream.prior_art.subprocess.run", fake_run)
+    return clock, timeouts
+
+
+def test_a_deadline_bound_command_timeout_is_a_cut_even_when_float_elapsed_is_just_under(
+    monkeypatch,
+):
+    _, timeouts = _command_timeout_after(monkeypatch, advance=0.0999999999)
+    researcher = CommandPriorArt("search {query}", timeout_seconds=10).with_research_deadline(0.1)
+    outcome = researcher.research_report("IDEA: bloom filter triage cache")
+    assert timeouts == [pytest.approx(0.1)]
+    assert (outcome.queries_cut_by_deadline, outcome.complete) == (1, False)
+
+
+def test_an_own_limit_command_timeout_is_not_a_cut_even_if_the_clock_passed_the_deadline(
+    monkeypatch,
+):
+    _, timeouts = _command_timeout_after(monkeypatch, advance=500.0)
+    researcher = CommandPriorArt("search {query}", timeout_seconds=3).with_research_deadline(100)
+    outcome = researcher.research_report("IDEA: bloom filter triage cache")
+    assert timeouts == [3]
+    assert (outcome.queries_cut_by_deadline, outcome.complete) == (0, True)
+
+
+def _web_timeout_after(monkeypatch, advance):
+    clock = _Clock()
+    clock.now = 1_000_000.0
+    monkeypatch.setattr("howldream.prior_art.time", SimpleNamespace(monotonic=clock.monotonic))
+    timeouts = []
+
+    def fake_urlopen(request, timeout=None):
+        timeouts.append(timeout)
+        clock.now += advance
+        raise TimeoutError("timed out")
+
+    monkeypatch.setattr("urllib.request.urlopen", fake_urlopen)
+    return timeouts
+
+
+def test_a_deadline_bound_web_timeout_is_a_cut_even_when_float_elapsed_is_just_under(monkeypatch):
+    timeouts = _web_timeout_after(monkeypatch, advance=0.0999999999)
+    researcher = WebSearchPriorArt("https://s.example/api", 10).with_research_deadline(0.1)
+    outcome = researcher.research_report("IDEA: bloom filter triage cache")
+    assert timeouts == [pytest.approx(0.1)]
+    assert (outcome.queries_cut_by_deadline, outcome.complete) == (1, False)
+
+
+def test_an_own_limit_web_timeout_is_not_a_cut_even_if_the_clock_passed_the_deadline(monkeypatch):
+    timeouts = _web_timeout_after(monkeypatch, advance=500.0)
+    researcher = WebSearchPriorArt("https://s.example/api", 3).with_research_deadline(100)
+    outcome = researcher.research_report("IDEA: bloom filter triage cache")
+    assert timeouts == [3]
+    assert (outcome.queries_cut_by_deadline, outcome.complete) == (0, True)
+
+
+@pytest.mark.parametrize("kind", ["command", "web"])
+def test_the_research_clock_starts_before_the_query_list_is_built(monkeypatch, kind):
+    clock = _Clock()
+    monkeypatch.setattr("howldream.prior_art.time", SimpleNamespace(monotonic=clock.monotonic))
+    real_queries = __import__("howldream.prior_art", fromlist=["x"])._unique_idea_queries
+
+    def slow_queries(text, *args, **kwargs):
+        clock.now += 4  # query preparation takes 4 s of the 5 s deadline
+        return real_queries(text, *args, **kwargs)
+
+    monkeypatch.setattr("howldream.prior_art._unique_idea_queries", slow_queries)
+    timeouts = []
+
+    def fake_run(argv, capture_output, text, timeout, check):
+        timeouts.append(timeout)
+        return subprocess.CompletedProcess(argv, 0, stdout="{}", stderr="")
+
+    def fake_urlopen(request, timeout=None):
+        timeouts.append(timeout)
+        return _Page(b'{"results": []}')
+
+    monkeypatch.setattr("howldream.prior_art.subprocess.run", fake_run)
+    monkeypatch.setattr("urllib.request.urlopen", fake_urlopen)
+    researcher = (
+        CommandPriorArt("search {query}", timeout_seconds=10)
+        if kind == "command"
+        else WebSearchPriorArt("https://s.example/api", 10)
+    ).with_research_deadline(5)
+    researcher.research_report("IDEA: bloom filter triage cache")
+    assert timeouts == [pytest.approx(1)]
+
+
+# -- malformed search responses are failed queries, never an aborted run -----------------------
+def _raise(error):
+    def fail(*args, **kwargs):
+        raise error
+
+    return fail
+
+
+@pytest.mark.parametrize(
+    "opener",
+    [
+        lambda *a, **k: _Page(b"\xff\xfe\x00 not utf-8"),
+        _raise(__import__("http.client", fromlist=["x"]).IncompleteRead(b"par")),
+        _raise(__import__("http.client", fromlist=["x"]).BadStatusLine("junk")),
+        lambda *a, **k: _Page(b'{"results": "abc"}'),
+        lambda *a, **k: _Page(b'{"results": {"title": "x"}}'),
+        lambda *a, **k: _Page(b'{"results": ["bloom", 7, null]}'),
+        lambda *a, **k: _Page(b'{"hits": [{"title": 5, "snippet": ["x"]}]}'),
+        lambda *a, **k: _Page(b'{"results": [{"title": "bloom filter", "snippet": null}]}'),
+    ],
+    ids=[
+        "bad-utf8",
+        "incomplete-read",
+        "bad-status",
+        "results-string",
+        "results-dict",
+        "hit-not-dict",
+        "title-not-string",
+        "snippet-null",
+    ],
+)
+def test_a_malformed_search_response_is_a_failed_query_not_a_crash(monkeypatch, opener):
+    monkeypatch.setattr("urllib.request.urlopen", opener)
+    outcome = WebSearchPriorArt("https://s.example/api", 5).research_report(FIVE_IDEAS)
+    assert outcome.match is None
+    assert outcome.queries_run == 5 and outcome.complete is True

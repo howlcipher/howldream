@@ -9,6 +9,7 @@ to its memory, and redreams to find an uncaptured, unique alternative.
 from __future__ import annotations
 
 import copy
+import http.client
 import json
 import re
 import shlex
@@ -266,19 +267,25 @@ class CommandPriorArt:
         return self.research_report(text, objective).match
 
     def research_report(self, text: str, objective: str = "") -> PriorArtResearch:
+        # The research clock starts here, before the query list is built.
+        started = time.monotonic()
         queries = _unique_idea_queries(text)
         deadline = self.research_deadline_seconds
-        started = time.monotonic()
         run = skipped = cut = 0
         for position, query in enumerate(queries):
+            argv = [part.format(query=query, raw_query=query) for part in self.argv_template]
             limit = self.timeout_seconds
+            deadline_bound = False
             if deadline is not None:
+                # Time left is computed immediately before dispatch. Which limit controls
+                # this query is decided now, so a timeout is classified without comparing
+                # clock readings afterwards.
                 remaining = deadline - (time.monotonic() - started)
                 if remaining <= 0:
                     skipped = len(queries) - position
                     break
+                deadline_bound = remaining <= limit
                 limit = min(limit, remaining)
-            argv = [part.format(query=query, raw_query=query) for part in self.argv_template]
             run += 1
             try:
                 res = subprocess.run(
@@ -301,7 +308,7 @@ class CommandPriorArt:
                     )
                     return PriorArtResearch(match, len(queries), run, 0, 0, deadline)
             except subprocess.TimeoutExpired:
-                if deadline is not None and time.monotonic() - started >= deadline:
+                if deadline_bound:
                     cut += 1
             except (json.JSONDecodeError, OSError):
                 continue
@@ -358,18 +365,12 @@ class WebSearchPriorArt:
         return self.research_report(text, objective).match
 
     def research_report(self, text: str, objective: str = "") -> PriorArtResearch:
+        # The research clock starts here, before the query list is built.
+        started = time.monotonic()
         queries = _unique_idea_queries(text)
         deadline = self.research_deadline_seconds
-        started = time.monotonic()
         run = skipped = cut = 0
         for position, query in enumerate(queries):
-            limit = self.timeout_seconds
-            if deadline is not None:
-                remaining = deadline - (time.monotonic() - started)
-                if remaining <= 0:
-                    skipped = len(queries) - position
-                    break
-                limit = min(limit, remaining)
             url = f"{self.endpoint_url}?q={urllib.parse.quote(query)}&format=json"
             req = urllib.request.Request(
                 url,
@@ -380,38 +381,60 @@ class WebSearchPriorArt:
                     "Accept": "application/json",
                 },
             )
+            limit = self.timeout_seconds
+            deadline_bound = False
+            if deadline is not None:
+                remaining = deadline - (time.monotonic() - started)
+                if remaining <= 0:
+                    skipped = len(queries) - position
+                    break
+                deadline_bound = remaining <= limit
+                limit = min(limit, remaining)
             run += 1
             try:
                 # Scheme is restricted to http(s) in __init__.
                 with urllib.request.urlopen(req, timeout=limit) as resp:  # nosec B310
                     body = resp.read(100_000)
-                data = json.loads(body.decode("utf-8"))
-                if not isinstance(data, dict):
-                    continue
-                results = data.get("results") or data.get("hits") or []
-                q_terms = set(query.lower().split())
-                for hit in results[:5]:
-                    title = hit.get("title", "")
-                    snippet = hit.get("content") or hit.get("snippet", "")
-                    hit_tokens = set(re.findall(r"[a-z0-9]+", (title + " " + snippet).lower()))
-                    common = q_terms & hit_tokens
-                    if len(common) >= max(2, len(q_terms) // 2):
-                        match = PriorArtMatch(
-                            title=title[:120],
-                            source_ref=hit.get("url", self.endpoint_url),
-                            summary=snippet[:250],
-                            matched_terms=sorted(common),
-                            confidence="MEDIUM",
-                        )
-                        return PriorArtResearch(match, len(queries), run, 0, 0, deadline)
-            except (urllib.error.URLError, TimeoutError, json.JSONDecodeError, OSError) as exc:
-                if (
-                    deadline is not None
-                    and _is_timeout(exc)
-                    and time.monotonic() - started >= deadline
-                ):
+                match = self._match(json.loads(body.decode("utf-8")), query)
+            except (urllib.error.URLError, TimeoutError, OSError) as exc:
+                if deadline_bound and _is_timeout(exc):
                     cut += 1
+                continue
+            except (ValueError, http.client.HTTPException):
+                # Undecodable or truncated body, bad JSON, a malformed status line: a failed
+                # query, never an aborted run.
+                continue
+            if match is not None:
+                return PriorArtResearch(match, len(queries), run, 0, 0, deadline)
         return PriorArtResearch(None, len(queries), run, skipped, cut, deadline)
+
+    def _match(self, data: Any, query: str) -> PriorArtMatch | None:
+        """The first matching hit; a response of an unexpected shape is a failed query."""
+        if not isinstance(data, dict):
+            return None
+        results = data.get("results") or data.get("hits") or []
+        if not isinstance(results, list):
+            return None
+        q_terms = set(query.lower().split())
+        for hit in results[:5]:
+            if not isinstance(hit, dict):
+                return None
+            title = hit.get("title", "")
+            snippet = hit.get("content") or hit.get("snippet", "")
+            if not isinstance(title, str) or not isinstance(snippet, str):
+                return None
+            hit_tokens = set(re.findall(r"[a-z0-9]+", (title + " " + snippet).lower()))
+            common = q_terms & hit_tokens
+            if len(common) >= max(2, len(q_terms) // 2):
+                source = hit.get("url")
+                return PriorArtMatch(
+                    title=title[:120],
+                    source_ref=source if isinstance(source, str) else self.endpoint_url,
+                    summary=snippet[:250],
+                    matched_terms=sorted(common),
+                    confidence="MEDIUM",
+                )
+        return None
 
 
 def _is_timeout(error: BaseException) -> bool:

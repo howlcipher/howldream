@@ -765,11 +765,26 @@ def _builtin(provider: Any, cls: type) -> bool:
     return issubclass(type(provider), cls)
 
 
+def _proxied_builtin(provider: Any, cls: type) -> bool:
+    """True when the object only claims to be ``cls`` (isinstance, via ``__class__``).
+
+    A transparent proxy (weakref.proxy, a Mock wrapping a real provider) may front a real
+    remote provider, and nothing can be read from it safely. Callers treat it as remote
+    and never read an attribute from it.
+    """
+    return isinstance(provider, cls) and not issubclass(type(provider), cls)
+
+
 def _command_config(provider: Any) -> Any:
     return getattr(_transport(provider, "adapter"), "config", None)
 
 
 def _provider_is_remote(provider_override: Provider | None) -> bool:
+    # Fail closed: an object that merely claims to be a remote-capable built-in is remote.
+    if _proxied_builtin(provider_override, RemoteCommandProvider) or _proxied_builtin(
+        provider_override, HTTPProvider
+    ):
+        return True
     if _builtin(provider_override, RemoteCommandProvider):
         config = _command_config(provider_override)
         return bool(config.remote) if config is not None else False
@@ -940,7 +955,7 @@ def budget_enforcement(
         "whole_run_deadline": {
             "limit": None,
             "enforcement": "none",
-            "note": WHOLE_RUN_DEADLINE_NOTE,
+            "note": _whole_run_note(mode),
         },
         "structured_repairs": {"limit": experiment.structured_repairs, "enforcement": "hard_dream"},
     }
@@ -954,14 +969,40 @@ HTTP_TIMEOUT_NOTE = (
     "urllib applies this timeout to each socket operation (connect and every read), not to a "
     "whole request, so it is not a hard per-call limit and a slow endpoint can take longer."
 )
-WHOLE_RUN_DEADLINE_NOTE = (
-    "There is no whole-run deadline, by owner decision. The exploration budget bounds each "
-    "provider call, each helper call and each prior-art research call; total time is bounded "
-    "only by max_calls, retries and those per-call limits."
+_WHOLE_RUN_BASE = (
+    "There is no whole-run deadline, by owner decision. The exploration budget is a limit on "
+    "each provider call, each helper call and each prior-art research call, and total time is "
+    "bounded only by max_calls, retries and those per-call limits, as far as each is "
+    "enforced. "
 )
+_WHOLE_RUN_BY_MODE = {
+    "command": (
+        "Built-in command provider calls are hard-bounded: the subprocess is killed at the limit."
+    ),
+    "http": (
+        "HTTP provider calls are bounded per socket operation (connect and every read), not "
+        "per request, and can overrun (DNS, repeated reads)."
+    ),
+    "mock": "The mock provider has no timeout of its own.",
+    "unknown": (
+        "A caller-supplied provider's enforcement is unknown, so no bound is claimed for it."
+    ),
+}
+_WHOLE_RUN_HELPERS = (
+    " Helper enforcement is recorded per helper in prior_art_command_timeout_seconds and "
+    "structured_validator_timeout_seconds (the built-in web search is checked between queries "
+    "and can overrun; a caller-supplied researcher or validator is unknown). Total time is "
+    "therefore not guaranteed by these limits."
+)
+
+
+def _whole_run_note(mode: str) -> str:
+    return _WHOLE_RUN_BASE + _WHOLE_RUN_BY_MODE[mode] + _WHOLE_RUN_HELPERS
+
+
 _QUERIES_NOTE = (
-    "The limit applies per query. All queries of one research call (up to 25) share "
-    "research_deadline_seconds: each query gets the smaller of the limit and the time left; "
+    f"The limit applies per query. All queries of one research call (up to {MAX_RESEARCH_QUERIES}) "
+    "share research_deadline_seconds: each query gets the smaller of the limit and the time left; "
     "queries left when it passes are skipped and that candidate's prior-art result is "
     "recorded as incomplete. A rejected idea is regenerated and checked again in a new "
     "research call."
@@ -969,8 +1010,9 @@ _QUERIES_NOTE = (
 PRIOR_ART_TIMEOUT_NOTE = _QUERIES_NOTE
 PRIOR_ART_NO_DEADLINE_NOTE = (
     "The limit applies per query, not to the whole check: one research call can run up "
-    "to 25 queries, and a rejected idea is regenerated and checked again in a new research "
-    "call. No research deadline is set because there is no exploration budget."
+    f"to {MAX_RESEARCH_QUERIES} queries, and a rejected idea is regenerated and checked again "
+    "in a new research call. No research deadline is set because there is no exploration "
+    "budget."
 )
 WEB_SEARCH_TIMEOUT_NOTE = (
     _QUERIES_NOTE
@@ -979,9 +1021,10 @@ WEB_SEARCH_TIMEOUT_NOTE = (
     "request, so a slow endpoint can still overrun it."
 )
 WEB_SEARCH_NO_DEADLINE_NOTE = (
-    "The limit applies per query (up to 25 queries per research call, no research deadline "
-    "without an exploration budget). urllib applies it to each socket operation (connect and "
-    "every read), not to a whole request, so a slow endpoint can take longer than the limit."
+    f"The limit applies per query (up to {MAX_RESEARCH_QUERIES} queries per research call, no "
+    "research deadline without an exploration budget). urllib applies it to each socket "
+    "operation (connect and every read), not to a whole request, so a slow endpoint can take "
+    "longer than the limit."
 )
 VALIDATOR_TIMEOUT_NOTE = "The limit applies to each validated item, not to the whole run."
 
@@ -1869,6 +1912,16 @@ def explore(
         and local_endpoint(override_base)
     ):
         raise ValueError("local_inference_forbidden: forbid_local_inference blocks loopback")
+    if request.budget.forbid_local_inference and _proxied_builtin(provider_override, HTTPProvider):
+        # The endpoint of a proxy cannot be read, so it cannot be shown not to be loopback.
+        raise ValueError(
+            "local_inference_forbidden: the endpoint of a proxied HTTP provider cannot be verified"
+        )
+    # A proxy of a remote built-in is gated as that provider, whatever its stored config says.
+    if _proxied_builtin(provider_override, HTTPProvider):
+        provider_kind = "openai_compatible"
+    elif _proxied_builtin(provider_override, RemoteCommandProvider):
+        provider_kind = "command"
 
     if request.budget.forbid_local_inference:
         provider_config.forbid_local_inference = True

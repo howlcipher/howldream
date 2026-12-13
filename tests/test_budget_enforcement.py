@@ -586,7 +586,8 @@ def test_web_search_prior_art_is_capped_and_honestly_labelled(tmp_path, monkeypa
     monkeypatch.setattr("urllib.request.urlopen", fake_urlopen)
     researcher = WebSearchPriorArt("https://search.example/api", timeout_seconds=5)
     manifest = _manifest(tmp_path, prior_art_researcher=researcher, per_call_timeout_cap=1)
-    assert seen and max(seen) <= 1  # min(limit, time left in the research call)
+    # min(limit, time left in the research call): never above 1, always positive
+    assert seen and 0.5 < seen[0] <= 1 and all(0 < t <= 1 for t in seen)
     entry = manifest["prior_art_command_timeout_seconds"]
     assert (entry["limit"], entry["enforcement"], entry["set_by"]) == (
         1,
@@ -1384,10 +1385,48 @@ def _proxy(cls, raising=("config", "adapter", "base")):
     return proxy
 
 
-@pytest.mark.parametrize("cls", [HTTPProvider, RemoteCommandProvider, MockProvider])
-def test_spec_proxies_of_builtin_providers_run_everywhere_as_unknown(tmp_path, cls):
+def _partial_default_explore(tmp_path):
+    run_dir, _ = explore(
+        ExplorationRequest(
+            request_id="parent", objective="o", budget={"max_candidates": 3, "max_calls": 2}
+        ),
+        tmp_path / "parent",
+    )
+    assert load_run(run_dir)["manifest"]["status"] == "PARTIAL"
+    return run_dir
+
+
+@pytest.mark.parametrize("cls", [HTTPProvider, RemoteCommandProvider])
+def test_spec_proxies_of_remote_builtins_run_as_unknown_once_remote_is_allowed(tmp_path, cls):
     proxy = _proxy(cls)
     assert isinstance(proxy, cls) and type(proxy) is not cls
+    parent = _partial_default_explore(tmp_path)
+    run_dir, _ = explore(
+        ExplorationRequest(
+            request_id="proxy",
+            objective="o",
+            budget={
+                "max_candidates": 3,
+                "max_calls": 2,
+                "local_only": False,
+                "provider_allowlist": ["mock", "openai_compatible", "command"],
+            },
+        ),
+        tmp_path / "e",
+        provider_override=proxy,
+    )
+    entry = _per_call(run_dir)
+    assert (entry["enforcement"], entry["limit"]) == ("unknown_api_supplied", None)
+    child = replay(parent, tmp_path / "r", allow_remote=True, provider_override=proxy)
+    assert _per_call(child)["enforcement"] == "unknown_api_supplied"
+    resumed = resume_run(
+        parent, tmp_path / "s", allow_remote=True, provider_override=proxy, max_calls=2
+    )
+    assert _per_call(resumed)["enforcement"] == "unknown_api_supplied"
+
+
+def test_a_spec_proxy_of_the_mock_provider_runs_everywhere_as_unknown(tmp_path):
+    proxy = _proxy(MockProvider)
     run_dir, _ = explore(
         ExplorationRequest(
             request_id="proxy",
@@ -1397,16 +1436,80 @@ def test_spec_proxies_of_builtin_providers_run_everywhere_as_unknown(tmp_path, c
         tmp_path / "e",
         provider_override=proxy,
     )
-    entry = _per_call(run_dir)
-    assert (entry["enforcement"], entry["limit"]) == ("unknown_api_supplied", None)
+    assert _per_call(run_dir)["enforcement"] == "unknown_api_supplied"
     child = replay(run_dir, tmp_path / "r", provider_override=proxy)
     assert _per_call(child)["enforcement"] == "unknown_api_supplied"
-    assert load_run(run_dir)["manifest"]["status"] == "PARTIAL"
     resumed = resume_run(run_dir, tmp_path / "s", provider_override=proxy, max_calls=2)
     assert _per_call(resumed)["enforcement"] == "unknown_api_supplied"
 
 
-def test_a_spec_of_a_real_provider_instance_is_not_probed(tmp_path, monkeypatch):
+def _transparent_proxies(monkeypatch):
+    """Transparent proxies around real remote providers: isinstance() lies, type() does not."""
+    import weakref
+    from unittest import mock
+
+    http = _http_provider(monkeypatch, 300, [])
+    command = _command_provider(300)
+    return [
+        ("weakref-http", weakref.proxy(http), http),
+        ("weakref-command", weakref.proxy(command), command),
+        ("mock-wraps-http", mock.Mock(spec=http, wraps=http), http),
+        ("mock-wraps-command", mock.Mock(spec=command, wraps=command), command),
+    ]
+
+
+def test_transparent_proxies_of_remote_providers_fail_closed_on_every_gate(tmp_path, monkeypatch):
+    from howldream.engine import _provider_is_remote
+
+    parent = _partial_default_explore(tmp_path)
+    for name, proxy, real in _transparent_proxies(monkeypatch):
+        assert isinstance(proxy, type(real)) and type(proxy) is not type(real), name
+        assert _provider_is_remote(proxy) is True, name
+        with pytest.raises(ValueError, match="local_only"):
+            explore(
+                ExplorationRequest(
+                    request_id="p",
+                    objective="o",
+                    budget={"provider_allowlist": ["mock", "openai_compatible", "command"]},
+                ),
+                tmp_path / f"lo-{name}",
+                provider_override=proxy,
+            )
+        with pytest.raises(ValueError, match="provider_allowlist"):
+            explore(
+                ExplorationRequest(request_id="p", objective="o", budget={"local_only": False}),
+                tmp_path / f"al-{name}",
+                provider_override=proxy,
+            )
+        with pytest.raises(ValueError, match="--allow-remote"):
+            replay(parent, tmp_path / f"re-{name}", provider_override=proxy)
+        with pytest.raises(ValueError, match="--allow-remote"):
+            resume_run(parent, tmp_path / f"rs-{name}", provider_override=proxy, max_calls=2)
+
+
+def test_forbid_local_inference_rejects_a_proxy_whose_endpoint_cannot_be_read(
+    tmp_path, monkeypatch
+):
+    http_proxies = [p for n, p, _ in _transparent_proxies(monkeypatch) if n.endswith("http")]
+    http_proxies.append(_proxy(HTTPProvider))
+    for proxy in http_proxies:
+        with pytest.raises(ValueError, match="local_inference_forbidden"):
+            explore(
+                ExplorationRequest(
+                    request_id="p",
+                    objective="o",
+                    budget={
+                        "local_only": False,
+                        "forbid_local_inference": True,
+                        "provider_allowlist": ["mock", "openai_compatible"],
+                    },
+                ),
+                tmp_path / "f",
+                provider_override=proxy,
+            )
+
+
+def test_a_spec_of_a_real_provider_instance_is_remote_and_never_probed(monkeypatch):
     from unittest import mock
 
     from howldream.engine import _provider_is_remote
@@ -1416,14 +1519,16 @@ def test_a_spec_of_a_real_provider_instance_is_not_probed(tmp_path, monkeypatch)
     type(proxy).config = mock.PropertyMock(side_effect=RuntimeError("config must not be read"))
     type(proxy).base = mock.PropertyMock(side_effect=RuntimeError("base must not be read"))
     assert isinstance(proxy, HTTPProvider)
-    assert _provider_is_remote(proxy) is False
+    assert _provider_is_remote(proxy) is True
 
 
 def test_probe_helpers_use_the_concrete_type(monkeypatch):
     from howldream.engine import _provider_is_remote, resolve_provider_config
 
-    assert _provider_is_remote(_proxy(HTTPProvider)) is False
-    assert _provider_is_remote(_proxy(RemoteCommandProvider)) is False
+    # A proxy of a remote built-in is remote (fail closed) without reading any attribute.
+    assert _provider_is_remote(_proxy(HTTPProvider)) is True
+    assert _provider_is_remote(_proxy(RemoteCommandProvider)) is True
+    assert _provider_is_remote(_proxy(MockProvider)) is False
     assert resolve_provider_config(ProviderConfig(model="x"), _proxy(MockProvider)).model == "x"
     assert resolve_provider_config(ProviderConfig(model="x"), _proxy(HTTPProvider)).model == "x"
     # Real built-ins and real subclasses are still recognised.
@@ -1634,9 +1739,41 @@ def test_the_budget_really_bounds_a_research_call_in_wall_clock_time(tmp_path):
     assert (research["queries_run"], research["complete"]) == (1, False)
 
 
-def test_whole_run_deadline_states_the_owner_decision():
-    report = budget_enforcement(_experiment(), MockProvider())
-    entry = report["whole_run_deadline"]
-    assert (entry["limit"], entry["enforcement"]) == (None, "none")
-    assert "per call" in entry["note"] or "each" in entry["note"]
-    assert "research call" in entry["note"] and "max_calls" in entry["note"]
+def test_whole_run_deadline_note_is_conditional_on_what_is_actually_enforced(monkeypatch):
+    def note(provider, kind="mock"):
+        experiment = _experiment(provider=ProviderConfig(kind=kind, allow_remote=kind != "mock"))
+        entry = budget_enforcement(experiment, provider, 30)["whole_run_deadline"]
+        assert (entry["limit"], entry["enforcement"]) == (None, "none")
+        text = entry["note"]
+        for needed in ("no whole-run deadline", "research call", "max_calls", "not guaranteed"):
+            assert needed in text, (needed, text)
+        return text
+
+    command = note(_command_provider(300), "command")
+    assert "hard" in command and "subprocess" in command
+    assert "overrun" not in command.split("search")[0]
+    http = note(_http_provider(monkeypatch, 300, []), "openai_compatible")
+    assert "socket" in http and "overrun" in http
+    unknown = note(_SubMock())
+    assert "unknown" in unknown
+    assert "caller-supplied" in note(_Scripted("IDEA: x"))
+    # Never claims a hard bound for kinds that do not have one.
+    assert "hard-bounded" not in http and "hard-bounded" not in unknown
+
+
+def test_research_notes_state_the_query_cap_from_the_constant():
+    from howldream.engine import (
+        PRIOR_ART_NO_DEADLINE_NOTE,
+        PRIOR_ART_TIMEOUT_NOTE,
+        WEB_SEARCH_NO_DEADLINE_NOTE,
+        WEB_SEARCH_TIMEOUT_NOTE,
+    )
+    from howldream.prior_art import MAX_RESEARCH_QUERIES
+
+    for text in (
+        PRIOR_ART_TIMEOUT_NOTE,
+        PRIOR_ART_NO_DEADLINE_NOTE,
+        WEB_SEARCH_TIMEOUT_NOTE,
+        WEB_SEARCH_NO_DEADLINE_NOTE,
+    ):
+        assert f"{MAX_RESEARCH_QUERIES} " in text or f"{MAX_RESEARCH_QUERIES})" in text

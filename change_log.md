@@ -21,18 +21,30 @@ The root marker identifies canonical HowlDream planning. The historical
   `PRIOR_ART_INCONCLUSIVE` in `explore` provenance (an additive value in the existing
   free-form `novelty_status` extra), adds an unresolved issue and one
   `PRIOR_ART_RESEARCH_INCOMPLETE` run warning; it adds no `PRIOR_ART:` family, triggers no
-  retry and does not change candidate status. A query that fails for another reason still
-  reads as no match (scope limit). The budget is still per call: by owner decision there is
+  retry and does not change candidate status. Whether a timeout was a deadline cut is
+  decided when the query is dispatched (the query was bounded by the time left, not by its
+  own limit), not by comparing clock readings afterwards, and the research clock starts
+  before the query list is built. A query that fails for another reason still reads as no
+  match (scope limit). The budget is still per call: by owner decision there is
   no whole-run deadline, and `budget_enforcement.whole_run_deadline` now carries a note
-  saying so. The built-in web search also no longer aborts a run when an endpoint returns
-  JSON that is not an object. No schema change.
+  saying so, conditional on the provider: built-in command calls are hard-bounded, HTTP
+  and web search are bounded per socket operation and can overrun, and a caller-supplied
+  provider's enforcement is unknown, so total time is not guaranteed by these limits. The
+  built-in web search also no longer aborts a run on a response it cannot use (JSON that is
+  not an object, non-list results, a hit that is not an object, undecodable or truncated
+  bodies, `http.client` errors); each is a failed query that reads as no match. No schema
+  change.
 - **Fix: provider probes use the concrete type.** `explore`, replay, resume and the remote
   checks read built-in transport state (`config`, `adapter`, `base`) only when
   `type(provider)` is, or derives from, the built-in class. `isinstance()` honours
   `__class__`, so a spec proxy such as `Mock(spec=HTTPProvider)` was probed and could crash
-  the run or be treated as a remote provider. Such a proxy is now handled as any other
-  caller-supplied provider: not remote, base config kind, and disclosed as
-  `unknown_api_supplied` with a null limit. Real subclasses are still recognised.
+  the run. An object that only claims to be an `HTTPProvider` or `RemoteCommandProvider`
+  (a spec proxy, `weakref.proxy`, a `Mock` wrapping a real provider) is now treated as
+  remote without reading any attribute, so it fails closed: `local_only`, the
+  `provider_allowlist` (checked as `openai_compatible` or `command`), `forbid_local_inference`
+  (its endpoint cannot be verified) and the `--allow-remote` requirement of replay and resume
+  all apply to it. It is still disclosed as `unknown_api_supplied` with a null limit. Real
+  subclasses are still recognised.
 - **Behavior change: the exploration duration budget now caps command timeouts.**
   `explore` previously applied `budget.max_duration_seconds` (default 120) only to HTTP
   providers, so a command profile with a longer `timeout_seconds` (for example 450 or up to

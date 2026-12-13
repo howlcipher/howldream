@@ -65,8 +65,10 @@ never enters `constraints`; only operator-declared dimension values do.
 Prior-art research is evidence of a match, never proof of novelty. When a research call stops
 at its deadline without a match, the candidate is marked `PRIOR_ART_INCONCLUSIVE`
 (`prior_art_research.complete` is false, and the run carries a
-`PRIOR_ART_RESEARCH_INCOMPLETE` warning): the absence of a match there is inconclusive. Query
-text and timings are not recorded, only counts.
+`PRIOR_ART_RESEARCH_INCOMPLETE` warning): the absence of a match there is inconclusive. The
+`prior_art_research` summary records counts only, never query text or timings; a match is
+stored separately and may record matched terms derived from the query (for example, when a
+command reports `{"matched": true}` without `matched_terms`, the query's own words).
 
 Report security issues privately through the repository's GitHub security reporting
 mechanism when available. Do not put secrets into public issues.
