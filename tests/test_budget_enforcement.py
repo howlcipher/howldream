@@ -8,6 +8,7 @@ from howl_provider_core import CommandConfig
 from howldream.artifacts import load_run
 from howldream.contracts import ExplorationRequest
 from howldream.engine import budget_enforcement, explore, run
+from howldream.prior_art import CommandPriorArt, MockPriorArt
 from howldream.providers import MockProvider, RemoteCommandProvider
 from howldream.schema import Evidence, Experiment, Generation, ProviderConfig
 
@@ -220,3 +221,95 @@ def test_http_and_mock_entries_keep_their_existing_shape(tmp_path):
     # A cap passed with a mock provider has nothing to cap and changes nothing.
     path = run(_experiment(), tmp_path / "m", per_call_timeout_cap=5)
     assert load_run(path)["manifest"]["status"] == "COMPLETE"
+
+
+PRIOR_ART_SLEEPER = f'{sys.executable} -c "import time; time.sleep(5)" {{query}}'
+
+
+def _manifest(tmp_path, name="m", **kwargs):
+    return load_run(run(_experiment(), tmp_path / name, **kwargs))["manifest"]
+
+
+def test_prior_art_command_limit_is_capped_disclosed_and_per_query(tmp_path):
+    manifest = _manifest(
+        tmp_path,
+        prior_art_researcher=CommandPriorArt(PRIOR_ART_SLEEPER, timeout_seconds=10),
+        per_call_timeout_cap=1,
+    )
+    entry = manifest["prior_art_command_timeout_seconds"]
+    assert {k: entry[k] for k in entry if k != "note"} == {
+        "limit": 1,
+        "enforcement": "hard_subprocess",
+        "set_by": "exploration_budget",
+        "configured_seconds": 10,
+        "budget_seconds": 1,
+    }
+    assert "per query" in entry["note"]
+    assert "25" in entry["note"]
+
+
+def test_prior_art_command_cap_is_applied_to_the_researcher_run_uses(tmp_path):
+    researcher = CommandPriorArt(PRIOR_ART_SLEEPER, timeout_seconds=10)
+    started = time.monotonic()
+    manifest = _manifest(tmp_path, prior_art_researcher=researcher, per_call_timeout_cap=1)
+    assert manifest["status"] == "COMPLETE"
+    # The one research call would sleep 5 s uncapped (10 s allowed); capped it stops at 1 s.
+    assert time.monotonic() - started < 3
+    assert researcher.timeout_seconds == 10  # the caller's object is untouched
+
+
+def test_prior_art_and_validator_without_a_cap_keep_their_configured_limits(tmp_path):
+    from howldream.structured import CommandValidator
+
+    manifest = _manifest(
+        tmp_path,
+        prior_art_researcher=CommandPriorArt("x {query}", timeout_seconds=10),
+        structured_validator=CommandValidator("check", timeout=30),
+    )
+    prior = manifest["prior_art_command_timeout_seconds"]
+    assert (prior["limit"], prior["set_by"], prior["budget_seconds"]) == (
+        10,
+        "prior_art_command_config",
+        None,
+    )
+    valid = manifest["structured_validator_timeout_seconds"]
+    assert {k: valid[k] for k in valid if k != "note"} == {
+        "limit": 30,
+        "enforcement": "hard_subprocess",
+        "set_by": "validator_command_config",
+        "configured_seconds": 30,
+        "budget_seconds": None,
+    }
+
+
+def test_validator_limit_is_capped_and_disclosed(tmp_path):
+    from howldream.structured import CommandValidator
+
+    manifest = _manifest(
+        tmp_path, structured_validator=CommandValidator("check", timeout=30), per_call_timeout_cap=5
+    )
+    valid = manifest["structured_validator_timeout_seconds"]
+    assert (valid["limit"], valid["set_by"]) == (5, "exploration_budget")
+    assert (valid["configured_seconds"], valid["budget_seconds"]) == (30, 5)
+
+
+def test_absent_and_api_supplied_helpers_are_never_given_a_made_up_limit(tmp_path):
+    none = _manifest(tmp_path, "none", per_call_timeout_cap=7)
+    for key in ("prior_art_command_timeout_seconds", "structured_validator_timeout_seconds"):
+        assert none[key]["enforcement"] == "not_configured"
+        assert none[key]["limit"] is None
+        assert none[key]["budget_seconds"] == 7
+
+    def python_validator(item):
+        return {"valid": True, "errors": []}
+
+    unknown = _manifest(
+        tmp_path,
+        "unknown",
+        prior_art_researcher=MockPriorArt(),
+        structured_validator=python_validator,
+        per_call_timeout_cap=7,
+    )
+    for key in ("prior_art_command_timeout_seconds", "structured_validator_timeout_seconds"):
+        assert unknown[key]["enforcement"] == "unknown_api_supplied"
+        assert unknown[key]["limit"] is None

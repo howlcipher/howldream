@@ -492,3 +492,27 @@ def test_api_validator_exceptions_are_recorded_not_raised(tmp_path):
     path = run(_experiment(), tmp_path, provider_override=provider, structured_validator=broken)
     entry = load_run(path)["candidates"][0]["structured"]["items"][0]
     assert entry["domain_validation"] == {"valid": False, "errors": ["validator failed: TypeError"]}
+
+
+def test_command_validator_capped_never_raises_its_own_timeout():
+    validator = CommandValidator("check", timeout=30)
+    assert validator.capped(None) is validator
+    assert validator.capped(30) is validator
+    assert validator.capped(600) is validator
+    short = validator.capped(2)
+    assert short is not validator
+    assert (short.timeout, validator.timeout) == (2, 30)
+    assert short.argv == validator.argv
+    assert short.capped(600).timeout == 2  # a cap only ever lowers
+
+
+def test_a_capped_validator_times_out_into_an_invalid_verdict():
+    import time
+
+    validator = CommandValidator(
+        f'{sys.executable} -c "import time; time.sleep(5)"', timeout=30
+    ).capped(1)
+    started = time.monotonic()
+    verdict = validator(GOOD)
+    assert verdict == {"valid": False, "errors": ["validator unavailable: TimeoutExpired"]}
+    assert time.monotonic() - started < 4

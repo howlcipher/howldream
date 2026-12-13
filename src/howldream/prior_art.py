@@ -8,6 +8,7 @@ to its memory, and redreams to find an uncaptured, unique alternative.
 
 from __future__ import annotations
 
+import copy
 import json
 import re
 import shlex
@@ -188,6 +189,14 @@ class CommandPriorArt:
             raise ValueError(f"prior art command template is invalid: {exc}") from exc
         self.command_template = command_template
         self.timeout_seconds = timeout_seconds
+
+    def capped(self, seconds: float | None) -> CommandPriorArt:
+        """A copy limited to min(own timeout, seconds) per query; self when unchanged."""
+        if seconds is None or seconds >= self.timeout_seconds:
+            return self
+        clone = copy.copy(self)
+        clone.timeout_seconds = seconds
+        return clone
 
     def research(self, text: str, objective: str = "") -> PriorArtMatch | None:
         for query in _unique_idea_queries(text):
