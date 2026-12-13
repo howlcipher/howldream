@@ -798,8 +798,8 @@ def budget_enforcement(
         timeout = provider.config.timeout_seconds
     else:
         timeout = experiment.provider.timeout_seconds
-    if not command and budget_seconds is not None and timeout is not None:
-        # Never disclose more than the budget, whatever the configured value is.
+    if mode == "mock" and budget_seconds is not None and timeout is not None:
+        # A mock has no timeout of its own: its configured value is bounded by the budget.
         timeout = min(timeout, budget_seconds)
     per_call: dict[str, Any] = {
         "limit": timeout,
@@ -809,6 +809,11 @@ def budget_enforcement(
         if http
         else "not_applicable",
         "set_by": "operator_command_profile" if command else "experiment_provider_config",
+        # The limit is what the provider itself applies, so a direct caller with an
+        # uncapped provider sees the truth: limit above budget_seconds, within_budget false.
+        "within_budget": (
+            None if budget_seconds is None or timeout is None else timeout <= budget_seconds
+        ),
     }
     if http:
         per_call["note"] = HTTP_TIMEOUT_NOTE

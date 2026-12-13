@@ -66,6 +66,7 @@ def test_command_runs_record_the_profile_timeout_actually_in_effect():
         "set_by": "operator_command_profile",
         "profile_seconds": 450,
         "budget_seconds": None,
+        "within_budget": None,
     }
     assert report["max_tokens"]["enforcement"] == "advisory_not_sent"
     assert report["whole_run_deadline"] == {"limit": None, "enforcement": "none"}
@@ -81,6 +82,7 @@ def test_a_lower_budget_is_the_disclosed_limit_and_names_its_source():
         "set_by": "exploration_budget",
         "profile_seconds": 450,
         "budget_seconds": 120,
+        "within_budget": True,
     }
 
 
@@ -91,6 +93,7 @@ def test_a_profile_below_the_budget_stays_the_limit():
     assert entry["limit"] == 30
     assert entry["set_by"] == "operator_command_profile"
     assert (entry["profile_seconds"], entry["budget_seconds"]) == (30, 120)
+    assert entry["within_budget"] is True
 
 
 def test_capped_returns_self_when_nothing_changes_and_never_raises_the_profile():
@@ -223,10 +226,12 @@ def test_http_entry_is_labelled_per_socket_operation_not_hard(tmp_path):
         "limit": 77,
         "enforcement": "per_socket_operation",
         "set_by": "experiment_provider_config",
+        "within_budget": None,
     }
     assert all(word in note for word in HTTP_NOTE_WORDS)
-    capped = budget_enforcement(http, None, 30)["per_call_timeout_seconds"]
-    assert (capped["limit"], capped["budget_seconds"]) == (30, 30)
+    # With no provider object nothing is capped: report the configured value, not a guess.
+    over = budget_enforcement(http, None, 30)["per_call_timeout_seconds"]
+    assert (over["limit"], over["budget_seconds"], over["within_budget"]) == (77, 30, False)
 
 
 def test_http_is_classified_by_the_provider_actually_used(monkeypatch):
@@ -247,12 +252,14 @@ def test_mock_entry_discloses_no_limit_above_the_budget(tmp_path):
         "limit": 120,
         "enforcement": "not_applicable",
         "set_by": "experiment_provider_config",
+        "within_budget": None,
     }
     assert budget_enforcement(_experiment(), MockProvider())["per_call_timeout_seconds"] == mock
     assert budget_enforcement(_experiment(), MockProvider(), 30)["per_call_timeout_seconds"] == {
         **mock,
         "limit": 30,
         "budget_seconds": 30,
+        "within_budget": True,
     }
     # Direct run: experiment timeout 120, budget 30.
     path = run(_experiment(), tmp_path / "m", per_call_timeout_cap=30)
@@ -749,6 +756,7 @@ def _assert_within(path, budget):
     entry = _per_call(path)
     assert entry["budget_seconds"] == budget, entry
     assert entry["limit"] <= budget, entry
+    assert entry["within_budget"] is True, entry
 
 
 def _kind_setup(kind, monkeypatch, configured):
@@ -875,6 +883,7 @@ def test_http_replay_and_resume_without_an_override_stay_within_the_budget(tmp_p
                 assert entry["budget_seconds"] == budget, name
                 assert entry["limit"] <= budget, name
                 assert entry["limit"] == expected, name
+                assert entry["within_budget"] is True, name
                 assert seen and set(seen) == {entry["limit"]}, name
 
 
@@ -927,3 +936,34 @@ def test_a_mock_experiment_with_an_http_override_discloses_the_http_provider(tmp
     entry = _per_call(path)
     assert (entry["limit"], entry["enforcement"]) == (30, "per_socket_operation")
     assert set(seen) == {30}
+
+
+# -- the helper reports the truth when called directly with an uncapped provider ------------
+def test_an_uncapped_http_provider_above_the_budget_is_reported_as_it_is(monkeypatch):
+    seen: list = []
+    provider = _http_provider(monkeypatch, 300, seen)
+    entry = budget_enforcement(_experiment(), provider, 30)["per_call_timeout_seconds"]
+    assert (entry["limit"], entry["budget_seconds"]) == (300, 30)
+    assert entry["within_budget"] is False
+    capped = budget_enforcement(_experiment(), provider.capped(30), 30)
+    entry = capped["per_call_timeout_seconds"]
+    assert (entry["limit"], entry["within_budget"]) == (30, True)
+    # No budget: the field is null, not a claim.
+    assert (
+        budget_enforcement(_experiment(), provider)["per_call_timeout_seconds"]["within_budget"]
+        is None
+    )
+
+
+def test_an_uncapped_command_provider_above_the_budget_is_reported_as_it_is():
+    experiment = _experiment(provider=ProviderConfig(kind="command", allow_remote=True))
+    provider = _command_provider(450)
+    entry = budget_enforcement(experiment, provider, 120)["per_call_timeout_seconds"]
+    assert (entry["limit"], entry["budget_seconds"], entry["within_budget"]) == (450, 120, False)
+    assert entry["set_by"] == "operator_command_profile"
+    entry = budget_enforcement(experiment, provider.capped(120), 120)["per_call_timeout_seconds"]
+    assert (entry["limit"], entry["within_budget"]) == (120, True)
+    assert (
+        budget_enforcement(experiment, provider)["per_call_timeout_seconds"]["within_budget"]
+        is None
+    )

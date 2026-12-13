@@ -32,7 +32,11 @@ The root marker identifies canonical HowlDream planning. The historical
   to each socket operation, so it is not a hard whole-request limit. Command providers stay
   `hard_provider`. For mock runs with a budget, the disclosed `limit` is min(configured,
   budget) (enforcement stays `not_applicable`), so no provider kind discloses a limit above
-  the budget. A known concrete provider (command, HTTP or mock) decides how the entry is
+  the budget. `per_call_timeout_seconds.limit` is always what the provider itself applies, and
+  the new `within_budget` is true when that is within `budget_seconds`, false when it is not
+  (a caller who passes an uncapped provider to `budget_enforcement` sees the real, larger limit),
+  and null when there is no budget or no known limit. Manifests written by `run()` are always
+  true. A known concrete provider (command, HTTP or mock) decides how the entry is
   classified, whatever kind the experiment names; only an unknown object or no provider falls
   back to the experiment's kind.
   `capped()` on providers and helpers rejects non-positive, boolean and non-numeric values.
