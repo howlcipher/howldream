@@ -1487,12 +1487,12 @@ def test_transparent_proxies_of_remote_providers_fail_closed_on_every_gate(tmp_p
             resume_run(parent, tmp_path / f"rs-{name}", provider_override=proxy, max_calls=2)
 
 
-def test_forbid_local_inference_rejects_a_proxy_whose_endpoint_cannot_be_read(
+def test_forbid_local_inference_rejects_any_proxy_whose_location_cannot_be_verified(
     tmp_path, monkeypatch
 ):
-    http_proxies = [p for n, p, _ in _transparent_proxies(monkeypatch) if n.endswith("http")]
-    http_proxies.append(_proxy(HTTPProvider))
-    for proxy in http_proxies:
+    proxies = [p for _, p, _ in _transparent_proxies(monkeypatch)]
+    proxies += [_proxy(HTTPProvider), _proxy(RemoteCommandProvider)]
+    for proxy in proxies:
         with pytest.raises(ValueError, match="local_inference_forbidden"):
             explore(
                 ExplorationRequest(
@@ -1501,7 +1501,7 @@ def test_forbid_local_inference_rejects_a_proxy_whose_endpoint_cannot_be_read(
                     budget={
                         "local_only": False,
                         "forbid_local_inference": True,
-                        "provider_allowlist": ["mock", "openai_compatible"],
+                        "provider_allowlist": ["mock", "openai_compatible", "command"],
                     },
                 ),
                 tmp_path / "f",
@@ -1652,7 +1652,7 @@ def test_incomplete_research_is_recorded_and_never_reported_as_no_prior_art(tmp_
     assert warnings == [
         (
             "PRIOR_ART_RESEARCH_INCOMPLETE: 1 candidate record(s) stopped at the research "
-            "deadline; 2 queries skipped; a no-match result there is inconclusive"
+            "deadline; 2 queries skipped and 1 cut off; a no-match result there is inconclusive"
         )
     ]
     assert researcher.research_deadline_seconds is None  # the caller's object is untouched

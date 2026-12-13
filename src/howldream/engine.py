@@ -545,10 +545,13 @@ def _finalize(artifacts: dict, experiment: Experiment, wake_now: bool) -> None:
         and c["prior_art_research"].get("complete") is False
     ]
     if incomplete:
+        skipped = sum(r.get("queries_skipped", 0) for r in incomplete)
+        cut = sum(r.get("queries_cut_by_deadline", 0) for r in incomplete)
+        cut_text = f" and {cut} cut off" if cut else ""
         warn = (
             f"PRIOR_ART_RESEARCH_INCOMPLETE: {len(incomplete)} candidate record(s) stopped at "
-            f"the research deadline; {sum(r.get('queries_skipped', 0) for r in incomplete)} "
-            "queries skipped; a no-match result there is inconclusive"
+            f"the research deadline; {skipped} queries skipped{cut_text}; a no-match result "
+            "there is inconclusive"
         )
         if warn not in artifacts["manifest"]["warnings"]:
             artifacts["manifest"]["warnings"].append(warn)
@@ -1912,10 +1915,14 @@ def explore(
         and local_endpoint(override_base)
     ):
         raise ValueError("local_inference_forbidden: forbid_local_inference blocks loopback")
-    if request.budget.forbid_local_inference and _proxied_builtin(provider_override, HTTPProvider):
-        # The endpoint of a proxy cannot be read, so it cannot be shown not to be loopback.
+    if request.budget.forbid_local_inference and (
+        _proxied_builtin(provider_override, HTTPProvider)
+        or _proxied_builtin(provider_override, RemoteCommandProvider)
+    ):
+        # Nothing can be read from a proxy, so it cannot be shown not to infer locally.
         raise ValueError(
-            "local_inference_forbidden: the endpoint of a proxied HTTP provider cannot be verified"
+            "local_inference_forbidden: the inference location of a proxied provider "
+            "cannot be verified"
         )
     # A proxy of a remote built-in is gated as that provider, whatever its stored config says.
     if _proxied_builtin(provider_override, HTTPProvider):

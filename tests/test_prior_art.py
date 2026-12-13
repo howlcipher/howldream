@@ -666,3 +666,121 @@ def test_a_malformed_search_response_is_a_failed_query_not_a_crash(monkeypatch, 
     outcome = WebSearchPriorArt("https://s.example/api", 5).research_report(FIVE_IDEAS)
     assert outcome.match is None
     assert outcome.queries_run == 5 and outcome.complete is True
+
+
+# -- truncated, ambiguous and hostile responses never produce a match -------------------------
+MATCHING_HIT = {"title": "bloom filter triage cache", "snippet": "bloom filter triage cache"}
+MATCHING_QUERY = "IDEA: bloom filter triage cache"
+
+
+class _Stream:
+    """An HTTPResponse-like fake: a header map and a read(n) that consumes the body."""
+
+    def __init__(self, body, content_length=None):
+        self.body = body
+        self.headers = {} if content_length is None else {"Content-Length": str(content_length)}
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, *exc):
+        return False
+
+    def read(self, amount=-1):
+        chunk = self.body if amount < 0 else self.body[:amount]
+        self.body = self.body[len(chunk) :]
+        return chunk
+
+
+def _capped_body():
+    """Valid matching JSON of exactly the 100_000-byte read cap."""
+    head = json.dumps({"results": [MATCHING_HIT], "pad": ""}).encode()
+    body = head[:-2] + b"x" * (100_000 - len(head)) + head[-2:]
+    assert len(body) == 100_000 and json.loads(body)["results"]
+    return body
+
+
+def _web(monkeypatch, response):
+    monkeypatch.setattr("urllib.request.urlopen", lambda *a, **k: response)
+    return WebSearchPriorArt("https://s.example/api", 5).research_report(MATCHING_QUERY)
+
+
+def test_a_complete_matching_response_still_matches(monkeypatch):
+    body = json.dumps({"results": [MATCHING_HIT]}).encode()
+    outcome = _web(monkeypatch, _Stream(body, content_length=len(body)))
+    assert outcome.match is not None and outcome.complete is True
+
+
+def test_a_body_shorter_than_its_declared_content_length_is_a_failed_query(monkeypatch):
+    body = json.dumps({"results": [MATCHING_HIT]}).encode()
+    outcome = _web(monkeypatch, _Stream(body, content_length=len(body) + 500))
+    assert outcome.match is None and outcome.queries_run == 1
+
+
+def test_a_read_that_hit_the_size_cap_with_more_data_pending_is_a_failed_query(monkeypatch):
+    body = _capped_body()
+    outcome = _web(monkeypatch, _Stream(body + b"more bytes pending"))
+    assert outcome.match is None
+
+
+def test_a_body_exactly_at_the_cap_with_nothing_pending_is_accepted(monkeypatch):
+    body = _capped_body()
+    outcome = _web(monkeypatch, _Stream(body, content_length=len(body)))
+    assert outcome.match is not None
+
+
+@pytest.mark.parametrize(
+    "payload",
+    [
+        {"results": False, "hits": [MATCHING_HIT]},
+        {"results": None, "hits": [MATCHING_HIT]},
+        {"results": "x", "hits": [MATCHING_HIT]},
+        {"hits": "x"},
+        {"results": [MATCHING_HIT, 17]},
+        {"results": [MATCHING_HIT, {"title": 5}]},
+        {"results": [MATCHING_HIT, {"title": "t", "snippet": ["x"]}]},
+        {"hits": [MATCHING_HIT, None]},
+    ],
+    ids=[
+        "results-false-falls-to-hits",
+        "results-null-falls-to-hits",
+        "results-string-falls-to-hits",
+        "hits-string",
+        "later-hit-not-dict",
+        "later-title-not-string",
+        "later-snippet-not-string",
+        "later-hit-null",
+    ],
+)
+def test_a_malformed_result_shape_is_a_failed_query_even_with_a_matching_hit(monkeypatch, payload):
+    outcome = _web(monkeypatch, _Stream(json.dumps(payload).encode()))
+    assert outcome.match is None
+
+
+def test_a_well_formed_hits_list_still_matches_when_results_is_an_empty_list(monkeypatch):
+    body = json.dumps({"results": [], "hits": [MATCHING_HIT]}).encode()
+    assert _web(monkeypatch, _Stream(body)).match is not None
+
+
+def test_deeply_nested_json_is_a_failed_query_for_the_web_search(monkeypatch):
+    outcome = _web(monkeypatch, _Stream(b"[" * 99_999))
+    assert outcome.match is None and outcome.queries_run == 1
+
+
+def _command_printing(code):
+    return CommandPriorArt(f'{sys.executable} -c "{code}" {{query}}', timeout_seconds=10)
+
+
+def test_deeply_nested_json_is_a_failed_query_for_the_command():
+    outcome = _command_printing("print(chr(91) * 200000 + chr(93) * 200000)").research_report(
+        FIVE_IDEAS
+    )
+    assert outcome.match is None
+    assert (outcome.queries_run, outcome.complete) == (5, True)
+
+
+def test_non_utf8_command_output_is_a_failed_query_not_a_crash():
+    code = "import sys; sys.stdout.buffer.write(bytes([255, 254]))"
+    outcome = _command_printing(code).research_report(FIVE_IDEAS)
+    assert outcome.match is None
+    assert (outcome.queries_run, outcome.complete) == (5, True)

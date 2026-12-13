@@ -32,8 +32,13 @@ The root marker identifies canonical HowlDream planning. The historical
   provider's enforcement is unknown, so total time is not guaranteed by these limits. The
   built-in web search also no longer aborts a run on a response it cannot use (JSON that is
   not an object, non-list results, a hit that is not an object, undecodable or truncated
-  bodies, `http.client` errors); each is a failed query that reads as no match. No schema
-  change.
+  bodies, `http.client` errors); each is a failed query that reads as no match. A truncated
+  body (shorter than its Content-Length, or at the 100 000-byte read cap with data pending),
+  a non-list `results` that would fall through to `hits`, a malformed hit after a matching
+  one, deeply nested JSON (`RecursionError`) and non-UTF-8 command output are failed queries
+  too, for both built-in researchers. `forbid_local_inference` now also rejects a proxied
+  command provider, and the incomplete-research warning counts cut queries as well as skipped
+  ones. No schema change.
 - **Fix: provider probes use the concrete type.** `explore`, replay, resume and the remote
   checks read built-in transport state (`config`, `adapter`, `base`) only when
   `type(provider)` is, or derives from, the built-in class. `isinstance()` honours

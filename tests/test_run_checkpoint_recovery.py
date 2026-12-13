@@ -672,6 +672,6 @@ def test_recovery_keeps_incomplete_prior_art_research_and_its_warning(tmp_path, 
     ] == [
         (
             "PRIOR_ART_RESEARCH_INCOMPLETE: 1 candidate record(s) stopped at the research "
-            "deadline; 2 queries skipped; a no-match result there is inconclusive"
+            "deadline; 2 queries skipped and 1 cut off; a no-match result there is inconclusive"
         )
     ]

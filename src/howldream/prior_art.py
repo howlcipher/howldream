@@ -310,7 +310,9 @@ class CommandPriorArt:
             except subprocess.TimeoutExpired:
                 if deadline_bound:
                     cut += 1
-            except (json.JSONDecodeError, OSError):
+            except (ValueError, RecursionError, OSError):
+                # Undecodable or non-JSON output (UnicodeDecodeError and JSONDecodeError are
+                # ValueErrors), absurdly deep nesting, or a launch failure: a failed query.
                 continue
         return PriorArtResearch(None, len(queries), run, skipped, cut, deadline)
 
@@ -394,35 +396,44 @@ class WebSearchPriorArt:
             try:
                 # Scheme is restricted to http(s) in __init__.
                 with urllib.request.urlopen(req, timeout=limit) as resp:  # nosec B310
-                    body = resp.read(100_000)
+                    body = _read_whole_body(resp)
                 match = self._match(json.loads(body.decode("utf-8")), query)
             except (urllib.error.URLError, TimeoutError, OSError) as exc:
                 if deadline_bound and _is_timeout(exc):
                     cut += 1
                 continue
-            except (ValueError, http.client.HTTPException):
-                # Undecodable or truncated body, bad JSON, a malformed status line: a failed
-                # query, never an aborted run.
+            except (ValueError, RecursionError, http.client.HTTPException):
+                # Undecodable or truncated body, bad JSON, absurd nesting, a malformed status
+                # line: a failed query, never an aborted run.
                 continue
             if match is not None:
                 return PriorArtResearch(match, len(queries), run, 0, 0, deadline)
         return PriorArtResearch(None, len(queries), run, skipped, cut, deadline)
 
     def _match(self, data: Any, query: str) -> PriorArtMatch | None:
-        """The first matching hit; a response of an unexpected shape is a failed query."""
+        """The first matching hit; a response of an unexpected shape is a failed query.
+
+        Every hit is validated before any is evaluated, so a malformed response never
+        matches, and a present but non-list ``results`` does not fall through to ``hits``.
+        """
         if not isinstance(data, dict):
             return None
-        results = data.get("results") or data.get("hits") or []
+        results = data.get("results", [])
+        if results == []:
+            results = data.get("hits", [])
         if not isinstance(results, list):
             return None
-        q_terms = set(query.lower().split())
-        for hit in results[:5]:
+        hits: list[tuple[dict[str, Any], str, str]] = []
+        for hit in results:
             if not isinstance(hit, dict):
                 return None
             title = hit.get("title", "")
             snippet = hit.get("content") or hit.get("snippet", "")
             if not isinstance(title, str) or not isinstance(snippet, str):
                 return None
+            hits.append((hit, title, snippet))
+        q_terms = set(query.lower().split())
+        for hit, title, snippet in hits[:5]:
             hit_tokens = set(re.findall(r"[a-z0-9]+", (title + " " + snippet).lower()))
             common = q_terms & hit_tokens
             if len(common) >= max(2, len(q_terms) // 2):
@@ -435,6 +446,30 @@ class WebSearchPriorArt:
                     confidence="MEDIUM",
                 )
         return None
+
+
+MAX_RESPONSE_BYTES = 100_000
+
+
+def _read_whole_body(resp: Any) -> bytes:
+    """The response body, or an error when it is visibly truncated.
+
+    A body shorter than its declared Content-Length, or one that filled the read cap with
+    more data pending, may be cut in the middle of valid-looking JSON, so it is a failed
+    query and never a match.
+    """
+    body = resp.read(MAX_RESPONSE_BYTES)
+    declared = getattr(resp, "headers", None)
+    declared = declared.get("Content-Length") if declared is not None else None
+    try:
+        expected = int(declared) if declared is not None else None
+    except (TypeError, ValueError):
+        expected = None
+    if expected is not None and len(body) < min(expected, MAX_RESPONSE_BYTES):
+        raise ValueError("response body shorter than its declared Content-Length")
+    if len(body) >= MAX_RESPONSE_BYTES and resp.read(1):
+        raise ValueError("response body exceeds the read cap")
+    return body
 
 
 def _is_timeout(error: BaseException) -> bool:
