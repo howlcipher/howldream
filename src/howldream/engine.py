@@ -1268,10 +1268,26 @@ def replay(
         parent=path.name,
         provider_override=provider_override,
         progress=progress,
+        per_call_timeout_cap=_recorded_timeout_cap(artifacts["manifest"]),
     )
 
 
 RESUMABLE_STOPS = {"INTERRUPTED", "BUDGET_EXHAUSTED"}
+
+
+def _recorded_timeout_cap(manifest: dict) -> int | None:
+    """The per-call timeout budget a run recorded, to carry through replay and resume.
+
+    Only a plain integer in the exploration budget range is trusted. Anything else (a
+    run from before the cap existed, a hand-edited value) means no cap; a bad value can
+    never raise a limit, since the cap only ever lowers the operator profile.
+    """
+    enforcement = manifest.get("budget_enforcement")
+    entry = enforcement.get("per_call_timeout_seconds") if isinstance(enforcement, dict) else None
+    value = entry.get("budget_seconds") if isinstance(entry, dict) else None
+    if isinstance(value, int) and not isinstance(value, bool) and 1 <= value <= 600:
+        return value
+    return None
 
 
 def _slot_completed(record: dict) -> bool:
@@ -1478,6 +1494,7 @@ def resume_run(
             progress=progress,
             carried=carried,
             resume_info=info,
+            per_call_timeout_cap=_recorded_timeout_cap(manifest),
         )
     finally:
         os.close(lock_fd)
