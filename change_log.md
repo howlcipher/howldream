@@ -13,11 +13,16 @@ The root marker identifies canonical HowlDream planning. The historical
   `MIN_JUDGED_FOR_TREND`): it is listed in the new `below_floor_cycles` field (label, seq,
   judged), excluded from `new_share_by_cycle`, the diminishing-returns run and the low-novelty
   check, and skipped rather than breaking a run of larger cycles. A cycle with exactly
-  `min_judged` is eligible. Cycles recorded before `judged` existed stay eligible and are
-  counted in `legacy_cycles_unjudged`. New fields: `min_judged`, `below_floor_cycles`,
-  `legacy_cycles_unjudged`, `advice_suppressed_reason` (set when no cycle meets the floor). A
-  single eligible low cycle still reports `low_novelty`. No CLI flag was added. Tests:
-  `tests/test_novelty.py`.
+  `min_judged` is eligible. For cycles recorded before `judged` existed it is derived as
+  `candidates - unresolved` (else from `by_classification`), so old one-candidate cycles are
+  below the floor too; a cycle where it cannot be derived stays eligible and is counted in
+  `legacy_cycles_unjudged` (whether or not it has a share). A malformed `judged`, `new_share`
+  or summary no longer crashes the command: the cycle is listed in `invalid_cycles` (label,
+  seq, reason) and ignored. New fields: `min_judged`, `below_floor_cycles`, `invalid_cycles`,
+  `legacy_cycles_unjudged`, `latest_cycle_skipped` and `advice_suppressed_reason` (set
+  whenever cycles exist but none contributes a share; null for an empty catalog). Advice text
+  now says "latest eligible cycle" and "consecutive eligible cycles". A single eligible low
+  cycle still reports `low_novelty`. No CLI flag was added. Tests: `tests/test_novelty.py`.
 - **Behavior change: the exploration budget now bounds each prior-art research call.** The
   up to 25 queries of one research call (`--prior-art-command` or the built-in web search)
   share the budget as a research deadline: each query gets the smaller of its own limit and

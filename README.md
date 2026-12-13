@@ -440,9 +440,14 @@ howldream catalog cycles cat/          # new-idea share per cycle, diminishing-r
 `catalog cycles` only reads a share from a cycle that judged at least 5 candidates
 (`min_judged`; unresolved comparisons do not count as judged). Smaller cycles are listed in
 `below_floor_cycles` (label, seq, judged) and left out of `new_share_by_cycle` and the advice;
-they are skipped, so they do not break a run of larger cycles. Cycles recorded before the
-`judged` count existed stay eligible and are counted in `legacy_cycles_unjudged`. When no cycle
-meets the floor, `advice_suppressed_reason` says so and no advice is given.
+they are skipped, so they do not break a run of larger cycles. `judged` is read from the
+summary or, for cycles recorded before it existed, derived as `candidates - unresolved` (or
+from `by_classification`). A cycle whose `judged` cannot be derived stays eligible and is
+counted in `legacy_cycles_unjudged`, whether or not it has a share. A malformed `judged`,
+`new_share` or summary is listed in `invalid_cycles` (label, seq, reason) and ignored.
+`latest_cycle_skipped` is true when the most recent cycle was skipped, in which case the advice
+refers to the latest eligible cycle. `advice_suppressed_reason` is set whenever cycles exist
+but none contributes a share, and is null for an empty catalog or when any cycle does.
 
 Structured item fields are stored under `metadata.item`. To use one as a scope key,
 dimension or filter, promote it on import: `catalog import-run ... --promote class` or
