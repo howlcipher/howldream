@@ -18,6 +18,7 @@ than repeat the same prompt. Novelty is a signal, not the objective.
 
 from __future__ import annotations
 
+import math
 from collections import Counter
 from typing import Any, TypeGuard
 
@@ -251,31 +252,57 @@ def _count(value: Any) -> TypeGuard[int]:
     return isinstance(value, int) and not isinstance(value, bool) and value >= 0
 
 
-def _judged_of(summary: Any) -> tuple[int | None, str | None]:
+def _judged_of(summary: dict) -> tuple[int | None, str | None]:
     """``(judged, invalid_reason)`` for one recorded summary.
 
     ``judged`` is None when it is unknown (a legacy summary with nothing to derive it from).
-    A present-but-malformed value is reported as invalid, never guessed. Summaries recorded
-    before ``judged`` existed carry ``candidates`` and ``unresolved`` (or only
-    ``by_classification``), from which it is derived exactly as ``cycle_summary`` does.
+    A present-but-malformed value is reported as invalid, never guessed.
+
+    Older summaries are derived to match the denominator their ``new_share`` used. Since
+    7007903 that is ``candidates - unresolved`` (or ``by_classification`` without the
+    unresolved label). Earlier summaries have no ``unresolved`` field and computed the share
+    over every candidate, so ``judged`` is ``candidates`` (or all of ``by_classification``).
+    The derivation cannot see which candidates a hand-edited or foreign summary counted, so
+    a count that is smaller than the true denominator can only hide advice, never show it.
     """
-    if not isinstance(summary, dict):
-        return None, "summary is not an object"
-    share = summary.get("new_share")
-    if share is not None and (isinstance(share, bool) or not isinstance(share, int | float)):
-        return None, "new_share is not a number"
     if "judged" in summary:
         value = summary["judged"]
         if not _count(value):
             return None, "judged is not a non-negative integer"
         return value, None
-    candidates, unresolved = summary.get("candidates"), summary.get("unresolved")
+    candidates = summary.get("candidates")
+    raw_by_class = summary.get("by_classification")
+    by_class: dict[str, int] | None = (
+        raw_by_class
+        if isinstance(raw_by_class, dict) and all(_count(v) for v in raw_by_class.values())
+        else None
+    )
+    if "unresolved" not in summary:
+        if _count(candidates):
+            return candidates, None
+        if by_class is not None:
+            return sum(by_class.values()), None
+        return None, None
+    unresolved = summary["unresolved"]
     if _count(candidates) and _count(unresolved) and candidates >= unresolved:
         return candidates - unresolved, None
-    by_class = summary.get("by_classification")
-    if isinstance(by_class, dict) and all(_count(v) for v in by_class.values()):
+    if by_class is not None:
         return sum(v for k, v in by_class.items() if k != UNRESOLVED_LABEL), None
     return None, None
+
+
+def _share_problem(summary: dict) -> str | None:
+    share = summary.get("new_share")
+    if share is None:
+        return None
+    if (
+        isinstance(share, bool)
+        or not isinstance(share, int | float)
+        or not math.isfinite(share)
+        or not 0 <= share <= 1
+    ):
+        return "new_share is not a number between 0 and 1"
+    return None
 
 
 def trend(
@@ -289,32 +316,43 @@ def trend(
     A cycle that judged fewer than ``min_judged`` candidates is too small to read a share from
     (one candidate makes the share 0 or 1). It is reported in ``below_floor_cycles`` and left
     out of the shares and the advice; it is skipped, so it does not break a run of eligible
-    cycles. ``judged`` is read from the summary or, for older summaries, derived from
-    ``candidates - unresolved`` (or ``by_classification``). A cycle whose ``judged`` cannot be
-    derived is unknown: it stays eligible and is counted in ``legacy_cycles_unjudged``. A
-    malformed summary, ``judged`` or ``new_share`` is listed in ``invalid_cycles`` and ignored.
+    cycles. ``judged`` is read from the summary or derived for older summaries (see
+    ``_judged_of``). A cycle whose ``judged`` cannot be derived is unknown: it stays eligible
+    and is counted in ``legacy_cycles_unjudged``. A malformed summary, ``judged`` or
+    ``new_share`` is listed in ``invalid_cycles`` and ignored; a known below-floor count is
+    still reported in ``below_floor_cycles`` even when the share is also malformed.
+    ``latest_cycle_skipped`` is true when the latest recorded cycle gave no share, so the
+    advice's "latest eligible cycle" is not the latest recorded one.
     """
     below: list[dict[str, Any]] = []
     invalid: list[dict[str, Any]] = []
     shares: list[float] = []
     legacy = 0
-    skipped = False
+    contributed = False
     for cycle in cycles:
         summary = cycle.get("summary")
         label, seq = cycle.get("label"), cycle.get("seq")
-        judged, reason = _judged_of(summary)
-        skipped = True
-        if reason:
-            invalid.append({"label": label, "seq": seq, "reason": reason})
+        contributed = False
+        if not isinstance(summary, dict):
+            invalid.append({"label": label, "seq": seq, "reason": "summary is not an object"})
+            continue
+        judged, judged_problem = _judged_of(summary)
+        share_problem = _share_problem(summary)
+        problems = [p for p in (judged_problem, share_problem) if p]
+        if problems:
+            invalid.append({"label": label, "seq": seq, "reason": "; ".join(problems)})
+        if judged_problem:
             continue
         if judged is not None and judged < min_judged:
             below.append({"label": label, "seq": seq, "judged": judged})
             continue
-        skipped = False
+        if share_problem:
+            continue
         legacy += judged is None
-        share = summary.get("new_share")  # type: ignore[union-attr]
+        share = summary.get("new_share")
         if share is not None:
             shares.append(share)
+            contributed = True
     falling = len(shares) > window and all(shares[-i - 1] < shares[-i - 2] for i in range(window))
     low = bool(shares) and shares[-1] < floor
     advice = None
@@ -337,7 +375,7 @@ def trend(
         "below_floor_cycles": below,
         "invalid_cycles": invalid,
         "legacy_cycles_unjudged": legacy,
-        "latest_cycle_skipped": bool(cycles) and skipped,
+        "latest_cycle_skipped": bool(cycles) and not contributed,
         "advice_suppressed_reason": (
             f"no cycle gives a usable share from at least {min_judged} judged candidates"
             if cycles and not shares

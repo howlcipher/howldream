@@ -440,14 +440,24 @@ def test_legacy_summary_derives_judged_from_candidates_and_unresolved():
     assert trend([small])["below_floor_cycles"][0]["judged"] == 4
 
 
-def test_legacy_summary_derives_judged_from_by_classification():
+def test_legacy_summary_without_unresolved_uses_the_denominator_its_share_used():
+    # Before the unresolved field existed, new_share was over every candidate, including
+    # all-failed ones, so judged is candidates (or the whole by_classification).
+    old = _raw("c1", {"new_share": 0.5, "candidates": 6})
+    assert trend([old])["new_share_by_cycle"] == [0.5]
     by = {"new_discovery": 3, "exact_duplicate": 1, "insufficient_information": 4}
-    report = trend([_raw("c1", {"new_share": 0.75, "by_classification": by})])
+    report = trend([_raw("c2", {"new_share": 0.375, "by_classification": by})])
+    assert report["new_share_by_cycle"] == [0.375] and report["below_floor_cycles"] == []
+    small = {"new_discovery": 1, "insufficient_information": 1}
+    report = trend([_raw("c3", {"new_share": 0.5, "by_classification": small})])
+    assert report["below_floor_cycles"] == [{"label": "c3", "seq": 3, "judged": 2}]
+
+
+def test_by_classification_excludes_unresolved_only_when_unresolved_was_recorded():
+    by = {"new_discovery": 3, "exact_duplicate": 1, "insufficient_information": 4}
+    summary = {"new_share": 0.75, "unresolved": 4, "by_classification": by}
+    report = trend([_raw("c1", summary)])
     assert report["below_floor_cycles"] == [{"label": "c1", "seq": 1, "judged": 4}]
-    big = {"new_discovery": 6, "insufficient_information": 1}
-    assert trend([_raw("c2", {"new_share": 1.0, "by_classification": big})])[
-        "new_share_by_cycle"
-    ] == [1.0]
 
 
 def test_legacy_summary_with_nothing_to_derive_from_is_unjudged_and_eligible():
@@ -507,3 +517,44 @@ def test_suppressed_reason_is_set_whenever_cycles_exist_but_none_contributes():
         [_raw("c1", {"new_share": None, "judged": 0, "candidates": 3, "unresolved": 3})],
     ):
         assert trend(cycles)["advice_suppressed_reason"], cycles
+
+
+def test_below_floor_and_malformed_share_is_reported_in_both_lists():
+    report = trend([_raw("c1", {"new_share": "x", "judged": 2})])
+    assert report["below_floor_cycles"] == [{"label": "c1", "seq": 1, "judged": 2}]
+    assert [c["label"] for c in report["invalid_cycles"]] == ["c1"]
+    assert "new_share" in report["invalid_cycles"][0]["reason"]
+    both = trend([_raw("c1", {"new_share": "x", "judged": "y"})])
+    assert both["below_floor_cycles"] == []
+    reason = both["invalid_cycles"][0]["reason"]
+    assert "judged" in reason and "new_share" in reason
+
+
+@pytest.mark.parametrize(
+    "bad", [float("nan"), float("inf"), float("-inf"), -1, -0.1, 7.5, 1.01, True, "0.5", [0.5]]
+)
+def test_out_of_range_or_non_finite_share_is_invalid_and_never_emitted(bad):
+    cycles = [
+        _raw("c1", {"new_share": 0.5, "judged": 9}),
+        _raw("c2", {"new_share": bad, "judged": 9}),
+    ]
+    report = trend(cycles)
+    assert report["new_share_by_cycle"] == [0.5]
+    assert [c["label"] for c in report["invalid_cycles"]] == ["c2"]
+    assert "new_share" in report["invalid_cycles"][0]["reason"]
+    json.dumps(report, allow_nan=False)
+
+
+def test_share_bounds_are_inclusive():
+    cycles = [_raw("c1", {"new_share": 0, "judged": 9}), _raw("c2", {"new_share": 1, "judged": 9})]
+    assert trend(cycles)["new_share_by_cycle"] == [0, 1]
+
+
+def test_latest_cycle_skipped_means_the_latest_cycle_gave_no_share():
+    assert trend([])["latest_cycle_skipped"] is False
+    assert trend([_cycle("c1", 0.5, 9)])["latest_cycle_skipped"] is False
+    assert trend([_cycle("c1", 0.5, 9), _cycle("c2", 0.5, 1)])["latest_cycle_skipped"] is True
+    # Eligible (legacy, unknown size) but no share: the advice is not about this cycle either.
+    no_share = trend([_cycle("c1", 0.1, 9), _raw("c2", {"new_share": None})])
+    assert no_share["latest_cycle_skipped"] is True
+    assert no_share["advice"].startswith("Low novelty in the latest eligible cycle")
