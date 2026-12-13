@@ -295,8 +295,10 @@ timeout and caps every command timeout at min(profile or default, budget). The m
 `profile_seconds`, `budget_seconds`, and `set_by` (`exploration_budget` when the budget
 lowered it, `caller_capped_provider` when a provider the caller already capped is lower).
 The budget is recorded for every provider kind, and an `HTTPProvider` passed through the
-Python API is capped the same way. The same budget caps `--prior-art-command` (per
-query), the built-in web-search prior art (urllib applies its timeout per socket
+Python API is capped the same way. HTTP timeouts are disclosed as `per_socket_operation`
+(urllib applies them to each socket operation, not to a whole request); only command
+timeouts are `hard_provider`. A mock run never discloses a limit above its budget. The same budget caps
+`--prior-art-command` (per query), the built-in web-search prior art (urllib applies its timeout per socket
 operation, so it is disclosed as `per_socket_operation`, not as a hard limit) and
 `--structured-validator` (per item), disclosed in the manifest as
 `prior_art_command_timeout_seconds` and `structured_validator_timeout_seconds`. Replay

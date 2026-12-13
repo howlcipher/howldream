@@ -27,6 +27,12 @@ The root marker identifies canonical HowlDream planning. The historical
   capped at min(own timeout, budget) and its disclosed limit is the one it enforces. The
   built-in `WebSearchPriorArt` is capped and disclosed as `per_socket_operation` (urllib
   applies the timeout to each socket operation, so it is not a hard whole-request limit).
+  The HTTP provider's `per_call_timeout_seconds.enforcement` changes from `hard_provider` to
+  `per_socket_operation` (existing key, new value) with a `note`: urllib applies the timeout
+  to each socket operation, so it is not a hard whole-request limit. Command providers stay
+  `hard_provider`. For mock runs with a budget, the disclosed `limit` is min(configured,
+  budget) (enforcement stays `not_applicable`), so no provider kind discloses a limit above
+  the budget.
   `capped()` on providers and helpers rejects non-positive, boolean and non-numeric values.
   The request budget maximum is 600 s, so under `explore` a profile between 601 and 3600 s
   never runs its full time. New manifest entries `prior_art_command_timeout_seconds` and

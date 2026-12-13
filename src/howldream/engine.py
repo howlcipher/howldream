@@ -778,6 +778,11 @@ def budget_enforcement(
     """
     kind = experiment.provider.kind
     command = isinstance(provider, RemoteCommandProvider) or kind == "command"
+    # Classify by the provider actually used, falling back to the experiment's kind.
+    http = not command and (
+        isinstance(provider, HTTPProvider)
+        or (not isinstance(provider, MockProvider) and kind != "mock")
+    )
     if command:
         timeout = getattr(
             getattr(getattr(provider, "adapter", None), "config", None), "timeout_seconds", None
@@ -787,11 +792,20 @@ def budget_enforcement(
         timeout = provider.config.timeout_seconds
     else:
         timeout = experiment.provider.timeout_seconds
+    if not command and budget_seconds is not None and timeout is not None:
+        # Never disclose more than the budget, whatever the configured value is.
+        timeout = min(timeout, budget_seconds)
     per_call: dict[str, Any] = {
         "limit": timeout,
-        "enforcement": "hard_provider" if command or kind != "mock" else "not_applicable",
+        "enforcement": "hard_provider"
+        if command
+        else "per_socket_operation"
+        if http
+        else "not_applicable",
         "set_by": "operator_command_profile" if command else "experiment_provider_config",
     }
+    if http:
+        per_call["note"] = HTTP_TIMEOUT_NOTE
     if command:
         profile = getattr(provider, "profile_timeout_seconds", timeout)
         if timeout is not None and profile is not None and timeout < profile:
@@ -824,6 +838,10 @@ def budget_enforcement(
     }
 
 
+HTTP_TIMEOUT_NOTE = (
+    "urllib applies this timeout to each socket operation (connect and every read), not to a "
+    "whole request, so it is not a hard per-call limit and a slow endpoint can take longer."
+)
 PRIOR_ART_TIMEOUT_NOTE = (
     "The limit applies per query, not to the whole check: one research call can run up "
     "to 25 queries, and a rejected idea is regenerated and checked again."

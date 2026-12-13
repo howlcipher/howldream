@@ -207,22 +207,41 @@ def test_a_command_override_without_config_is_still_reported_as_enforced():
     assert report["per_call_timeout_seconds"]["enforcement"] == "hard_provider"
 
 
-def test_http_and_mock_entries_keep_their_shape_and_only_add_the_budget(tmp_path):
+HTTP_NOTE_WORDS = ("socket", "not a hard")
+
+
+def test_http_entry_is_labelled_per_socket_operation_not_hard(tmp_path):
     http = _experiment(
         provider=ProviderConfig(
             kind="openai_compatible", base_url="https://x", allow_remote=True, timeout_seconds=77
         )
     )
-    expected = {
+    entry = budget_enforcement(http, None)["per_call_timeout_seconds"]
+    note = entry.pop("note")
+    assert entry == {
         "limit": 77,
-        "enforcement": "hard_provider",
+        "enforcement": "per_socket_operation",
         "set_by": "experiment_provider_config",
     }
-    assert budget_enforcement(http, None)["per_call_timeout_seconds"] == expected
-    assert budget_enforcement(http, None, 30)["per_call_timeout_seconds"] == {
-        **expected,
-        "budget_seconds": 30,
-    }
+    assert all(word in note for word in HTTP_NOTE_WORDS)
+    capped = budget_enforcement(http, None, 30)["per_call_timeout_seconds"]
+    assert (capped["limit"], capped["budget_seconds"]) == (30, 30)
+
+
+def test_http_is_classified_by_the_provider_actually_used(monkeypatch):
+    provider = _http_provider(monkeypatch, 40, [])
+    # The experiment still says mock; the concrete provider decides the label and limit.
+    entry = budget_enforcement(_experiment(), provider)["per_call_timeout_seconds"]
+    assert (entry["limit"], entry["enforcement"]) == (40, "per_socket_operation")
+    # A mock provider under an HTTP-kind experiment is still not an HTTP limit.
+    http = _experiment(
+        provider=ProviderConfig(kind="openai_compatible", base_url="https://x", allow_remote=True)
+    )
+    entry = budget_enforcement(http, MockProvider())["per_call_timeout_seconds"]
+    assert entry["enforcement"] == "not_applicable"
+
+
+def test_mock_entry_discloses_no_limit_above_the_budget(tmp_path):
     mock = {
         "limit": 120,
         "enforcement": "not_applicable",
@@ -231,11 +250,38 @@ def test_http_and_mock_entries_keep_their_shape_and_only_add_the_budget(tmp_path
     assert budget_enforcement(_experiment(), MockProvider())["per_call_timeout_seconds"] == mock
     assert budget_enforcement(_experiment(), MockProvider(), 30)["per_call_timeout_seconds"] == {
         **mock,
+        "limit": 30,
         "budget_seconds": 30,
     }
-    # A cap passed with a mock provider has nothing to cap and changes nothing else.
-    path = run(_experiment(), tmp_path / "m", per_call_timeout_cap=5)
-    assert load_run(path)["manifest"]["status"] == "COMPLETE"
+    # Direct run: experiment timeout 120, budget 30.
+    path = run(_experiment(), tmp_path / "m", per_call_timeout_cap=30)
+    assert (_per_call(path)["limit"], _per_call(path)["budget_seconds"]) == (30, 30)
+    # A budget above the experiment timeout leaves the configured value.
+    path = run(_experiment(), tmp_path / "n", per_call_timeout_cap=600)
+    assert (_per_call(path)["limit"], _per_call(path)["budget_seconds"]) == (120, 600)
+    # Replay and resume of the recorded budget keep the disclosure inside it.
+    child = replay(path, tmp_path / "r")
+    assert _per_call(child)["limit"] == 120
+    parent = run(_experiment(max_calls=1), tmp_path / "p", per_call_timeout_cap=30)
+    assert load_run(parent)["manifest"]["status"] == "PARTIAL"
+    assert _per_call(parent)["limit"] == 30
+    assert _per_call(replay(parent, tmp_path / "q"))["limit"] == 30
+    assert _per_call(resume_run(parent, tmp_path / "s", max_calls=2))["limit"] == 30
+
+
+def test_a_mock_explore_discloses_its_budget_when_below_the_experiment_timeout(tmp_path):
+    run_dir, _ = explore(
+        ExplorationRequest(
+            request_id="mock-budget", objective="o", budget={"max_duration_seconds": 30}
+        ),
+        tmp_path / "e",
+    )
+    entry = _per_call(run_dir)
+    assert (entry["limit"], entry["enforcement"], entry["budget_seconds"]) == (
+        30,
+        "not_applicable",
+        30,
+    )
 
 
 PRIOR_ART_SLEEPER = f'{sys.executable} -c "import time; time.sleep(5)" {{query}}'
@@ -692,3 +738,73 @@ def test_a_provider_the_caller_already_capped_is_not_called_the_operator_profile
     # With a budget that is the one in effect, the budget is named.
     entry = budget_enforcement(experiment, provider, 60)["per_call_timeout_seconds"]
     assert entry["set_by"] == "exploration_budget"
+
+
+# -- invariant: the disclosed per-call timeout never exceeds the budget --------------------
+BUDGETS = (1, 30, 120, 600)
+
+
+def _assert_within(path, budget):
+    entry = _per_call(path)
+    assert entry["budget_seconds"] == budget, entry
+    assert entry["limit"] <= budget, entry
+
+
+def _kind_setup(kind, monkeypatch, configured):
+    """(ProviderConfig for the experiment, provider override or None) for one kind."""
+    if kind == "mock":
+        return ProviderConfig(kind="mock", timeout_seconds=configured), None
+    if kind == "http":
+        provider = _http_provider(monkeypatch, configured, [])
+        return provider.config.model_copy(), provider
+    provider = _command_provider(configured, IDEA_SCRIPT, adapter="generic-json")
+    return ProviderConfig(kind="command", allow_remote=True), provider
+
+
+@pytest.mark.parametrize("kind", ["mock", "http", "command"])
+def test_no_provider_kind_ever_discloses_a_limit_above_the_budget(tmp_path, monkeypatch, kind):
+    configured_values = (1, 30, 120, 450) if kind == "command" else (1, 30, 120, 600)
+    count = 0
+    for budget in BUDGETS:
+        for configured in configured_values:
+            count += 1
+            root = tmp_path / f"{kind}-{budget}-{configured}"
+            config, override = _kind_setup(kind, monkeypatch, configured)
+            # run(), cut short so the same run can be resumed.
+            parent = run(
+                _experiment(provider=config, max_calls=1),
+                root / "run",
+                provider_override=override,
+                per_call_timeout_cap=budget,
+            )
+            _assert_within(parent, budget)
+            # replay and resume carry the budget (and any override) forward.
+            kwargs = {"allow_remote": True, "provider_override": override} if override else {}
+            _assert_within(replay(parent, root / "replay", **kwargs), budget)
+            resumed = resume_run(parent, root / "resume", max_calls=2, **kwargs)
+            _assert_within(resumed, budget)
+    assert count == 16
+
+
+@pytest.mark.parametrize("kind", ["mock", "http", "command"])
+def test_explore_never_discloses_a_limit_above_the_budget(tmp_path, monkeypatch, kind):
+    for budget in BUDGETS:
+        for configured in (30, 450):
+            _, override = _kind_setup(kind, monkeypatch, min(configured, 600))
+            allowlist = ["mock", "openai_compatible", "command"]
+            run_dir, _ = explore(
+                ExplorationRequest(
+                    request_id=f"{kind}-{budget}-{configured}",
+                    objective="o",
+                    budget={
+                        "max_candidates": 1,
+                        "max_calls": 2,
+                        "max_duration_seconds": budget,
+                        "local_only": False,
+                        "provider_allowlist": allowlist,
+                    },
+                ),
+                tmp_path / f"{kind}-{budget}-{configured}",
+                provider_override=override,
+            )
+            _assert_within(run_dir, budget)
