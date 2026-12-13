@@ -293,11 +293,17 @@ default 120) is a per-call budget, not a whole-run deadline: it sets the HTTP pe
 timeout and caps every command timeout at min(profile or default, budget). The manifest's
 `budget_enforcement.per_call_timeout_seconds` records the limit in effect with
 `profile_seconds`, `budget_seconds`, and `set_by` (`exploration_budget` when the budget
-lowered it). The same budget caps `--prior-art-command` (per query) and
+lowered it, `caller_capped_provider` when a provider the caller already capped is lower).
+The budget is recorded for every provider kind, and an `HTTPProvider` passed through the
+Python API is capped the same way. The same budget caps `--prior-art-command` (per
+query), the built-in web-search prior art (urllib applies its timeout per socket
+operation, so it is disclosed as `per_socket_operation`, not as a hard limit) and
 `--structured-validator` (per item), disclosed in the manifest as
 `prior_art_command_timeout_seconds` and `structured_validator_timeout_seconds`. Replay
-and resume carry the recorded budget; runs from before the cap existed stay uncapped. To
-allow a long profile in `explore`, raise the budget: `--max-duration-seconds 600`.
+and resume carry the recorded budget, whatever provider recorded it; runs from before the
+cap existed stay uncapped. The request budget maximum is 600 seconds, so under `explore` a
+profile between 601 and 3600 seconds never runs its full time. To allow a long profile,
+raise the budget: `--max-duration-seconds 600`.
 
 `howldream audit-attribution ledger.json` mechanically flags chronology conflicts;
 see [the attribution guide](docs/dogfood_attribution_guide.md). It reports evidence

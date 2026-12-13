@@ -20,7 +20,16 @@ The root marker identifies canonical HowlDream planning. The historical
   without a budget) keep the profile timeout unchanged.
 - The manifest `budget_enforcement.per_call_timeout_seconds` for command providers now also
   records `profile_seconds` and `budget_seconds`, and `set_by` is `exploration_budget` when
-  the budget lowered the limit. New manifest entries `prior_art_command_timeout_seconds` and
+  the budget lowered the limit (`caller_capped_provider` when a provider the caller already
+  capped is lower than its profile and no budget applies). `budget_seconds` is recorded for
+  every provider kind, so a mock or HTTP exploration replayed or resumed with a command
+  profile still carries its budget. An `HTTPProvider` passed through the Python API is now
+  capped at min(own timeout, budget) and its disclosed limit is the one it enforces. The
+  built-in `WebSearchPriorArt` is capped and disclosed as `per_socket_operation` (urllib
+  applies the timeout to each socket operation, so it is not a hard whole-request limit).
+  `capped()` on providers and helpers rejects non-positive, boolean and non-numeric values.
+  The request budget maximum is 600 s, so under `explore` a profile between 601 and 3600 s
+  never runs its full time. New manifest entries `prior_art_command_timeout_seconds` and
   `structured_validator_timeout_seconds` disclose the helper limits (`hard_subprocess`,
   `not_configured`, or `unknown_api_supplied` for objects supplied through the Python API,
   where no limit is claimed). Replay and resume carry the recorded budget; runs recorded
