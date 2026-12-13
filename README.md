@@ -243,7 +243,9 @@ source run IDs and hashes, pointing to
 three calls (one baseline, two divergent candidates), using authored mock output.
 For an authorized remote CLI add `--command-config /absolute/path/profile.json
 --allow-remote`; the reviewed profile is never discovered from candidate data.
-`--max-calls` remains a hard ceiling. A partial exploration exits nonzero.
+`--max-calls` remains a hard ceiling. `--max-duration-seconds N` (1 to 600) sets the
+per-call timeout budget for this exploration; a command profile's timeout is capped at it.
+A partial exploration exits nonzero.
 
 ### Exit codes and the interop descriptor
 
@@ -285,9 +287,30 @@ including failures after inference. Adapters are `raw-text`, `generic-json`,
 `claude-json`, `openai-json`, and `gemini-json` (see provider-core's input shapes).
 No retries occur in Dream. Session/authentication/cancellation failures stop further
 requests; remote timeout stays profile-specific rather than globally increased.
-The default exploration allowlist is now mock only. A profile can explicitly choose
-up to 600 seconds per call; an exploration's duration field currently sets HTTP
-per-call timeout, not a total wall-clock deadline.
+The default exploration allowlist is now mock only. A command profile can explicitly
+choose up to 3600 seconds per call. An exploration's `max_duration_seconds` (1 to 600,
+default 120) is a per-call budget, not a whole-run deadline. Without a provider override
+it is the HTTP per-call timeout; it caps every command timeout at min(profile or default,
+budget), and an `HTTPProvider` passed through the Python API at min(its own timeout,
+budget). A cap only ever lowers what is already in effect. The manifest's
+`budget_enforcement.per_call_timeout_seconds` records the limit in effect with
+`budget_seconds`, `within_budget`, and `set_by` (`exploration_budget` when the budget
+lowered it, with `configured_seconds` for HTTP and mock entries and `profile_seconds` for
+command entries; `caller_capped_provider` when a provider the caller already capped is
+lower). The budget is recorded for every provider kind. HTTP timeouts are disclosed as
+`per_socket_operation` (urllib applies them to each socket operation, not to a whole
+request); only command timeouts are `hard_provider`. A mock run never discloses a limit
+above its budget. Only the exact built-in provider and helper types are capped; a subclass
+or other caller-supplied object is accepted unchanged and disclosed as
+`unknown_api_supplied`, with no limit claimed. The same budget caps
+`--prior-art-command` (per query), the built-in web-search prior art (urllib applies its
+timeout per socket operation, so it is disclosed as `per_socket_operation`) and
+`--structured-validator` (per item), disclosed in the manifest as
+`prior_art_command_timeout_seconds` and `structured_validator_timeout_seconds`. Replay
+and resume carry the recorded budget, whatever provider recorded it; runs from before the
+cap existed stay uncapped. The request budget maximum is 600 seconds, so under `explore` a
+profile between 601 and 3600 seconds never runs its full time. To allow a long profile,
+raise the budget: `--max-duration-seconds 600`.
 
 `howldream audit-attribution ledger.json` mechanically flags chronology conflicts;
 see [the attribution guide](docs/dogfood_attribution_guide.md). It reports evidence

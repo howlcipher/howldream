@@ -1,5 +1,7 @@
 """Observable provider seam; no tools or private reasoning are requested."""
 
+import copy
+import dataclasses
 import http.client
 import ipaddress
 import json
@@ -23,6 +25,7 @@ from howl_provider_core import (
 )
 
 from howldream.schema import ProviderConfig
+from howldream.timeouts import check_cap
 
 
 @dataclass
@@ -145,6 +148,19 @@ class HTTPProvider:
         }
         # Ignore ambient HTTP proxies: local-only experiments stay on loopback.
         self.opener = guarded_opener(self.policy)
+
+    def capped(self, seconds: float | None) -> "HTTPProvider":
+        """A copy whose request timeout is min(own, seconds); the original is untouched."""
+        if seconds is None:
+            return self
+        check_cap(seconds)
+        effective = min(self.config.timeout_seconds, seconds)
+        if effective == self.config.timeout_seconds:
+            return self
+        clone = copy.copy(self)
+        clone.config = self.config.model_copy(update={"timeout_seconds": effective})
+        clone.capabilities = dict(self.capabilities)
+        return clone
 
     def generate(self, prompt, condition, index, temperature, seed):
         config = self.config
@@ -279,6 +295,32 @@ class RemoteCommandProvider:
     def __init__(self, config: CommandConfig, policy: Policy | None = None):
         self.adapter = CommandProvider(config, policy)
         self.capabilities = dict(CAPABILITIES)
+        # The operator's own limit. A cap derived from it is never allowed to exceed it.
+        self.profile_timeout_seconds = config.timeout_seconds
+
+    def capped(self, seconds: float | None) -> "RemoteCommandProvider":
+        """A copy with per-call timeout min(current timeout, seconds); the original is untouched.
+
+        ``profile_timeout_seconds`` stays the operator's original profile on every copy, for
+        disclosure only. Returns self when there is nothing to change.
+        The copy goes through CommandConfig again, so every provider-core check re-runs.
+        """
+        if seconds is None:
+            return self
+        check_cap(seconds)
+        # Relative to what is in effect now, never the profile: a cap only ever lowers, so a
+        # provider the caller already capped is not loosened by a larger cap later.
+        current = self.adapter.config.timeout_seconds
+        effective = min(current, seconds)
+        if effective == current:
+            return self
+        clone = copy.copy(self)
+        clone.capabilities = dict(self.capabilities)
+        clone.adapter = CommandProvider(
+            dataclasses.replace(self.adapter.config, timeout_seconds=effective),
+            self.adapter.policy,
+        )
+        return clone
 
     def generate(self, prompt, condition, index, temperature, seed):
         text, execution = self.adapter.generate(prompt)

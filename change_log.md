@@ -7,6 +7,66 @@ The root marker identifies canonical HowlDream planning. The historical
 
 ## Unreleased
 
+- **Behavior change: the exploration duration budget now caps command timeouts.**
+  `explore` previously applied `budget.max_duration_seconds` (default 120) only to HTTP
+  providers, so a command profile with a longer `timeout_seconds` (for example 450 or up to
+  3600) was both enforced and disclosed above the request budget. Each explore run now uses
+  min(profile, budget) for the command provider, `--prior-art-command` (10 s default, per
+  query) and `--structured-validator` (30 s default, per item). The operator's provider
+  object is never changed. A long-running profile therefore times out at 120 s unless the
+  request sets `max_duration_seconds` (up to 600) or the CLI passes the new
+  `explore --max-duration-seconds`. The budget is a per-call limit, not a whole-run
+  deadline. Runs and commands other than `explore` (and replay or resume of runs recorded
+  without a budget) keep the profile timeout unchanged.
+- The manifest `budget_enforcement.per_call_timeout_seconds` for command providers now also
+  records `profile_seconds` and `budget_seconds`, and `set_by` is `exploration_budget` when
+  the budget lowered the limit (`caller_capped_provider` when a provider the caller already
+  capped is lower than its profile and no budget applies). `budget_seconds` is recorded for
+  every provider kind, so a mock or HTTP exploration replayed or resumed with a command
+  profile still carries its budget. An `HTTPProvider` passed through the Python API is now
+  capped at min(own timeout, budget) and its disclosed limit is the one it enforces. The
+  built-in `WebSearchPriorArt` is capped and disclosed as `per_socket_operation` (urllib
+  applies the timeout to each socket operation, so it is not a hard whole-request limit).
+  The HTTP provider's `per_call_timeout_seconds.enforcement` changes from `hard_provider` to
+  `per_socket_operation` (existing key, new value) with a `note`: urllib applies the timeout
+  to each socket operation, so it is not a hard whole-request limit. Command providers stay
+  `hard_provider`. For mock runs with a budget, the disclosed `limit` is min(configured,
+  budget) (enforcement stays `not_applicable`), so no provider kind discloses a limit above
+  the budget. `per_call_timeout_seconds.limit` is always what the provider itself applies, and
+  the new `within_budget` is true when that is within `budget_seconds`. It is true for every
+  budgeted `run()`, `explore`, replay and resume that uses the built-in providers; null when
+  there is no budget or the provider is caller-supplied; and false only for a direct
+  `budget_enforcement` call with an uncapped known provider above the budget. A
+  caller-supplied (custom) provider object is accepted but disclosed with `limit` null,
+  enforcement `unknown_api_supplied`, `set_by` `caller_supplied_provider` and a note that
+  HowlDream cannot cap or observe its timeout. `run(per_call_timeout_cap=...)` now refuses
+  anything but a whole number from 1 to 600 (the same rule replay and resume use to read the
+  recorded budget back). A known concrete provider (command, HTTP or mock) decides how the entry is
+  classified, whatever kind the experiment names; only a call with no provider object falls
+  back to the experiment's kind.
+  A cap only ever lowers what is in effect: `RemoteCommandProvider.capped()` compares with
+  the provider's current timeout, not its original profile, so a provider the caller capped at
+  50 s stays at 50 s under a later 120 s budget (`profile_seconds` still shows the original
+  profile). Only the exact built-in provider and helper types are classified and capped; a
+  subclass is used as given and disclosed as `unknown_api_supplied`. `run()` and `explore()`
+  use a provider or researcher that is falsy (`__bool__`) instead of replacing it. For HTTP
+  and mock entries a limit the budget lowered now reports `set_by` `exploration_budget` with
+  `configured_seconds` (the value before the budget).
+  `exploration_budget` is named only when the budget actually lowered the limit (a provider
+  the caller capped to exactly the budget stays `caller_capped_provider`). A provider subclass
+  that never initialises the built-in transport runs and is disclosed as `unknown_api_supplied`
+  instead of crashing. `manifest.replay` is `EXACT_OUTPUT_REPLAY` only for the built-in mock,
+  not for a custom, falsy or subclassed provider on a mock experiment.
+  Transport attributes are read only on built-in provider types, never on unrelated objects.
+  `capped()` on providers and helpers rejects non-positive, boolean and non-numeric values.
+  The request budget maximum is 600 s, so under `explore` a profile between 601 and 3600 s
+  never runs its full time. New manifest entries `prior_art_command_timeout_seconds` and
+  `structured_validator_timeout_seconds` disclose the helper limits (`hard_subprocess`,
+  `not_configured`, or `unknown_api_supplied` for objects supplied through the Python API,
+  where no limit is claimed). Replay and resume carry the recorded budget; runs recorded
+  before this change stay uncapped. Manifests are not a schema-checked contract; no JSON
+  schema changed.
+- README no longer states a 600 second maximum for command profile timeouts (it is 3600).
 - Pinned `howl-provider-core` to `v0.3.0` (was `v0.2.1`). A fresh install now gets the child reaper,
   which prevents orphaned `claude -p` and `agy` calls after a hard kill, plus the `agy-json`
   adapter and `prompt_mode: argv`, and the profile timeout cap is now 3600 seconds.

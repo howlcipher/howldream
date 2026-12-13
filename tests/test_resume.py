@@ -1,14 +1,15 @@
 """Resume a PARTIAL run in a child run without replaying completed calls (backlog #14)."""
 
 import os
+import sys
 
 import pytest
-from howl_provider_core import ProviderError
+from howl_provider_core import CommandConfig, ProviderError
 
 from howldream import engine
 from howldream.artifacts import load_run
-from howldream.engine import recover_run, resume_run, run
-from howldream.providers import MockProvider
+from howldream.engine import _recorded_timeout_cap, recover_run, replay, resume_run, run
+from howldream.providers import MockProvider, RemoteCommandProvider
 from howldream.schema import Evidence, Experiment, Generation, ProviderConfig
 
 try:
@@ -380,3 +381,112 @@ def test_a_partial_run_with_failed_slots_and_no_stop_reason_is_resumable(tmp_pat
     assert artifacts["manifest"]["status"] == "COMPLETE" and provider.calls == 2
     assert artifacts["manifest"]["resume"]["possibly_completed_remotely"] == 0
     assert len(artifacts["candidates"]) == 3
+
+
+def _command_provider(timeout):
+    script = "import json; print(json.dumps({'text': 'IDEA: X'}))"
+    return RemoteCommandProvider(
+        CommandConfig(
+            (sys.executable, "-c", script), True, timeout_seconds=timeout, adapter="generic-json"
+        )
+    )
+
+
+def _capped_command_parent(tmp_path, profile=300, cap=60):
+    """A PARTIAL command run (budget exhausted) that was capped at ``cap`` seconds."""
+    experiment = _experiment(
+        provider=ProviderConfig(kind="command", allow_remote=True), max_calls=2
+    )
+    return run(
+        experiment,
+        tmp_path / "runs",
+        provider_override=_command_provider(profile),
+        per_call_timeout_cap=cap,
+    )
+
+
+def _limit(path):
+    return load_run(path)["manifest"]["budget_enforcement"]["per_call_timeout_seconds"]
+
+
+def test_resume_keeps_the_parents_timeout_cap(tmp_path):
+    parent = _capped_command_parent(tmp_path)
+    assert _limit(parent)["limit"] == 60
+    child = resume_run(
+        parent,
+        tmp_path / "out",
+        provider_override=_command_provider(300),
+        allow_remote=True,
+        max_calls=2,
+    )
+    entry = _limit(child)
+    assert (entry["limit"], entry["set_by"]) == (60, "exploration_budget")
+    assert (entry["profile_seconds"], entry["budget_seconds"]) == (300, 60)
+
+
+def test_replay_keeps_the_parents_timeout_cap(tmp_path):
+    parent = _capped_command_parent(tmp_path)
+    child = replay(
+        parent, tmp_path / "out", allow_remote=True, provider_override=_command_provider(300)
+    )
+    assert _limit(child)["limit"] == 60
+
+
+def test_a_budget_above_the_profile_is_still_recorded_and_carried(tmp_path):
+    parent = _capped_command_parent(tmp_path, profile=30, cap=120)
+    assert (_limit(parent)["limit"], _limit(parent)["budget_seconds"]) == (30, 120)
+    child = resume_run(
+        parent,
+        tmp_path / "out",
+        provider_override=_command_provider(30),
+        allow_remote=True,
+        max_calls=2,
+    )
+    assert (_limit(child)["limit"], _limit(child)["budget_seconds"]) == (30, 120)
+
+
+def test_a_run_recorded_without_a_budget_stays_uncapped_on_resume(tmp_path):
+    """Pre-fix runs (and plain runs) carry no budget_seconds, so nothing is capped."""
+    parent = _capped_command_parent(tmp_path, cap=None)
+    child = resume_run(
+        parent,
+        tmp_path / "out",
+        provider_override=_command_provider(300),
+        allow_remote=True,
+        max_calls=2,
+    )
+    assert (_limit(child)["limit"], _limit(child)["budget_seconds"]) == (300, None)
+
+
+@pytest.mark.parametrize(
+    "recorded, expected",
+    [
+        (60, 60),
+        (1, 1),
+        (600, 600),
+        (0, None),
+        (601, None),
+        (-5, None),
+        (True, None),
+        (60.0, None),
+        ("60", None),
+        (None, None),
+    ],
+)
+def test_recorded_timeout_cap_accepts_only_a_plausible_integer(recorded, expected):
+    manifest = {"budget_enforcement": {"per_call_timeout_seconds": {"budget_seconds": recorded}}}
+    assert _recorded_timeout_cap(manifest) == expected
+
+
+@pytest.mark.parametrize(
+    "manifest",
+    [
+        {},
+        {"budget_enforcement": None},
+        {"budget_enforcement": []},
+        {"budget_enforcement": {}},
+        {"budget_enforcement": {"per_call_timeout_seconds": "x"}},
+    ],
+)
+def test_recorded_timeout_cap_tolerates_missing_or_malformed_manifests(manifest):
+    assert _recorded_timeout_cap(manifest) is None

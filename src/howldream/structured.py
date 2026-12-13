@@ -14,12 +14,15 @@ rules); its verdicts are recorded and never alter the items.
 
 from __future__ import annotations
 
+import copy
 import json
 import re
 import shlex
 import subprocess
 from pathlib import Path
 from typing import Any
+
+from howldream.timeouts import check_cap
 
 STRUCTURED_TEMPLATE = "structured/v1"
 MAX_ITEMS = 50
@@ -254,6 +257,17 @@ class CommandValidator:
         if not self.argv:
             raise ValueError("validator command is empty")
         self.timeout = timeout
+
+    def capped(self, seconds: float | None) -> CommandValidator:
+        """A copy limited to min(own timeout, seconds) per item; self when unchanged."""
+        if seconds is None:
+            return self
+        check_cap(seconds)
+        if seconds >= self.timeout:
+            return self
+        clone = copy.copy(self)
+        clone.timeout = seconds
+        return clone
 
     ENV = ("PATH", "HOME", "LANG", "LC_ALL", "PYTHONPATH")
     MAX_OUTPUT = 100_000

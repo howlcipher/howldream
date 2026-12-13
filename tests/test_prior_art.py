@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import sys
+import time
 from typing import ClassVar
 
 from howldream.prior_art import (
@@ -276,3 +278,27 @@ def test_web_search_prior_art_rejects_non_http_endpoints():
         with pytest.raises(ValueError):
             WebSearchPriorArt(endpoint)
     assert WebSearchPriorArt("https://search.example.org/api").endpoint_url.startswith("https")
+
+
+SLEEPER = f'{sys.executable} -c "import time; time.sleep(5)" {{query}}'
+
+
+def test_command_prior_art_capped_never_raises_its_own_timeout():
+    researcher = CommandPriorArt("search {query}", timeout_seconds=10)
+    assert researcher.capped(None) is researcher
+    assert researcher.capped(10) is researcher
+    assert researcher.capped(600) is researcher
+    short = researcher.capped(3)
+    assert short is not researcher
+    assert short.timeout_seconds == 3
+    assert researcher.timeout_seconds == 10
+    assert short.command_template == researcher.command_template
+    assert short.argv_template == researcher.argv_template
+    assert short.capped(600).timeout_seconds == 3  # a cap only ever lowers
+
+
+def test_command_prior_art_cap_is_enforced_per_query():
+    researcher = CommandPriorArt(SLEEPER, timeout_seconds=10).capped(1)
+    started = time.monotonic()
+    assert researcher.research("IDEA: Holographic storage via optical interference") is None
+    assert time.monotonic() - started < 4

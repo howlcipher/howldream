@@ -52,7 +52,8 @@ blocks over 200,000 characters and non-standard constants (NaN, Infinity) are re
 rejected without storing their bodies. A repair call's text (`repaired_text`) is persisted and
 checkpointed like any output. `--structured-validator` runs an operator-supplied command per
 item with a minimal environment (PATH, HOME, LANG, LC_ALL, PYTHONPATH; no API keys), a 30 s
-timeout and a 100 KB output cap; a nonzero exit or malformed verdict counts as invalid, and
+timeout (lowered to the exploration duration budget when that is smaller; disclosed as
+`structured_validator_timeout_seconds` in the manifest) and a 100 KB output cap; a nonzero exit or malformed verdict counts as invalid, and
 verdicts never change items. Experiments and exploration requests cannot name a validator.
 Discovery catalogs and evidence registries are plaintext 0600 event logs; exports are 0600.
 

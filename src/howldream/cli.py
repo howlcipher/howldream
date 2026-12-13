@@ -110,6 +110,12 @@ def build_parser() -> argparse.ArgumentParser:
         "--output", type=Path, default=Path(".howldream/runs"), help="artifact storage root"
     )
 
+    explore_parser.add_argument(
+        "--max-duration-seconds",
+        type=int,
+        help="per-call timeout budget, 1-600 (default: the request's, 120); a command "
+        "profile's timeout is capped at this value",
+    )
     explore_parser.add_argument("--from-candidate", type=Path)
     explore_parser.add_argument("--objective")
     explore_parser.add_argument("--evidence", type=Path)
@@ -450,6 +456,10 @@ def main() -> int:
             if args.max_calls is not None:
                 req.budget.max_calls = args.max_calls
                 req = ExplorationRequest.model_validate(req.model_dump())
+            if args.max_duration_seconds is not None:
+                req.budget.max_duration_seconds = args.max_duration_seconds
+                # Assignment is unchecked; validating again enforces the 1-600 range.
+                req = ExplorationRequest.model_validate(req.model_dump())
             if args.catalog or args.novelty_policy:
                 if not (args.catalog and args.novelty_policy):
                     raise ValueError("--catalog and --novelty-policy must be used together")
@@ -468,7 +478,7 @@ def main() -> int:
                 for warning in injected["warnings"]:
                     print(json.dumps({"warning": warning}), file=sys.stderr)
                 req = ExplorationRequest.model_validate(req.model_dump())
-            if provider_override:
+            if provider_override is not None:
                 if req.budget.local_only or "command" not in req.budget.provider_allowlist:
                     raise ValueError(
                         "command requires remote budget permission and command allowlist"

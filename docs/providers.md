@@ -65,7 +65,11 @@ HOWL_FORBID_LOCAL_INFERENCE=1 howldream run examples/self_detection.yaml \
 ```
 
 A profile has `argv` array, `remote: true`, optional `env_allowlist` variable names,
-`timeout_seconds` (default 120), and `max_output_bytes` (default 2 MiB per stream).
+`timeout_seconds` (default 120, up to 3600), and `max_output_bytes` (default 2 MiB per
+stream). In `explore` the request's duration budget (`max_duration_seconds`, default 120,
+or `--max-duration-seconds`) caps the profile: the timeout in effect is
+min(profile, budget), and the manifest records both with the limit. `run`, `dream`,
+`nightmare`, `replay` of a plain run and `resume` of one use the profile unchanged.
 The command receives the prompt through stdin in a private temporary directory.
 Audit authentication, tools, hooks, endpoint overrides and local fallback first.
 `remote` is an operator declaration, not proof of arbitrary executable behavior.

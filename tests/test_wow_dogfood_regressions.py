@@ -546,6 +546,32 @@ def test_python_api_remote_overrides_and_budget_enforcement(tmp_path, monkeypatc
         replay(mock_dir, tmp_path / "mruns")
 
 
+def test_python_explore_discloses_the_budget_when_it_is_below_the_command_profile(tmp_path):
+    from howl_provider_core import CommandConfig
+
+    cfg = _command_cfg(
+        tmp_path, "cfg.json", "import json; print(json.dumps({'text': 'IDEA: Capped'}))"
+    )  # profile timeout is 10 s
+    run_dir, _ = explore(
+        ExplorationRequest(
+            request_id="python-budget-cap",
+            objective="t",
+            budget={
+                "max_candidates": 1,
+                "max_calls": 2,
+                "max_duration_seconds": 5,
+                "local_only": False,
+                "provider_allowlist": ["mock", "command"],
+            },
+        ),
+        tmp_path / "runs",
+        provider_override=RemoteCommandProvider(CommandConfig.read(cfg)),
+    )
+    entry = load_run(run_dir)["manifest"]["budget_enforcement"]["per_call_timeout_seconds"]
+    assert (entry["limit"], entry["set_by"]) == (5, "exploration_budget")
+    assert (entry["profile_seconds"], entry["budget_seconds"]) == (10, 5)
+
+
 def test_cli_replay_rejects_command_config_without_allow_remote(tmp_path):
     cfg = _command_cfg(
         tmp_path,
