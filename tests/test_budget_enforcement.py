@@ -1879,3 +1879,38 @@ def test_ordinary_custom_providers_carry_no_proxy_flag_and_replay_as_before(tmp_
     plain = run(_experiment(), tmp_path / "p")
     assert "provider_source" not in load_run(plain)["manifest"]
     assert load_run(replay(plain, tmp_path / "r"))["manifest"]["replay"] == "EXACT_OUTPUT_REPLAY"
+
+
+def test_a_validator_with_a_lone_surrogate_diagnostic_cannot_break_artifact_persistence(tmp_path):
+    script = tmp_path / "validator.py"
+    script.write_text('print(\'{"valid": false, "errors": ["\\\\ud800"]}\')\n')
+    validator = CommandValidator(f"{sys.executable} {script}", timeout=30)
+    item = {"title": "t"}
+    text = "IDEA: something\n```json\n" + json.dumps([item]) + "\n```"
+    run_dir, _ = explore(
+        ExplorationRequest(
+            request_id="surrogate-validator",
+            objective="o",
+            budget={"max_candidates": 1, "max_calls": 2},
+            output_schema={
+                "type": "object",
+                "required": ["title"],
+                "properties": {"title": {"type": "string"}},
+            },
+            structured_repairs=0,
+        ),
+        tmp_path / "runs",
+        provider_override=_Scripted(text),
+        structured_validator=validator,
+    )
+    artifacts = load_run(run_dir)  # persisted and readable
+    verdicts = [
+        entry["domain_validation"]
+        for group in ("baseline", "candidates")
+        for record in artifacts[group]
+        for entry in (record.get("structured") or {}).get("items", [])
+    ]
+    assert verdicts
+    assert all(
+        v == {"valid": False, "errors": ["validator unavailable: ValueError"]} for v in verdicts
+    )

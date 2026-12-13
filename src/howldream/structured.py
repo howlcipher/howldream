@@ -246,6 +246,17 @@ def all_errors(result: dict) -> list[str]:
     return result["errors"] + [e for row in result["invalid"] for e in row["errors"]]
 
 
+def _encodable(value: Any) -> bool:
+    """True for a string that can be stored as UTF-8 (no lone surrogates)."""
+    if not isinstance(value, str):
+        return False
+    try:
+        value.encode("utf-8")
+    except UnicodeEncodeError:
+        return False
+    return True
+
+
 class CommandValidator:
     """Operator-configured domain validator: item JSON on stdin, verdict JSON on stdout.
 
@@ -284,17 +295,19 @@ class CommandValidator:
                     "valid": False,
                     "errors": [f"validator exited with status {done.returncode}"],
                 }
-            verdict = strict_loads(done.stdout[: self.MAX_OUTPUT] or "{}")
+            if len(done.stdout) > self.MAX_OUTPUT:
+                # Never parse a prefix: what follows the cap could change the meaning.
+                raise ValueError("validator output exceeds the size cap")
+            verdict = strict_loads(done.stdout or "{}")
             errors = verdict.get("errors", []) if isinstance(verdict, dict) else None
             if (
                 not isinstance(verdict, dict)
                 or not isinstance(verdict.get("valid"), bool)
                 or not isinstance(errors, list)
+                or not all(_encodable(e) for e in errors)
             ):
-                raise ValueError(  # noqa: TRY004
-                    'validator must print {"valid": bool, "errors": [...]}'
-                )
-            return {"valid": verdict["valid"], "errors": [str(e)[:500] for e in errors][:50]}
+                raise ValueError('validator must print {"valid": bool, "errors": [...]}')
+            return {"valid": verdict["valid"], "errors": [e[:500] for e in errors][:50]}
         except Exception as error:  # noqa: BLE001 - a validator can never abort a run
             return {"valid": False, "errors": [f"validator unavailable: {type(error).__name__}"]}
 

@@ -1137,3 +1137,68 @@ def test_an_ambiguous_or_non_finite_validator_verdict_is_never_valid(tmp_path, p
 def test_a_clean_validator_verdict_still_reads_as_valid(tmp_path):
     verdict = _validator_printing(tmp_path, '{"valid": true, "errors": []}')({"x": 1})
     assert verdict == {"valid": True, "errors": []}
+
+
+def test_stdout_longer_than_the_validator_cap_is_unavailable_not_truncated(tmp_path):
+    from howldream.structured import CommandValidator
+
+    script = tmp_path / "padded.py"
+    script.write_text(
+        "import json, sys\n"
+        "verdict = json.dumps({'valid': True, 'errors': []})\n"
+        "sys.stdout.write(verdict + ' ' * (100_000 - len(verdict)) + '\\n[NaN]')\n"
+    )
+    verdict = CommandValidator(f"{sys.executable} {script}", timeout=10)({"x": 1})
+    assert verdict == {"valid": False, "errors": ["validator unavailable: ValueError"]}
+
+
+def test_stdout_exactly_at_the_validator_cap_is_still_read(tmp_path):
+    from howldream.structured import CommandValidator
+
+    script = tmp_path / "exact.py"
+    script.write_text(
+        "import json, sys\n"
+        "verdict = json.dumps({'valid': True, 'errors': []})\n"
+        "sys.stdout.write(verdict + ' ' * (100_000 - len(verdict)))\n"
+    )
+    assert CommandValidator(f"{sys.executable} {script}", timeout=10)({"x": 1}) == {
+        "valid": True,
+        "errors": [],
+    }
+
+
+@pytest.mark.parametrize(
+    "printed",
+    [
+        '{"valid": false, "errors": ["\\ud800"]}',
+        '{"valid": false, "errors": ["ok", "bad \\udfff"]}',
+        '{"valid": false, "errors": [1, 2]}',
+        '{"valid": false, "errors": [null]}',
+        '{"valid": false, "errors": [["nested"]]}',
+        '{"valid": false, "errors": "text"}',
+        '{"valid": 1, "errors": []}',
+        '{"valid": "true", "errors": []}',
+    ],
+    ids=[
+        "surrogate",
+        "later-surrogate",
+        "ints",
+        "null",
+        "nested",
+        "not-a-list",
+        "int-valid",
+        "str-valid",
+    ],
+)
+def test_a_malformed_validator_verdict_shape_is_unavailable(tmp_path, printed):
+    verdict = _validator_printing(tmp_path, printed)({"x": 1})
+    assert verdict["valid"] is False
+    assert verdict["errors"] == ["validator unavailable: ValueError"]
+
+
+def test_valid_error_lists_keep_their_existing_caps(tmp_path):
+    many = ", ".join(f'"e{i}"' for i in range(80))
+    verdict = _validator_printing(tmp_path, '{"valid": false, "errors": [' + many + "]}")({"x": 1})
+    assert len(verdict["errors"]) == 50
+    long = _validator_printing(tmp_path, '{"valid": false, "errors": ["' + "x" * 900 + '"]}')
+    assert len(long({"x": 1})["errors"][0]) == 500

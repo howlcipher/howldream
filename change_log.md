@@ -68,7 +68,10 @@ The root marker identifies canonical HowlDream planning. The historical
   are failed queries (they are not JSON), as are numbers that overflow to infinity such as
   `1e400`; the structured validator's verdict is read with the same strict parser (a duplicate
   key or non-finite number makes it unavailable, never valid). If a killed helper cannot be
-  reaped, the call no longer waits for it without limit. Known web-search limit: `http.client`
+  reaped, the call no longer waits for it without limit. A structured validator whose output is longer than its 100 000-character cap is unavailable
+  (it is never parsed as a prefix), and its `errors` must be a list of UTF-8-encodable strings
+  (a lone surrogate, a number or a nested list makes it unavailable), so a diagnostic can no
+  longer break artifact persistence. Known web-search limit: `http.client`
   tolerates malformed chunk delimiters (for example "XX" instead of CRLF) and returns the
   payload, so chunked framing is not verified beyond what the library checks, alongside the
   Content-Length checks above. No schema change.
