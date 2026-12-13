@@ -48,7 +48,9 @@ The root marker identifies canonical HowlDream planning. The historical
   `--prior-art-command` or `--structured-validator` now runs in its own process group and the
   whole group is killed and reaped, so a grandchild no longer outlives the query (previously
   only the direct child was killed); on a platform without process groups the manifest says
-  `hard_subprocess_direct_child` instead of `hard_subprocess`. No schema change.
+  `hard_subprocess_direct_child` instead of `hard_subprocess`. Cleanup after a kill is bounded
+  (about 2 s), so a descendant that left the group and holds the output pipes cannot stall
+  the run. No schema change.
 - **Fix: provider probes use the concrete type.** `explore`, replay, resume and the remote
   checks read built-in transport state (`config`, `adapter`, `base`) only when
   `type(provider)` is, or derives from, the built-in class. `isinstance()` honours

@@ -33,6 +33,31 @@ def _kill(process: subprocess.Popen) -> None:
         process.kill()
 
 
+# Longest the cleanup after a kill may take, whatever descendants survive.
+CLEANUP_SECONDS = 1.0
+
+
+def _reap(process: subprocess.Popen) -> None:
+    """Drain and reap a killed command in bounded time.
+
+    With the whole group dead its pipes close at once. A descendant that escaped the group
+    (its own setsid/setpgid) may still hold stdout or stderr open, so the drain is bounded:
+    when it times out the pipes are closed and the already-killed leader is reaped.
+    """
+    drained = False
+    with contextlib.suppress(Exception):  # cleanup must never mask the original error
+        process.communicate(timeout=CLEANUP_SECONDS)
+        drained = True
+    if drained:
+        return
+    for stream in (process.stdin, process.stdout, process.stderr):
+        if stream is not None:
+            with contextlib.suppress(Exception):
+                stream.close()
+    with contextlib.suppress(Exception):
+        process.wait(timeout=CLEANUP_SECONDS)
+
+
 def run_group(
     argv: Sequence[str],
     *,
@@ -58,8 +83,6 @@ def run_group(
             stdout, stderr = process.communicate(input_text, timeout=timeout)
         except BaseException:
             _kill(process)
-            # Reap the leader and drain the pipes; with the group dead they close at once.
-            with contextlib.suppress(Exception):
-                process.communicate()
+            _reap(process)
             raise
         return subprocess.CompletedProcess(list(argv), process.returncode, stdout, stderr)

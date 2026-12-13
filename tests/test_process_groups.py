@@ -105,6 +105,35 @@ def test_the_enforcement_label_is_chosen_by_platform_at_runtime(tmp_path, monkey
         valid = manifest["structured_validator_timeout_seconds"]
         return prior["enforcement"], prior["research_deadline_enforcement"], valid["enforcement"]
 
-    assert labels("posix") == ("hard_subprocess",) * 3
+    assert labels("native") == (process.enforcement_label(),) * 3
+    monkeypatch.setattr(process, "GROUP_KILL", True)
+    assert labels("groups") == ("hard_subprocess",) * 3
     monkeypatch.setattr(process, "GROUP_KILL", False)
     assert labels("other") == ("hard_subprocess_direct_child",) * 3
+
+
+ESCAPEE = """\
+import subprocess
+import sys
+import time
+
+# A grandchild in its own process group (outside the group that will be killed) that keeps
+# the inherited stdout open for 4 s.
+subprocess.Popen([sys.executable, "-c", "import time; time.sleep(4)"], process_group=0)
+time.sleep(30)
+"""
+
+
+@posix_only
+def test_cleanup_after_a_timeout_is_bounded_even_if_a_descendant_escaped_the_group(tmp_path):
+    from subprocess import TimeoutExpired
+
+    from howldream.process import run_group
+
+    script = tmp_path / "escapee.py"
+    script.write_text(ESCAPEE)
+    started = time.monotonic()
+    with pytest.raises(TimeoutExpired):
+        run_group([sys.executable, str(script)], timeout=0.4)
+    # The escaped grandchild holds stdout for 4 s; cleanup must not wait for it.
+    assert time.monotonic() - started < 3

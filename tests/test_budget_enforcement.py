@@ -14,6 +14,7 @@ from howldream.artifacts import load_run
 from howldream.contracts import ExplorationRequest
 from howldream.engine import budget_enforcement, explore, replay, resume_run, run
 from howldream.prior_art import CommandPriorArt, MockPriorArt, WebSearchPriorArt
+from howldream.process import enforcement_label
 from howldream.providers import HTTPProvider, MockProvider, RemoteCommandProvider
 from howldream.schema import Evidence, Experiment, Generation, ProviderConfig
 from howldream.structured import CommandValidator
@@ -326,12 +327,12 @@ def test_prior_art_command_limit_is_capped_disclosed_and_per_query(tmp_path):
     entry = manifest["prior_art_command_timeout_seconds"]
     assert {k: entry[k] for k in entry if k != "note"} == {
         "limit": 1,
-        "enforcement": "hard_subprocess",
+        "enforcement": enforcement_label(),
         "set_by": "exploration_budget",
         "configured_seconds": 10,
         "budget_seconds": 1,
         "research_deadline_seconds": 1,
-        "research_deadline_enforcement": "hard_subprocess",
+        "research_deadline_enforcement": enforcement_label(),
         "max_queries_per_research_call": 25,
     }
     assert "per query" in entry["note"]
@@ -365,7 +366,7 @@ def test_prior_art_and_validator_without_a_cap_keep_their_configured_limits(tmp_
     valid = manifest["structured_validator_timeout_seconds"]
     assert {k: valid[k] for k in valid if k != "note"} == {
         "limit": 30,
-        "enforcement": "hard_subprocess",
+        "enforcement": enforcement_label(),
         "set_by": "validator_command_config",
         "configured_seconds": 30,
         "budget_seconds": None,
@@ -1593,7 +1594,7 @@ def test_research_deadline_is_disclosed_per_research_call(tmp_path):
         30,
         25,
     )
-    assert command["research_deadline_enforcement"] == "hard_subprocess"
+    assert command["research_deadline_enforcement"] == enforcement_label()
     assert "research call" in command["note"] and "per query" in command["note"]
     assert "25" in command["note"]
 
