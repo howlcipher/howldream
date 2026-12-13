@@ -1,8 +1,11 @@
 """The manifest states how each budget is actually enforced, never overstated."""
 
+import json
+import subprocess
 import sys
 import time
 
+import pytest
 from howl_provider_core import CommandConfig
 
 from howldream.artifacts import load_run
@@ -313,3 +316,82 @@ def test_absent_and_api_supplied_helpers_are_never_given_a_made_up_limit(tmp_pat
     for key in ("prior_art_command_timeout_seconds", "structured_validator_timeout_seconds"):
         assert unknown[key]["enforcement"] == "unknown_api_supplied"
         assert unknown[key]["limit"] is None
+
+
+def _cli_explore(tmp_path, *flags, profile_seconds=300):
+    cfg = tmp_path / "cfg.json"
+    cfg.write_text(
+        json.dumps(
+            {
+                "argv": [sys.executable, "-c", IDEA_SCRIPT],
+                "remote": True,
+                "adapter": "generic-json",
+                "timeout_seconds": profile_seconds,
+            }
+        )
+    )
+    request = tmp_path / "request.json"
+    request.write_text(
+        ExplorationRequest(
+            request_id="cli", objective="o", budget=_explore_budget()
+        ).model_dump_json()
+    )
+    return subprocess.run(
+        [
+            sys.executable,
+            "-m",
+            "howldream.cli",
+            "explore",
+            str(request),
+            "--command-config",
+            str(cfg),
+            "--allow-remote",
+            "--output",
+            str(tmp_path / "runs"),
+            *flags,
+        ],
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+
+
+def _cli_limit(tmp_path, done):
+    run_dir = tmp_path / "runs" / json.loads(done.stdout)["exploration_id"]
+    return load_run(run_dir)["manifest"]["budget_enforcement"]["per_call_timeout_seconds"]
+
+
+def test_explore_cli_has_no_flag_effect_by_default_and_the_budget_caps_the_profile(tmp_path):
+    done = _cli_explore(tmp_path)
+    assert done.returncode == 0, done.stderr
+    entry = _cli_limit(tmp_path, done)
+    assert (entry["limit"], entry["set_by"]) == (120, "exploration_budget")
+
+
+def test_explore_cli_max_duration_seconds_raises_the_budget_up_to_the_profile(tmp_path):
+    done = _cli_explore(tmp_path, "--max-duration-seconds", "200")
+    assert done.returncode == 0, done.stderr
+    entry = _cli_limit(tmp_path, done)
+    assert (entry["limit"], entry["budget_seconds"]) == (200, 200)
+    assert entry["profile_seconds"] == 300
+
+
+def test_explore_cli_max_duration_seconds_cannot_exceed_the_profile(tmp_path):
+    done = _cli_explore(tmp_path, "--max-duration-seconds", "500")
+    assert done.returncode == 0, done.stderr
+    entry = _cli_limit(tmp_path, done)
+    assert (entry["limit"], entry["set_by"]) == (300, "operator_command_profile")
+
+
+@pytest.mark.parametrize("value", ["0", "-1", "601", "9999"])
+def test_explore_cli_rejects_a_duration_outside_the_budget_range(tmp_path, value):
+    done = _cli_explore(tmp_path, "--max-duration-seconds", value)
+    assert done.returncode == 2
+    assert "max_duration_seconds" in done.stderr
+    assert not (tmp_path / "runs").exists()
+
+
+def test_explore_cli_rejects_a_non_integer_duration(tmp_path):
+    done = _cli_explore(tmp_path, "--max-duration-seconds", "soon")
+    assert done.returncode == 2
+    assert "max-duration-seconds" in done.stderr
