@@ -57,6 +57,7 @@ from howldream.structured import STRUCTURED_TEMPLATE, CommandValidator
 from howldream.structured import all_errors as all_structured_errors
 from howldream.structured import instructions as structured_instructions
 from howldream.structured import repair_prompt as structured_repair_prompt
+from howldream.timeouts import budget_value
 from howldream.verification import extract, verify
 
 TEMPLATE_VERSION = "line_experiment/v3"  # v3: untrusted catalog context sentence
@@ -785,11 +786,17 @@ def budget_enforcement(
         mode = "http"
     elif isinstance(provider, MockProvider):
         mode = "mock"
+    elif provider is not None:
+        mode = "unknown"
     else:
         mode = "command" if kind == "command" else "mock" if kind == "mock" else "http"
     command = mode == "command"
     http = mode == "http"
-    if command:
+    if mode == "unknown":
+        # A caller-supplied provider: HowlDream can neither cap nor observe its timeout, so
+        # it is disclosed as unknown rather than with the experiment's configured number.
+        timeout = None
+    elif command:
         timeout = getattr(
             getattr(getattr(provider, "adapter", None), "config", None), "timeout_seconds", None
         )
@@ -803,12 +810,18 @@ def budget_enforcement(
         timeout = min(timeout, budget_seconds)
     per_call: dict[str, Any] = {
         "limit": timeout,
-        "enforcement": "hard_provider"
+        "enforcement": "unknown_api_supplied"
+        if mode == "unknown"
+        else "hard_provider"
         if command
         else "per_socket_operation"
         if http
         else "not_applicable",
-        "set_by": "operator_command_profile" if command else "experiment_provider_config",
+        "set_by": "caller_supplied_provider"
+        if mode == "unknown"
+        else "operator_command_profile"
+        if command
+        else "experiment_provider_config",
         # The limit is what the provider itself applies, so a direct caller with an
         # uncapped provider sees the truth: limit above budget_seconds, within_budget false.
         "within_budget": (
@@ -817,6 +830,9 @@ def budget_enforcement(
     }
     if http:
         per_call["note"] = HTTP_TIMEOUT_NOTE
+    if mode == "unknown":
+        per_call["note"] = UNKNOWN_PROVIDER_NOTE
+        per_call["budget_seconds"] = budget_seconds
     if command:
         profile = getattr(provider, "profile_timeout_seconds", timeout)
         if timeout is not None and profile is not None and timeout < profile:
@@ -837,7 +853,9 @@ def budget_enforcement(
         "max_tokens": {
             "limit": experiment.provider.max_tokens,
             "enforcement": (
-                "provider_supported"
+                "unknown_api_supplied"
+                if mode == "unknown"
+                else "provider_supported"
                 if http
                 else "advisory_not_sent"
                 if command
@@ -849,6 +867,10 @@ def budget_enforcement(
     }
 
 
+UNKNOWN_PROVIDER_NOTE = (
+    "A caller-supplied provider object: HowlDream cannot cap or observe its timeout, so no "
+    "limit is claimed."
+)
 HTTP_TIMEOUT_NOTE = (
     "urllib applies this timeout to each socket operation (connect and every read), not to a "
     "whole request, so it is not a hard per-call limit and a slow endpoint can take longer."
@@ -946,6 +968,11 @@ def run(
     resume_info: dict | None = None,
     per_call_timeout_cap: int | None = None,
 ) -> Path:
+    if per_call_timeout_cap is not None and budget_value(per_call_timeout_cap) is None:
+        raise ValueError(
+            "per_call_timeout_cap must be a whole number of seconds from 1 to 600, "
+            f"got {per_call_timeout_cap!r}"
+        )
     provider = provider_override or make_provider(experiment.provider)
     if isinstance(provider, RemoteCommandProvider):
         # A per-run copy: the operator's provider object is never changed.
@@ -1396,10 +1423,7 @@ def _recorded_timeout_cap(manifest: dict) -> int | None:
     """
     enforcement = manifest.get("budget_enforcement")
     entry = enforcement.get("per_call_timeout_seconds") if isinstance(enforcement, dict) else None
-    value = entry.get("budget_seconds") if isinstance(entry, dict) else None
-    if isinstance(value, int) and not isinstance(value, bool) and 1 <= value <= 600:
-        return value
-    return None
+    return budget_value(entry.get("budget_seconds") if isinstance(entry, dict) else None)
 
 
 def _slot_completed(record: dict) -> bool:

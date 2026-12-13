@@ -33,11 +33,16 @@ The root marker identifies canonical HowlDream planning. The historical
   `hard_provider`. For mock runs with a budget, the disclosed `limit` is min(configured,
   budget) (enforcement stays `not_applicable`), so no provider kind discloses a limit above
   the budget. `per_call_timeout_seconds.limit` is always what the provider itself applies, and
-  the new `within_budget` is true when that is within `budget_seconds`, false when it is not
-  (a caller who passes an uncapped provider to `budget_enforcement` sees the real, larger limit),
-  and null when there is no budget or no known limit. Manifests written by `run()` are always
-  true. A known concrete provider (command, HTTP or mock) decides how the entry is
-  classified, whatever kind the experiment names; only an unknown object or no provider falls
+  the new `within_budget` is true when that is within `budget_seconds`. It is true for every
+  budgeted `run()`, `explore`, replay and resume that uses the built-in providers; null when
+  there is no budget or the provider is caller-supplied; and false only for a direct
+  `budget_enforcement` call with an uncapped known provider above the budget. A
+  caller-supplied (custom) provider object is accepted but disclosed with `limit` null,
+  enforcement `unknown_api_supplied`, `set_by` `caller_supplied_provider` and a note that
+  HowlDream cannot cap or observe its timeout. `run(per_call_timeout_cap=...)` now refuses
+  anything but a whole number from 1 to 600 (the same rule replay and resume use to read the
+  recorded budget back). A known concrete provider (command, HTTP or mock) decides how the entry is
+  classified, whatever kind the experiment names; only a call with no provider object falls
   back to the experiment's kind.
   `capped()` on providers and helpers rejects non-positive, boolean and non-numeric values.
   The request budget maximum is 600 s, so under `explore` a profile between 601 and 3600 s

@@ -967,3 +967,80 @@ def test_an_uncapped_command_provider_above_the_budget_is_reported_as_it_is():
         budget_enforcement(experiment, provider)["per_call_timeout_seconds"]["within_budget"]
         is None
     )
+
+
+# -- custom providers: disclosed honestly, never capped or rejected -------------------------
+class _CustomProvider:
+    """A caller-supplied provider: HowlDream cannot cap or observe its timeout."""
+
+    def __init__(self):
+        from howldream.providers import CAPABILITIES
+
+        self.capabilities = dict(CAPABILITIES)
+
+    def generate(self, prompt, condition, index, temperature, seed):
+        from howldream.providers import Response
+
+        return Response(text="IDEA: custom", model="custom", execution={"inference_occurred": True})
+
+
+@pytest.mark.parametrize("kind", ["mock", "openai_compatible", "command"])
+def test_a_custom_provider_is_disclosed_as_unknown_never_as_a_limit(kind):
+    config = ProviderConfig(
+        kind=kind, base_url="https://x" if kind == "openai_compatible" else None, allow_remote=True
+    )
+    report = budget_enforcement(_experiment(provider=config), _CustomProvider(), 30)
+    entry = report["per_call_timeout_seconds"]
+    note = entry.pop("note")
+    assert entry == {
+        "limit": None,
+        "enforcement": "unknown_api_supplied",
+        "set_by": "caller_supplied_provider",
+        "budget_seconds": 30,
+        "within_budget": None,
+    }
+    assert "cannot cap or observe" in note
+    assert report["max_tokens"]["enforcement"] == "unknown_api_supplied"
+    no_budget = budget_enforcement(_experiment(provider=config), _CustomProvider())
+    assert no_budget["per_call_timeout_seconds"]["budget_seconds"] is None
+
+
+def test_a_custom_provider_run_is_accepted_and_its_manifest_is_honest(tmp_path):
+    path = run(
+        _experiment(), tmp_path / "r", provider_override=_CustomProvider(), per_call_timeout_cap=30
+    )
+    manifest = load_run(path)["manifest"]
+    assert manifest["status"] == "COMPLETE"
+    entry = manifest["budget_enforcement"]["per_call_timeout_seconds"]
+    assert (entry["limit"], entry["enforcement"], entry["budget_seconds"]) == (
+        None,
+        "unknown_api_supplied",
+        30,
+    )
+    # The budget is still recorded, so a later replay with a known provider is capped.
+    child = replay(path, tmp_path / "c", provider_override=MockProvider())
+    assert _per_call(child)["limit"] == 30
+
+
+def test_no_provider_still_falls_back_to_the_experiment_kind():
+    http = _experiment(
+        provider=ProviderConfig(kind="openai_compatible", base_url="https://x", allow_remote=True)
+    )
+    entry = budget_enforcement(http, None)["per_call_timeout_seconds"]
+    assert entry["enforcement"] == "per_socket_operation"
+
+
+# -- one rule for the budget, in run() and when it is read back --------------------------------
+@pytest.mark.parametrize("bad", [0, -1, 601, 10_000, True, False, 1.5, 30.0, "30"])
+def test_run_refuses_a_budget_the_manifest_reader_would_discard(tmp_path, bad):
+    with pytest.raises(ValueError, match="per_call_timeout_cap"):
+        run(_experiment(), tmp_path / "r", per_call_timeout_cap=bad)
+    assert not (tmp_path / "r").exists()
+
+
+@pytest.mark.parametrize("ok", [1, 30, 600])
+def test_run_accepts_the_budget_range_and_reads_it_back(tmp_path, ok):
+    path = run(_experiment(), tmp_path / "r", per_call_timeout_cap=ok)
+    from howldream.engine import _recorded_timeout_cap
+
+    assert _recorded_timeout_cap(load_run(path)["manifest"]) == ok

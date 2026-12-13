@@ -17,3 +17,17 @@ def check_cap(seconds: object) -> float:
     ):
         raise ValueError(f"timeout cap must be a positive number of seconds, got {seconds!r}")
     return seconds  # type: ignore[return-value]
+
+
+MAX_BUDGET_SECONDS = 600
+
+
+def budget_value(value: object) -> int | None:
+    """The per-call budget as a plain integer from 1 to 600, else None.
+
+    The one rule for a budget: ``run()`` refuses anything else, and replay and resume
+    read a recorded budget back through it, so nothing run() accepts is later discarded.
+    """
+    if isinstance(value, int) and not isinstance(value, bool) and 1 <= value <= MAX_BUDGET_SECONDS:
+        return value
+    return None
