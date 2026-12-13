@@ -60,7 +60,12 @@ The root marker identifies canonical HowlDream planning. The historical
   interrupted. Separately, a wrapper that delegates to a built-in provider without
   advertising its class (for example `Mock(wraps=real)` without `spec`) is indistinguishable
   from a custom provider and, like any caller-supplied provider, is trusted by `local_only`
-  and `provider_allowlist` (unchanged behavior). No schema change.
+  and `provider_allowlist` (unchanged behavior). A run made through a proxied built-in provider
+  (whose real configuration cannot be read without probing it) records
+  `provider_source: "proxied_builtin"` in the manifest, is `CONFIGURATION_REPLAY_NOT_GUARANTEED`,
+  and `replay` and `resume` refuse to rebuild it from `experiment.json` unless a provider
+  override is given. `NaN`, `Infinity` and `-Infinity` in command output or a search response
+  are failed queries (they are not JSON). No schema change.
 - **Fix: provider probes use the concrete type.** `explore`, replay, resume and the remote
   checks read built-in transport state (`config`, `adapter`, `base`) only when
   `type(provider)` is, or derives from, the built-in class. `isinstance()` honours

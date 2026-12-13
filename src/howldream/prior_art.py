@@ -451,13 +451,18 @@ def _no_duplicate_keys(pairs: list[tuple[str, Any]]) -> dict[str, Any]:
     return dict(pairs)
 
 
+def _reject_constant(name: str) -> Any:
+    raise ValueError(f"non-finite JSON constant {name} is not valid JSON")
+
+
 def _strict_loads(text: str) -> Any:
     """json.loads that refuses an object with a duplicate key, at any depth.
 
     Parsers disagree on which duplicate wins, so a verdict such as
-    ``{"matched": "false", "matched": true}`` is ambiguous and is a failed query.
+    ``{"matched": "false", "matched": true}`` is ambiguous and is a failed query. NaN and
+    the infinities are not JSON either.
     """
-    return json.loads(text, object_pairs_hook=_no_duplicate_keys)
+    return json.loads(text, object_pairs_hook=_no_duplicate_keys, parse_constant=_reject_constant)
 
 
 def _header_values(headers: Any, name: str) -> list[str]:

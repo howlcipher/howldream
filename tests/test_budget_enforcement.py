@@ -1821,3 +1821,61 @@ def test_a_string_false_verdict_is_not_a_wheel_reinvented(tmp_path):
         ("UNVERIFIED", None)
     ]
     assert "PRIOR_ART:" not in json.dumps(artifacts["discovery"])
+
+
+# -- a fail-closed proxy hides its configuration, so the run cannot be rebuilt without it ------
+def _proxied_explore(tmp_path, monkeypatch):
+    import weakref
+
+    real = _http_provider(monkeypatch, 300, [])
+    proxy = weakref.proxy(real)
+    run_dir, _ = explore(
+        ExplorationRequest(
+            request_id="proxied",
+            objective="o",
+            budget={
+                "max_candidates": 3,
+                "max_calls": 2,
+                "local_only": False,
+                "provider_allowlist": ["mock", "openai_compatible"],
+            },
+        ),
+        tmp_path / "e",
+        provider_override=proxy,
+    )
+    return run_dir, proxy, real
+
+
+def test_a_proxied_builtin_run_is_flagged_and_not_exactly_replayable(tmp_path, monkeypatch):
+    run_dir, *_ = _proxied_explore(tmp_path, monkeypatch)
+    manifest = load_run(run_dir)["manifest"]
+    assert manifest["provider_source"] == "proxied_builtin"
+    assert manifest["replay"] == "CONFIGURATION_REPLAY_NOT_GUARANTEED"
+    assert manifest["budget_enforcement"]["per_call_timeout_seconds"]["enforcement"] == (
+        "unknown_api_supplied"
+    )
+
+
+def test_replay_and_resume_refuse_to_rebuild_a_proxied_run_without_an_override(
+    tmp_path, monkeypatch
+):
+    run_dir, proxy, _real = _proxied_explore(tmp_path, monkeypatch)
+    assert load_run(run_dir)["manifest"]["status"] == "PARTIAL"
+    with pytest.raises(ValueError, match="proxied"):
+        replay(run_dir, tmp_path / "r0", allow_remote=True)
+    with pytest.raises(ValueError, match="proxied"):
+        resume_run(run_dir, tmp_path / "s0", allow_remote=True, max_calls=2)
+    child = replay(run_dir, tmp_path / "r1", allow_remote=True, provider_override=proxy)
+    assert load_run(child)["manifest"]["provider_source"] == "proxied_builtin"
+    resumed = resume_run(
+        run_dir, tmp_path / "s1", allow_remote=True, provider_override=proxy, max_calls=2
+    )
+    assert load_run(resumed)["manifest"]["parent_run"] == run_dir.name
+
+
+def test_ordinary_custom_providers_carry_no_proxy_flag_and_replay_as_before(tmp_path):
+    custom = run(_experiment(), tmp_path / "c", provider_override=_Scripted("IDEA: x"))
+    assert "provider_source" not in load_run(custom)["manifest"]
+    plain = run(_experiment(), tmp_path / "p")
+    assert "provider_source" not in load_run(plain)["manifest"]
+    assert load_run(replay(plain, tmp_path / "r"))["manifest"]["replay"] == "EXACT_OUTPUT_REPLAY"

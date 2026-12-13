@@ -307,7 +307,10 @@ built-in remote provider (a spec proxy, `weakref.proxy`, `Mock(spec=real, wraps=
 treated as remote and fails closed on `local_only`, `provider_allowlist`,
 `forbid_local_inference` and `--allow-remote`; a wrapper that delegates to a built-in
 without advertising its class (`Mock(wraps=real)` with no `spec`) cannot be told from a
-custom provider and is trusted like one. The same budget caps
+custom provider and is trusted like one. A run made through a proxied built-in records
+`provider_source: "proxied_builtin"` (its real configuration cannot be read), is not exactly
+replayable, and `replay` and `resume` refuse to rebuild it without a provider override. The
+same budget caps
 `--prior-art-command` (per query), the built-in web-search prior art (urllib applies its
 timeout per socket operation, so it is disclosed as `per_socket_operation`) and
 `--structured-validator` (per item), disclosed in the manifest as

@@ -454,6 +454,7 @@ _HEADER_MANIFEST_KEYS = {
     "evidence_status",
     "structured_template",
     "resume",
+    "provider_source",
     "budget_enforcement",
     "prior_art_command_timeout_seconds",
     "structured_validator_timeout_seconds",
@@ -789,11 +790,29 @@ def _command_config(provider: Any) -> Any:
     return getattr(_transport(provider, "adapter"), "config", None)
 
 
+PROXIED_BUILTIN = "proxied_builtin"
+
+
+def _is_proxied_remote(provider: Any) -> bool:
+    """An object that only claims to be a built-in remote provider (see _proxied_builtin)."""
+    return _proxied_builtin(provider, RemoteCommandProvider) or _proxied_builtin(
+        provider, HTTPProvider
+    )
+
+
+def _refuse_proxied_rebuild(manifest: dict, provider_override: Provider | None, verb: str) -> None:
+    """A run made through a proxied built-in recorded no readable provider configuration."""
+    if manifest.get("provider_source") == PROXIED_BUILTIN and provider_override is None:
+        raise ValueError(
+            f"cannot {verb} without a provider override: the parent run used a proxied "
+            "built-in provider whose configuration could not be read, so experiment.json does "
+            "not describe it"
+        )
+
+
 def _provider_is_remote(provider_override: Provider | None) -> bool:
     # Fail closed: an object that merely claims to be a remote-capable built-in is remote.
-    if _proxied_builtin(provider_override, RemoteCommandProvider) or _proxied_builtin(
-        provider_override, HTTPProvider
-    ):
+    if _is_proxied_remote(provider_override):
         return True
     if _builtin(provider_override, RemoteCommandProvider):
         config = _command_config(provider_override)
@@ -1252,6 +1271,7 @@ def run(
             if experiment.provider.kind == "mock" and type(provider) is MockProvider
             else "CONFIGURATION_REPLAY_NOT_GUARANTEED",
             "replay_available": experiment.retain_text and sanitized == snapshot,
+            **({"provider_source": PROXIED_BUILTIN} if _is_proxied_remote(provider) else {}),
             "warnings": [
                 "Verification is scoped to supplied evidence; generated text has no authority."
             ],
@@ -1604,6 +1624,7 @@ def replay(
     progress: bool = False,
 ) -> Path:
     artifacts = load_run(path)
+    _refuse_proxied_rebuild(artifacts["manifest"], provider_override, "replay")
     if not artifacts["manifest"]["replay_available"]:
         raise ValueError("replay unavailable: retention disabled or redaction changed input")
     experiment = Experiment.model_validate(artifacts["experiment"])
@@ -1719,6 +1740,7 @@ def resume_run(
     """
     artifacts = load_run(path)
     manifest = artifacts["manifest"]
+    _refuse_proxied_rebuild(manifest, provider_override, "resume")
     if manifest.get("status") != "PARTIAL":
         raise ValueError("nothing to resume: the run is not PARTIAL")
     stop = manifest.get("stop_reason") or ""

@@ -1074,3 +1074,16 @@ def test_run_group_raises_the_original_timeout_when_the_group_kill_is_denied(mon
     monkeypatch.setattr("howldream.process.os.killpg", deny)
     with pytest.raises(subprocess.TimeoutExpired):
         run_group([sys.executable, "-c", "import time; time.sleep(8)"], timeout=0.5)
+
+
+@pytest.mark.parametrize("constant", ["NaN", "Infinity", "-Infinity"])
+def test_non_finite_json_constants_in_command_output_are_a_failed_query(tmp_path, constant):
+    printed = '{"matched": true, "title": "T", "extra": ' + constant + "}"
+    outcome = _verdict_script(tmp_path, printed).research_report(FIVE_IDEAS)
+    assert outcome.match is None and (outcome.queries_run, outcome.complete) == (5, True)
+
+
+@pytest.mark.parametrize("constant", ["NaN", "Infinity", "-Infinity"])
+def test_non_finite_json_constants_in_a_search_response_are_a_failed_query(monkeypatch, constant):
+    raw = '{"results": [{' + _GOOD + ', "score": ' + constant + "}]}"
+    assert _web(monkeypatch, _Stream(raw.encode())).match is None
