@@ -32,7 +32,9 @@ The root marker identifies canonical HowlDream planning. The historical
   to each socket operation, so it is not a hard whole-request limit. Command providers stay
   `hard_provider`. For mock runs with a budget, the disclosed `limit` is min(configured,
   budget) (enforcement stays `not_applicable`), so no provider kind discloses a limit above
-  the budget.
+  the budget. A known concrete provider (command, HTTP or mock) decides how the entry is
+  classified, whatever kind the experiment names; only an unknown object or no provider falls
+  back to the experiment's kind.
   `capped()` on providers and helpers rejects non-positive, boolean and non-numeric values.
   The request budget maximum is 600 s, so under `explore` a profile between 601 and 3600 s
   never runs its full time. New manifest entries `prior_art_command_timeout_seconds` and

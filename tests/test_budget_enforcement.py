@@ -1,5 +1,6 @@
 """The manifest states how each budget is actually enforced, never overstated."""
 
+import functools
 import io
 import json
 import subprocess
@@ -790,21 +791,139 @@ def test_no_provider_kind_ever_discloses_a_limit_above_the_budget(tmp_path, monk
 def test_explore_never_discloses_a_limit_above_the_budget(tmp_path, monkeypatch, kind):
     for budget in BUDGETS:
         for configured in (30, 450):
-            _, override = _kind_setup(kind, monkeypatch, min(configured, 600))
-            allowlist = ["mock", "openai_compatible", "command"]
+            seen: list = []
+            override = None
+            provider_dict = None
+            if kind == "mock":
+                provider_dict = {"kind": "mock", "timeout_seconds": configured}
+            elif kind == "http":
+                override = _http_provider(monkeypatch, configured, seen)
+            else:
+                override = _command_provider(configured, IDEA_SCRIPT, adapter="generic-json")
             run_dir, _ = explore(
                 ExplorationRequest(
                     request_id=f"{kind}-{budget}-{configured}",
                     objective="o",
+                    provider=provider_dict,
                     budget={
                         "max_candidates": 1,
                         "max_calls": 2,
                         "max_duration_seconds": budget,
                         "local_only": False,
-                        "provider_allowlist": allowlist,
+                        "provider_allowlist": ["mock", "openai_compatible", "command"],
                     },
                 ),
                 tmp_path / f"{kind}-{budget}-{configured}",
                 provider_override=override,
             )
             _assert_within(run_dir, budget)
+            limit = _per_call(run_dir)["limit"]
+            # explore applies the budget to a mock's own configuration; otherwise the
+            # provider's own value is lowered to the budget, never raised.
+            assert limit == (budget if kind == "mock" else min(configured, budget))
+            if kind == "http":
+                assert set(seen) == {limit}
+
+
+def _rebuilding_factory(seen):
+    """A make_provider stand-in: a real HTTPProvider whose network is the recording seam."""
+
+    def build(config):
+        provider = HTTPProvider(config)
+
+        def respond(request, timeout=None):
+            seen.append(timeout)
+            body = {"choices": [{"message": {"content": "IDEA: a proposal"}}]}
+            return io.BytesIO(json.dumps(body).encode())
+
+        provider.opener.open = respond
+        return provider
+
+    return build
+
+
+def test_http_replay_and_resume_without_an_override_stay_within_the_budget(tmp_path, monkeypatch):
+    monkeypatch.setenv("HOWLDREAM_API_KEY", "fixture-secret")
+    for budget in BUDGETS:
+        for configured in (1, 30, 120, 600):
+            seen: list = []
+            monkeypatch.setattr("howldream.engine.make_provider", _rebuilding_factory(seen))
+            config = ProviderConfig(
+                kind="openai_compatible",
+                base_url="https://provider.example/v1",
+                allow_remote=True,
+                timeout_seconds=configured,
+            )
+            root = tmp_path / f"h-{budget}-{configured}"
+            parent = run(
+                _experiment(provider=config, max_calls=1),
+                root / "run",
+                per_call_timeout_cap=budget,
+            )
+            expected = min(configured, budget)
+            assert _per_call(parent)["limit"] == expected
+            children = {
+                "replay": functools.partial(replay, parent, root / "r", allow_remote=True),
+                "resume": functools.partial(
+                    resume_run, parent, root / "s", allow_remote=True, max_calls=2
+                ),
+            }
+            for name, child in children.items():
+                seen.clear()
+                path = child()
+                entry = _per_call(path)
+                assert entry["budget_seconds"] == budget, name
+                assert entry["limit"] <= budget, name
+                assert entry["limit"] == expected, name
+                assert seen and set(seen) == {entry["limit"]}, name
+
+
+# -- a known concrete provider decides the classification, whatever the experiment says ----
+def test_a_command_experiment_with_an_http_override_discloses_the_http_provider(
+    tmp_path, monkeypatch
+):
+    seen: list = []
+    provider = _http_provider(monkeypatch, 300, seen)
+    experiment = _experiment(provider=ProviderConfig(kind="command", allow_remote=True))
+    path = run(experiment, tmp_path / "r", provider_override=provider, per_call_timeout_cap=30)
+    entry = _per_call(path)
+    assert (entry["limit"], entry["enforcement"]) == (30, "per_socket_operation")
+    assert entry["budget_seconds"] == 30
+    assert "profile_seconds" not in entry
+    assert set(seen) == {30}
+
+
+def test_a_command_experiment_with_a_mock_override_is_not_a_command_limit(tmp_path):
+    experiment = _experiment(provider=ProviderConfig(kind="command", allow_remote=True))
+    path = run(
+        experiment, tmp_path / "r", provider_override=MockProvider(), per_call_timeout_cap=30
+    )
+    entry = _per_call(path)
+    assert (entry["limit"], entry["enforcement"]) == (30, "not_applicable")
+    assert "profile_seconds" not in entry
+    report = budget_enforcement(experiment, MockProvider())
+    assert report["max_tokens"]["enforcement"] == "not_applicable"
+
+
+def test_an_http_experiment_with_a_command_override_discloses_the_command_provider(tmp_path):
+    http = _experiment(
+        provider=ProviderConfig(kind="openai_compatible", base_url="https://x", allow_remote=True)
+    )
+    provider = _command_provider(450, IDEA_SCRIPT, adapter="generic-json")
+    entry = budget_enforcement(http, provider.capped(60), 60)["per_call_timeout_seconds"]
+    assert (entry["limit"], entry["enforcement"], entry["profile_seconds"]) == (
+        60,
+        "hard_provider",
+        450,
+    )
+    assert entry["set_by"] == "exploration_budget"
+    assert budget_enforcement(http, provider)["max_tokens"]["enforcement"] == "advisory_not_sent"
+
+
+def test_a_mock_experiment_with_an_http_override_discloses_the_http_provider(tmp_path, monkeypatch):
+    seen: list = []
+    provider = _http_provider(monkeypatch, 300, seen)
+    path = run(_experiment(), tmp_path / "r", provider_override=provider, per_call_timeout_cap=30)
+    entry = _per_call(path)
+    assert (entry["limit"], entry["enforcement"]) == (30, "per_socket_operation")
+    assert set(seen) == {30}

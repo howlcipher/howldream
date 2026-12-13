@@ -777,12 +777,18 @@ def budget_enforcement(
     profile and the budget are both recorded so the cap is visible, not implied.
     """
     kind = experiment.provider.kind
-    command = isinstance(provider, RemoteCommandProvider) or kind == "command"
-    # Classify by the provider actually used, falling back to the experiment's kind.
-    http = not command and (
-        isinstance(provider, HTTPProvider)
-        or (not isinstance(provider, MockProvider) and kind != "mock")
-    )
+    # A known concrete provider decides the semantics; only an unknown object or no provider
+    # at all falls back to the experiment's configured kind.
+    if isinstance(provider, RemoteCommandProvider):
+        mode = "command"
+    elif isinstance(provider, HTTPProvider):
+        mode = "http"
+    elif isinstance(provider, MockProvider):
+        mode = "mock"
+    else:
+        mode = "command" if kind == "command" else "mock" if kind == "mock" else "http"
+    command = mode == "command"
+    http = mode == "http"
     if command:
         timeout = getattr(
             getattr(getattr(provider, "adapter", None), "config", None), "timeout_seconds", None
@@ -827,7 +833,7 @@ def budget_enforcement(
             "limit": experiment.provider.max_tokens,
             "enforcement": (
                 "provider_supported"
-                if kind in {"ollama", "openai_compatible"} and not command
+                if http
                 else "advisory_not_sent"
                 if command
                 else "not_applicable"
