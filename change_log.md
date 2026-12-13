@@ -57,6 +57,7 @@ The root marker identifies canonical HowlDream planning. The historical
   that never initialises the built-in transport runs and is disclosed as `unknown_api_supplied`
   instead of crashing. `manifest.replay` is `EXACT_OUTPUT_REPLAY` only for the built-in mock,
   not for a custom, falsy or subclassed provider on a mock experiment.
+  Transport attributes are read only on built-in provider types, never on unrelated objects.
   `capped()` on providers and helpers rejects non-positive, boolean and non-numeric values.
   The request budget maximum is 600 s, so under `explore` a profile between 601 and 3600 s
   never runs its full time. New manifest entries `prior_art_command_timeout_seconds` and

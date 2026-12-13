@@ -1309,3 +1309,50 @@ def test_a_custom_provider_run_is_not_advertised_as_exactly_replayable(tmp_path)
     assert load_run(plain)["manifest"]["replay"] == "EXACT_OUTPUT_REPLAY"
     mock = run(_experiment(), tmp_path / "m", provider_override=MockProvider())
     assert load_run(mock)["manifest"]["replay"] == "EXACT_OUTPUT_REPLAY"
+
+
+# -- unrelated providers are never probed for built-in transport attributes -------------------
+class _HostileProvider:
+    """Not a built-in subclass; touching adapter, config or base would raise."""
+
+    def __init__(self):
+        from howldream.providers import CAPABILITIES
+
+        self.capabilities = dict(CAPABILITIES)
+
+    @property
+    def adapter(self):
+        raise RuntimeError("adapter must not be read")
+
+    @property
+    def config(self):
+        raise RuntimeError("config must not be read")
+
+    @property
+    def base(self):
+        raise RuntimeError("base must not be read")
+
+    def generate(self, prompt, condition, index, temperature, seed):
+        from howldream.providers import Response
+
+        return Response(text="IDEA: hostile", model="h", execution={"inference_occurred": True})
+
+
+def test_a_provider_that_raises_on_transport_attributes_runs_everywhere(tmp_path):
+    provider = _HostileProvider()
+    run_dir, _ = explore(
+        ExplorationRequest(
+            request_id="hostile",
+            objective="o",
+            budget={"max_candidates": 3, "max_calls": 2, "forbid_local_inference": True},
+        ),
+        tmp_path / "e",
+        provider_override=provider,
+    )
+    entry = _per_call(run_dir)
+    assert (entry["enforcement"], entry["limit"]) == ("unknown_api_supplied", None)
+    child = replay(run_dir, tmp_path / "r", provider_override=provider)
+    assert _per_call(child)["enforcement"] == "unknown_api_supplied"
+    assert load_run(run_dir)["manifest"]["status"] == "PARTIAL"
+    resumed = resume_run(run_dir, tmp_path / "s", provider_override=provider, max_calls=2)
+    assert _per_call(resumed)["enforcement"] == "unknown_api_supplied"

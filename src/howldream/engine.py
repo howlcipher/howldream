@@ -730,7 +730,8 @@ def _transport(provider: Any, name: str) -> Any:
     """A built-in provider's transport state, or None when a subclass never initialised it.
 
     A subclass may implement generate() and capabilities itself without running the
-    built-in __init__; such an object is treated as an unknown provider, not a crash.
+    built-in __init__; such an object is treated as an unknown provider, not a crash. Call it
+    only after an isinstance check for the matching built-in type, never on an unrelated object.
     """
     return getattr(provider, name, None)
 
@@ -761,16 +762,20 @@ def resolve_provider_config(
     config = base_config.model_copy()
     if provider_override is None:
         return config
-    command_config = _command_config(provider_override)
-    if isinstance(provider_override, RemoteCommandProvider) and command_config is not None:
-        config.kind = "command"
-        config.allow_remote = bool(command_config.remote)
-        config.model = command_config.model or "command"
-        config.base_url = None
-        return config
-    http_config = _transport(provider_override, "config")
-    if isinstance(provider_override, HTTPProvider) and http_config is not None:
-        return http_config.model_copy()
+    # Transport state is read only inside the matching type check: an unrelated provider
+    # (whose attributes may raise) is never probed.
+    if isinstance(provider_override, RemoteCommandProvider):
+        command_config = _command_config(provider_override)
+        if command_config is not None:
+            config.kind = "command"
+            config.allow_remote = bool(command_config.remote)
+            config.model = command_config.model or "command"
+            config.base_url = None
+            return config
+    if isinstance(provider_override, HTTPProvider):
+        http_config = _transport(provider_override, "config")
+        if http_config is not None:
+            return http_config.model_copy()
     if isinstance(provider_override, MockProvider):
         config.kind = "mock"
         config.allow_remote = False
