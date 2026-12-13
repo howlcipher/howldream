@@ -7,6 +7,87 @@ The root marker identifies canonical HowlDream planning. The historical
 
 ## Unreleased
 
+- **Behavior change: the exploration budget now bounds each prior-art research call.** The
+  up to 25 queries of one research call (`--prior-art-command` or the built-in web search)
+  share the budget as a research deadline: each query gets the smaller of its own limit and
+  the time left, and queries still waiting when it passes are skipped. The manifest
+  `prior_art_command_timeout_seconds` gains `research_deadline_seconds`,
+  `research_deadline_enforcement` (`hard_subprocess`, `checked_between_queries`, `none`,
+  `not_configured` or `unknown_api_supplied`) and `max_queries_per_research_call`; its note
+  now explains the shared deadline. The web search checks the deadline between queries and
+  urllib has no DNS timeout, so it can overrun. Built-in researchers record a
+  `prior_art_research` summary (counts, deadline, `complete`, `stopped_by`; no query text or
+  timings) on each candidate record. A no-match result that stopped at the deadline is
+  `PRIOR_ART_INCONCLUSIVE` in `explore` provenance (an additive value in the existing
+  free-form `novelty_status` extra), adds an unresolved issue and one
+  `PRIOR_ART_RESEARCH_INCOMPLETE` run warning; it adds no `PRIOR_ART:` family, triggers no
+  retry and does not change candidate status. Whether a timeout was a deadline cut is
+  decided when the query is dispatched (the query was bounded by the time left, not by its
+  own limit), not by comparing clock readings afterwards, and the research clock starts
+  before the query list is built. A query that fails for another reason still reads as no
+  match (scope limit). The budget is still per call: by owner decision there is
+  no whole-run deadline, and `budget_enforcement.whole_run_deadline` now carries a note
+  saying so, conditional on the provider: built-in command calls are hard-bounded, HTTP
+  and web search are bounded per socket operation and can overrun, and a caller-supplied
+  provider's enforcement is unknown, so total time is not guaranteed by these limits. The
+  built-in web search also no longer aborts a run on a response it cannot use (JSON that is
+  not an object, non-list results, a hit that is not an object, undecodable or truncated
+  bodies, `http.client` errors); each is a failed query that reads as no match. A truncated
+  body (shorter than its Content-Length, or at the 100 000-byte read cap with data pending),
+  a non-list `results` that would fall through to `hits`, a malformed hit after a matching
+  one, deeply nested JSON (`RecursionError`) and non-UTF-8 command output are failed queries
+  too, for both built-in researchers. `forbid_local_inference` now also rejects a proxied
+  command provider, and the incomplete-research warning counts cut queries as well as skipped
+  ones. A declared Content-Length above the read cap, a present non-string `title`,
+  `content`, `snippet` or `url`, any text a UTF-8 store cannot hold (lone surrogates), and a
+  command match whose fields are not strings (or `matched_terms` not a list of strings) are
+  failed queries as well; checkpoint recovery ignores non-integer research counts. Conflicting or invalid
+  duplicate Content-Length headers and a supplied non-string `source_ref` or `url` (even a
+  falsy one) are failed queries too, and a command's `matched`/`captured` verdict must be a JSON
+  boolean (the string "false" or the number 1 no longer counts as a match). A timed-out
+  `--prior-art-command` or `--structured-validator` now runs in its own process group and the
+  whole group is killed and reaped, so a grandchild no longer outlives the query (previously
+  only the direct child was killed); on a platform without process groups the manifest says
+  `hard_subprocess_direct_child` instead of `hard_subprocess`. Cleanup after a kill is bounded
+  (about 2 s), so a descendant that left the group and holds the output pipes cannot stall
+  the run. Responses and command output are also failed queries when they carry duplicate
+  JSON keys at any depth, or when a web response has Transfer-Encoding beside Content-Length.
+  Helper commands are read as UTF-8 on stdout only (stderr is discarded, so non-UTF-8 stderr
+  no longer fails a call), a denied group kill falls back to killing the direct child so the
+  timeout is still reported as a cut, and an interruption (Ctrl+C) after the leader was reaped still kills the workers it
+  started (a process group id is not reused while the group has members), while the
+  direct-child fallback never signals a reaped pid. Limits: on
+  Windows, after a direct-child kill the cleanup can still block until a descendant that
+  inherited the output pipes exits, because CPython's Windows pipe reader threads cannot be
+  interrupted. Separately, a wrapper that delegates to a built-in provider without
+  advertising its class (for example `Mock(wraps=real)` without `spec`) is indistinguishable
+  from a custom provider and, like any caller-supplied provider, is trusted by `local_only`
+  and `provider_allowlist` (unchanged behavior). A run made through a proxied built-in provider
+  (whose real configuration cannot be read without probing it) records
+  `provider_source: "proxied_builtin"` in the manifest, is `CONFIGURATION_REPLAY_NOT_GUARANTEED`,
+  and `replay` and `resume` refuse to rebuild it from `experiment.json` unless a provider
+  override is given. `NaN`, `Infinity` and `-Infinity` in command output or a search response
+  are failed queries (they are not JSON), as are numbers that overflow to infinity such as
+  `1e400`; the structured validator's verdict is read with the same strict parser (a duplicate
+  key or non-finite number makes it unavailable, never valid). If a killed helper cannot be
+  reaped, the call no longer waits for it without limit. A structured validator whose output is longer than its 100 000-character cap is unavailable
+  (it is never parsed as a prefix), and its `errors` must be a list of UTF-8-encodable strings
+  (a lone surrogate, a number or a nested list makes it unavailable), so a diagnostic can no
+  longer break artifact persistence. Known web-search limit: `http.client`
+  tolerates malformed chunk delimiters (for example "XX" instead of CRLF) and returns the
+  payload, so chunked framing is not verified beyond what the library checks, alongside the
+  Content-Length checks above. No schema change.
+- **Fix: provider probes use the concrete type.** `explore`, replay, resume and the remote
+  checks read built-in transport state (`config`, `adapter`, `base`) only when
+  `type(provider)` is, or derives from, the built-in class. `isinstance()` honours
+  `__class__`, so a spec proxy such as `Mock(spec=HTTPProvider)` was probed and could crash
+  the run. An object that only claims to be an `HTTPProvider` or `RemoteCommandProvider`
+  (a spec proxy, `weakref.proxy`, a `Mock` wrapping a real provider) is now treated as
+  remote without reading any attribute, so it fails closed: `local_only`, the
+  `provider_allowlist` (checked as `openai_compatible` or `command`), `forbid_local_inference`
+  (its endpoint cannot be verified) and the `--allow-remote` requirement of replay and resume
+  all apply to it. It is still disclosed as `unknown_api_supplied` with a null limit. Real
+  subclasses are still recognised.
 - **Behavior change: the exploration duration budget now caps command timeouts.**
   `explore` previously applied `budget.max_duration_seconds` (default 120) only to HTTP
   providers, so a command profile with a longer `timeout_seconds` (for example 450 or up to

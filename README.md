@@ -302,11 +302,36 @@ lower). The budget is recorded for every provider kind. HTTP timeouts are disclo
 request); only command timeouts are `hard_provider`. A mock run never discloses a limit
 above its budget. Only the exact built-in provider and helper types are capped; a subclass
 or other caller-supplied object is accepted unchanged and disclosed as
-`unknown_api_supplied`, with no limit claimed. The same budget caps
+`unknown_api_supplied`, with no limit claimed. An object that only claims to be a
+built-in remote provider (a spec proxy, `weakref.proxy`, `Mock(spec=real, wraps=real)`) is
+treated as remote and fails closed on `local_only`, `provider_allowlist`,
+`forbid_local_inference` and `--allow-remote`; a wrapper that delegates to a built-in
+without advertising its class (`Mock(wraps=real)` with no `spec`) cannot be told from a
+custom provider and is trusted like one. A run made through a proxied built-in records
+`provider_source: "proxied_builtin"` (its real configuration cannot be read), is not exactly
+replayable, and `replay` and `resume` refuse to rebuild it without a provider override. The
+same budget caps
 `--prior-art-command` (per query), the built-in web-search prior art (urllib applies its
 timeout per socket operation, so it is disclosed as `per_socket_operation`) and
 `--structured-validator` (per item), disclosed in the manifest as
-`prior_art_command_timeout_seconds` and `structured_validator_timeout_seconds`. Replay
+`prior_art_command_timeout_seconds` and `structured_validator_timeout_seconds`. The budget
+also bounds each prior-art research call: the up to 25 queries of one call share it as
+`research_deadline_seconds`, each query gets the smaller of its limit and the time left,
+and queries still waiting are skipped (`hard_subprocess` for the command, which kills its
+whole process group, `hard_subprocess_direct_child` where process groups are unavailable, where a descendant
+holding the output pipes can still delay cleanup on Windows; the web search
+checks it between queries and urllib has no DNS timeout, so it can overrun). A candidate
+whose research stopped at the deadline without a match records `prior_art_research` with
+`complete: false`, gets novelty status `PRIOR_ART_INCONCLUSIVE` and a
+`PRIOR_ART_RESEARCH_INCOMPLETE` run warning: no match there is inconclusive, not novelty.
+A failed query still reads as no match. Web-search responses are checked for a short or
+oversized body and ambiguous framing, but `http.client` tolerates malformed chunk delimiters
+and returns the payload, so chunked framing is verified only as far as the library does. By owner decision there is no whole-run deadline
+(`whole_run_deadline` says so, conditional on the provider). Total time is bounded by
+`max_calls`, retries and the per-call limits only as far as each is enforced: built-in
+command calls are hard-bounded, HTTP and web-search calls are bounded per socket operation
+and can overrun (DNS, repeated reads), and a caller-supplied provider's enforcement is
+unknown, so total time is not guaranteed. Replay
 and resume carry the recorded budget, whatever provider recorded it; runs from before the
 cap existed stay uncapped. The request budget maximum is 600 seconds, so under `explore` a
 profile between 601 and 3600 seconds never runs its full time. To allow a long profile,

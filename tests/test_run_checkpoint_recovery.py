@@ -610,3 +610,97 @@ def test_recovery_restores_exactly_the_families_run_added(tmp_path, monkeypatch,
     recover_run(_only_run(tmp_path / "b"))
     assert seen["recovered"] == seen["in_process"]
     assert seen["in_process"]  # the scenario really added labels
+
+
+def test_recovery_keeps_incomplete_prior_art_research_and_its_warning(tmp_path, monkeypatch):
+    """A research record is part of the checkpointed generation; recovery must not drop it."""
+    from types import SimpleNamespace
+
+    from howldream.prior_art import CommandPriorArt
+
+    clock = SimpleNamespace(now=0.0)
+
+    def fake_run(argv, *, timeout, **_):
+        clock.now += min(8, timeout)
+        if 8 > timeout:
+            raise subprocess.TimeoutExpired(argv, timeout)
+        return subprocess.CompletedProcess(argv, 0, stdout="{}", stderr="")
+
+    monkeypatch.setattr("howldream.prior_art.time", SimpleNamespace(monotonic=lambda: clock.now))
+    monkeypatch.setattr("howldream.prior_art.run_group", fake_run)
+
+    class FiveIdeas(MockProvider):
+        def generate(self, prompt, condition, index, temperature, seed):
+            response = super().generate(prompt, condition, index, temperature, seed)
+            response.text = "\n".join(
+                f"IDEA: {topic}"
+                for topic in (
+                    "bloom filter triage cache",
+                    "gossip consensus ledger",
+                    "lattice compaction scheduler",
+                    "zero copy page mapper",
+                    "vector clock arbiter",
+                )
+            )
+            return response
+
+    class Died(BaseException):
+        pass
+
+    monkeypatch.setattr(engine, "persist", lambda *_a, **_k: (_ for _ in ()).throw(Died()))
+    with pytest.raises(Died):
+        run(
+            _experiment(generation=Generation(candidates=1, temperature=1.1), max_calls=2),
+            tmp_path,
+            provider_override=FiveIdeas(),
+            prior_art_researcher=CommandPriorArt("search {query}", timeout_seconds=10),
+            per_call_timeout_cap=20,
+        )
+    monkeypatch.undo()
+    path = _only_run(tmp_path)
+    recover_run(path)
+    recovered = load_run(path)
+    research = recovered["candidates"][0]["prior_art_research"]
+    assert (research["complete"], research["queries_skipped"]) == (False, 2)
+    assert [
+        w
+        for w in recovered["manifest"]["warnings"]
+        if w.startswith("PRIOR_ART_RESEARCH_INCOMPLETE")
+    ] == [
+        (
+            "PRIOR_ART_RESEARCH_INCOMPLETE: 1 candidate record(s) stopped at the research "
+            "deadline; 2 queries skipped and 1 cut off; a no-match result there is inconclusive"
+        )
+    ]
+
+
+@pytest.mark.parametrize(
+    "research",
+    [
+        {"complete": False, "queries_skipped": "2", "queries_cut_by_deadline": None},
+        {"complete": False, "queries_skipped": True, "queries_cut_by_deadline": [1]},
+        {"complete": False},
+    ],
+)
+def test_recovery_ignores_non_integer_research_counts(tmp_path, monkeypatch, research):
+    path = _leave_checkpoint(tmp_path, monkeypatch, MockProvider())
+    ck = path / CHECKPOINT_NAME
+    lines = ck.read_text().splitlines()
+    for number, raw in enumerate(lines):
+        entry = json.loads(raw)
+        if entry.get("kind") == "generation" and entry.get("group") == "candidates":
+            entry["record"]["prior_art_research"] = research
+            lines[number] = json.dumps(entry)
+            break
+    else:
+        pytest.fail("no candidate record in the checkpoint")
+    ck.write_text("\n".join(lines) + "\n")
+    recover_run(path)
+    artifacts = load_run(path)
+    assert artifacts["candidates"][0]["prior_art_research"] == research
+    warnings = [
+        w
+        for w in artifacts["manifest"]["warnings"]
+        if w.startswith("PRIOR_ART_RESEARCH_INCOMPLETE")
+    ]
+    assert warnings and "0 queries skipped" in warnings[0]

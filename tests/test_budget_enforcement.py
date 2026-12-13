@@ -14,6 +14,7 @@ from howldream.artifacts import load_run
 from howldream.contracts import ExplorationRequest
 from howldream.engine import budget_enforcement, explore, replay, resume_run, run
 from howldream.prior_art import CommandPriorArt, MockPriorArt, WebSearchPriorArt
+from howldream.process import enforcement_label
 from howldream.providers import HTTPProvider, MockProvider, RemoteCommandProvider
 from howldream.schema import Evidence, Experiment, Generation, ProviderConfig
 from howldream.structured import CommandValidator
@@ -69,7 +70,9 @@ def test_command_runs_record_the_profile_timeout_actually_in_effect():
         "within_budget": None,
     }
     assert report["max_tokens"]["enforcement"] == "advisory_not_sent"
-    assert report["whole_run_deadline"] == {"limit": None, "enforcement": "none"}
+    whole = report["whole_run_deadline"]
+    assert (whole["limit"], whole["enforcement"]) == (None, "none")
+    assert "no whole-run deadline" in whole["note"]
 
 
 def test_a_lower_budget_is_the_disclosed_limit_and_names_its_source():
@@ -324,10 +327,13 @@ def test_prior_art_command_limit_is_capped_disclosed_and_per_query(tmp_path):
     entry = manifest["prior_art_command_timeout_seconds"]
     assert {k: entry[k] for k in entry if k != "note"} == {
         "limit": 1,
-        "enforcement": "hard_subprocess",
+        "enforcement": enforcement_label(),
         "set_by": "exploration_budget",
         "configured_seconds": 10,
         "budget_seconds": 1,
+        "research_deadline_seconds": 1,
+        "research_deadline_enforcement": enforcement_label(),
+        "max_queries_per_research_call": 25,
     }
     assert "per query" in entry["note"]
     assert "25" in entry["note"]
@@ -360,7 +366,7 @@ def test_prior_art_and_validator_without_a_cap_keep_their_configured_limits(tmp_
     valid = manifest["structured_validator_timeout_seconds"]
     assert {k: valid[k] for k in valid if k != "note"} == {
         "limit": 30,
-        "enforcement": "hard_subprocess",
+        "enforcement": enforcement_label(),
         "set_by": "validator_command_config",
         "configured_seconds": 30,
         "budget_seconds": None,
@@ -581,7 +587,8 @@ def test_web_search_prior_art_is_capped_and_honestly_labelled(tmp_path, monkeypa
     monkeypatch.setattr("urllib.request.urlopen", fake_urlopen)
     researcher = WebSearchPriorArt("https://search.example/api", timeout_seconds=5)
     manifest = _manifest(tmp_path, prior_art_researcher=researcher, per_call_timeout_cap=1)
-    assert seen and set(seen) == {1}
+    # min(limit, time left in the research call): never above 1, always positive
+    assert seen and 0.5 < seen[0] <= 1 and all(0 < t <= 1 for t in seen)
     entry = manifest["prior_art_command_timeout_seconds"]
     assert (entry["limit"], entry["enforcement"], entry["set_by"]) == (
         1,
@@ -1356,3 +1363,554 @@ def test_a_provider_that_raises_on_transport_attributes_runs_everywhere(tmp_path
     assert load_run(run_dir)["manifest"]["status"] == "PARTIAL"
     resumed = resume_run(run_dir, tmp_path / "s", provider_override=provider, max_calls=2)
     assert _per_call(resumed)["enforcement"] == "unknown_api_supplied"
+
+
+# -- spec proxies advertise a built-in class through __class__ but are not that class ---------
+def _proxy(cls, raising=("config", "adapter", "base")):
+    """A Mock(spec=cls): isinstance() is True, type() is not, and transport reads raise."""
+    from unittest import mock
+
+    from howldream.providers import CAPABILITIES, Response
+
+    proxy = mock.Mock(spec=cls)
+    for name in raising:
+        setattr(
+            type(proxy),
+            name,
+            mock.PropertyMock(side_effect=RuntimeError(f"{name} must not be read")),
+        )
+    proxy.capabilities = dict(CAPABILITIES)
+    proxy.generate = lambda prompt, condition, index, temperature, seed: Response(
+        text="IDEA: proxied", model="proxy", execution={"inference_occurred": True}
+    )
+    return proxy
+
+
+def _partial_default_explore(tmp_path):
+    run_dir, _ = explore(
+        ExplorationRequest(
+            request_id="parent", objective="o", budget={"max_candidates": 3, "max_calls": 2}
+        ),
+        tmp_path / "parent",
+    )
+    assert load_run(run_dir)["manifest"]["status"] == "PARTIAL"
+    return run_dir
+
+
+@pytest.mark.parametrize("cls", [HTTPProvider, RemoteCommandProvider])
+def test_spec_proxies_of_remote_builtins_run_as_unknown_once_remote_is_allowed(tmp_path, cls):
+    proxy = _proxy(cls)
+    assert isinstance(proxy, cls) and type(proxy) is not cls
+    parent = _partial_default_explore(tmp_path)
+    run_dir, _ = explore(
+        ExplorationRequest(
+            request_id="proxy",
+            objective="o",
+            budget={
+                "max_candidates": 3,
+                "max_calls": 2,
+                "local_only": False,
+                "provider_allowlist": ["mock", "openai_compatible", "command"],
+            },
+        ),
+        tmp_path / "e",
+        provider_override=proxy,
+    )
+    entry = _per_call(run_dir)
+    assert (entry["enforcement"], entry["limit"]) == ("unknown_api_supplied", None)
+    child = replay(parent, tmp_path / "r", allow_remote=True, provider_override=proxy)
+    assert _per_call(child)["enforcement"] == "unknown_api_supplied"
+    resumed = resume_run(
+        parent, tmp_path / "s", allow_remote=True, provider_override=proxy, max_calls=2
+    )
+    assert _per_call(resumed)["enforcement"] == "unknown_api_supplied"
+
+
+def test_a_spec_proxy_of_the_mock_provider_runs_everywhere_as_unknown(tmp_path):
+    proxy = _proxy(MockProvider)
+    run_dir, _ = explore(
+        ExplorationRequest(
+            request_id="proxy",
+            objective="o",
+            budget={"max_candidates": 3, "max_calls": 2, "forbid_local_inference": True},
+        ),
+        tmp_path / "e",
+        provider_override=proxy,
+    )
+    assert _per_call(run_dir)["enforcement"] == "unknown_api_supplied"
+    child = replay(run_dir, tmp_path / "r", provider_override=proxy)
+    assert _per_call(child)["enforcement"] == "unknown_api_supplied"
+    resumed = resume_run(run_dir, tmp_path / "s", provider_override=proxy, max_calls=2)
+    assert _per_call(resumed)["enforcement"] == "unknown_api_supplied"
+
+
+def _transparent_proxies(monkeypatch):
+    """Transparent proxies around real remote providers: isinstance() lies, type() does not."""
+    import weakref
+    from unittest import mock
+
+    http = _http_provider(monkeypatch, 300, [])
+    command = _command_provider(300)
+    return [
+        ("weakref-http", weakref.proxy(http), http),
+        ("weakref-command", weakref.proxy(command), command),
+        ("mock-wraps-http", mock.Mock(spec=http, wraps=http), http),
+        ("mock-wraps-command", mock.Mock(spec=command, wraps=command), command),
+    ]
+
+
+def test_transparent_proxies_of_remote_providers_fail_closed_on_every_gate(tmp_path, monkeypatch):
+    from howldream.engine import _provider_is_remote
+
+    parent = _partial_default_explore(tmp_path)
+    for name, proxy, real in _transparent_proxies(monkeypatch):
+        assert isinstance(proxy, type(real)) and type(proxy) is not type(real), name
+        assert _provider_is_remote(proxy) is True, name
+        with pytest.raises(ValueError, match="local_only"):
+            explore(
+                ExplorationRequest(
+                    request_id="p",
+                    objective="o",
+                    budget={"provider_allowlist": ["mock", "openai_compatible", "command"]},
+                ),
+                tmp_path / f"lo-{name}",
+                provider_override=proxy,
+            )
+        with pytest.raises(ValueError, match="provider_allowlist"):
+            explore(
+                ExplorationRequest(request_id="p", objective="o", budget={"local_only": False}),
+                tmp_path / f"al-{name}",
+                provider_override=proxy,
+            )
+        with pytest.raises(ValueError, match="--allow-remote"):
+            replay(parent, tmp_path / f"re-{name}", provider_override=proxy)
+        with pytest.raises(ValueError, match="--allow-remote"):
+            resume_run(parent, tmp_path / f"rs-{name}", provider_override=proxy, max_calls=2)
+
+
+def test_forbid_local_inference_rejects_any_proxy_whose_location_cannot_be_verified(
+    tmp_path, monkeypatch
+):
+    proxies = [p for _, p, _ in _transparent_proxies(monkeypatch)]
+    proxies += [_proxy(HTTPProvider), _proxy(RemoteCommandProvider)]
+    for proxy in proxies:
+        with pytest.raises(ValueError, match="local_inference_forbidden"):
+            explore(
+                ExplorationRequest(
+                    request_id="p",
+                    objective="o",
+                    budget={
+                        "local_only": False,
+                        "forbid_local_inference": True,
+                        "provider_allowlist": ["mock", "openai_compatible", "command"],
+                    },
+                ),
+                tmp_path / "f",
+                provider_override=proxy,
+            )
+
+
+def test_a_spec_of_a_real_provider_instance_is_remote_and_never_probed(monkeypatch):
+    from unittest import mock
+
+    from howldream.engine import _provider_is_remote
+
+    real = _http_provider(monkeypatch, 300, [])
+    proxy = mock.Mock(spec=real)
+    type(proxy).config = mock.PropertyMock(side_effect=RuntimeError("config must not be read"))
+    type(proxy).base = mock.PropertyMock(side_effect=RuntimeError("base must not be read"))
+    assert isinstance(proxy, HTTPProvider)
+    assert _provider_is_remote(proxy) is True
+
+
+def test_probe_helpers_use_the_concrete_type(monkeypatch):
+    from howldream.engine import _provider_is_remote, resolve_provider_config
+
+    # A proxy of a remote built-in is remote (fail closed) without reading any attribute.
+    assert _provider_is_remote(_proxy(HTTPProvider)) is True
+    assert _provider_is_remote(_proxy(RemoteCommandProvider)) is True
+    assert _provider_is_remote(_proxy(MockProvider)) is False
+    assert resolve_provider_config(ProviderConfig(model="x"), _proxy(MockProvider)).model == "x"
+    assert resolve_provider_config(ProviderConfig(model="x"), _proxy(HTTPProvider)).model == "x"
+    # Real built-ins and real subclasses are still recognised.
+    real = _http_provider(monkeypatch, 300, [])
+    assert _provider_is_remote(real) is True
+    assert _provider_is_remote(_SubHTTP(real.config)) is True
+    assert _provider_is_remote(_command_provider(300)) is True
+    assert resolve_provider_config(ProviderConfig(), MockProvider()).model == "fixture-v1"
+
+
+# -- the prior-art research deadline: the budget bounds each research call -----------------------
+FIVE_IDEAS = "\n".join(
+    f"IDEA: {topic}"
+    for topic in (
+        "bloom filter triage cache",
+        "gossip consensus ledger",
+        "lattice compaction scheduler",
+        "zero copy page mapper",
+        "vector clock arbiter",
+    )
+)
+
+
+def _slow_research(monkeypatch, work):
+    """Fake clock and subprocess for CommandPriorArt only: each query takes ``work`` seconds."""
+    from types import SimpleNamespace
+
+    clock = SimpleNamespace(now=0.0)
+
+    def fake_run(argv, *, timeout, **_):
+        if work > timeout:
+            clock.now += timeout
+            raise subprocess.TimeoutExpired(argv, timeout)
+        clock.now += work
+        return subprocess.CompletedProcess(argv, 0, stdout="{}", stderr="")
+
+    monkeypatch.setattr("howldream.prior_art.time", SimpleNamespace(monotonic=lambda: clock.now))
+    monkeypatch.setattr("howldream.prior_art.run_group", fake_run)
+
+
+def _research_run(tmp_path, name="r", **extra):
+    experiment = _experiment()
+    path = run(
+        experiment,
+        tmp_path / name,
+        provider_override=_Scripted(FIVE_IDEAS),
+        per_call_timeout_cap=20,
+        **extra,
+    )
+    return load_run(path)
+
+
+def test_research_deadline_is_disclosed_per_research_call(tmp_path):
+    def entry(researcher, cap):
+        kwargs = {} if cap is None else {"per_call_timeout_cap": cap}
+        name = f"{type(researcher).__name__}{cap}"
+        manifest = _manifest(tmp_path, name, prior_art_researcher=researcher, **kwargs)
+        return manifest["prior_art_command_timeout_seconds"]
+
+    command = entry(CommandPriorArt("x {query}", timeout_seconds=10), 30)
+    assert (command["research_deadline_seconds"], command["max_queries_per_research_call"]) == (
+        30,
+        25,
+    )
+    assert command["research_deadline_enforcement"] == enforcement_label()
+    assert "research call" in command["note"] and "per query" in command["note"]
+    assert "25" in command["note"]
+
+    web = entry(WebSearchPriorArt("https://s.example/api", 5), 30)
+    assert web["research_deadline_seconds"] == 30
+    assert web["research_deadline_enforcement"] == "checked_between_queries"
+    assert "socket" in web["note"] and "per query" in web["note"]
+
+    for researcher in (
+        CommandPriorArt("x {query}", timeout_seconds=10),
+        WebSearchPriorArt("https://s.example/api", 5),
+    ):
+        uncapped = entry(researcher, None)
+        assert uncapped["research_deadline_seconds"] is None
+        assert uncapped["research_deadline_enforcement"] == "none"
+        assert uncapped["max_queries_per_research_call"] == 25
+
+    absent = _manifest(tmp_path, "absent")["prior_art_command_timeout_seconds"]
+    assert absent["research_deadline_seconds"] is None
+    assert absent["research_deadline_enforcement"] == "not_configured"
+
+    class SubClass(CommandPriorArt):
+        pass
+
+    for custom in (MockPriorArt(), SubClass("x {query}")):
+        unknown = entry(custom, 30)
+        assert unknown["research_deadline_seconds"] is None
+        assert unknown["research_deadline_enforcement"] == "unknown_api_supplied"
+
+
+def test_incomplete_research_is_recorded_and_never_reported_as_no_prior_art(tmp_path, monkeypatch):
+    _slow_research(monkeypatch, work=8)
+    researcher = CommandPriorArt("search {query}", timeout_seconds=10)
+    artifacts = _research_run(tmp_path, prior_art_researcher=researcher)
+    assert len(artifacts["candidates"]) == 1  # no retry
+    record = artifacts["candidates"][0]
+    assert record["status"] == "UNVERIFIED" and record["prior_art_match"] is None
+    assert record["prior_art_research"] == {
+        "queries_planned": 5,
+        "queries_run": 3,
+        "queries_skipped": 2,
+        "queries_cut_by_deadline": 1,
+        "deadline_seconds": 20,
+        "complete": False,
+        "stopped_by": "deadline",
+    }
+    assert "PRIOR_ART:" not in json.dumps(artifacts["discovery"])
+    warnings = [
+        w
+        for w in artifacts["manifest"]["warnings"]
+        if w.startswith("PRIOR_ART_RESEARCH_INCOMPLETE")
+    ]
+    assert warnings == [
+        (
+            "PRIOR_ART_RESEARCH_INCOMPLETE: 1 candidate record(s) stopped at the research "
+            "deadline; 2 queries skipped and 1 cut off; a no-match result there is inconclusive"
+        )
+    ]
+    assert researcher.research_deadline_seconds is None  # the caller's object is untouched
+
+
+def test_complete_research_records_its_outcome_without_a_warning(tmp_path, monkeypatch):
+    _slow_research(monkeypatch, work=1)
+    researcher = CommandPriorArt("search {query}", timeout_seconds=10)
+    artifacts = _research_run(tmp_path, prior_art_researcher=researcher)
+    research = artifacts["candidates"][0]["prior_art_research"]
+    assert (research["complete"], research["queries_run"], research["stopped_by"]) == (
+        True,
+        5,
+        "all_queries_run",
+    )
+    assert not any(w.startswith("PRIOR_ART_RESEARCH") for w in artifacts["manifest"]["warnings"])
+
+
+def test_a_custom_researcher_leaves_no_research_record(tmp_path):
+    artifacts = _research_run(tmp_path, prior_art_researcher=MockPriorArt())
+    assert "prior_art_research" not in artifacts["candidates"][0]
+    assert not any(w.startswith("PRIOR_ART_RESEARCH") for w in artifacts["manifest"]["warnings"])
+
+
+def _explore_with_research(tmp_path, monkeypatch, work, researcher=None):
+    _slow_research(monkeypatch, work=work)
+    researcher = researcher or CommandPriorArt("search {query}", timeout_seconds=10)
+    _, result = explore(
+        ExplorationRequest(
+            request_id="research",
+            objective="o",
+            budget={"max_candidates": 1, "max_calls": 2, "max_duration_seconds": 20},
+        ),
+        tmp_path / "e",
+        provider_override=_Scripted(FIVE_IDEAS),
+        prior_art_researcher=researcher,
+    )
+    return result
+
+
+def test_explore_marks_incomplete_research_inconclusive_not_uncaptured(tmp_path, monkeypatch):
+    result = _explore_with_research(tmp_path, monkeypatch, work=8)
+    candidate = result.candidates[0]
+    extra = candidate.provenance.model_extra
+    assert extra["novelty_status"] == "PRIOR_ART_INCONCLUSIVE"
+    assert extra["prior_art_checked"] is True
+    assert extra["prior_art_research"]["complete"] is False
+    assert extra["prior_art_match"] is None
+    assert (
+        "Prior-art research incomplete: 2 of 5 queries skipped at the research deadline "
+        "and 1 cut off; absence of a match is inconclusive."
+    ) in candidate.unresolved_issues
+    node = result.descent_dag.nodes[candidate.candidate_id]
+    assert node.details["prior_art_research"]["complete"] is False
+    assert candidate.status != "REJECTED"
+
+
+def test_explore_keeps_uncaptured_for_complete_research_and_mock_researchers(tmp_path, monkeypatch):
+    result = _explore_with_research(tmp_path, monkeypatch, work=1)
+    extra = result.candidates[0].provenance.model_extra
+    assert extra["novelty_status"] == "UNCAPTURED_PRIOR_ART"
+    assert extra["prior_art_research"]["complete"] is True
+    assert not any("research incomplete" in i for i in result.candidates[0].unresolved_issues)
+
+    mock = _explore_with_research(tmp_path / "m", monkeypatch, 1, researcher=MockPriorArt())
+    mock_extra = mock.candidates[0].provenance.model_extra
+    assert mock_extra["novelty_status"] == "UNCAPTURED_PRIOR_ART"
+    assert mock_extra.get("prior_art_research") is None
+
+
+def test_the_budget_really_bounds_a_research_call_in_wall_clock_time(tmp_path):
+    researcher = CommandPriorArt(PRIOR_ART_SLEEPER, timeout_seconds=10)
+    started = time.monotonic()
+    path = run(
+        _experiment(),
+        tmp_path / "r",
+        provider_override=_Scripted(FIVE_IDEAS),
+        prior_art_researcher=researcher,
+        per_call_timeout_cap=1,
+    )
+    # Five queries at the 1 s per-query cap would take 5 s; the 1 s deadline stops after one.
+    assert time.monotonic() - started < 3
+    research = load_run(path)["candidates"][0]["prior_art_research"]
+    assert (research["queries_run"], research["complete"]) == (1, False)
+
+
+def test_whole_run_deadline_note_is_conditional_on_what_is_actually_enforced(monkeypatch):
+    def note(provider, kind="mock"):
+        experiment = _experiment(provider=ProviderConfig(kind=kind, allow_remote=kind != "mock"))
+        entry = budget_enforcement(experiment, provider, 30)["whole_run_deadline"]
+        assert (entry["limit"], entry["enforcement"]) == (None, "none")
+        text = entry["note"]
+        for needed in ("no whole-run deadline", "research call", "max_calls", "not guaranteed"):
+            assert needed in text, (needed, text)
+        return text
+
+    command = note(_command_provider(300), "command")
+    assert "hard" in command and "subprocess" in command
+    assert "overrun" not in command.split("search")[0]
+    http = note(_http_provider(monkeypatch, 300, []), "openai_compatible")
+    assert "socket" in http and "overrun" in http
+    unknown = note(_SubMock())
+    assert "unknown" in unknown
+    assert "caller-supplied" in note(_Scripted("IDEA: x"))
+    # Never claims a hard bound for kinds that do not have one.
+    assert "hard-bounded" not in http and "hard-bounded" not in unknown
+
+
+def test_research_notes_state_the_query_cap_from_the_constant():
+    from howldream.engine import (
+        PRIOR_ART_NO_DEADLINE_NOTE,
+        PRIOR_ART_TIMEOUT_NOTE,
+        WEB_SEARCH_NO_DEADLINE_NOTE,
+        WEB_SEARCH_TIMEOUT_NOTE,
+    )
+    from howldream.prior_art import MAX_RESEARCH_QUERIES
+
+    for text in (
+        PRIOR_ART_TIMEOUT_NOTE,
+        PRIOR_ART_NO_DEADLINE_NOTE,
+        WEB_SEARCH_TIMEOUT_NOTE,
+        WEB_SEARCH_NO_DEADLINE_NOTE,
+    ):
+        assert f"{MAX_RESEARCH_QUERIES} " in text or f"{MAX_RESEARCH_QUERIES})" in text
+
+
+def test_a_command_match_with_a_non_string_title_cannot_abort_a_run_with_retries_left(tmp_path):
+    code = "import json; print(json.dumps({{'matched': True, 'title': 42}}))"
+    researcher = CommandPriorArt(f'{sys.executable} -c "{code}" {{query}}', timeout_seconds=10)
+    path = run(
+        _experiment(max_calls=5),
+        tmp_path / "r",
+        provider_override=_Scripted(FIVE_IDEAS),
+        prior_art_researcher=researcher,
+    )
+    artifacts = load_run(path)
+    assert artifacts["manifest"]["status"] == "COMPLETE"
+    assert [c["prior_art_match"] for c in artifacts["candidates"]] == [None]
+
+
+def test_a_command_match_with_a_falsy_non_string_source_is_not_a_wheel_reinvented(tmp_path):
+    code = "import json; print(json.dumps({{'matched': True, 'title': 'T', 'source_ref': 0}}))"
+    researcher = CommandPriorArt(f'{sys.executable} -c "{code}" {{query}}', timeout_seconds=10)
+    path = run(
+        _experiment(max_calls=5),
+        tmp_path / "r",
+        provider_override=_Scripted(FIVE_IDEAS),
+        prior_art_researcher=researcher,
+    )
+    artifacts = load_run(path)
+    assert [(c["status"], c["prior_art_match"]) for c in artifacts["candidates"]] == [
+        ("UNVERIFIED", None)
+    ]
+    assert not any("PRIOR_ART:" in json.dumps(artifacts["discovery"]) for _ in [0])
+
+
+def test_a_string_false_verdict_is_not_a_wheel_reinvented(tmp_path):
+    code = "import json; print(json.dumps({{'matched': 'false', 'title': 'T'}}))"
+    researcher = CommandPriorArt(f'{sys.executable} -c "{code}" {{query}}', timeout_seconds=10)
+    path = run(
+        _experiment(max_calls=5),
+        tmp_path / "r",
+        provider_override=_Scripted(FIVE_IDEAS),
+        prior_art_researcher=researcher,
+    )
+    artifacts = load_run(path)
+    assert [(c["status"], c["prior_art_match"]) for c in artifacts["candidates"]] == [
+        ("UNVERIFIED", None)
+    ]
+    assert "PRIOR_ART:" not in json.dumps(artifacts["discovery"])
+
+
+# -- a fail-closed proxy hides its configuration, so the run cannot be rebuilt without it ------
+def _proxied_explore(tmp_path, monkeypatch):
+    import weakref
+
+    real = _http_provider(monkeypatch, 300, [])
+    proxy = weakref.proxy(real)
+    run_dir, _ = explore(
+        ExplorationRequest(
+            request_id="proxied",
+            objective="o",
+            budget={
+                "max_candidates": 3,
+                "max_calls": 2,
+                "local_only": False,
+                "provider_allowlist": ["mock", "openai_compatible"],
+            },
+        ),
+        tmp_path / "e",
+        provider_override=proxy,
+    )
+    return run_dir, proxy, real
+
+
+def test_a_proxied_builtin_run_is_flagged_and_not_exactly_replayable(tmp_path, monkeypatch):
+    run_dir, *_ = _proxied_explore(tmp_path, monkeypatch)
+    manifest = load_run(run_dir)["manifest"]
+    assert manifest["provider_source"] == "proxied_builtin"
+    assert manifest["replay"] == "CONFIGURATION_REPLAY_NOT_GUARANTEED"
+    assert manifest["budget_enforcement"]["per_call_timeout_seconds"]["enforcement"] == (
+        "unknown_api_supplied"
+    )
+
+
+def test_replay_and_resume_refuse_to_rebuild_a_proxied_run_without_an_override(
+    tmp_path, monkeypatch
+):
+    run_dir, proxy, _real = _proxied_explore(tmp_path, monkeypatch)
+    assert load_run(run_dir)["manifest"]["status"] == "PARTIAL"
+    with pytest.raises(ValueError, match="proxied"):
+        replay(run_dir, tmp_path / "r0", allow_remote=True)
+    with pytest.raises(ValueError, match="proxied"):
+        resume_run(run_dir, tmp_path / "s0", allow_remote=True, max_calls=2)
+    child = replay(run_dir, tmp_path / "r1", allow_remote=True, provider_override=proxy)
+    assert load_run(child)["manifest"]["provider_source"] == "proxied_builtin"
+    resumed = resume_run(
+        run_dir, tmp_path / "s1", allow_remote=True, provider_override=proxy, max_calls=2
+    )
+    assert load_run(resumed)["manifest"]["parent_run"] == run_dir.name
+
+
+def test_ordinary_custom_providers_carry_no_proxy_flag_and_replay_as_before(tmp_path):
+    custom = run(_experiment(), tmp_path / "c", provider_override=_Scripted("IDEA: x"))
+    assert "provider_source" not in load_run(custom)["manifest"]
+    plain = run(_experiment(), tmp_path / "p")
+    assert "provider_source" not in load_run(plain)["manifest"]
+    assert load_run(replay(plain, tmp_path / "r"))["manifest"]["replay"] == "EXACT_OUTPUT_REPLAY"
+
+
+def test_a_validator_with_a_lone_surrogate_diagnostic_cannot_break_artifact_persistence(tmp_path):
+    script = tmp_path / "validator.py"
+    script.write_text('print(\'{"valid": false, "errors": ["\\\\ud800"]}\')\n')
+    validator = CommandValidator(f"{sys.executable} {script}", timeout=30)
+    item = {"title": "t"}
+    text = "IDEA: something\n```json\n" + json.dumps([item]) + "\n```"
+    run_dir, _ = explore(
+        ExplorationRequest(
+            request_id="surrogate-validator",
+            objective="o",
+            budget={"max_candidates": 1, "max_calls": 2},
+            output_schema={
+                "type": "object",
+                "required": ["title"],
+                "properties": {"title": {"type": "string"}},
+            },
+            structured_repairs=0,
+        ),
+        tmp_path / "runs",
+        provider_override=_Scripted(text),
+        structured_validator=validator,
+    )
+    artifacts = load_run(run_dir)  # persisted and readable
+    verdicts = [
+        entry["domain_validation"]
+        for group in ("baseline", "candidates")
+        for record in artifacts[group]
+        for entry in (record.get("structured") or {}).get("items", [])
+    ]
+    assert verdicts
+    assert all(
+        v == {"valid": False, "errors": ["validator unavailable: ValueError"]} for v in verdicts
+    )

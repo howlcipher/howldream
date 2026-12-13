@@ -41,7 +41,13 @@ from howldream.discovery import analyze_discovery, compact_families
 from howldream.evidence import ReportEvidence, audit_report
 from howldream.interop import candidate_participation
 from howldream.participation import run_participation
-from howldream.prior_art import CommandPriorArt, PriorArtResearcher, WebSearchPriorArt
+from howldream.prior_art import (
+    MAX_RESEARCH_QUERIES,
+    CommandPriorArt,
+    PriorArtResearcher,
+    WebSearchPriorArt,
+)
+from howldream.process import enforcement_label
 from howldream.providers import (
     HTTPProvider,
     MockProvider,
@@ -448,6 +454,7 @@ _HEADER_MANIFEST_KEYS = {
     "evidence_status",
     "structured_template",
     "resume",
+    "provider_source",
     "budget_enforcement",
     "prior_art_command_timeout_seconds",
     "structured_validator_timeout_seconds",
@@ -509,6 +516,12 @@ def _close_checkpoint(target: Checkpoint | None, remove: bool = True) -> None:
         target.close(remove)
 
 
+def _count(record: dict, key: str) -> int:
+    """A recorded count; anything that is not a plain non-negative int counts as 0."""
+    value = record.get(key)
+    return value if isinstance(value, int) and not isinstance(value, bool) and value > 0 else 0
+
+
 def _finalize(artifacts: dict, experiment: Experiment, wake_now: bool) -> None:
     """Analyse collected generations and set the run status (shared by run and recovery)."""
     capabilities = artifacts["manifest"].get("capabilities") or {}
@@ -533,6 +546,23 @@ def _finalize(artifacts: dict, experiment: Experiment, wake_now: bool) -> None:
         }
         for row in artifacts["metrics"].values():
             row["failure_rate"] = None
+    incomplete = [
+        c["prior_art_research"]
+        for c in artifacts["candidates"]
+        if isinstance(c.get("prior_art_research"), dict)
+        and c["prior_art_research"].get("complete") is False
+    ]
+    if incomplete:
+        skipped = sum(_count(r, "queries_skipped") for r in incomplete)
+        cut = sum(_count(r, "queries_cut_by_deadline") for r in incomplete)
+        cut_text = f" and {cut} cut off" if cut else ""
+        warn = (
+            f"PRIOR_ART_RESEARCH_INCOMPLETE: {len(incomplete)} candidate record(s) stopped at "
+            f"the research deadline; {skipped} queries skipped{cut_text}; a no-match result "
+            "there is inconclusive"
+        )
+        if warn not in artifacts["manifest"]["warnings"]:
+            artifacts["manifest"]["warnings"].append(warn)
     completed_slots = {
         (c["trial"], c["index"]) for c in artifacts["candidates"] if _slot_completed(c)
     }
@@ -731,20 +761,63 @@ def _transport(provider: Any, name: str) -> Any:
 
     A subclass may implement generate() and capabilities itself without running the
     built-in __init__; such an object is treated as an unknown provider, not a crash. Call it
-    only after an isinstance check for the matching built-in type, never on an unrelated object.
+    only after a _builtin check for the matching built-in type, never on an unrelated object.
     """
     return getattr(provider, name, None)
+
+
+def _builtin(provider: Any, cls: type) -> bool:
+    """True when the provider's concrete type is, or derives from, ``cls``.
+
+    isinstance() also honours ``__class__``, which a spec proxy (``Mock(spec=cls)``) sets to
+    the class it imitates. A proxy is not that provider, so it is never probed for transport
+    state; real subclasses still are.
+    """
+    return issubclass(type(provider), cls)
+
+
+def _proxied_builtin(provider: Any, cls: type) -> bool:
+    """True when the object only claims to be ``cls`` (isinstance, via ``__class__``).
+
+    A transparent proxy (weakref.proxy, a Mock wrapping a real provider) may front a real
+    remote provider, and nothing can be read from it safely. Callers treat it as remote
+    and never read an attribute from it.
+    """
+    return isinstance(provider, cls) and not issubclass(type(provider), cls)
 
 
 def _command_config(provider: Any) -> Any:
     return getattr(_transport(provider, "adapter"), "config", None)
 
 
+PROXIED_BUILTIN = "proxied_builtin"
+
+
+def _is_proxied_remote(provider: Any) -> bool:
+    """An object that only claims to be a built-in remote provider (see _proxied_builtin)."""
+    return _proxied_builtin(provider, RemoteCommandProvider) or _proxied_builtin(
+        provider, HTTPProvider
+    )
+
+
+def _refuse_proxied_rebuild(manifest: dict, provider_override: Provider | None, verb: str) -> None:
+    """A run made through a proxied built-in recorded no readable provider configuration."""
+    if manifest.get("provider_source") == PROXIED_BUILTIN and provider_override is None:
+        raise ValueError(
+            f"cannot {verb} without a provider override: the parent run used a proxied "
+            "built-in provider whose configuration could not be read, so experiment.json does "
+            "not describe it"
+        )
+
+
 def _provider_is_remote(provider_override: Provider | None) -> bool:
-    if isinstance(provider_override, RemoteCommandProvider):
+    # Fail closed: an object that merely claims to be a remote-capable built-in is remote.
+    if _is_proxied_remote(provider_override):
+        return True
+    if _builtin(provider_override, RemoteCommandProvider):
         config = _command_config(provider_override)
         return bool(config.remote) if config is not None else False
-    if isinstance(provider_override, HTTPProvider):
+    if _builtin(provider_override, HTTPProvider):
         config, base = (
             _transport(provider_override, "config"),
             _transport(provider_override, "base"),
@@ -762,9 +835,9 @@ def resolve_provider_config(
     config = base_config.model_copy()
     if provider_override is None:
         return config
-    # Transport state is read only inside the matching type check: an unrelated provider
+    # Transport state is read only inside the matching concrete-type check: an unrelated provider
     # (whose attributes may raise) is never probed.
-    if isinstance(provider_override, RemoteCommandProvider):
+    if _builtin(provider_override, RemoteCommandProvider):
         command_config = _command_config(provider_override)
         if command_config is not None:
             config.kind = "command"
@@ -772,11 +845,11 @@ def resolve_provider_config(
             config.model = command_config.model or "command"
             config.base_url = None
             return config
-    if isinstance(provider_override, HTTPProvider):
+    if _builtin(provider_override, HTTPProvider):
         http_config = _transport(provider_override, "config")
         if http_config is not None:
             return http_config.model_copy()
-    if isinstance(provider_override, MockProvider):
+    if _builtin(provider_override, MockProvider):
         config.kind = "mock"
         config.allow_remote = False
         config.model = "fixture-v1"
@@ -908,7 +981,11 @@ def budget_enforcement(
                 else "not_applicable"
             ),
         },
-        "whole_run_deadline": {"limit": None, "enforcement": "none"},
+        "whole_run_deadline": {
+            "limit": None,
+            "enforcement": "none",
+            "note": _whole_run_note(mode),
+        },
         "structured_repairs": {"limit": experiment.structured_repairs, "enforcement": "hard_dream"},
     }
 
@@ -921,14 +998,62 @@ HTTP_TIMEOUT_NOTE = (
     "urllib applies this timeout to each socket operation (connect and every read), not to a "
     "whole request, so it is not a hard per-call limit and a slow endpoint can take longer."
 )
-PRIOR_ART_TIMEOUT_NOTE = (
+_WHOLE_RUN_BASE = (
+    "There is no whole-run deadline, by owner decision. The exploration budget is a limit on "
+    "each provider call, each helper call and each prior-art research call, and total time is "
+    "bounded only by max_calls, retries and those per-call limits, as far as each is "
+    "enforced. "
+)
+_WHOLE_RUN_BY_MODE = {
+    "command": (
+        "Built-in command provider calls are hard-bounded: the subprocess is killed at the limit."
+    ),
+    "http": (
+        "HTTP provider calls are bounded per socket operation (connect and every read), not "
+        "per request, and can overrun (DNS, repeated reads)."
+    ),
+    "mock": "The mock provider has no timeout of its own.",
+    "unknown": (
+        "A caller-supplied provider's enforcement is unknown, so no bound is claimed for it."
+    ),
+}
+_WHOLE_RUN_HELPERS = (
+    " Helper enforcement is recorded per helper in prior_art_command_timeout_seconds and "
+    "structured_validator_timeout_seconds (the built-in web search is checked between queries "
+    "and can overrun; a caller-supplied researcher or validator is unknown). Total time is "
+    "therefore not guaranteed by these limits."
+)
+
+
+def _whole_run_note(mode: str) -> str:
+    return _WHOLE_RUN_BASE + _WHOLE_RUN_BY_MODE[mode] + _WHOLE_RUN_HELPERS
+
+
+_QUERIES_NOTE = (
+    f"The limit applies per query. All queries of one research call (up to {MAX_RESEARCH_QUERIES}) "
+    "share research_deadline_seconds: each query gets the smaller of the limit and the time left; "
+    "queries left when it passes are skipped and that candidate's prior-art result is "
+    "recorded as incomplete. A rejected idea is regenerated and checked again in a new "
+    "research call."
+)
+PRIOR_ART_TIMEOUT_NOTE = _QUERIES_NOTE
+PRIOR_ART_NO_DEADLINE_NOTE = (
     "The limit applies per query, not to the whole check: one research call can run up "
-    "to 25 queries, and a rejected idea is regenerated and checked again."
+    f"to {MAX_RESEARCH_QUERIES} queries, and a rejected idea is regenerated and checked again "
+    "in a new research call. No research deadline is set because there is no exploration "
+    "budget."
 )
 WEB_SEARCH_TIMEOUT_NOTE = (
-    "The limit applies per query (up to 25 queries per research call). urllib applies it "
-    "to each socket operation (connect and every read), not to a whole request, so a slow "
-    "endpoint can take longer than the limit."
+    _QUERIES_NOTE
+    + " The deadline is checked between queries and urllib applies the socket timeout to "
+    "each socket operation (connect and every read), not to DNS resolution or a whole "
+    "request, so a slow endpoint can still overrun it."
+)
+WEB_SEARCH_NO_DEADLINE_NOTE = (
+    f"The limit applies per query (up to {MAX_RESEARCH_QUERIES} queries per research call, no "
+    "research deadline without an exploration budget). urllib applies it to each socket "
+    "operation (connect and every read), not to a whole request, so a slow endpoint can take "
+    "longer than the limit."
 )
 VALIDATOR_TIMEOUT_NOTE = "The limit applies to each validated item, not to the whole run."
 
@@ -970,6 +1095,55 @@ def _cap_helper(
         "budget_seconds": cap,
         "note": note,
     }
+
+
+def _bound_research(
+    researcher: Any, entry: dict[str, Any], cap: int | None
+) -> tuple[Any, dict[str, Any]]:
+    """Bound one prior-art research call by the exploration budget and disclose it.
+
+    Only the exact built-in researchers are bounded; a subclass or API-supplied object may
+    enforce anything, so it is disclosed as unknown and used as given.
+    """
+    exact = type(researcher) is CommandPriorArt or type(researcher) is WebSearchPriorArt
+    if researcher is None:
+        return researcher, {
+            **entry,
+            "research_deadline_seconds": None,
+            "research_deadline_enforcement": "not_configured",
+            "max_queries_per_research_call": None,
+        }
+    if not exact:
+        return researcher, {
+            **entry,
+            "research_deadline_seconds": None,
+            "research_deadline_enforcement": "unknown_api_supplied",
+            "max_queries_per_research_call": None,
+        }
+    researcher = researcher.with_research_deadline(cap)
+    command = type(researcher) is CommandPriorArt
+    bounded = researcher.research_deadline_seconds is not None
+    if bounded:
+        enforcement = enforcement_label() if command else "checked_between_queries"
+        note = PRIOR_ART_TIMEOUT_NOTE if command else WEB_SEARCH_TIMEOUT_NOTE
+    else:
+        enforcement = "none"
+        note = PRIOR_ART_NO_DEADLINE_NOTE if command else WEB_SEARCH_NO_DEADLINE_NOTE
+    return researcher, {
+        **entry,
+        "research_deadline_seconds": researcher.research_deadline_seconds,
+        "research_deadline_enforcement": enforcement,
+        "max_queries_per_research_call": MAX_RESEARCH_QUERIES,
+        "note": note,
+    }
+
+
+def _research(researcher: Any, text: str, objective: str) -> tuple[Any, dict[str, Any] | None]:
+    """(match, research record) for one call; built-ins report how far they got."""
+    if type(researcher) is CommandPriorArt or type(researcher) is WebSearchPriorArt:
+        outcome = researcher.research_report(text, objective)
+        return outcome.match, outcome.to_dict()
+    return researcher.research(text, objective), None
 
 
 def _structured_first_pass(experiment: Experiment, text: str, validator: Any | None) -> dict:
@@ -1035,16 +1209,19 @@ def run(
     prior_art_researcher, prior_art_timeout = _cap_helper(
         prior_art_researcher,
         {
-            CommandPriorArt: ("hard_subprocess", PRIOR_ART_TIMEOUT_NOTE),
+            CommandPriorArt: (enforcement_label(), PRIOR_ART_TIMEOUT_NOTE),
             WebSearchPriorArt: ("per_socket_operation", WEB_SEARCH_TIMEOUT_NOTE),
         },
         "timeout_seconds",
         per_call_timeout_cap,
         "prior_art_command_config",
     )
+    prior_art_researcher, prior_art_timeout = _bound_research(
+        prior_art_researcher, prior_art_timeout, per_call_timeout_cap
+    )
     structured_validator, validator_timeout = _cap_helper(
         structured_validator,
-        {CommandValidator: ("hard_subprocess", VALIDATOR_TIMEOUT_NOTE)},
+        {CommandValidator: (enforcement_label(), VALIDATOR_TIMEOUT_NOTE)},
         "timeout",
         per_call_timeout_cap,
         "validator_command_config",
@@ -1094,6 +1271,7 @@ def run(
             if experiment.provider.kind == "mock" and type(provider) is MockProvider
             else "CONFIGURATION_REPLAY_NOT_GUARANTEED",
             "replay_available": experiment.retain_text and sanitized == snapshot,
+            **({"provider_source": PROXIED_BUILTIN} if _is_proxied_remote(provider) else {}),
             "warnings": [
                 "Verification is scoped to supplied evidence; generated text has no authority."
             ],
@@ -1265,9 +1443,10 @@ def run(
                         )
 
                         prior_art_match = None
+                        prior_art_research = None
                         if prior_art_researcher is not None and group == "candidates":
-                            prior_art_match = prior_art_researcher.research(
-                                response.text, experiment.objective
+                            prior_art_match, prior_art_research = _research(
+                                prior_art_researcher, response.text, experiment.objective
                             )
 
                         cand_rec = {
@@ -1299,6 +1478,8 @@ def run(
                             "usage": response.usage,
                             "retries": attempt,
                         }
+                        if prior_art_research is not None:
+                            cand_rec["prior_art_research"] = prior_art_research
 
                         if (
                             prior_art_match
@@ -1443,6 +1624,7 @@ def replay(
     progress: bool = False,
 ) -> Path:
     artifacts = load_run(path)
+    _refuse_proxied_rebuild(artifacts["manifest"], provider_override, "replay")
     if not artifacts["manifest"]["replay_available"]:
         raise ValueError("replay unavailable: retention disabled or redaction changed input")
     experiment = Experiment.model_validate(artifacts["experiment"])
@@ -1558,6 +1740,7 @@ def resume_run(
     """
     artifacts = load_run(path)
     manifest = artifacts["manifest"]
+    _refuse_proxied_rebuild(manifest, provider_override, "resume")
     if manifest.get("status") != "PARTIAL":
         raise ValueError("nothing to resume: the run is not PARTIAL")
     stop = manifest.get("stop_reason") or ""
@@ -1752,13 +1935,29 @@ def explore(
     base_cfg = ProviderConfig.model_validate(request.provider or {"kind": "mock"})
     provider_config = resolve_provider_config(base_cfg, provider_override)
     provider_kind = provider_config.kind
+    override_base = (
+        _transport(provider_override, "base") if _builtin(provider_override, HTTPProvider) else None
+    )
     if (
-        isinstance(provider_override, HTTPProvider)
-        and _transport(provider_override, "base") is not None
+        override_base is not None
         and request.budget.forbid_local_inference
-        and local_endpoint(provider_override.base)
+        and local_endpoint(override_base)
     ):
         raise ValueError("local_inference_forbidden: forbid_local_inference blocks loopback")
+    if request.budget.forbid_local_inference and (
+        _proxied_builtin(provider_override, HTTPProvider)
+        or _proxied_builtin(provider_override, RemoteCommandProvider)
+    ):
+        # Nothing can be read from a proxy, so it cannot be shown not to infer locally.
+        raise ValueError(
+            "local_inference_forbidden: the inference location of a proxied provider "
+            "cannot be verified"
+        )
+    # A proxy of a remote built-in is gated as that provider, whatever its stored config says.
+    if _proxied_builtin(provider_override, HTTPProvider):
+        provider_kind = "openai_compatible"
+    elif _proxied_builtin(provider_override, RemoteCommandProvider):
+        provider_kind = "command"
 
     if request.budget.forbid_local_inference:
         provider_config.forbid_local_inference = True
@@ -1859,6 +2058,7 @@ def explore(
                 "index": c["index"],
                 "status": c.get("status"),
                 "prior_art_match": c.get("prior_art_match"),
+                "prior_art_research": c.get("prior_art_research"),
             },
         )
         dag.add_node(cand_node)
@@ -1938,6 +2138,20 @@ def explore(
             cand_status = "UNRESOLVED"
         else:
             cand_status = "CHALLENGED"
+        research = c.get("prior_art_research")
+        research_incomplete = (
+            not c.get("prior_art_match")
+            and isinstance(research, dict)
+            and research.get("complete") is False
+        )
+        if research_incomplete:
+            note = (
+                f"Prior-art research incomplete: {research['queries_skipped']} of "
+                f"{research['queries_planned']} queries skipped at the research deadline"
+            )
+            if research["queries_cut_by_deadline"]:
+                note += f" and {research['queries_cut_by_deadline']} cut off"
+            unresolved_issues.append(note + "; absence of a match is inconclusive.")
 
         handoff = CandidateHandoff(
             schema_version="howl.candidate/v1",
@@ -1976,9 +2190,12 @@ def explore(
                     "prior_art_match": c.get("prior_art_match"),
                     "novelty_status": "WHEEL_REINVENTED"
                     if c.get("prior_art_match")
+                    else "PRIOR_ART_INCONCLUSIVE"
+                    if research_incomplete
                     else "UNCAPTURED_PRIOR_ART"
                     if prior_art_researcher is not None
                     else "NOT_CHECKED",
+                    "prior_art_research": research,
                     # legacy/context keys, retained as unvalidated extras
                     "request_id": request.request_id,
                     "originating_component": request.originating_component,
