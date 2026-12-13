@@ -62,6 +62,11 @@ Discovery catalogs and evidence registries are plaintext 0600 event logs; export
 untrusted data. With a remote provider that catalog text leaves the machine. Catalog text
 never enters `constraints`; only operator-declared dimension values do.
 
+A provider object that only claims to be a built-in remote provider (a spec proxy, a
+`weakref.proxy`) is treated as remote and gated accordingly. A wrapper that delegates to a
+built-in without advertising its class cannot be distinguished from any caller-supplied
+provider and is trusted like one by `local_only` and `provider_allowlist`.
+
 Prior-art research is evidence of a match, never proof of novelty. When a research call stops
 at its deadline without a match, the candidate is marked `PRIOR_ART_INCONCLUSIVE`
 (`prior_art_research.complete` is false, and the run carries a

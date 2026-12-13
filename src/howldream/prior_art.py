@@ -292,7 +292,7 @@ class CommandPriorArt:
                 res = run_group(argv, timeout=limit)
                 if res.returncode != 0 or not res.stdout.strip():
                     continue
-                data = json.loads(res.stdout)
+                data = _strict_loads(res.stdout)
                 if isinstance(data, dict) and _verdict(data):
                     match = _command_match(data, query)
                     if match is None:
@@ -388,7 +388,7 @@ class WebSearchPriorArt:
                 # Scheme is restricted to http(s) in __init__.
                 with urllib.request.urlopen(req, timeout=limit) as resp:  # nosec B310
                     body = _read_whole_body(resp)
-                match = self._match(json.loads(body.decode("utf-8")), query)
+                match = self._match(_strict_loads(body.decode("utf-8")), query)
             except (urllib.error.URLError, TimeoutError, OSError) as exc:
                 if deadline_bound and _is_timeout(exc):
                     cut += 1
@@ -444,18 +444,39 @@ class WebSearchPriorArt:
 MAX_RESPONSE_BYTES = 100_000
 
 
+def _no_duplicate_keys(pairs: list[tuple[str, Any]]) -> dict[str, Any]:
+    keys = [key for key, _ in pairs]
+    if len(keys) != len(set(keys)):
+        raise ValueError("duplicate key in JSON object")
+    return dict(pairs)
+
+
+def _strict_loads(text: str) -> Any:
+    """json.loads that refuses an object with a duplicate key, at any depth.
+
+    Parsers disagree on which duplicate wins, so a verdict such as
+    ``{"matched": "false", "matched": true}`` is ambiguous and is a failed query.
+    """
+    return json.loads(text, object_pairs_hook=_no_duplicate_keys)
+
+
+def _header_values(headers: Any, name: str) -> list[str]:
+    if hasattr(headers, "get_all"):
+        return [str(v) for v in (headers.get_all(name) or [])]
+    single = headers.get(name)
+    return [] if single is None else [str(single)]
+
+
 def _declared_length(headers: Any) -> int | None:
     """The one declared Content-Length, None when absent; ambiguity or junk is an error."""
     if headers is None:
         return None
-    if hasattr(headers, "get_all"):
-        values = headers.get_all("Content-Length") or []
-    else:
-        single = headers.get("Content-Length")
-        values = [] if single is None else [single]
+    values = _header_values(headers, "Content-Length")
     if not values:
         return None
-    texts = {str(v).strip() for v in values}
+    if _header_values(headers, "Transfer-Encoding"):
+        raise ValueError("Transfer-Encoding beside Content-Length is ambiguous framing")
+    texts = {v.strip() for v in values}
     if len(texts) != 1 or not re.fullmatch(r"[0-9]+", next(iter(texts))):
         raise ValueError("ambiguous or invalid Content-Length")
     return int(next(iter(texts)))

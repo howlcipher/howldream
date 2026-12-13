@@ -50,7 +50,17 @@ The root marker identifies canonical HowlDream planning. The historical
   only the direct child was killed); on a platform without process groups the manifest says
   `hard_subprocess_direct_child` instead of `hard_subprocess`. Cleanup after a kill is bounded
   (about 2 s), so a descendant that left the group and holds the output pipes cannot stall
-  the run. No schema change.
+  the run. Responses and command output are also failed queries when they carry duplicate
+  JSON keys at any depth, or when a web response has Transfer-Encoding beside Content-Length.
+  Helper commands are read as UTF-8 on stdout only (stderr is discarded, so non-UTF-8 stderr
+  no longer fails a call), a denied group kill falls back to killing the direct child so the
+  timeout is still reported as a cut, and a reaped leader is never signalled. Limits: on
+  Windows, after a direct-child kill the cleanup can still block until a descendant that
+  inherited the output pipes exits, because CPython's Windows pipe reader threads cannot be
+  interrupted. Separately, a wrapper that delegates to a built-in provider without
+  advertising its class (for example `Mock(wraps=real)` without `spec`) is indistinguishable
+  from a custom provider and, like any caller-supplied provider, is trusted by `local_only`
+  and `provider_allowlist` (unchanged behavior). No schema change.
 - **Fix: provider probes use the concrete type.** `explore`, replay, resume and the remote
   checks read built-in transport state (`config`, `adapter`, `base`) only when
   `type(provider)` is, or derives from, the built-in class. `isinstance()` honours

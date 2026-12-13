@@ -963,3 +963,114 @@ def test_a_non_boolean_verdict_beside_a_true_one_is_a_failed_query():
     assert _command_json(fields).research_report(FIVE_IDEAS).match is None
     fields = {"title": "T", "matched": "no", "captured": True}
     assert _command_json(fields).research_report(FIVE_IDEAS).match is None
+
+
+# -- framing ambiguity, duplicate keys and stderr independence ---------------------------------
+def test_transfer_encoding_beside_content_length_is_a_failed_query(monkeypatch):
+    from http.client import HTTPMessage
+
+    body = json.dumps({"results": [MATCHING_HIT]}).encode()
+    stream = _Stream(body)
+    stream.headers = HTTPMessage()
+    stream.headers["Transfer-Encoding"] = "chunked"
+    stream.headers["Content-Length"] = "1"
+    assert _web(monkeypatch, stream).match is None
+
+
+def test_transfer_encoding_alone_is_still_accepted(monkeypatch):
+    from http.client import HTTPMessage
+
+    body = json.dumps({"results": [MATCHING_HIT]}).encode()
+    stream = _Stream(body)
+    stream.headers = HTTPMessage()
+    stream.headers["Transfer-Encoding"] = "chunked"
+    assert _web(monkeypatch, stream).match is not None
+
+
+_GOOD = '"title": "bloom filter triage cache", "snippet": "bloom filter triage cache"'
+
+
+@pytest.mark.parametrize(
+    "raw",
+    [
+        '{"results": [{"title": "x", ' + _GOOD + "}]}",
+        '{"results": [], "results": [{' + _GOOD + "}]}",
+        '{"results": [{' + _GOOD + ', "extra": {"a": 1, "a": 2}}]}',
+    ],
+    ids=["hit-key", "top-level-key", "nested-key"],
+)
+def test_duplicate_keys_in_a_search_response_are_a_failed_query(monkeypatch, raw):
+    assert _web(monkeypatch, _Stream(raw.encode())).match is None
+
+
+def _verdict_script(tmp_path, printed):
+    script = tmp_path / "verdict.py"
+    script.write_text(f"print({printed!r})\n")
+    return CommandPriorArt(f"{sys.executable} {script} {{query}}", timeout_seconds=10)
+
+
+@pytest.mark.parametrize(
+    "printed",
+    [
+        '{"matched": "false", "matched": true, "title": "T"}',
+        '{"matched": true, "title": "T", "title": "U"}',
+        '{"matched": true, "title": "T", "x": {"a": 1, "a": 2}}',
+        '{"matched": true, "title": "T", "x": [{"a": 1, "a": 2}]}',
+    ],
+    ids=["verdict", "title", "nested", "in-list"],
+)
+def test_duplicate_keys_in_command_output_are_a_failed_query(tmp_path, printed):
+    outcome = _verdict_script(tmp_path, printed).research_report(FIVE_IDEAS)
+    assert outcome.match is None and (outcome.queries_run, outcome.complete) == (5, True)
+
+
+def test_unique_keys_in_command_output_still_match(tmp_path):
+    outcome = _verdict_script(tmp_path, '{"matched": true, "title": "T"}').research_report(
+        MATCHING_QUERY
+    )
+    assert outcome.match is not None
+
+
+def test_non_utf8_stderr_does_not_fail_a_command_with_a_valid_verdict():
+    code = (
+        "import json, sys; sys.stderr.buffer.write(bytes([255, 254])); "
+        "print(json.dumps({{'matched': True, 'title': 'T'}}))"
+    )
+    researcher = CommandPriorArt(f'{sys.executable} -c "{code}" {{query}}', timeout_seconds=10)
+    outcome = researcher.research_report(MATCHING_QUERY)
+    assert outcome.match is not None and outcome.match.title == "T"
+
+
+def test_non_utf8_stderr_does_not_make_the_validator_unavailable():
+    from howldream.structured import CommandValidator
+
+    code = (
+        "import json, sys; sys.stderr.buffer.write(bytes([255, 254])); "
+        "print(json.dumps({'valid': True, 'errors': []}))"
+    )
+    validator = CommandValidator(f'{sys.executable} -c "{code}"', timeout=10)
+    assert validator({"x": 1}) == {"valid": True, "errors": []}
+
+
+def test_a_failing_group_kill_still_ends_the_command_and_counts_as_a_cut(monkeypatch):
+    def deny(pid, sig):
+        raise PermissionError("not allowed")
+
+    monkeypatch.setattr("howldream.process.os.killpg", deny)
+    sleeper = f'{sys.executable} -c "import time; time.sleep(8)" {{query}}'
+    researcher = CommandPriorArt(sleeper, timeout_seconds=10).with_research_deadline(1)
+    started = time.monotonic()
+    outcome = researcher.research_report(MATCHING_QUERY)
+    assert time.monotonic() - started < 6  # the direct child was killed by the fallback
+    assert (outcome.queries_cut_by_deadline, outcome.complete) == (1, False)
+
+
+def test_run_group_raises_the_original_timeout_when_the_group_kill_is_denied(monkeypatch):
+    from howldream.process import run_group
+
+    def deny(pid, sig):
+        raise PermissionError("not allowed")
+
+    monkeypatch.setattr("howldream.process.os.killpg", deny)
+    with pytest.raises(subprocess.TimeoutExpired):
+        run_group([sys.executable, "-c", "import time; time.sleep(8)"], timeout=0.5)

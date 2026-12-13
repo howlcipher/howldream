@@ -302,7 +302,12 @@ lower). The budget is recorded for every provider kind. HTTP timeouts are disclo
 request); only command timeouts are `hard_provider`. A mock run never discloses a limit
 above its budget. Only the exact built-in provider and helper types are capped; a subclass
 or other caller-supplied object is accepted unchanged and disclosed as
-`unknown_api_supplied`, with no limit claimed. The same budget caps
+`unknown_api_supplied`, with no limit claimed. An object that only claims to be a
+built-in remote provider (a spec proxy, `weakref.proxy`, `Mock(spec=real, wraps=real)`) is
+treated as remote and fails closed on `local_only`, `provider_allowlist`,
+`forbid_local_inference` and `--allow-remote`; a wrapper that delegates to a built-in
+without advertising its class (`Mock(wraps=real)` with no `spec`) cannot be told from a
+custom provider and is trusted like one. The same budget caps
 `--prior-art-command` (per query), the built-in web-search prior art (urllib applies its
 timeout per socket operation, so it is disclosed as `per_socket_operation`) and
 `--structured-validator` (per item), disclosed in the manifest as
@@ -310,7 +315,8 @@ timeout per socket operation, so it is disclosed as `per_socket_operation`) and
 also bounds each prior-art research call: the up to 25 queries of one call share it as
 `research_deadline_seconds`, each query gets the smaller of its limit and the time left,
 and queries still waiting are skipped (`hard_subprocess` for the command, which kills its
-whole process group, `hard_subprocess_direct_child` where process groups are unavailable; the web search
+whole process group, `hard_subprocess_direct_child` where process groups are unavailable, where a descendant
+holding the output pipes can still delay cleanup on Windows; the web search
 checks it between queries and urllib has no DNS timeout, so it can overrun). A candidate
 whose research stopped at the deadline without a match records `prior_art_research` with
 `complete: false`, gets novelty status `PRIOR_ART_INCONCLUSIVE` and a

@@ -25,11 +25,18 @@ def enforcement_label() -> str:
 
 
 def _kill(process: subprocess.Popen) -> None:
+    """Kill the command; never raise, so cleanup runs and the original error propagates."""
+    if process.returncode is not None:
+        return  # reaped: its pid may belong to another process now, so signal nothing
     if GROUP_KILL:
-        # The leader is not reaped yet, so its pid cannot have been reused as a group id.
-        with contextlib.suppress(ProcessLookupError):
+        try:
             os.killpg(process.pid, signal.SIGKILL)
-    else:
+            return
+        except ProcessLookupError:
+            return
+        except OSError:
+            pass  # for example PermissionError: fall back to the direct child
+    with contextlib.suppress(OSError):
         process.kill()
 
 
@@ -65,24 +72,27 @@ def run_group(
     input_text: str | None = None,
     env: Mapping[str, str] | None = None,
 ) -> subprocess.CompletedProcess[str]:
-    """Like ``subprocess.run(capture_output=True, text=True, check=False)`` with a group kill.
+    """Run a command with a group kill; stdout is decoded as strict UTF-8, stderr is dropped.
 
-    Raises ``subprocess.TimeoutExpired`` after killing and reaping the whole group.
+    Raises ``subprocess.TimeoutExpired`` after killing and reaping the whole group, and
+    ``UnicodeDecodeError`` for stdout that is not UTF-8. Nobody reads stderr, so it goes to
+    /dev/null and can never fail a call.
     """
     with subprocess.Popen(  # nosec B603 - no shell; argv is operator-configured
         list(argv),
         stdin=subprocess.PIPE if input_text is not None else subprocess.DEVNULL,
         stdout=subprocess.PIPE,
-        stderr=subprocess.PIPE,
-        text=True,
+        stderr=subprocess.DEVNULL,
         env=dict(env) if env is not None else None,
         shell=False,
         start_new_session=GROUP_KILL,
     ) as process:
         try:
-            stdout, stderr = process.communicate(input_text, timeout=timeout)
+            raw, _ = process.communicate(
+                input_text.encode("utf-8") if input_text is not None else None, timeout=timeout
+            )
         except BaseException:
             _kill(process)
             _reap(process)
             raise
-        return subprocess.CompletedProcess(list(argv), process.returncode, stdout, stderr)
+        return subprocess.CompletedProcess(list(argv), process.returncode, raw.decode("utf-8"), "")
