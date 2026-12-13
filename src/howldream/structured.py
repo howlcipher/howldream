@@ -18,10 +18,10 @@ import copy
 import json
 import re
 import shlex
-import subprocess
 from pathlib import Path
 from typing import Any
 
+from howldream.process import run_group
 from howldream.timeouts import check_cap
 
 STRUCTURED_TEMPLATE = "structured/v1"
@@ -277,15 +277,7 @@ class CommandValidator:
 
         env = {k: v for k, v in os.environ.items() if k in self.ENV}
         try:
-            done = subprocess.run(
-                self.argv,
-                input=json.dumps(item),
-                capture_output=True,
-                text=True,
-                timeout=self.timeout,
-                check=False,
-                env=env,
-            )
+            done = run_group(self.argv, input_text=json.dumps(item), timeout=self.timeout, env=env)
             if done.returncode != 0:
                 return {
                     "valid": False,

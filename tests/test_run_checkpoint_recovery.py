@@ -620,17 +620,14 @@ def test_recovery_keeps_incomplete_prior_art_research_and_its_warning(tmp_path, 
 
     clock = SimpleNamespace(now=0.0)
 
-    def fake_run(argv, capture_output, text, timeout, check):
+    def fake_run(argv, *, timeout, **_):
         clock.now += min(8, timeout)
         if 8 > timeout:
             raise subprocess.TimeoutExpired(argv, timeout)
         return subprocess.CompletedProcess(argv, 0, stdout="{}", stderr="")
 
     monkeypatch.setattr("howldream.prior_art.time", SimpleNamespace(monotonic=lambda: clock.now))
-    monkeypatch.setattr(
-        "howldream.prior_art.subprocess",
-        SimpleNamespace(run=fake_run, TimeoutExpired=subprocess.TimeoutExpired),
-    )
+    monkeypatch.setattr("howldream.prior_art.run_group", fake_run)
 
     class FiveIdeas(MockProvider):
         def generate(self, prompt, condition, index, temperature, seed):

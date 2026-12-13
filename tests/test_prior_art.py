@@ -339,7 +339,7 @@ def _fake_command(monkeypatch, work, answer=None):
     timeouts: list[float] = []
     monkeypatch.setattr("howldream.prior_art.time", SimpleNamespace(monotonic=clock.monotonic))
 
-    def fake_run(argv, capture_output, text, timeout, check):
+    def fake_run(argv, *, timeout, **_):
         timeouts.append(timeout)
         if work > timeout:
             clock.now += timeout
@@ -348,7 +348,7 @@ def _fake_command(monkeypatch, work, answer=None):
         out = answer(argv) if answer else "{}"
         return subprocess.CompletedProcess(argv, 0, stdout=out, stderr="")
 
-    monkeypatch.setattr("howldream.prior_art.subprocess.run", fake_run)
+    monkeypatch.setattr("howldream.prior_art.run_group", fake_run)
     return clock, timeouts
 
 
@@ -538,12 +538,12 @@ def _command_timeout_after(monkeypatch, advance):
     monkeypatch.setattr("howldream.prior_art.time", SimpleNamespace(monotonic=clock.monotonic))
     timeouts = []
 
-    def fake_run(argv, capture_output, text, timeout, check):
+    def fake_run(argv, *, timeout, **_):
         timeouts.append(timeout)
         clock.now += advance
         raise subprocess.TimeoutExpired(argv, timeout)
 
-    monkeypatch.setattr("howldream.prior_art.subprocess.run", fake_run)
+    monkeypatch.setattr("howldream.prior_art.run_group", fake_run)
     return clock, timeouts
 
 
@@ -611,7 +611,7 @@ def test_the_research_clock_starts_before_the_query_list_is_built(monkeypatch, k
     monkeypatch.setattr("howldream.prior_art._unique_idea_queries", slow_queries)
     timeouts = []
 
-    def fake_run(argv, capture_output, text, timeout, check):
+    def fake_run(argv, *, timeout, **_):
         timeouts.append(timeout)
         return subprocess.CompletedProcess(argv, 0, stdout="{}", stderr="")
 
@@ -619,7 +619,7 @@ def test_the_research_clock_starts_before_the_query_list_is_built(monkeypatch, k
         timeouts.append(timeout)
         return _Page(b'{"results": []}')
 
-    monkeypatch.setattr("howldream.prior_art.subprocess.run", fake_run)
+    monkeypatch.setattr("howldream.prior_art.run_group", fake_run)
     monkeypatch.setattr("urllib.request.urlopen", fake_urlopen)
     researcher = (
         CommandPriorArt("search {query}", timeout_seconds=10)

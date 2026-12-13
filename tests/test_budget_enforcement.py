@@ -1558,7 +1558,7 @@ def _slow_research(monkeypatch, work):
 
     clock = SimpleNamespace(now=0.0)
 
-    def fake_run(argv, capture_output, text, timeout, check):
+    def fake_run(argv, *, timeout, **_):
         if work > timeout:
             clock.now += timeout
             raise subprocess.TimeoutExpired(argv, timeout)
@@ -1566,10 +1566,7 @@ def _slow_research(monkeypatch, work):
         return subprocess.CompletedProcess(argv, 0, stdout="{}", stderr="")
 
     monkeypatch.setattr("howldream.prior_art.time", SimpleNamespace(monotonic=lambda: clock.now))
-    monkeypatch.setattr(
-        "howldream.prior_art.subprocess",
-        SimpleNamespace(run=fake_run, TimeoutExpired=subprocess.TimeoutExpired),
-    )
+    monkeypatch.setattr("howldream.prior_art.run_group", fake_run)
 
 
 def _research_run(tmp_path, name="r", **extra):

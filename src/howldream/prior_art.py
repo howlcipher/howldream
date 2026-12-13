@@ -22,6 +22,7 @@ from dataclasses import asdict, dataclass
 from typing import Any, Protocol
 
 from howldream.discovery import concept_tokens
+from howldream.process import run_group
 from howldream.scoring import STOP_WORDS
 from howldream.timeouts import check_cap
 
@@ -288,13 +289,7 @@ class CommandPriorArt:
                 limit = min(limit, remaining)
             run += 1
             try:
-                res = subprocess.run(
-                    argv,
-                    capture_output=True,
-                    text=True,
-                    timeout=limit,
-                    check=False,
-                )
+                res = run_group(argv, timeout=limit)
                 if res.returncode != 0 or not res.stdout.strip():
                     continue
                 data = json.loads(res.stdout)

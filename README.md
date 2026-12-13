@@ -309,7 +309,8 @@ timeout per socket operation, so it is disclosed as `per_socket_operation`) and
 `prior_art_command_timeout_seconds` and `structured_validator_timeout_seconds`. The budget
 also bounds each prior-art research call: the up to 25 queries of one call share it as
 `research_deadline_seconds`, each query gets the smaller of its limit and the time left,
-and queries still waiting are skipped (`hard_subprocess` for the command; the web search
+and queries still waiting are skipped (`hard_subprocess` for the command, which kills its
+whole process group, `hard_subprocess_direct_child` where process groups are unavailable; the web search
 checks it between queries and urllib has no DNS timeout, so it can overrun). A candidate
 whose research stopped at the deadline without a match records `prior_art_research` with
 `complete: false`, gets novelty status `PRIOR_ART_INCONCLUSIVE` and a

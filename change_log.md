@@ -44,7 +44,11 @@ The root marker identifies canonical HowlDream planning. The historical
   failed queries as well; checkpoint recovery ignores non-integer research counts. Conflicting or invalid
   duplicate Content-Length headers and a supplied non-string `source_ref` or `url` (even a
   falsy one) are failed queries too, and a command's `matched`/`captured` verdict must be a JSON
-  boolean (the string "false" or the number 1 no longer counts as a match). No schema change.
+  boolean (the string "false" or the number 1 no longer counts as a match). A timed-out
+  `--prior-art-command` or `--structured-validator` now runs in its own process group and the
+  whole group is killed and reaped, so a grandchild no longer outlives the query (previously
+  only the direct child was killed); on a platform without process groups the manifest says
+  `hard_subprocess_direct_child` instead of `hard_subprocess`. No schema change.
 - **Fix: provider probes use the concrete type.** `explore`, replay, resume and the remote
   checks read built-in transport state (`config`, `adapter`, `base`) only when
   `type(provider)` is, or derives from, the built-in class. `isinstance()` honours

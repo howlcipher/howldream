@@ -47,6 +47,7 @@ from howldream.prior_art import (
     PriorArtResearcher,
     WebSearchPriorArt,
 )
+from howldream.process import enforcement_label
 from howldream.providers import (
     HTTPProvider,
     MockProvider,
@@ -1104,7 +1105,7 @@ def _bound_research(
     command = type(researcher) is CommandPriorArt
     bounded = researcher.research_deadline_seconds is not None
     if bounded:
-        enforcement = "hard_subprocess" if command else "checked_between_queries"
+        enforcement = enforcement_label() if command else "checked_between_queries"
         note = PRIOR_ART_TIMEOUT_NOTE if command else WEB_SEARCH_TIMEOUT_NOTE
     else:
         enforcement = "none"
@@ -1189,7 +1190,7 @@ def run(
     prior_art_researcher, prior_art_timeout = _cap_helper(
         prior_art_researcher,
         {
-            CommandPriorArt: ("hard_subprocess", PRIOR_ART_TIMEOUT_NOTE),
+            CommandPriorArt: (enforcement_label(), PRIOR_ART_TIMEOUT_NOTE),
             WebSearchPriorArt: ("per_socket_operation", WEB_SEARCH_TIMEOUT_NOTE),
         },
         "timeout_seconds",
@@ -1201,7 +1202,7 @@ def run(
     )
     structured_validator, validator_timeout = _cap_helper(
         structured_validator,
-        {CommandValidator: ("hard_subprocess", VALIDATOR_TIMEOUT_NOTE)},
+        {CommandValidator: (enforcement_label(), VALIDATOR_TIMEOUT_NOTE)},
         "timeout",
         per_call_timeout_cap,
         "validator_command_config",
