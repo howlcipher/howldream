@@ -437,6 +437,13 @@ howldream catalog compare cat/ --run .howldream/runs/hd-... --scope-key class --
 howldream catalog cycles cat/          # new-idea share per cycle, diminishing-returns advice
 ```
 
+`catalog cycles` only reads a share from a cycle that judged at least 5 candidates
+(`min_judged`; unresolved comparisons do not count as judged). Smaller cycles are listed in
+`below_floor_cycles` (label, seq, judged) and left out of `new_share_by_cycle` and the advice;
+they are skipped, so they do not break a run of larger cycles. Cycles recorded before the
+`judged` count existed stay eligible and are counted in `legacy_cycles_unjudged`. When no cycle
+meets the floor, `advice_suppressed_reason` says so and no advice is given.
+
 Structured item fields are stored under `metadata.item`. To use one as a scope key,
 dimension or filter, promote it on import: `catalog import-run ... --promote class` or
 `catalog compare --run ... --promote class`. Only scalar values are copied, and the reserved

@@ -7,6 +7,17 @@ The root marker identifies canonical HowlDream planning. The historical
 
 ## Unreleased
 
+- **Behavior change: small cycles no longer drive novelty trend advice.** `catalog compare
+  --cycle` summaries now record `judged` (candidates with a resolved comparison). `catalog
+  cycles` (`novelty.trend`) ignores any cycle whose `judged` is below `min_judged` (default 5,
+  `MIN_JUDGED_FOR_TREND`): it is listed in the new `below_floor_cycles` field (label, seq,
+  judged), excluded from `new_share_by_cycle`, the diminishing-returns run and the low-novelty
+  check, and skipped rather than breaking a run of larger cycles. A cycle with exactly
+  `min_judged` is eligible. Cycles recorded before `judged` existed stay eligible and are
+  counted in `legacy_cycles_unjudged`. New fields: `min_judged`, `below_floor_cycles`,
+  `legacy_cycles_unjudged`, `advice_suppressed_reason` (set when no cycle meets the floor). A
+  single eligible low cycle still reports `low_novelty`. No CLI flag was added. Tests:
+  `tests/test_novelty.py`.
 - **Behavior change: the exploration budget now bounds each prior-art research call.** The
   up to 25 queries of one research call (`--prior-art-command` or the built-in web search)
   share the budget as a research deadline: each query gets the smaller of its own limit and

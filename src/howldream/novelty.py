@@ -236,17 +236,44 @@ def cycle_summary(results: list[dict]) -> dict[str, Any]:
     return {
         "candidates": sum(best.values()),
         "unresolved": unresolved,
+        "judged": judged,
         "by_classification": dict(best),
         "new_share": round(sum(best[k] for k in NEW_LABELS) / judged, 3) if judged else None,
         "fresh_share": round(sum(best[k] for k in FRESH_LABELS) / judged, 3) if judged else None,
     }
 
 
-def trend(cycles: list[dict], window: int = 2, floor: float = 0.25) -> dict[str, Any]:
-    """Diminishing returns: the new-idea share fell for ``window`` consecutive cycles."""
-    shares = [
-        c["summary"].get("new_share") for c in cycles if c["summary"].get("new_share") is not None
-    ]
+MIN_JUDGED_FOR_TREND = 5
+
+
+def trend(
+    cycles: list[dict],
+    window: int = 2,
+    floor: float = 0.25,
+    min_judged: int = MIN_JUDGED_FOR_TREND,
+) -> dict[str, Any]:
+    """Diminishing returns: the new-idea share fell for ``window`` consecutive cycles.
+
+    A cycle that judged fewer than ``min_judged`` candidates is too small to read a share from
+    (one candidate makes the share 0 or 1). It is reported in ``below_floor_cycles`` and left
+    out of the shares and the advice; it is skipped, so it does not break a run of eligible
+    cycles. Cycles recorded before ``judged`` existed are unknown, stay eligible, and are
+    counted in ``legacy_cycles_unjudged``.
+    """
+    below: list[dict[str, Any]] = []
+    shares: list[float] = []
+    legacy = 0
+    for cycle in cycles:
+        summary = cycle["summary"]
+        judged = summary.get("judged")
+        if judged is not None and judged < min_judged:
+            below.append({"label": cycle.get("label"), "seq": cycle.get("seq"), "judged": judged})
+            continue
+        share = summary.get("new_share")
+        if share is None:
+            continue
+        shares.append(share)
+        legacy += judged is None
     falling = len(shares) > window and all(shares[-i - 1] < shares[-i - 2] for i in range(window))
     low = bool(shares) and shares[-1] < floor
     advice = None
@@ -263,4 +290,10 @@ def trend(cycles: list[dict], window: int = 2, floor: float = 0.25) -> dict[str,
         "diminishing_returns": falling,
         "low_novelty": low,
         "advice": advice,
+        "min_judged": min_judged,
+        "below_floor_cycles": below,
+        "legacy_cycles_unjudged": legacy,
+        "advice_suppressed_reason": (
+            f"no cycle judged at least {min_judged} candidates" if below and not shares else None
+        ),
     }
