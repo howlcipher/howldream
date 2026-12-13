@@ -449,6 +449,23 @@ class WebSearchPriorArt:
 MAX_RESPONSE_BYTES = 100_000
 
 
+def _declared_length(headers: Any) -> int | None:
+    """The one declared Content-Length, None when absent; ambiguity or junk is an error."""
+    if headers is None:
+        return None
+    if hasattr(headers, "get_all"):
+        values = headers.get_all("Content-Length") or []
+    else:
+        single = headers.get("Content-Length")
+        values = [] if single is None else [single]
+    if not values:
+        return None
+    texts = {str(v).strip() for v in values}
+    if len(texts) != 1 or not re.fullmatch(r"[0-9]+", next(iter(texts))):
+        raise ValueError("ambiguous or invalid Content-Length")
+    return int(next(iter(texts)))
+
+
 def _text(value: Any) -> bool:
     """True for a string that can be stored as UTF-8 (no lone surrogates)."""
     if not isinstance(value, str):
@@ -462,6 +479,11 @@ def _text(value: Any) -> bool:
 
 def _command_match(data: dict[str, Any], query: str) -> PriorArtMatch | None:
     """A match from a command's JSON verdict, or None when a field has the wrong type."""
+    # A supplied source key must be valid text before any fallback applies; only an absent
+    # (or empty-string) one may fall back.
+    for key in ("source_ref", "url"):
+        if key in data and not _text(data[key]):
+            return None
     source = data.get("source_ref") or data.get("url", "unknown")
     terms = data.get("matched_terms", query.split())
     fields = (
@@ -486,12 +508,7 @@ def _read_whole_body(resp: Any) -> bytes:
     query and never a match.
     """
     body = resp.read(MAX_RESPONSE_BYTES)
-    declared = getattr(resp, "headers", None)
-    declared = declared.get("Content-Length") if declared is not None else None
-    try:
-        expected = int(declared) if declared is not None else None
-    except (TypeError, ValueError):
-        expected = None
+    expected = _declared_length(getattr(resp, "headers", None))
     if expected is not None and expected > MAX_RESPONSE_BYTES:
         raise ValueError("declared Content-Length exceeds the read cap; body cannot be verified")
     if expected is not None and len(body) < expected:

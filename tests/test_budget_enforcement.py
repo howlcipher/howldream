@@ -1791,3 +1791,19 @@ def test_a_command_match_with_a_non_string_title_cannot_abort_a_run_with_retries
     artifacts = load_run(path)
     assert artifacts["manifest"]["status"] == "COMPLETE"
     assert [c["prior_art_match"] for c in artifacts["candidates"]] == [None]
+
+
+def test_a_command_match_with_a_falsy_non_string_source_is_not_a_wheel_reinvented(tmp_path):
+    code = "import json; print(json.dumps({{'matched': True, 'title': 'T', 'source_ref': 0}}))"
+    researcher = CommandPriorArt(f'{sys.executable} -c "{code}" {{query}}', timeout_seconds=10)
+    path = run(
+        _experiment(max_calls=5),
+        tmp_path / "r",
+        provider_override=_Scripted(FIVE_IDEAS),
+        prior_art_researcher=researcher,
+    )
+    artifacts = load_run(path)
+    assert [(c["status"], c["prior_art_match"]) for c in artifacts["candidates"]] == [
+        ("UNVERIFIED", None)
+    ]
+    assert not any("PRIOR_ART:" in json.dumps(artifacts["discovery"]) for _ in [0])

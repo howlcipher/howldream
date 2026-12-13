@@ -41,8 +41,9 @@ The root marker identifies canonical HowlDream planning. The historical
   ones. A declared Content-Length above the read cap, a present non-string `title`,
   `content`, `snippet` or `url`, any text a UTF-8 store cannot hold (lone surrogates), and a
   command match whose fields are not strings (or `matched_terms` not a list of strings) are
-  failed queries as well; checkpoint recovery ignores non-integer research counts. No schema
-  change.
+  failed queries as well; checkpoint recovery ignores non-integer research counts. Conflicting or invalid
+  duplicate Content-Length headers and a supplied non-string `source_ref` or `url` (even a
+  falsy one) are failed queries too. No schema change.
 - **Fix: provider probes use the concrete type.** `explore`, replay, resume and the remote
   checks read built-in transport state (`config`, `adapter`, `base`) only when
   `type(provider)` is, or derives from, the built-in class. `isinstance()` honours

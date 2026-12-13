@@ -887,3 +887,53 @@ def test_a_malformed_command_match_is_a_failed_query(fields):
     outcome = _command_json(fields).research_report(FIVE_IDEAS)
     assert outcome.match is None
     assert (outcome.queries_run, outcome.complete) == (5, True)
+
+
+# -- ambiguous Content-Length headers and falsy source fields ---------------------------------
+def _headers(*lengths):
+    from http.client import HTTPMessage
+
+    message = HTTPMessage()
+    for value in lengths:
+        message["Content-Length"] = value
+    return message
+
+
+def _stream_with_headers(body, *lengths):
+    stream = _Stream(body)
+    stream.headers = _headers(*lengths)
+    return stream
+
+
+def test_matching_duplicate_content_length_headers_are_accepted(monkeypatch):
+    body = json.dumps({"results": [MATCHING_HIT]}).encode()
+    length = str(len(body))
+    assert _web(monkeypatch, _stream_with_headers(body, length, length)).match is not None
+
+
+@pytest.mark.parametrize(
+    "lengths",
+    [("ACTUAL", "100001"), ("100001", "ACTUAL"), ("ACTUAL", "1"), ("-5",), ("abc",), ("1, 2",)],
+)
+def test_conflicting_or_invalid_content_length_headers_are_a_failed_query(monkeypatch, lengths):
+    body = json.dumps({"results": [MATCHING_HIT]}).encode()
+    values = tuple(str(len(body)) if v == "ACTUAL" else v for v in lengths)
+    outcome = _web(monkeypatch, _stream_with_headers(body, *values))
+    assert outcome.match is None and outcome.queries_run == 1
+
+
+@pytest.mark.parametrize(
+    "fields", [{"source_ref": 0}, {"url": 0}, {"source_ref": None}, {"url": False}]
+)
+def test_a_supplied_falsy_non_string_source_is_a_failed_query_not_unknown(fields):
+    outcome = _command_json({"title": "T", **fields}).research_report(FIVE_IDEAS)
+    assert outcome.match is None and outcome.queries_run == 5
+
+
+def test_an_absent_or_empty_source_still_falls_back():
+    absent = _command_json({"title": "T"}).research_report(MATCHING_QUERY)
+    assert absent.match is not None and absent.match.source_ref == "unknown"
+    empty = _command_json({"title": "T", "source_ref": "", "url": "https://u"}).research_report(
+        MATCHING_QUERY
+    )
+    assert empty.match is not None and empty.match.source_ref == "https://u"
