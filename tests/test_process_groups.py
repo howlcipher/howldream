@@ -137,3 +137,25 @@ def test_cleanup_after_a_timeout_is_bounded_even_if_a_descendant_escaped_the_gro
         run_group([sys.executable, str(script)], timeout=0.4)
     # The escaped grandchild holds stdout for 4 s; cleanup must not wait for it.
     assert time.monotonic() - started < 3
+
+
+@posix_only
+def test_a_killed_leader_that_never_reaps_cannot_block_the_call_forever(monkeypatch):
+    """If the leader cannot be reaped (stuck in uninterruptible I/O) run_group still returns."""
+    import subprocess
+
+    from howldream.process import run_group
+
+    real_wait = subprocess.Popen.wait
+
+    def stuck_wait(self, timeout=None):
+        if timeout is None:
+            time.sleep(8)  # an unbounded wait would hang here
+            return real_wait(self)
+        raise subprocess.TimeoutExpired(self.args, timeout)
+
+    monkeypatch.setattr(subprocess.Popen, "wait", stuck_wait)
+    started = time.monotonic()
+    with pytest.raises(subprocess.TimeoutExpired):
+        run_group([sys.executable, "-c", "import time; time.sleep(30)"], timeout=0.4)
+    assert time.monotonic() - started < 5

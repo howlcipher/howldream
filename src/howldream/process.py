@@ -44,6 +44,13 @@ def _kill(process: subprocess.Popen) -> None:
 CLEANUP_SECONDS = 1.0
 
 
+def _close_pipes(process: subprocess.Popen) -> None:
+    for stream in (process.stdin, process.stdout, process.stderr):
+        if stream is not None:
+            with contextlib.suppress(Exception):
+                stream.close()
+
+
 def _reap(process: subprocess.Popen) -> None:
     """Drain and reap a killed command in bounded time.
 
@@ -57,12 +64,10 @@ def _reap(process: subprocess.Popen) -> None:
         drained = True
     if drained:
         return
-    for stream in (process.stdin, process.stdout, process.stderr):
-        if stream is not None:
-            with contextlib.suppress(Exception):
-                stream.close()
+    _close_pipes(process)
     with contextlib.suppress(Exception):
         process.wait(timeout=CLEANUP_SECONDS)
+    # Still unreaped: leave the killed process to the OS rather than wait without a limit.
 
 
 def run_group(
@@ -78,7 +83,9 @@ def run_group(
     ``UnicodeDecodeError`` for stdout that is not UTF-8. Nobody reads stderr, so it goes to
     /dev/null and can never fail a call.
     """
-    with subprocess.Popen(  # nosec B603 - no shell; argv is operator-configured
+    # Managed by hand, not as a context manager: its exit would wait without a limit for a
+    # killed leader that cannot be reaped (for example stuck in uninterruptible I/O).
+    process = subprocess.Popen(  # nosec B603 - no shell; argv is operator-configured
         list(argv),
         stdin=subprocess.PIPE if input_text is not None else subprocess.DEVNULL,
         stdout=subprocess.PIPE,
@@ -86,13 +93,15 @@ def run_group(
         env=dict(env) if env is not None else None,
         shell=False,
         start_new_session=GROUP_KILL,
-    ) as process:
-        try:
-            raw, _ = process.communicate(
-                input_text.encode("utf-8") if input_text is not None else None, timeout=timeout
-            )
-        except BaseException:
-            _kill(process)
-            _reap(process)
-            raise
-        return subprocess.CompletedProcess(list(argv), process.returncode, raw.decode("utf-8"), "")
+    )
+    try:
+        raw, _ = process.communicate(
+            input_text.encode("utf-8") if input_text is not None else None, timeout=timeout
+        )
+    except BaseException:
+        _kill(process)
+        _reap(process)
+        raise
+    finally:
+        _close_pipes(process)
+    return subprocess.CompletedProcess(list(argv), process.returncode, raw.decode("utf-8"), "")

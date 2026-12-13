@@ -65,7 +65,13 @@ The root marker identifies canonical HowlDream planning. The historical
   `provider_source: "proxied_builtin"` in the manifest, is `CONFIGURATION_REPLAY_NOT_GUARANTEED`,
   and `replay` and `resume` refuse to rebuild it from `experiment.json` unless a provider
   override is given. `NaN`, `Infinity` and `-Infinity` in command output or a search response
-  are failed queries (they are not JSON). No schema change.
+  are failed queries (they are not JSON), as are numbers that overflow to infinity such as
+  `1e400`; the structured validator's verdict is read with the same strict parser (a duplicate
+  key or non-finite number makes it unavailable, never valid). If a killed helper cannot be
+  reaped, the call no longer waits for it without limit. Known web-search limit: `http.client`
+  tolerates malformed chunk delimiters (for example "XX" instead of CRLF) and returns the
+  payload, so chunked framing is not verified beyond what the library checks, alongside the
+  Content-Length checks above. No schema change.
 - **Fix: provider probes use the concrete type.** `explore`, replay, resume and the remote
   checks read built-in transport state (`config`, `adapter`, `base`) only when
   `type(provider)` is, or derives from, the built-in class. `isinstance()` honours

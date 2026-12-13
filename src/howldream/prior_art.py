@@ -10,7 +10,6 @@ from __future__ import annotations
 
 import copy
 import http.client
-import json
 import re
 import shlex
 import subprocess
@@ -24,6 +23,7 @@ from typing import Any, Protocol
 from howldream.discovery import concept_tokens
 from howldream.process import run_group
 from howldream.scoring import STOP_WORDS
+from howldream.strictjson import strict_loads
 from howldream.timeouts import check_cap
 
 # Queries one research call may run; also the default for _unique_idea_queries.
@@ -292,7 +292,7 @@ class CommandPriorArt:
                 res = run_group(argv, timeout=limit)
                 if res.returncode != 0 or not res.stdout.strip():
                     continue
-                data = _strict_loads(res.stdout)
+                data = strict_loads(res.stdout)
                 if isinstance(data, dict) and _verdict(data):
                     match = _command_match(data, query)
                     if match is None:
@@ -388,7 +388,7 @@ class WebSearchPriorArt:
                 # Scheme is restricted to http(s) in __init__.
                 with urllib.request.urlopen(req, timeout=limit) as resp:  # nosec B310
                     body = _read_whole_body(resp)
-                match = self._match(_strict_loads(body.decode("utf-8")), query)
+                match = self._match(strict_loads(body.decode("utf-8")), query)
             except (urllib.error.URLError, TimeoutError, OSError) as exc:
                 if deadline_bound and _is_timeout(exc):
                     cut += 1
@@ -442,27 +442,6 @@ class WebSearchPriorArt:
 
 
 MAX_RESPONSE_BYTES = 100_000
-
-
-def _no_duplicate_keys(pairs: list[tuple[str, Any]]) -> dict[str, Any]:
-    keys = [key for key, _ in pairs]
-    if len(keys) != len(set(keys)):
-        raise ValueError("duplicate key in JSON object")
-    return dict(pairs)
-
-
-def _reject_constant(name: str) -> Any:
-    raise ValueError(f"non-finite JSON constant {name} is not valid JSON")
-
-
-def _strict_loads(text: str) -> Any:
-    """json.loads that refuses an object with a duplicate key, at any depth.
-
-    Parsers disagree on which duplicate wins, so a verdict such as
-    ``{"matched": "false", "matched": true}`` is ambiguous and is a failed query. NaN and
-    the infinities are not JSON either.
-    """
-    return json.loads(text, object_pairs_hook=_no_duplicate_keys, parse_constant=_reject_constant)
 
 
 def _header_values(headers: Any, name: str) -> list[str]:

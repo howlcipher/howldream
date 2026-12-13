@@ -1087,3 +1087,53 @@ def test_non_finite_json_constants_in_command_output_are_a_failed_query(tmp_path
 def test_non_finite_json_constants_in_a_search_response_are_a_failed_query(monkeypatch, constant):
     raw = '{"results": [{' + _GOOD + ', "score": ' + constant + "}]}"
     assert _web(monkeypatch, _Stream(raw.encode())).match is None
+
+
+@pytest.mark.parametrize("number", ["1e400", "-1e400", "1E999"])
+def test_numbers_that_overflow_to_infinity_in_command_output_are_a_failed_query(tmp_path, number):
+    printed = '{"matched": true, "title": "T", "extra": ' + number + "}"
+    outcome = _verdict_script(tmp_path, printed).research_report(FIVE_IDEAS)
+    assert outcome.match is None and (outcome.queries_run, outcome.complete) == (5, True)
+
+
+@pytest.mark.parametrize("number", ["1e400", "-1e400"])
+def test_numbers_that_overflow_to_infinity_in_a_search_response_are_a_failed_query(
+    monkeypatch, number
+):
+    raw = '{"results": [{' + _GOOD + ', "score": ' + number + "}]}"
+    assert _web(monkeypatch, _Stream(raw.encode())).match is None
+
+
+def test_ordinary_numbers_still_parse(tmp_path):
+    printed = '{"matched": true, "title": "T", "extra": [1, -2.5, 1e3, 0]}'
+    assert _verdict_script(tmp_path, printed).research_report(MATCHING_QUERY).match is not None
+
+
+def _validator_printing(tmp_path, printed):
+    from howldream.structured import CommandValidator
+
+    script = tmp_path / "validator.py"
+    script.write_text(f"print({printed!r})\n")
+    return CommandValidator(f"{sys.executable} {script}", timeout=10)
+
+
+@pytest.mark.parametrize(
+    "printed",
+    [
+        '{"valid": false, "valid": true, "errors": []}',
+        '{"valid": true, "errors": [], "x": {"a": 1, "a": 2}}',
+        '{"valid": true, "errors": [], "x": NaN}',
+        '{"valid": true, "errors": [], "x": Infinity}',
+        '{"valid": true, "errors": [], "x": 1e400}',
+    ],
+    ids=["duplicate-verdict", "nested-duplicate", "nan", "infinity", "overflow"],
+)
+def test_an_ambiguous_or_non_finite_validator_verdict_is_never_valid(tmp_path, printed):
+    verdict = _validator_printing(tmp_path, printed)({"x": 1})
+    assert verdict["valid"] is False
+    assert verdict["errors"] == ["validator unavailable: ValueError"]
+
+
+def test_a_clean_validator_verdict_still_reads_as_valid(tmp_path):
+    verdict = _validator_printing(tmp_path, '{"valid": true, "errors": []}')({"x": 1})
+    assert verdict == {"valid": True, "errors": []}

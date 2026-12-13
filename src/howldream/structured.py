@@ -22,6 +22,7 @@ from pathlib import Path
 from typing import Any
 
 from howldream.process import run_group
+from howldream.strictjson import strict_loads
 from howldream.timeouts import check_cap
 
 STRUCTURED_TEMPLATE = "structured/v1"
@@ -283,7 +284,7 @@ class CommandValidator:
                     "valid": False,
                     "errors": [f"validator exited with status {done.returncode}"],
                 }
-            verdict = json.loads(done.stdout[: self.MAX_OUTPUT] or "{}")
+            verdict = strict_loads(done.stdout[: self.MAX_OUTPUT] or "{}")
             errors = verdict.get("errors", []) if isinstance(verdict, dict) else None
             if (
                 not isinstance(verdict, dict)

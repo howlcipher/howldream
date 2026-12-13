@@ -324,7 +324,9 @@ checks it between queries and urllib has no DNS timeout, so it can overrun). A c
 whose research stopped at the deadline without a match records `prior_art_research` with
 `complete: false`, gets novelty status `PRIOR_ART_INCONCLUSIVE` and a
 `PRIOR_ART_RESEARCH_INCOMPLETE` run warning: no match there is inconclusive, not novelty.
-A failed query still reads as no match. By owner decision there is no whole-run deadline
+A failed query still reads as no match. Web-search responses are checked for a short or
+oversized body and ambiguous framing, but `http.client` tolerates malformed chunk delimiters
+and returns the payload, so chunked framing is verified only as far as the library does. By owner decision there is no whole-run deadline
 (`whole_run_deadline` says so, conditional on the provider). Total time is bounded by
 `max_calls`, retries and the per-call limits only as far as each is enforced: built-in
 command calls are hard-bounded, HTTP and web-search calls are bounded per socket operation
