@@ -1356,3 +1356,74 @@ def test_a_provider_that_raises_on_transport_attributes_runs_everywhere(tmp_path
     assert load_run(run_dir)["manifest"]["status"] == "PARTIAL"
     resumed = resume_run(run_dir, tmp_path / "s", provider_override=provider, max_calls=2)
     assert _per_call(resumed)["enforcement"] == "unknown_api_supplied"
+
+
+# -- spec proxies advertise a built-in class through __class__ but are not that class ---------
+def _proxy(cls, raising=("config", "adapter", "base")):
+    """A Mock(spec=cls): isinstance() is True, type() is not, and transport reads raise."""
+    from unittest import mock
+
+    from howldream.providers import CAPABILITIES, Response
+
+    proxy = mock.Mock(spec=cls)
+    for name in raising:
+        setattr(
+            type(proxy),
+            name,
+            mock.PropertyMock(side_effect=RuntimeError(f"{name} must not be read")),
+        )
+    proxy.capabilities = dict(CAPABILITIES)
+    proxy.generate = lambda prompt, condition, index, temperature, seed: Response(
+        text="IDEA: proxied", model="proxy", execution={"inference_occurred": True}
+    )
+    return proxy
+
+
+@pytest.mark.parametrize("cls", [HTTPProvider, RemoteCommandProvider, MockProvider])
+def test_spec_proxies_of_builtin_providers_run_everywhere_as_unknown(tmp_path, cls):
+    proxy = _proxy(cls)
+    assert isinstance(proxy, cls) and type(proxy) is not cls
+    run_dir, _ = explore(
+        ExplorationRequest(
+            request_id="proxy",
+            objective="o",
+            budget={"max_candidates": 3, "max_calls": 2, "forbid_local_inference": True},
+        ),
+        tmp_path / "e",
+        provider_override=proxy,
+    )
+    entry = _per_call(run_dir)
+    assert (entry["enforcement"], entry["limit"]) == ("unknown_api_supplied", None)
+    child = replay(run_dir, tmp_path / "r", provider_override=proxy)
+    assert _per_call(child)["enforcement"] == "unknown_api_supplied"
+    assert load_run(run_dir)["manifest"]["status"] == "PARTIAL"
+    resumed = resume_run(run_dir, tmp_path / "s", provider_override=proxy, max_calls=2)
+    assert _per_call(resumed)["enforcement"] == "unknown_api_supplied"
+
+
+def test_a_spec_of_a_real_provider_instance_is_not_probed(tmp_path, monkeypatch):
+    from unittest import mock
+
+    from howldream.engine import _provider_is_remote
+
+    real = _http_provider(monkeypatch, 300, [])
+    proxy = mock.Mock(spec=real)
+    type(proxy).config = mock.PropertyMock(side_effect=RuntimeError("config must not be read"))
+    type(proxy).base = mock.PropertyMock(side_effect=RuntimeError("base must not be read"))
+    assert isinstance(proxy, HTTPProvider)
+    assert _provider_is_remote(proxy) is False
+
+
+def test_probe_helpers_use_the_concrete_type(monkeypatch):
+    from howldream.engine import _provider_is_remote, resolve_provider_config
+
+    assert _provider_is_remote(_proxy(HTTPProvider)) is False
+    assert _provider_is_remote(_proxy(RemoteCommandProvider)) is False
+    assert resolve_provider_config(ProviderConfig(model="x"), _proxy(MockProvider)).model == "x"
+    assert resolve_provider_config(ProviderConfig(model="x"), _proxy(HTTPProvider)).model == "x"
+    # Real built-ins and real subclasses are still recognised.
+    real = _http_provider(monkeypatch, 300, [])
+    assert _provider_is_remote(real) is True
+    assert _provider_is_remote(_SubHTTP(real.config)) is True
+    assert _provider_is_remote(_command_provider(300)) is True
+    assert resolve_provider_config(ProviderConfig(), MockProvider()).model == "fixture-v1"

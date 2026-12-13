@@ -731,9 +731,19 @@ def _transport(provider: Any, name: str) -> Any:
 
     A subclass may implement generate() and capabilities itself without running the
     built-in __init__; such an object is treated as an unknown provider, not a crash. Call it
-    only after an isinstance check for the matching built-in type, never on an unrelated object.
+    only after a _builtin check for the matching built-in type, never on an unrelated object.
     """
     return getattr(provider, name, None)
+
+
+def _builtin(provider: Any, cls: type) -> bool:
+    """True when the provider's concrete type is, or derives from, ``cls``.
+
+    isinstance() also honours ``__class__``, which a spec proxy (``Mock(spec=cls)``) sets to
+    the class it imitates. A proxy is not that provider, so it is never probed for transport
+    state; real subclasses still are.
+    """
+    return issubclass(type(provider), cls)
 
 
 def _command_config(provider: Any) -> Any:
@@ -741,10 +751,10 @@ def _command_config(provider: Any) -> Any:
 
 
 def _provider_is_remote(provider_override: Provider | None) -> bool:
-    if isinstance(provider_override, RemoteCommandProvider):
+    if _builtin(provider_override, RemoteCommandProvider):
         config = _command_config(provider_override)
         return bool(config.remote) if config is not None else False
-    if isinstance(provider_override, HTTPProvider):
+    if _builtin(provider_override, HTTPProvider):
         config, base = (
             _transport(provider_override, "config"),
             _transport(provider_override, "base"),
@@ -762,9 +772,9 @@ def resolve_provider_config(
     config = base_config.model_copy()
     if provider_override is None:
         return config
-    # Transport state is read only inside the matching type check: an unrelated provider
+    # Transport state is read only inside the matching concrete-type check: an unrelated provider
     # (whose attributes may raise) is never probed.
-    if isinstance(provider_override, RemoteCommandProvider):
+    if _builtin(provider_override, RemoteCommandProvider):
         command_config = _command_config(provider_override)
         if command_config is not None:
             config.kind = "command"
@@ -772,11 +782,11 @@ def resolve_provider_config(
             config.model = command_config.model or "command"
             config.base_url = None
             return config
-    if isinstance(provider_override, HTTPProvider):
+    if _builtin(provider_override, HTTPProvider):
         http_config = _transport(provider_override, "config")
         if http_config is not None:
             return http_config.model_copy()
-    if isinstance(provider_override, MockProvider):
+    if _builtin(provider_override, MockProvider):
         config.kind = "mock"
         config.allow_remote = False
         config.model = "fixture-v1"
@@ -1752,11 +1762,13 @@ def explore(
     base_cfg = ProviderConfig.model_validate(request.provider or {"kind": "mock"})
     provider_config = resolve_provider_config(base_cfg, provider_override)
     provider_kind = provider_config.kind
+    override_base = (
+        _transport(provider_override, "base") if _builtin(provider_override, HTTPProvider) else None
+    )
     if (
-        isinstance(provider_override, HTTPProvider)
-        and _transport(provider_override, "base") is not None
+        override_base is not None
         and request.budget.forbid_local_inference
-        and local_endpoint(provider_override.base)
+        and local_endpoint(override_base)
     ):
         raise ValueError("local_inference_forbidden: forbid_local_inference blocks loopback")
 

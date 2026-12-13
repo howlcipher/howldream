@@ -7,6 +7,13 @@ The root marker identifies canonical HowlDream planning. The historical
 
 ## Unreleased
 
+- **Fix: provider probes use the concrete type.** `explore`, replay, resume and the remote
+  checks read built-in transport state (`config`, `adapter`, `base`) only when
+  `type(provider)` is, or derives from, the built-in class. `isinstance()` honours
+  `__class__`, so a spec proxy such as `Mock(spec=HTTPProvider)` was probed and could crash
+  the run or be treated as a remote provider. Such a proxy is now handled as any other
+  caller-supplied provider: not remote, base config kind, and disclosed as
+  `unknown_api_supplied` with a null limit. Real subclasses are still recognised.
 - **Behavior change: the exploration duration budget now caps command timeouts.**
   `explore` previously applied `budget.max_duration_seconds` (default 120) only to HTTP
   providers, so a command profile with a longer `timeout_seconds` (for example 450 or up to
