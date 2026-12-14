@@ -14,6 +14,7 @@ from howldream.novelty import (
     MIN_JUDGED_FOR_TREND,
     apply_policy,
     cycle_summary,
+    cycles_report,
     directives,
     families,
     gaps,
@@ -601,3 +602,29 @@ def test_cycles_cli_output_is_strict_json_even_with_a_non_finite_stored_share(tm
     assert emitted["non_finite_replaced"] is True and "non_finite_replaced" not in out["cycles"][0]
     # Stored data is untouched.
     assert str(catalog.cycles()[1]["summary"]["new_share"]) == "nan"
+
+
+def test_cycles_report_diagnostics_are_strict_json_for_non_finite_label_and_seq(tmp_path):
+    inf, nan = float("inf"), float("nan")
+    catalog = DiscoveryCatalog.create(tmp_path / "cat", "ws")
+    catalog.record_cycle(inf, {"new_share": 0.5, "judged": 1}, "t")  # type: ignore[arg-type]
+    catalog.record_cycle(nan, {"new_share": 2, "judged": 9}, "t")  # type: ignore[arg-type]
+    proc = _cli("catalog", "cycles", str(tmp_path / "cat"))
+    assert proc.returncode == 0, proc.stderr
+
+    def refuse(token):
+        raise AssertionError(f"non-strict JSON constant {token}")
+
+    out = json.loads(proc.stdout, parse_constant=refuse)
+    assert out["below_floor_cycles"][0]["label"] is None
+    assert out["invalid_cycles"][0]["label"] is None
+
+    report = cycles_report(
+        [
+            {"label": "a", "seq": inf, "summary": {"new_share": 0.5, "judged": 1}},
+            {"label": "b", "seq": nan, "summary": {"new_share": 7, "judged": 9}},
+        ]
+    )
+    assert report["below_floor_cycles"][0]["seq"] is None
+    assert report["invalid_cycles"][0]["seq"] is None
+    json.dumps(report, allow_nan=False)

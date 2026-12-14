@@ -336,6 +336,17 @@ def strict_cycles(cycles: list[dict]) -> list[dict]:
     return out
 
 
+def cycles_report(cycles: list[dict]) -> dict[str, Any]:
+    """The full ``catalog cycles`` response as strict JSON.
+
+    Non-finite numbers anywhere (raw cycles, and the label or seq copied into diagnostics)
+    become null. Stored data is never changed.
+    """
+    report: dict[str, Any] = {"cycles": strict_cycles(cycles), **trend(cycles)}
+    clean, _ = strict_json_safe(report)
+    return clean
+
+
 def trend(
     cycles: list[dict],
     window: int = 2,

@@ -448,16 +448,18 @@ which computed the share over every candidate. Known limit: the derivation canno
 hand-edited or foreign summary counted, so a derived count that is too small can wrongly floor a
 cycle. That mostly hides advice, but it can also surface advice from an older cycle when a newer
 high-share cycle is skipped (the older low share becomes the latest usable one). Non-finite
-numbers in stored summaries are emitted as null in `cycles` (flagged `non_finite_replaced`), so
-the output stays strict JSON; stored data is not changed. A cycle whose `judged` cannot be derived
-stays eligible and is counted in `legacy_cycles_unjudged`, whether or not it has a share. A
-malformed `judged`, a `new_share` that is not a finite number from 0 to 1, or a malformed summary
-is listed in `invalid_cycles` (label, seq, reason) and ignored; a known below-floor count is still
-listed in `below_floor_cycles` even when its share is malformed. `latest_cycle_skipped` is true
-when the most recent recorded cycle gave no share (below floor, invalid, or eligible with no
-share), in which case the advice refers to the latest cycle with a usable share, not the latest
-recorded one. `advice_suppressed_reason` is set whenever cycles exist but none contributes a
-share, and is null for an empty catalog or when any cycle does.
+numbers anywhere in the response, including a label or seq copied into a diagnostic list, are
+emitted as null (raw cycles are also flagged `non_finite_replaced`), so the output stays strict
+JSON; stored data is not changed. A cycle whose `judged` cannot be derived stays eligible and is
+counted in `legacy_cycles_unjudged`, whether or not it has a share (a cycle with a malformed share
+is invalid instead and is not counted there, even when `judged` cannot be derived). A malformed
+`judged`, a `new_share` that is not a finite number from 0 to 1, or a malformed summary is listed
+in `invalid_cycles` (label, seq, reason) and ignored; a known below-floor count is still listed in
+`below_floor_cycles` even when its share is malformed. `latest_cycle_skipped` is true when the
+most recent recorded cycle gave no share (below floor, invalid, or eligible with no share), in
+which case the advice refers to the latest cycle with a usable share, not the latest recorded one.
+`advice_suppressed_reason` is set whenever cycles exist but none contributes a share, and is null
+for an empty catalog or when any cycle does.
 
 Structured item fields are stored under `metadata.item`. To use one as a scope key,
 dimension or filter, promote it on import: `catalog import-run ... --promote class` or

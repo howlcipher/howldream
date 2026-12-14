@@ -19,19 +19,22 @@ The root marker identifies canonical HowlDream planning. The historical
   and `candidates` (else all of `by_classification`) for the oldest summaries, whose share
   was over every candidate. Old one-candidate cycles are below the floor too. Known limit: a
   derived count that is too small can wrongly floor a cycle: mostly that hides advice, but
-  it can also surface advice from an older cycle when a newer high-share one is skipped.
-  Non-finite numbers in stored summaries are emitted as null (flagged `non_finite_replaced`)
-  so `catalog cycles` stays strict JSON. A cycle where it cannot be derived stays eligible
-  and is counted in `legacy_cycles_unjudged` (whether or not it has a share). A malformed
-  `judged`, a `new_share` that is not a finite number from 0 to 1, or a malformed summary no
-  longer crashes the command: the cycle is listed in `invalid_cycles` (label, seq, reason)
-  and ignored; a known below-floor count is still listed in `below_floor_cycles`. New
-  fields: `min_judged`, `below_floor_cycles`, `invalid_cycles`, `legacy_cycles_unjudged`,
+  it can also surface advice from an older cycle when a newer high-share one is skipped. A
+  cycle where it cannot be derived stays eligible and is counted in `legacy_cycles_unjudged`
+  (whether or not it has a share; a cycle with a malformed share is invalid instead and is
+  not counted there, even when `judged` cannot be derived). A malformed `judged`, a
+  `new_share` that is not a finite number from 0 to 1, or a malformed summary no longer
+  crashes the command: the cycle is listed in `invalid_cycles` (label, seq, reason) and
+  ignored; a known below-floor count is still listed in `below_floor_cycles`. New fields:
+  `min_judged`, `below_floor_cycles`, `invalid_cycles`, `legacy_cycles_unjudged`,
   `latest_cycle_skipped` (the latest recorded cycle gave no share) and
   `advice_suppressed_reason` (set whenever cycles exist but none contributes a share; null
-  for an empty catalog). Advice text now says "latest eligible cycle" and "consecutive
-  cycles with usable shares". A single eligible low cycle still reports `low_novelty`. No
-  CLI flag was added. Tests: `tests/test_novelty.py`.
+  for an empty catalog). Advice text now says "latest cycle with a usable share" and
+  "consecutive cycles with usable shares". A single eligible low cycle still reports
+  `low_novelty`. Non-finite numbers anywhere in the `catalog cycles` response, including a
+  label or seq copied into a diagnostic list, are emitted as null (raw cycles are also
+  flagged `non_finite_replaced`) so the output stays strict JSON; stored data is unchanged.
+  No CLI flag was added. Tests: `tests/test_novelty.py`.
 - **Behavior change: the exploration budget now bounds each prior-art research call.** The
   up to 25 queries of one research call (`--prior-art-command` or the built-in web search)
   share the budget as a research deadline: each query gets the smaller of its own limit and
