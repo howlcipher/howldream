@@ -11,8 +11,10 @@ from howldream.catalog import DiscoveryCatalog, parse_discoveries
 from howldream.contracts import ExplorationRequest
 from howldream.novelty import (
     MAX_FAMILIES,
+    MIN_JUDGED_FOR_TREND,
     apply_policy,
     cycle_summary,
+    cycles_report,
     directives,
     families,
     gaps,
@@ -203,7 +205,12 @@ def test_compare_cycles_are_recorded_and_reported(tmp_path):
         )
     report = json.loads(_cli("catalog", "cycles", str(tmp_path / "cat")).stdout)
     assert [c["label"] for c in report["cycles"]] == ["cycle-1", "cycle-2"]
-    assert report["new_share_by_cycle"] == [1.0, 1.0]
+    # Each cycle judged one candidate, below the trend floor: reported, never used for advice.
+    assert [c["summary"]["judged"] for c in report["cycles"]] == [1, 1]
+    assert [c["summary"]["new_share"] for c in report["cycles"]] == [1.0, 1.0]
+    assert report["new_share_by_cycle"] == []
+    assert [c["label"] for c in report["below_floor_cycles"]] == ["cycle-1", "cycle-2"]
+    assert report["advice"] is None
     families_out = json.loads(
         _cli("catalog", "families", str(tmp_path / "cat"), "--domain", "wow").stdout
     )
@@ -341,3 +348,283 @@ def test_catalog_filter_limits_injection_to_matching_metadata(tmp_path):
     assert injected["family_ids"] == ["d3", "d1"] and injected["filters"] == {"class": ["Warlock"]}
     assert all("Does 0" not in c and "Does 2" not in c for c in request.catalog_context)
     assert gaps(catalog, "wow", filters={"class": ["Nobody"]})["discoveries"] == 0
+
+
+def _cycle(label, share, judged="legacy"):
+    summary = {"new_share": share}
+    if judged != "legacy":
+        summary["judged"] = judged
+    return {"label": label, "seq": int(label[1:]), "summary": summary}
+
+
+def test_cycle_summary_reports_judged_count():
+    results = [
+        {"comparisons": [{"classification": "new_discovery"}]},
+        {"comparisons": [{"classification": "insufficient_information"}]},
+        {"comparisons": [{"classification": "exact_duplicate"}]},
+    ]
+    summary = cycle_summary(results)
+    assert summary["judged"] == 2 and summary["unresolved"] == 1
+    assert summary["new_share"] == 0.5
+
+
+def test_trend_reports_below_floor_cycle_and_excludes_it_from_advice():
+    cycles = [_cycle("c1", 0.8, 10), _cycle("c2", 0.6, 10), _cycle("c3", 0.0, 1)]
+    report = trend(cycles)
+    assert report["min_judged"] == MIN_JUDGED_FOR_TREND == 5
+    assert report["below_floor_cycles"] == [{"label": "c3", "seq": 3, "judged": 1}]
+    assert report["new_share_by_cycle"] == [0.8, 0.6]
+    assert report["low_novelty"] is False and report["advice"] is None
+
+
+def test_below_floor_cycle_is_skipped_not_run_breaking():
+    cycles = [
+        _cycle("c1", 0.8, 10),
+        _cycle("c2", 0.6, 10),
+        _cycle("c3", 0.9, 2),
+        _cycle("c4", 0.4, 10),
+    ]
+    report = trend(cycles)
+    assert report["new_share_by_cycle"] == [0.8, 0.6, 0.4]
+    assert report["diminishing_returns"] is True and report["advice"]
+    assert [c["label"] for c in report["below_floor_cycles"]] == ["c3"]
+
+
+def test_all_below_floor_suppresses_advice():
+    report = trend([_cycle("c1", 0.0, 1), _cycle("c2", 0.0, 2), _cycle("c3", 0.0, 4)])
+    assert report["new_share_by_cycle"] == []
+    assert len(report["below_floor_cycles"]) == 3
+    assert report["advice"] is None and report["diminishing_returns"] is False
+    assert report["low_novelty"] is False
+    assert "judged" in report["advice_suppressed_reason"]
+
+
+def test_legacy_cycles_without_judged_are_counted_and_still_eligible():
+    cycles = [_cycle("c1", 0.8), _cycle("c2", 0.6), _cycle("c3", 0.4, 10)]
+    report = trend(cycles)
+    assert report["legacy_cycles_unjudged"] == 2
+    assert report["below_floor_cycles"] == []
+    assert report["diminishing_returns"] is True
+
+
+def test_boundary_judged_equal_to_min_is_eligible():
+    report = trend([_cycle("c1", 0.1, 5), _cycle("c2", 0.1, 4)])
+    assert report["new_share_by_cycle"] == [0.1]
+    assert [c["label"] for c in report["below_floor_cycles"]] == ["c2"]
+    assert report["low_novelty"] is True
+    assert trend([_cycle("c1", 0.1, 3)], min_judged=3)["new_share_by_cycle"] == [0.1]
+
+
+def test_cycles_cli_reports_below_floor_cycle(tmp_path):
+    catalog = DiscoveryCatalog.create(tmp_path / "cat", "ws")
+    catalog.record_cycle("c1", {"new_share": 0.0, "judged": 1}, "t")
+    proc = _cli("catalog", "cycles", str(tmp_path / "cat"))
+    assert proc.returncode == 0, proc.stderr
+    out = json.loads(proc.stdout)
+    assert out["below_floor_cycles"][0]["label"] == "c1"
+    assert out["advice"] is None
+
+
+def _raw(label, summary):
+    return {"label": label, "seq": int(label[1:]), "summary": summary}
+
+
+def test_legacy_summary_derives_judged_from_candidates_and_unresolved():
+    one = _raw("c1", {"new_share": 1.0, "candidates": 1, "unresolved": 0})
+    six = _raw("c2", {"new_share": 0.5, "candidates": 8, "unresolved": 2})
+    report = trend([one, six])
+    assert report["below_floor_cycles"] == [{"label": "c1", "seq": 1, "judged": 1}]
+    assert report["new_share_by_cycle"] == [0.5]
+    assert report["legacy_cycles_unjudged"] == 0
+    # Unresolved candidates do not count as judged.
+    small = _raw("c3", {"new_share": 0.5, "candidates": 6, "unresolved": 2})
+    assert trend([small])["below_floor_cycles"][0]["judged"] == 4
+
+
+def test_legacy_summary_without_unresolved_uses_the_denominator_its_share_used():
+    # Before the unresolved field existed, new_share was over every candidate, including
+    # all-failed ones, so judged is candidates (or the whole by_classification).
+    old = _raw("c1", {"new_share": 0.5, "candidates": 6})
+    assert trend([old])["new_share_by_cycle"] == [0.5]
+    by = {"new_discovery": 3, "exact_duplicate": 1, "insufficient_information": 4}
+    report = trend([_raw("c2", {"new_share": 0.375, "by_classification": by})])
+    assert report["new_share_by_cycle"] == [0.375] and report["below_floor_cycles"] == []
+    small = {"new_discovery": 1, "insufficient_information": 1}
+    report = trend([_raw("c3", {"new_share": 0.5, "by_classification": small})])
+    assert report["below_floor_cycles"] == [{"label": "c3", "seq": 3, "judged": 2}]
+
+
+def test_by_classification_excludes_unresolved_only_when_unresolved_was_recorded():
+    by = {"new_discovery": 3, "exact_duplicate": 1, "insufficient_information": 4}
+    summary = {"new_share": 0.75, "unresolved": 4, "by_classification": by}
+    report = trend([_raw("c1", summary)])
+    assert report["below_floor_cycles"] == [{"label": "c1", "seq": 1, "judged": 4}]
+
+
+def test_legacy_summary_with_nothing_to_derive_from_is_unjudged_and_eligible():
+    report = trend([_raw("c1", {"new_share": 0.9}), _raw("c2", {"new_share": None})])
+    assert report["legacy_cycles_unjudged"] == 2
+    assert report["new_share_by_cycle"] == [0.9]
+    assert report["below_floor_cycles"] == [] and report["invalid_cycles"] == []
+    # Underivable fields of the wrong type are also just unknown, not a crash.
+    odd = _raw("c3", {"new_share": 0.2, "candidates": "x", "unresolved": True})
+    assert trend([odd])["legacy_cycles_unjudged"] == 1
+
+
+@pytest.mark.parametrize("bad", ["7", [7], {"n": 7}, 7.0, True, False, -1, None])
+def test_malformed_judged_is_invalid_not_a_crash_and_not_legacy(bad):
+    cycles = [
+        _raw("c1", {"new_share": 0.8, "judged": 9}),
+        _raw("c2", {"new_share": 0.1, "judged": bad}),
+    ]
+    report = trend(cycles)
+    assert report["new_share_by_cycle"] == [0.8]
+    assert [(c["label"], c["seq"]) for c in report["invalid_cycles"]] == [("c2", 2)]
+    assert "judged" in report["invalid_cycles"][0]["reason"]
+    assert report["legacy_cycles_unjudged"] == 0 and report["below_floor_cycles"] == []
+    assert report["low_novelty"] is False and report["latest_cycle_skipped"] is True
+
+
+def test_malformed_summary_or_share_is_invalid_not_a_crash():
+    report = trend(
+        [
+            _raw("c1", {"new_share": "high", "judged": 9}),
+            {"label": "c2", "seq": 2, "summary": "oops"},
+            _raw("c3", {"new_share": True, "judged": 9}),
+        ]
+    )
+    assert [c["label"] for c in report["invalid_cycles"]] == ["c1", "c2", "c3"]
+    assert report["new_share_by_cycle"] == []
+
+
+def test_advice_wording_names_eligible_cycles_when_latest_is_skipped():
+    cycles = [_cycle("c1", 0.1, 10), _cycle("c2", 0.9, 1)]
+    skipped = trend(cycles)
+    assert skipped["latest_cycle_skipped"] is True
+    assert skipped["advice"] == (
+        "Low novelty in the latest cycle with a usable share; consider a different method "
+        "or perspective."
+    )
+    falling = trend([_cycle("c1", 0.8, 9), _cycle("c2", 0.6, 9), _cycle("c3", 0.4, 9)])
+    assert falling["latest_cycle_skipped"] is False
+    assert "consecutive cycles with usable shares" in falling["advice"]
+
+
+def test_suppressed_reason_is_set_whenever_cycles_exist_but_none_contributes():
+    assert trend([])["advice_suppressed_reason"] is None
+    assert trend([_cycle("c1", 0.5, 10)])["advice_suppressed_reason"] is None
+    for cycles in (
+        [_cycle("c1", 0.0, 1)],
+        [_raw("c1", {"new_share": 0.5, "judged": "x"})],
+        [_raw("c1", {"new_share": None, "judged": 0, "candidates": 3, "unresolved": 3})],
+    ):
+        assert trend(cycles)["advice_suppressed_reason"], cycles
+
+
+def test_below_floor_and_malformed_share_is_reported_in_both_lists():
+    report = trend([_raw("c1", {"new_share": "x", "judged": 2})])
+    assert report["below_floor_cycles"] == [{"label": "c1", "seq": 1, "judged": 2}]
+    assert [c["label"] for c in report["invalid_cycles"]] == ["c1"]
+    assert "new_share" in report["invalid_cycles"][0]["reason"]
+    both = trend([_raw("c1", {"new_share": "x", "judged": "y"})])
+    assert both["below_floor_cycles"] == []
+    reason = both["invalid_cycles"][0]["reason"]
+    assert "judged" in reason and "new_share" in reason
+
+
+@pytest.mark.parametrize(
+    "bad", [float("nan"), float("inf"), float("-inf"), -1, -0.1, 7.5, 1.01, True, "0.5", [0.5]]
+)
+def test_out_of_range_or_non_finite_share_is_invalid_and_never_emitted(bad):
+    cycles = [
+        _raw("c1", {"new_share": 0.5, "judged": 9}),
+        _raw("c2", {"new_share": bad, "judged": 9}),
+    ]
+    report = trend(cycles)
+    assert report["new_share_by_cycle"] == [0.5]
+    assert [c["label"] for c in report["invalid_cycles"]] == ["c2"]
+    assert "new_share" in report["invalid_cycles"][0]["reason"]
+    json.dumps(report, allow_nan=False)
+
+
+def test_share_bounds_are_inclusive():
+    cycles = [_raw("c1", {"new_share": 0, "judged": 9}), _raw("c2", {"new_share": 1, "judged": 9})]
+    assert trend(cycles)["new_share_by_cycle"] == [0, 1]
+
+
+def test_latest_cycle_skipped_means_the_latest_cycle_gave_no_share():
+    assert trend([])["latest_cycle_skipped"] is False
+    assert trend([_cycle("c1", 0.5, 9)])["latest_cycle_skipped"] is False
+    assert trend([_cycle("c1", 0.5, 9), _cycle("c2", 0.5, 1)])["latest_cycle_skipped"] is True
+    # Eligible (legacy, unknown size) but no share: the advice is not about this cycle either.
+    no_share = trend([_cycle("c1", 0.1, 9), _raw("c2", {"new_share": None})])
+    assert no_share["latest_cycle_skipped"] is True
+    assert no_share["advice"].startswith("Low novelty in the latest cycle with a usable share")
+
+
+@pytest.mark.parametrize("huge", [10**400, -(10**400)], ids=["huge-positive", "huge-negative"])
+def test_huge_int_share_is_invalid_not_a_crash(huge):
+    report = trend([_raw("c1", {"new_share": huge, "judged": 1})])
+    assert report["below_floor_cycles"] == [{"label": "c1", "seq": 1, "judged": 1}]
+    assert [c["label"] for c in report["invalid_cycles"]] == ["c1"]
+    assert trend([_raw("c2", {"new_share": huge, "judged": 9})])["new_share_by_cycle"] == []
+
+
+def test_huge_int_counts_never_crash():
+    big = 10**400
+    summary = {
+        "new_share": 0.5,
+        "candidates": big,
+        "unresolved": 1,
+        "by_classification": {"x": big},
+    }
+    assert trend([_raw("c1", summary)])["new_share_by_cycle"] == [0.5]
+    assert trend([_raw("c2", {"new_share": 0.5, "judged": big})])["new_share_by_cycle"] == [0.5]
+
+
+def test_cycles_cli_output_is_strict_json_even_with_a_non_finite_stored_share(tmp_path):
+    catalog = DiscoveryCatalog.create(tmp_path / "cat", "ws")
+    catalog.record_cycle("c1", {"new_share": 0.5, "judged": 9}, "t")
+    catalog.record_cycle(
+        "c2", {"new_share": float("nan"), "fresh_share": float("inf"), "judged": 9}, "t"
+    )
+    proc = _cli("catalog", "cycles", str(tmp_path / "cat"))
+    assert proc.returncode == 0, proc.stderr
+
+    def refuse(token):
+        raise AssertionError(f"non-strict JSON constant {token}")
+
+    out = json.loads(proc.stdout, parse_constant=refuse)
+    assert out["new_share_by_cycle"] == [0.5]
+    assert [c["label"] for c in out["invalid_cycles"]] == ["c2"]
+    emitted = out["cycles"][1]
+    assert emitted["summary"]["new_share"] is None and emitted["summary"]["fresh_share"] is None
+    assert emitted["non_finite_replaced"] is True and "non_finite_replaced" not in out["cycles"][0]
+    # Stored data is untouched.
+    assert str(catalog.cycles()[1]["summary"]["new_share"]) == "nan"
+
+
+def test_cycles_report_diagnostics_are_strict_json_for_non_finite_label_and_seq(tmp_path):
+    inf, nan = float("inf"), float("nan")
+    catalog = DiscoveryCatalog.create(tmp_path / "cat", "ws")
+    catalog.record_cycle(inf, {"new_share": 0.5, "judged": 1}, "t")  # type: ignore[arg-type]
+    catalog.record_cycle(nan, {"new_share": 2, "judged": 9}, "t")  # type: ignore[arg-type]
+    proc = _cli("catalog", "cycles", str(tmp_path / "cat"))
+    assert proc.returncode == 0, proc.stderr
+
+    def refuse(token):
+        raise AssertionError(f"non-strict JSON constant {token}")
+
+    out = json.loads(proc.stdout, parse_constant=refuse)
+    assert out["below_floor_cycles"][0]["label"] is None
+    assert out["invalid_cycles"][0]["label"] is None
+
+    report = cycles_report(
+        [
+            {"label": "a", "seq": inf, "summary": {"new_share": 0.5, "judged": 1}},
+            {"label": "b", "seq": nan, "summary": {"new_share": 7, "judged": 9}},
+        ]
+    )
+    assert report["below_floor_cycles"][0]["seq"] is None
+    assert report["invalid_cycles"][0]["seq"] is None
+    json.dumps(report, allow_nan=False)
