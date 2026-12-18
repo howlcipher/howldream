@@ -4,8 +4,8 @@ import argparse
 import json
 import signal
 import sys
-from typing import Any
 from pathlib import Path
+from typing import Any
 
 import yaml
 from howl_provider_core import CommandConfig

@@ -7,7 +7,7 @@ The root marker identifies canonical HowlDream planning. The historical
 
 ## Unreleased
 
-- Fix a mypy 2.5 type error in `cli.py`: the `audit` and `export-proof` branches reused one variable name for different types. CI installs the latest mypy, so `main` started failing without a code change.
+- Fix a mypy 2.5 type error in `cli.py`: the `audit-report` and `export-proof` branches reused one variable name for different types. CI installs the latest mypy, so `main` started failing without a code change.
 - **Behavior change: small cycles no longer drive novelty trend advice.** `catalog compare
   --cycle` summaries now record `judged` (candidates with a resolved comparison). `catalog
   cycles` (`novelty.trend`) ignores any cycle whose `judged` is below `min_judged` (default
