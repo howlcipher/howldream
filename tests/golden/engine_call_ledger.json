@@ -1,0 +1,2893 @@
+{
+ "resume": {
+  "child_checkpoint": [
+   {
+    "experiment_families": [],
+    "kind": "header",
+    "manifest_errors": [],
+    "manifest_keys": [
+     "authority",
+     "budget_enforcement",
+     "capabilities",
+     "errors",
+     "experiment_id",
+     "git_commit",
+     "implementation_hash",
+     "mode",
+     "parent_run",
+     "prior_art_command_timeout_seconds",
+     "provider",
+     "replay",
+     "replay_available",
+     "resume",
+     "run_id",
+     "schema",
+     "source_hashes",
+     "started_at",
+     "status",
+     "structured_template",
+     "structured_validator_timeout_seconds",
+     "template_hash",
+     "template_version",
+     "version",
+     "warnings"
+    ],
+    "manifest_status": "RUNNING",
+    "run_id": "<RUN2>",
+    "schema": "howldream.checkpoint/v1",
+    "wake_now": true
+   },
+   {
+    "carried": true,
+    "group": "baseline",
+    "kind": "generation",
+    "record": {
+     "accepted": null,
+     "carried_from": "<RUN1>",
+     "carried_via": null,
+     "condition": "baseline",
+     "id": "<RUN1>/baseline/0/0",
+     "output_hash": "d8110f267d00",
+     "prior_art": null,
+     "prompt_hash": "c9e460f8bd3e",
+     "retries": 0,
+     "seed": null,
+     "slot": [
+      0,
+      0
+     ],
+     "status": "UNVERIFIED"
+    },
+    "redacted": null
+   },
+   {
+    "carried": true,
+    "group": "candidates",
+    "kind": "generation",
+    "record": {
+     "accepted": null,
+     "carried_from": "<RUN1>",
+     "carried_via": null,
+     "condition": "dream",
+     "id": "<RUN1>/candidates/0/0",
+     "output_hash": "e2043393fcb0",
+     "prior_art": null,
+     "prompt_hash": "76e82de73b00",
+     "retries": 0,
+     "seed": null,
+     "slot": [
+      0,
+      0
+     ],
+     "status": "UNVERIFIED"
+    },
+    "redacted": null
+   },
+   {
+    "group": "candidates",
+    "kind": "generation",
+    "record": {
+     "accepted": null,
+     "carried_from": null,
+     "carried_via": null,
+     "condition": "dream",
+     "id": "<RUN2>/candidates/0/1",
+     "output_hash": "767d290efef1",
+     "prior_art": null,
+     "prompt_hash": "c543fc32feeb",
+     "retries": 0,
+     "seed": null,
+     "slot": [
+      0,
+      1
+     ],
+     "status": "UNVERIFIED"
+    },
+    "redacted": null
+   }
+  ],
+  "child_interrupted": {
+   "baseline": [
+    {
+     "accepted": null,
+     "carried_from": "<RUN1>",
+     "carried_via": null,
+     "condition": "baseline",
+     "id": "<RUN1>/baseline/0/0",
+     "output_hash": "d8110f267d00",
+     "prior_art": null,
+     "prompt_hash": "c9e460f8bd3e",
+     "retries": 0,
+     "seed": null,
+     "slot": [
+      0,
+      0
+     ],
+     "status": "UNVERIFIED"
+    }
+   ],
+   "candidates": [
+    {
+     "accepted": null,
+     "carried_from": "<RUN1>",
+     "carried_via": null,
+     "condition": "dream",
+     "id": "<RUN1>/candidates/0/0",
+     "output_hash": "e2043393fcb0",
+     "prior_art": null,
+     "prompt_hash": "76e82de73b00",
+     "retries": 0,
+     "seed": null,
+     "slot": [
+      0,
+      0
+     ],
+     "status": "UNVERIFIED"
+    }
+   ],
+   "explored_families": [],
+   "manifest": {
+    "call_count": 1,
+    "call_count_basis": "attempted_calls",
+    "errors": [
+     {
+      "code": "INTERRUPTED",
+      "exception": "KeyboardInterrupt"
+     }
+    ],
+    "mode": "dream",
+    "parent_run": "<RUN1>",
+    "replay_available": true,
+    "resume": {
+     "call_budget": 3,
+     "carried_slots": 2,
+     "changed": [],
+     "earlier_resumes": [],
+     "missing_slots": 1,
+     "not_carried": [
+      "prior_art_researcher",
+      "structured_validator",
+      "evidence_registry_check",
+      "wake_now",
+      "exploration_envelope"
+     ],
+     "parent": "<RUN1>",
+     "parent_calls": 3,
+     "possibly_completed_remotely": 1
+    },
+    "status": "PARTIAL",
+    "stop_reason": "INTERRUPTED",
+    "warnings": [
+     "Verification is scoped to supplied evidence; generated text has no authority.",
+     "EXPERIMENT_CONTROL_NOT_APPLIED: inspect sampling requested/supported/applied; condition differences are confounded"
+    ]
+   }
+  },
+  "child_live": {
+   "baseline": [
+    {
+     "accepted": null,
+     "carried_from": "<RUN1>",
+     "carried_via": null,
+     "condition": "baseline",
+     "id": "<RUN1>/baseline/0/0",
+     "output_hash": "d8110f267d00",
+     "prior_art": null,
+     "prompt_hash": "c9e460f8bd3e",
+     "retries": 0,
+     "seed": null,
+     "slot": [
+      0,
+      0
+     ],
+     "status": "UNVERIFIED"
+    }
+   ],
+   "candidates": [
+    {
+     "accepted": null,
+     "carried_from": "<RUN1>",
+     "carried_via": null,
+     "condition": "dream",
+     "id": "<RUN1>/candidates/0/0",
+     "output_hash": "e2043393fcb0",
+     "prior_art": null,
+     "prompt_hash": "76e82de73b00",
+     "retries": 0,
+     "seed": null,
+     "slot": [
+      0,
+      0
+     ],
+     "status": "UNVERIFIED"
+    },
+    {
+     "accepted": null,
+     "carried_from": null,
+     "carried_via": null,
+     "condition": "dream",
+     "id": "<RUN3>/candidates/0/1",
+     "output_hash": "767d290efef1",
+     "prior_art": null,
+     "prompt_hash": "c543fc32feeb",
+     "retries": 0,
+     "seed": null,
+     "slot": [
+      0,
+      1
+     ],
+     "status": "UNVERIFIED"
+    }
+   ],
+   "explored_families": [],
+   "manifest": {
+    "call_count": 1,
+    "call_count_basis": "attempted_calls",
+    "errors": [],
+    "mode": "dream",
+    "parent_run": "<RUN1>",
+    "replay_available": true,
+    "resume": {
+     "call_budget": 3,
+     "carried_slots": 2,
+     "changed": [],
+     "earlier_resumes": [],
+     "missing_slots": 1,
+     "not_carried": [
+      "prior_art_researcher",
+      "structured_validator",
+      "evidence_registry_check",
+      "wake_now",
+      "exploration_envelope"
+     ],
+     "parent": "<RUN1>",
+     "parent_calls": 3,
+     "possibly_completed_remotely": 1
+    },
+    "status": "COMPLETE",
+    "stop_reason": null,
+    "warnings": [
+     "Verification is scoped to supplied evidence; generated text has no authority.",
+     "EXPERIMENT_CONTROL_NOT_APPLIED: inspect sampling requested/supported/applied; condition differences are confounded"
+    ]
+   }
+  },
+  "child_recovered": {
+   "baseline": [
+    {
+     "accepted": null,
+     "carried_from": "<RUN1>",
+     "carried_via": null,
+     "condition": "baseline",
+     "id": "<RUN1>/baseline/0/0",
+     "output_hash": "d8110f267d00",
+     "prior_art": null,
+     "prompt_hash": "c9e460f8bd3e",
+     "retries": 0,
+     "seed": null,
+     "slot": [
+      0,
+      0
+     ],
+     "status": "UNVERIFIED"
+    }
+   ],
+   "candidates": [
+    {
+     "accepted": null,
+     "carried_from": "<RUN1>",
+     "carried_via": null,
+     "condition": "dream",
+     "id": "<RUN1>/candidates/0/0",
+     "output_hash": "e2043393fcb0",
+     "prior_art": null,
+     "prompt_hash": "76e82de73b00",
+     "retries": 0,
+     "seed": null,
+     "slot": [
+      0,
+      0
+     ],
+     "status": "UNVERIFIED"
+    },
+    {
+     "accepted": null,
+     "carried_from": null,
+     "carried_via": null,
+     "condition": "dream",
+     "id": "<RUN2>/candidates/0/1",
+     "output_hash": "767d290efef1",
+     "prior_art": null,
+     "prompt_hash": "c543fc32feeb",
+     "retries": 0,
+     "seed": null,
+     "slot": [
+      0,
+      1
+     ],
+     "status": "UNVERIFIED"
+    }
+   ],
+   "explored_families": [],
+   "manifest": {
+    "call_count": 1,
+    "call_count_basis": "completed_calls_from_checkpoint",
+    "errors": [
+     {
+      "code": "INTERRUPTED",
+      "exception": "PROCESS_TERMINATED"
+     }
+    ],
+    "mode": "dream",
+    "parent_run": "<RUN1>",
+    "replay_available": true,
+    "resume": {
+     "call_budget": 3,
+     "carried_slots": 2,
+     "changed": [],
+     "earlier_resumes": [],
+     "missing_slots": 1,
+     "not_carried": [
+      "prior_art_researcher",
+      "structured_validator",
+      "evidence_registry_check",
+      "wake_now",
+      "exploration_envelope"
+     ],
+     "parent": "<RUN1>",
+     "parent_calls": 3,
+     "possibly_completed_remotely": 1
+    },
+    "status": "PARTIAL",
+    "stop_reason": "INTERRUPTED",
+    "warnings": [
+     "Verification is scoped to supplied evidence; generated text has no authority.",
+     "RECOVERED_FROM_CHECKPOINT: completed calls only; any in-flight call was lost",
+     "EXPERIMENT_CONTROL_NOT_APPLIED: inspect sampling requested/supported/applied; condition differences are confounded"
+    ]
+   }
+  },
+  "grandchild": {
+   "baseline": [
+    {
+     "accepted": null,
+     "carried_from": "<RUN1>",
+     "carried_via": "<RUN4>",
+     "condition": "baseline",
+     "id": "<RUN1>/baseline/0/0",
+     "output_hash": "d8110f267d00",
+     "prior_art": null,
+     "prompt_hash": "c9e460f8bd3e",
+     "retries": 0,
+     "seed": null,
+     "slot": [
+      0,
+      0
+     ],
+     "status": "UNVERIFIED"
+    }
+   ],
+   "candidates": [
+    {
+     "accepted": null,
+     "carried_from": "<RUN1>",
+     "carried_via": "<RUN4>",
+     "condition": "dream",
+     "id": "<RUN1>/candidates/0/0",
+     "output_hash": "e2043393fcb0",
+     "prior_art": null,
+     "prompt_hash": "76e82de73b00",
+     "retries": 0,
+     "seed": null,
+     "slot": [
+      0,
+      0
+     ],
+     "status": "UNVERIFIED"
+    },
+    {
+     "accepted": null,
+     "carried_from": null,
+     "carried_via": null,
+     "condition": "dream",
+     "id": "<RUN5>/candidates/0/1",
+     "output_hash": "767d290efef1",
+     "prior_art": null,
+     "prompt_hash": "c543fc32feeb",
+     "retries": 0,
+     "seed": null,
+     "slot": [
+      0,
+      1
+     ],
+     "status": "UNVERIFIED"
+    }
+   ],
+   "explored_families": [],
+   "manifest": {
+    "call_count": 1,
+    "call_count_basis": "attempted_calls",
+    "errors": [],
+    "mode": "dream",
+    "parent_run": "<RUN4>",
+    "replay_available": true,
+    "resume": {
+     "call_budget": 3,
+     "carried_slots": 2,
+     "changed": [],
+     "earlier_resumes": [],
+     "missing_slots": 1,
+     "not_carried": [
+      "prior_art_researcher",
+      "structured_validator",
+      "evidence_registry_check",
+      "wake_now",
+      "exploration_envelope"
+     ],
+     "parent": "<RUN4>",
+     "parent_calls": 1,
+     "possibly_completed_remotely": 1
+    },
+    "status": "COMPLETE",
+    "stop_reason": null,
+    "warnings": [
+     "Verification is scoped to supplied evidence; generated text has no authority.",
+     "EXPERIMENT_CONTROL_NOT_APPLIED: inspect sampling requested/supported/applied; condition differences are confounded"
+    ]
+   }
+  },
+  "parent": {
+   "baseline": [
+    {
+     "accepted": null,
+     "carried_from": null,
+     "carried_via": null,
+     "condition": "baseline",
+     "id": "<RUN1>/baseline/0/0",
+     "output_hash": "d8110f267d00",
+     "prior_art": null,
+     "prompt_hash": "c9e460f8bd3e",
+     "retries": 0,
+     "seed": null,
+     "slot": [
+      0,
+      0
+     ],
+     "status": "UNVERIFIED"
+    }
+   ],
+   "candidates": [
+    {
+     "accepted": null,
+     "carried_from": null,
+     "carried_via": null,
+     "condition": "dream",
+     "id": "<RUN1>/candidates/0/0",
+     "output_hash": "e2043393fcb0",
+     "prior_art": null,
+     "prompt_hash": "76e82de73b00",
+     "retries": 0,
+     "seed": null,
+     "slot": [
+      0,
+      0
+     ],
+     "status": "UNVERIFIED"
+    }
+   ],
+   "explored_families": [],
+   "manifest": {
+    "call_count": 3,
+    "call_count_basis": "attempted_calls",
+    "errors": [
+     {
+      "code": "INTERRUPTED",
+      "exception": "KeyboardInterrupt"
+     }
+    ],
+    "mode": "dream",
+    "parent_run": null,
+    "replay_available": true,
+    "resume": null,
+    "status": "PARTIAL",
+    "stop_reason": "INTERRUPTED",
+    "warnings": [
+     "Verification is scoped to supplied evidence; generated text has no authority.",
+     "EXPERIMENT_CONTROL_NOT_APPLIED: inspect sampling requested/supported/applied; condition differences are confounded"
+    ]
+   }
+  }
+ },
+ "run": {
+  "failures_between_successes": {
+   "checkpoint": [
+    {
+     "experiment_families": [],
+     "kind": "header",
+     "manifest_errors": [],
+     "manifest_keys": [
+      "authority",
+      "budget_enforcement",
+      "capabilities",
+      "errors",
+      "experiment_id",
+      "git_commit",
+      "implementation_hash",
+      "mode",
+      "parent_run",
+      "prior_art_command_timeout_seconds",
+      "provider",
+      "replay",
+      "replay_available",
+      "resume",
+      "run_id",
+      "schema",
+      "source_hashes",
+      "started_at",
+      "status",
+      "structured_template",
+      "structured_validator_timeout_seconds",
+      "template_hash",
+      "template_version",
+      "version",
+      "warnings"
+     ],
+     "manifest_status": "RUNNING",
+     "run_id": "<RUN1>",
+     "schema": "howldream.checkpoint/v1",
+     "wake_now": true
+    },
+    {
+     "group": "baseline",
+     "kind": "generation",
+     "record": {
+      "accepted": null,
+      "carried_from": null,
+      "carried_via": null,
+      "condition": "baseline",
+      "id": "<RUN1>/baseline/0/0",
+      "output_hash": "d8110f267d00",
+      "prior_art": null,
+      "prompt_hash": "c9e460f8bd3e",
+      "retries": 0,
+      "seed": null,
+      "slot": [
+       0,
+       0
+      ],
+      "status": "UNVERIFIED"
+     },
+     "redacted": null
+    },
+    {
+     "error": {
+      "candidate_id": "<RUN1>/candidates/0/0",
+      "code": "PROVIDER_FAILURE",
+      "execution": null,
+      "failure": {
+       "category": "RATE_LIMIT",
+       "exit_code": null,
+       "recovery": "RETRYABLE",
+       "retryable": true,
+       "sanitized_message": "rate limit reached"
+      }
+     },
+     "kind": "error",
+     "redacted": null
+    },
+    {
+     "error": {
+      "candidate_id": "<RUN1>/candidates/0/1",
+      "code": "PROVIDER_FAILURE",
+      "execution": null,
+      "failure": {
+       "category": "UNKNOWN_PROVIDER_FAILURE",
+       "retryable": false,
+       "sanitized_message": "provider request failed"
+      }
+     },
+     "kind": "error",
+     "redacted": null
+    }
+   ],
+   "live": {
+    "baseline": [
+     {
+      "accepted": null,
+      "carried_from": null,
+      "carried_via": null,
+      "condition": "baseline",
+      "id": "<RUN1>/baseline/0/0",
+      "output_hash": "d8110f267d00",
+      "prior_art": null,
+      "prompt_hash": "c9e460f8bd3e",
+      "retries": 0,
+      "seed": null,
+      "slot": [
+       0,
+       0
+      ],
+      "status": "UNVERIFIED"
+     }
+    ],
+    "candidates": [],
+    "explored_families": [],
+    "manifest": {
+     "call_count": 3,
+     "call_count_basis": "attempted_calls",
+     "errors": [
+      {
+       "candidate_id": "<RUN1>/candidates/0/0",
+       "code": "PROVIDER_FAILURE",
+       "execution": null,
+       "failure": {
+        "category": "RATE_LIMIT",
+        "exit_code": null,
+        "recovery": "RETRYABLE",
+        "retryable": true,
+        "sanitized_message": "rate limit reached"
+       }
+      },
+      {
+       "candidate_id": "<RUN1>/candidates/0/1",
+       "code": "PROVIDER_FAILURE",
+       "execution": null,
+       "failure": {
+        "category": "UNKNOWN_PROVIDER_FAILURE",
+        "retryable": false,
+        "sanitized_message": "provider request failed"
+       }
+      }
+     ],
+     "mode": "dream",
+     "parent_run": null,
+     "replay_available": true,
+     "resume": null,
+     "status": "PARTIAL",
+     "stop_reason": null,
+     "warnings": [
+      "Verification is scoped to supplied evidence; generated text has no authority.",
+      "EXPERIMENT_CONTROL_NOT_APPLIED: inspect sampling requested/supported/applied; condition differences are confounded"
+     ]
+    }
+   },
+   "recovered": {
+    "baseline": [
+     {
+      "accepted": null,
+      "carried_from": null,
+      "carried_via": null,
+      "condition": "baseline",
+      "id": "<RUN1>/baseline/0/0",
+      "output_hash": "d8110f267d00",
+      "prior_art": null,
+      "prompt_hash": "c9e460f8bd3e",
+      "retries": 0,
+      "seed": null,
+      "slot": [
+       0,
+       0
+      ],
+      "status": "UNVERIFIED"
+     }
+    ],
+    "candidates": [],
+    "explored_families": [],
+    "manifest": {
+     "call_count": 3,
+     "call_count_basis": "completed_calls_from_checkpoint",
+     "errors": [
+      {
+       "candidate_id": "<RUN1>/candidates/0/0",
+       "code": "PROVIDER_FAILURE",
+       "execution": null,
+       "failure": {
+        "category": "RATE_LIMIT",
+        "exit_code": null,
+        "recovery": "RETRYABLE",
+        "retryable": true,
+        "sanitized_message": "rate limit reached"
+       }
+      },
+      {
+       "candidate_id": "<RUN1>/candidates/0/1",
+       "code": "PROVIDER_FAILURE",
+       "execution": null,
+       "failure": {
+        "category": "UNKNOWN_PROVIDER_FAILURE",
+        "retryable": false,
+        "sanitized_message": "provider request failed"
+       }
+      },
+      {
+       "code": "INTERRUPTED",
+       "exception": "PROCESS_TERMINATED"
+      }
+     ],
+     "mode": "dream",
+     "parent_run": null,
+     "replay_available": true,
+     "resume": null,
+     "status": "PARTIAL",
+     "stop_reason": "INTERRUPTED",
+     "warnings": [
+      "Verification is scoped to supplied evidence; generated text has no authority.",
+      "RECOVERED_FROM_CHECKPOINT: completed calls only; any in-flight call was lost",
+      "EXPERIMENT_CONTROL_NOT_APPLIED: inspect sampling requested/supported/applied; condition differences are confounded"
+     ]
+    }
+   }
+  },
+  "interrupted_mid_slot": {
+   "checkpoint": [
+    {
+     "experiment_families": [],
+     "kind": "header",
+     "manifest_errors": [],
+     "manifest_keys": [
+      "authority",
+      "budget_enforcement",
+      "capabilities",
+      "errors",
+      "experiment_id",
+      "git_commit",
+      "implementation_hash",
+      "mode",
+      "parent_run",
+      "prior_art_command_timeout_seconds",
+      "provider",
+      "replay",
+      "replay_available",
+      "resume",
+      "run_id",
+      "schema",
+      "source_hashes",
+      "started_at",
+      "status",
+      "structured_template",
+      "structured_validator_timeout_seconds",
+      "template_hash",
+      "template_version",
+      "version",
+      "warnings"
+     ],
+     "manifest_status": "RUNNING",
+     "run_id": "<RUN1>",
+     "schema": "howldream.checkpoint/v1",
+     "wake_now": true
+    },
+    {
+     "group": "baseline",
+     "kind": "generation",
+     "record": {
+      "accepted": null,
+      "carried_from": null,
+      "carried_via": null,
+      "condition": "baseline",
+      "id": "<RUN1>/baseline/0/0",
+      "output_hash": "d8110f267d00",
+      "prior_art": null,
+      "prompt_hash": "c9e460f8bd3e",
+      "retries": 0,
+      "seed": null,
+      "slot": [
+       0,
+       0
+      ],
+      "status": "UNVERIFIED"
+     },
+     "redacted": null
+    },
+    {
+     "group": "candidates",
+     "kind": "generation",
+     "record": {
+      "accepted": null,
+      "carried_from": null,
+      "carried_via": null,
+      "condition": "dream",
+      "id": "<RUN1>/candidates/0/0",
+      "output_hash": "e2043393fcb0",
+      "prior_art": null,
+      "prompt_hash": "76e82de73b00",
+      "retries": 0,
+      "seed": null,
+      "slot": [
+       0,
+       0
+      ],
+      "status": "UNVERIFIED"
+     },
+     "redacted": null
+    }
+   ],
+   "live": {
+    "baseline": [
+     {
+      "accepted": null,
+      "carried_from": null,
+      "carried_via": null,
+      "condition": "baseline",
+      "id": "<RUN1>/baseline/0/0",
+      "output_hash": "d8110f267d00",
+      "prior_art": null,
+      "prompt_hash": "c9e460f8bd3e",
+      "retries": 0,
+      "seed": null,
+      "slot": [
+       0,
+       0
+      ],
+      "status": "UNVERIFIED"
+     }
+    ],
+    "candidates": [
+     {
+      "accepted": null,
+      "carried_from": null,
+      "carried_via": null,
+      "condition": "dream",
+      "id": "<RUN1>/candidates/0/0",
+      "output_hash": "e2043393fcb0",
+      "prior_art": null,
+      "prompt_hash": "76e82de73b00",
+      "retries": 0,
+      "seed": null,
+      "slot": [
+       0,
+       0
+      ],
+      "status": "UNVERIFIED"
+     }
+    ],
+    "explored_families": [],
+    "manifest": {
+     "call_count": 3,
+     "call_count_basis": "attempted_calls",
+     "errors": [
+      {
+       "code": "INTERRUPTED",
+       "exception": "KeyboardInterrupt"
+      }
+     ],
+     "mode": "dream",
+     "parent_run": null,
+     "replay_available": true,
+     "resume": null,
+     "status": "PARTIAL",
+     "stop_reason": "INTERRUPTED",
+     "warnings": [
+      "Verification is scoped to supplied evidence; generated text has no authority.",
+      "EXPERIMENT_CONTROL_NOT_APPLIED: inspect sampling requested/supported/applied; condition differences are confounded"
+     ]
+    }
+   },
+   "recovered": {
+    "baseline": [
+     {
+      "accepted": null,
+      "carried_from": null,
+      "carried_via": null,
+      "condition": "baseline",
+      "id": "<RUN1>/baseline/0/0",
+      "output_hash": "d8110f267d00",
+      "prior_art": null,
+      "prompt_hash": "c9e460f8bd3e",
+      "retries": 0,
+      "seed": null,
+      "slot": [
+       0,
+       0
+      ],
+      "status": "UNVERIFIED"
+     }
+    ],
+    "candidates": [
+     {
+      "accepted": null,
+      "carried_from": null,
+      "carried_via": null,
+      "condition": "dream",
+      "id": "<RUN1>/candidates/0/0",
+      "output_hash": "e2043393fcb0",
+      "prior_art": null,
+      "prompt_hash": "76e82de73b00",
+      "retries": 0,
+      "seed": null,
+      "slot": [
+       0,
+       0
+      ],
+      "status": "UNVERIFIED"
+     }
+    ],
+    "explored_families": [],
+    "manifest": {
+     "call_count": 2,
+     "call_count_basis": "completed_calls_from_checkpoint",
+     "errors": [
+      {
+       "code": "INTERRUPTED",
+       "exception": "PROCESS_TERMINATED"
+      }
+     ],
+     "mode": "dream",
+     "parent_run": null,
+     "replay_available": true,
+     "resume": null,
+     "status": "PARTIAL",
+     "stop_reason": "INTERRUPTED",
+     "warnings": [
+      "Verification is scoped to supplied evidence; generated text has no authority.",
+      "RECOVERED_FROM_CHECKPOINT: completed calls only; any in-flight call was lost",
+      "EXPERIMENT_CONTROL_NOT_APPLIED: inspect sampling requested/supported/applied; condition differences are confounded"
+     ]
+    }
+   }
+  },
+  "plain": {
+   "checkpoint": [
+    {
+     "experiment_families": [],
+     "kind": "header",
+     "manifest_errors": [],
+     "manifest_keys": [
+      "authority",
+      "budget_enforcement",
+      "capabilities",
+      "errors",
+      "experiment_id",
+      "git_commit",
+      "implementation_hash",
+      "mode",
+      "parent_run",
+      "prior_art_command_timeout_seconds",
+      "provider",
+      "replay",
+      "replay_available",
+      "resume",
+      "run_id",
+      "schema",
+      "source_hashes",
+      "started_at",
+      "status",
+      "structured_template",
+      "structured_validator_timeout_seconds",
+      "template_hash",
+      "template_version",
+      "version",
+      "warnings"
+     ],
+     "manifest_status": "RUNNING",
+     "run_id": "<RUN1>",
+     "schema": "howldream.checkpoint/v1",
+     "wake_now": true
+    },
+    {
+     "group": "baseline",
+     "kind": "generation",
+     "record": {
+      "accepted": null,
+      "carried_from": null,
+      "carried_via": null,
+      "condition": "baseline",
+      "id": "<RUN1>/baseline/0/0",
+      "output_hash": "d8110f267d00",
+      "prior_art": null,
+      "prompt_hash": "c9e460f8bd3e",
+      "retries": 0,
+      "seed": null,
+      "slot": [
+       0,
+       0
+      ],
+      "status": "UNVERIFIED"
+     },
+     "redacted": null
+    },
+    {
+     "group": "candidates",
+     "kind": "generation",
+     "record": {
+      "accepted": null,
+      "carried_from": null,
+      "carried_via": null,
+      "condition": "dream",
+      "id": "<RUN1>/candidates/0/0",
+      "output_hash": "e2043393fcb0",
+      "prior_art": null,
+      "prompt_hash": "76e82de73b00",
+      "retries": 0,
+      "seed": null,
+      "slot": [
+       0,
+       0
+      ],
+      "status": "UNVERIFIED"
+     },
+     "redacted": null
+    },
+    {
+     "group": "candidates",
+     "kind": "generation",
+     "record": {
+      "accepted": null,
+      "carried_from": null,
+      "carried_via": null,
+      "condition": "dream",
+      "id": "<RUN1>/candidates/0/1",
+      "output_hash": "767d290efef1",
+      "prior_art": null,
+      "prompt_hash": "c543fc32feeb",
+      "retries": 0,
+      "seed": null,
+      "slot": [
+       0,
+       1
+      ],
+      "status": "UNVERIFIED"
+     },
+     "redacted": null
+    }
+   ],
+   "live": {
+    "baseline": [
+     {
+      "accepted": null,
+      "carried_from": null,
+      "carried_via": null,
+      "condition": "baseline",
+      "id": "<RUN1>/baseline/0/0",
+      "output_hash": "d8110f267d00",
+      "prior_art": null,
+      "prompt_hash": "c9e460f8bd3e",
+      "retries": 0,
+      "seed": null,
+      "slot": [
+       0,
+       0
+      ],
+      "status": "UNVERIFIED"
+     }
+    ],
+    "candidates": [
+     {
+      "accepted": null,
+      "carried_from": null,
+      "carried_via": null,
+      "condition": "dream",
+      "id": "<RUN1>/candidates/0/0",
+      "output_hash": "e2043393fcb0",
+      "prior_art": null,
+      "prompt_hash": "76e82de73b00",
+      "retries": 0,
+      "seed": null,
+      "slot": [
+       0,
+       0
+      ],
+      "status": "UNVERIFIED"
+     },
+     {
+      "accepted": null,
+      "carried_from": null,
+      "carried_via": null,
+      "condition": "dream",
+      "id": "<RUN1>/candidates/0/1",
+      "output_hash": "767d290efef1",
+      "prior_art": null,
+      "prompt_hash": "c543fc32feeb",
+      "retries": 0,
+      "seed": null,
+      "slot": [
+       0,
+       1
+      ],
+      "status": "UNVERIFIED"
+     }
+    ],
+    "explored_families": [],
+    "manifest": {
+     "call_count": 3,
+     "call_count_basis": "attempted_calls",
+     "errors": [],
+     "mode": "dream",
+     "parent_run": null,
+     "replay_available": true,
+     "resume": null,
+     "status": "COMPLETE",
+     "stop_reason": null,
+     "warnings": [
+      "Verification is scoped to supplied evidence; generated text has no authority.",
+      "EXPERIMENT_CONTROL_NOT_APPLIED: inspect sampling requested/supported/applied; condition differences are confounded"
+     ]
+    }
+   },
+   "recovered": {
+    "baseline": [
+     {
+      "accepted": null,
+      "carried_from": null,
+      "carried_via": null,
+      "condition": "baseline",
+      "id": "<RUN1>/baseline/0/0",
+      "output_hash": "d8110f267d00",
+      "prior_art": null,
+      "prompt_hash": "c9e460f8bd3e",
+      "retries": 0,
+      "seed": null,
+      "slot": [
+       0,
+       0
+      ],
+      "status": "UNVERIFIED"
+     }
+    ],
+    "candidates": [
+     {
+      "accepted": null,
+      "carried_from": null,
+      "carried_via": null,
+      "condition": "dream",
+      "id": "<RUN1>/candidates/0/0",
+      "output_hash": "e2043393fcb0",
+      "prior_art": null,
+      "prompt_hash": "76e82de73b00",
+      "retries": 0,
+      "seed": null,
+      "slot": [
+       0,
+       0
+      ],
+      "status": "UNVERIFIED"
+     },
+     {
+      "accepted": null,
+      "carried_from": null,
+      "carried_via": null,
+      "condition": "dream",
+      "id": "<RUN1>/candidates/0/1",
+      "output_hash": "767d290efef1",
+      "prior_art": null,
+      "prompt_hash": "c543fc32feeb",
+      "retries": 0,
+      "seed": null,
+      "slot": [
+       0,
+       1
+      ],
+      "status": "UNVERIFIED"
+     }
+    ],
+    "explored_families": [],
+    "manifest": {
+     "call_count": 3,
+     "call_count_basis": "completed_calls_from_checkpoint",
+     "errors": [
+      {
+       "code": "INTERRUPTED",
+       "exception": "PROCESS_TERMINATED"
+      }
+     ],
+     "mode": "dream",
+     "parent_run": null,
+     "replay_available": true,
+     "resume": null,
+     "status": "PARTIAL",
+     "stop_reason": "INTERRUPTED",
+     "warnings": [
+      "Verification is scoped to supplied evidence; generated text has no authority.",
+      "RECOVERED_FROM_CHECKPOINT: completed calls only; any in-flight call was lost",
+      "EXPERIMENT_CONTROL_NOT_APPLIED: inspect sampling requested/supported/applied; condition differences are confounded"
+     ]
+    }
+   }
+  },
+  "prior_art_accepted_at_budget": {
+   "checkpoint": [
+    {
+     "experiment_families": [],
+     "kind": "header",
+     "manifest_errors": [],
+     "manifest_keys": [
+      "authority",
+      "budget_enforcement",
+      "capabilities",
+      "errors",
+      "experiment_id",
+      "git_commit",
+      "implementation_hash",
+      "mode",
+      "parent_run",
+      "prior_art_command_timeout_seconds",
+      "provider",
+      "replay",
+      "replay_available",
+      "resume",
+      "run_id",
+      "schema",
+      "source_hashes",
+      "started_at",
+      "status",
+      "structured_template",
+      "structured_validator_timeout_seconds",
+      "template_hash",
+      "template_version",
+      "version",
+      "warnings"
+     ],
+     "manifest_status": "RUNNING",
+     "run_id": "<RUN1>",
+     "schema": "howldream.checkpoint/v1",
+     "wake_now": true
+    },
+    {
+     "group": "baseline",
+     "kind": "generation",
+     "record": {
+      "accepted": null,
+      "carried_from": null,
+      "carried_via": null,
+      "condition": "baseline",
+      "id": "<RUN1>/baseline/0/0",
+      "output_hash": "d8110f267d00",
+      "prior_art": null,
+      "prompt_hash": "c9e460f8bd3e",
+      "retries": 0,
+      "seed": null,
+      "slot": [
+       0,
+       0
+      ],
+      "status": "UNVERIFIED"
+     },
+     "redacted": null
+    },
+    {
+     "family": "PRIOR_ART:Compare hallucination claims against a s",
+     "group": "candidates",
+     "kind": "generation",
+     "record": {
+      "accepted": null,
+      "carried_from": null,
+      "carried_via": null,
+      "condition": "dream",
+      "id": "<RUN1>/candidates/0/0/wheel-attempt-0",
+      "output_hash": "e2043393fcb0",
+      "prior_art": "Compare hallucination claims against a s",
+      "prompt_hash": "76e82de73b00",
+      "retries": 0,
+      "seed": null,
+      "slot": [
+       0,
+       0
+      ],
+      "status": "WHEEL_REINVENTED"
+     },
+     "redacted": null
+    },
+    {
+     "group": "candidates",
+     "kind": "generation",
+     "record": {
+      "accepted": true,
+      "carried_from": null,
+      "carried_via": null,
+      "condition": "dream",
+      "id": "<RUN1>/candidates/0/0/wheel-attempt-1",
+      "output_hash": "e2043393fcb0",
+      "prior_art": "Compare hallucination claims against a s",
+      "prompt_hash": "cb0623f23b4b",
+      "retries": 1,
+      "seed": null,
+      "slot": [
+       0,
+       0
+      ],
+      "status": "WHEEL_REINVENTED"
+     },
+     "redacted": null
+    }
+   ],
+   "live": {
+    "baseline": [
+     {
+      "accepted": null,
+      "carried_from": null,
+      "carried_via": null,
+      "condition": "baseline",
+      "id": "<RUN1>/baseline/0/0",
+      "output_hash": "d8110f267d00",
+      "prior_art": null,
+      "prompt_hash": "c9e460f8bd3e",
+      "retries": 0,
+      "seed": null,
+      "slot": [
+       0,
+       0
+      ],
+      "status": "UNVERIFIED"
+     }
+    ],
+    "candidates": [
+     {
+      "accepted": null,
+      "carried_from": null,
+      "carried_via": null,
+      "condition": "dream",
+      "id": "<RUN1>/candidates/0/0/wheel-attempt-0",
+      "output_hash": "e2043393fcb0",
+      "prior_art": "Compare hallucination claims against a s",
+      "prompt_hash": "76e82de73b00",
+      "retries": 0,
+      "seed": null,
+      "slot": [
+       0,
+       0
+      ],
+      "status": "WHEEL_REINVENTED"
+     },
+     {
+      "accepted": true,
+      "carried_from": null,
+      "carried_via": null,
+      "condition": "dream",
+      "id": "<RUN1>/candidates/0/0/wheel-attempt-1",
+      "output_hash": "e2043393fcb0",
+      "prior_art": "Compare hallucination claims against a s",
+      "prompt_hash": "cb0623f23b4b",
+      "retries": 1,
+      "seed": null,
+      "slot": [
+       0,
+       0
+      ],
+      "status": "WHEEL_REINVENTED"
+     }
+    ],
+    "explored_families": [],
+    "manifest": {
+     "call_count": 3,
+     "call_count_basis": "attempted_calls",
+     "errors": [],
+     "mode": "dream",
+     "parent_run": null,
+     "replay_available": true,
+     "resume": null,
+     "status": "COMPLETE",
+     "stop_reason": null,
+     "warnings": [
+      "Verification is scoped to supplied evidence; generated text has no authority.",
+      "EXPERIMENT_CONTROL_NOT_APPLIED: inspect sampling requested/supported/applied; condition differences are confounded",
+      "DISCOVERY_ANCHORING_HIGH"
+     ]
+    }
+   },
+   "recovered": {
+    "baseline": [
+     {
+      "accepted": null,
+      "carried_from": null,
+      "carried_via": null,
+      "condition": "baseline",
+      "id": "<RUN1>/baseline/0/0",
+      "output_hash": "d8110f267d00",
+      "prior_art": null,
+      "prompt_hash": "c9e460f8bd3e",
+      "retries": 0,
+      "seed": null,
+      "slot": [
+       0,
+       0
+      ],
+      "status": "UNVERIFIED"
+     }
+    ],
+    "candidates": [
+     {
+      "accepted": null,
+      "carried_from": null,
+      "carried_via": null,
+      "condition": "dream",
+      "id": "<RUN1>/candidates/0/0/wheel-attempt-0",
+      "output_hash": "e2043393fcb0",
+      "prior_art": "Compare hallucination claims against a s",
+      "prompt_hash": "76e82de73b00",
+      "retries": 0,
+      "seed": null,
+      "slot": [
+       0,
+       0
+      ],
+      "status": "WHEEL_REINVENTED"
+     },
+     {
+      "accepted": true,
+      "carried_from": null,
+      "carried_via": null,
+      "condition": "dream",
+      "id": "<RUN1>/candidates/0/0/wheel-attempt-1",
+      "output_hash": "e2043393fcb0",
+      "prior_art": "Compare hallucination claims against a s",
+      "prompt_hash": "cb0623f23b4b",
+      "retries": 1,
+      "seed": null,
+      "slot": [
+       0,
+       0
+      ],
+      "status": "WHEEL_REINVENTED"
+     }
+    ],
+    "explored_families": [],
+    "manifest": {
+     "call_count": 3,
+     "call_count_basis": "completed_calls_from_checkpoint",
+     "errors": [
+      {
+       "code": "INTERRUPTED",
+       "exception": "PROCESS_TERMINATED"
+      }
+     ],
+     "mode": "dream",
+     "parent_run": null,
+     "replay_available": true,
+     "resume": null,
+     "status": "PARTIAL",
+     "stop_reason": "INTERRUPTED",
+     "warnings": [
+      "Verification is scoped to supplied evidence; generated text has no authority.",
+      "RECOVERED_FROM_CHECKPOINT: completed calls only; any in-flight call was lost",
+      "EXPERIMENT_CONTROL_NOT_APPLIED: inspect sampling requested/supported/applied; condition differences are confounded",
+      "DISCOVERY_ANCHORING_HIGH"
+     ]
+    }
+   }
+  },
+  "prior_art_retries_then_accepts": {
+   "checkpoint": [
+    {
+     "experiment_families": [],
+     "kind": "header",
+     "manifest_errors": [],
+     "manifest_keys": [
+      "authority",
+      "budget_enforcement",
+      "capabilities",
+      "errors",
+      "experiment_id",
+      "git_commit",
+      "implementation_hash",
+      "mode",
+      "parent_run",
+      "prior_art_command_timeout_seconds",
+      "provider",
+      "replay",
+      "replay_available",
+      "resume",
+      "run_id",
+      "schema",
+      "source_hashes",
+      "started_at",
+      "status",
+      "structured_template",
+      "structured_validator_timeout_seconds",
+      "template_hash",
+      "template_version",
+      "version",
+      "warnings"
+     ],
+     "manifest_status": "RUNNING",
+     "run_id": "<RUN1>",
+     "schema": "howldream.checkpoint/v1",
+     "wake_now": true
+    },
+    {
+     "group": "baseline",
+     "kind": "generation",
+     "record": {
+      "accepted": null,
+      "carried_from": null,
+      "carried_via": null,
+      "condition": "baseline",
+      "id": "<RUN1>/baseline/0/0",
+      "output_hash": "d8110f267d00",
+      "prior_art": null,
+      "prompt_hash": "c9e460f8bd3e",
+      "retries": 0,
+      "seed": null,
+      "slot": [
+       0,
+       0
+      ],
+      "status": "UNVERIFIED"
+     },
+     "redacted": null
+    },
+    {
+     "family": "PRIOR_ART:Compare hallucination claims against a s",
+     "group": "candidates",
+     "kind": "generation",
+     "record": {
+      "accepted": null,
+      "carried_from": null,
+      "carried_via": null,
+      "condition": "dream",
+      "id": "<RUN1>/candidates/0/0/wheel-attempt-0",
+      "output_hash": "e2043393fcb0",
+      "prior_art": "Compare hallucination claims against a s",
+      "prompt_hash": "76e82de73b00",
+      "retries": 0,
+      "seed": null,
+      "slot": [
+       0,
+       0
+      ],
+      "status": "WHEEL_REINVENTED"
+     },
+     "redacted": null
+    },
+    {
+     "family": "PRIOR_ART:Compare hallucination claims against a s",
+     "group": "candidates",
+     "kind": "generation",
+     "record": {
+      "accepted": null,
+      "carried_from": null,
+      "carried_via": null,
+      "condition": "dream",
+      "id": "<RUN1>/candidates/0/0/wheel-attempt-1",
+      "output_hash": "e2043393fcb0",
+      "prior_art": "Compare hallucination claims against a s",
+      "prompt_hash": "cb0623f23b4b",
+      "retries": 1,
+      "seed": null,
+      "slot": [
+       0,
+       0
+      ],
+      "status": "WHEEL_REINVENTED"
+     },
+     "redacted": null
+    },
+    {
+     "family": "PRIOR_ART:Compare hallucination claims against a s",
+     "group": "candidates",
+     "kind": "generation",
+     "record": {
+      "accepted": null,
+      "carried_from": null,
+      "carried_via": null,
+      "condition": "dream",
+      "id": "<RUN1>/candidates/0/0/wheel-attempt-2",
+      "output_hash": "e2043393fcb0",
+      "prior_art": "Compare hallucination claims against a s",
+      "prompt_hash": "cb0623f23b4b",
+      "retries": 2,
+      "seed": null,
+      "slot": [
+       0,
+       0
+      ],
+      "status": "WHEEL_REINVENTED"
+     },
+     "redacted": null
+    },
+    {
+     "group": "candidates",
+     "kind": "generation",
+     "record": {
+      "accepted": true,
+      "carried_from": null,
+      "carried_via": null,
+      "condition": "dream",
+      "id": "<RUN1>/candidates/0/0/wheel-attempt-3",
+      "output_hash": "e2043393fcb0",
+      "prior_art": "Compare hallucination claims against a s",
+      "prompt_hash": "cb0623f23b4b",
+      "retries": 3,
+      "seed": null,
+      "slot": [
+       0,
+       0
+      ],
+      "status": "WHEEL_REINVENTED"
+     },
+     "redacted": null
+    }
+   ],
+   "live": {
+    "baseline": [
+     {
+      "accepted": null,
+      "carried_from": null,
+      "carried_via": null,
+      "condition": "baseline",
+      "id": "<RUN1>/baseline/0/0",
+      "output_hash": "d8110f267d00",
+      "prior_art": null,
+      "prompt_hash": "c9e460f8bd3e",
+      "retries": 0,
+      "seed": null,
+      "slot": [
+       0,
+       0
+      ],
+      "status": "UNVERIFIED"
+     }
+    ],
+    "candidates": [
+     {
+      "accepted": null,
+      "carried_from": null,
+      "carried_via": null,
+      "condition": "dream",
+      "id": "<RUN1>/candidates/0/0/wheel-attempt-0",
+      "output_hash": "e2043393fcb0",
+      "prior_art": "Compare hallucination claims against a s",
+      "prompt_hash": "76e82de73b00",
+      "retries": 0,
+      "seed": null,
+      "slot": [
+       0,
+       0
+      ],
+      "status": "WHEEL_REINVENTED"
+     },
+     {
+      "accepted": null,
+      "carried_from": null,
+      "carried_via": null,
+      "condition": "dream",
+      "id": "<RUN1>/candidates/0/0/wheel-attempt-1",
+      "output_hash": "e2043393fcb0",
+      "prior_art": "Compare hallucination claims against a s",
+      "prompt_hash": "cb0623f23b4b",
+      "retries": 1,
+      "seed": null,
+      "slot": [
+       0,
+       0
+      ],
+      "status": "WHEEL_REINVENTED"
+     },
+     {
+      "accepted": null,
+      "carried_from": null,
+      "carried_via": null,
+      "condition": "dream",
+      "id": "<RUN1>/candidates/0/0/wheel-attempt-2",
+      "output_hash": "e2043393fcb0",
+      "prior_art": "Compare hallucination claims against a s",
+      "prompt_hash": "cb0623f23b4b",
+      "retries": 2,
+      "seed": null,
+      "slot": [
+       0,
+       0
+      ],
+      "status": "WHEEL_REINVENTED"
+     },
+     {
+      "accepted": true,
+      "carried_from": null,
+      "carried_via": null,
+      "condition": "dream",
+      "id": "<RUN1>/candidates/0/0/wheel-attempt-3",
+      "output_hash": "e2043393fcb0",
+      "prior_art": "Compare hallucination claims against a s",
+      "prompt_hash": "cb0623f23b4b",
+      "retries": 3,
+      "seed": null,
+      "slot": [
+       0,
+       0
+      ],
+      "status": "WHEEL_REINVENTED"
+     }
+    ],
+    "explored_families": [],
+    "manifest": {
+     "call_count": 5,
+     "call_count_basis": "attempted_calls",
+     "errors": [],
+     "mode": "dream",
+     "parent_run": null,
+     "replay_available": true,
+     "resume": null,
+     "status": "COMPLETE",
+     "stop_reason": null,
+     "warnings": [
+      "Verification is scoped to supplied evidence; generated text has no authority.",
+      "EXPERIMENT_CONTROL_NOT_APPLIED: inspect sampling requested/supported/applied; condition differences are confounded",
+      "DISCOVERY_ANCHORING_HIGH"
+     ]
+    }
+   },
+   "recovered": {
+    "baseline": [
+     {
+      "accepted": null,
+      "carried_from": null,
+      "carried_via": null,
+      "condition": "baseline",
+      "id": "<RUN1>/baseline/0/0",
+      "output_hash": "d8110f267d00",
+      "prior_art": null,
+      "prompt_hash": "c9e460f8bd3e",
+      "retries": 0,
+      "seed": null,
+      "slot": [
+       0,
+       0
+      ],
+      "status": "UNVERIFIED"
+     }
+    ],
+    "candidates": [
+     {
+      "accepted": null,
+      "carried_from": null,
+      "carried_via": null,
+      "condition": "dream",
+      "id": "<RUN1>/candidates/0/0/wheel-attempt-0",
+      "output_hash": "e2043393fcb0",
+      "prior_art": "Compare hallucination claims against a s",
+      "prompt_hash": "76e82de73b00",
+      "retries": 0,
+      "seed": null,
+      "slot": [
+       0,
+       0
+      ],
+      "status": "WHEEL_REINVENTED"
+     },
+     {
+      "accepted": null,
+      "carried_from": null,
+      "carried_via": null,
+      "condition": "dream",
+      "id": "<RUN1>/candidates/0/0/wheel-attempt-1",
+      "output_hash": "e2043393fcb0",
+      "prior_art": "Compare hallucination claims against a s",
+      "prompt_hash": "cb0623f23b4b",
+      "retries": 1,
+      "seed": null,
+      "slot": [
+       0,
+       0
+      ],
+      "status": "WHEEL_REINVENTED"
+     },
+     {
+      "accepted": null,
+      "carried_from": null,
+      "carried_via": null,
+      "condition": "dream",
+      "id": "<RUN1>/candidates/0/0/wheel-attempt-2",
+      "output_hash": "e2043393fcb0",
+      "prior_art": "Compare hallucination claims against a s",
+      "prompt_hash": "cb0623f23b4b",
+      "retries": 2,
+      "seed": null,
+      "slot": [
+       0,
+       0
+      ],
+      "status": "WHEEL_REINVENTED"
+     },
+     {
+      "accepted": true,
+      "carried_from": null,
+      "carried_via": null,
+      "condition": "dream",
+      "id": "<RUN1>/candidates/0/0/wheel-attempt-3",
+      "output_hash": "e2043393fcb0",
+      "prior_art": "Compare hallucination claims against a s",
+      "prompt_hash": "cb0623f23b4b",
+      "retries": 3,
+      "seed": null,
+      "slot": [
+       0,
+       0
+      ],
+      "status": "WHEEL_REINVENTED"
+     }
+    ],
+    "explored_families": [],
+    "manifest": {
+     "call_count": 5,
+     "call_count_basis": "completed_calls_from_checkpoint",
+     "errors": [
+      {
+       "code": "INTERRUPTED",
+       "exception": "PROCESS_TERMINATED"
+      }
+     ],
+     "mode": "dream",
+     "parent_run": null,
+     "replay_available": true,
+     "resume": null,
+     "status": "PARTIAL",
+     "stop_reason": "INTERRUPTED",
+     "warnings": [
+      "Verification is scoped to supplied evidence; generated text has no authority.",
+      "RECOVERED_FROM_CHECKPOINT: completed calls only; any in-flight call was lost",
+      "EXPERIMENT_CONTROL_NOT_APPLIED: inspect sampling requested/supported/applied; condition differences are confounded",
+      "DISCOVERY_ANCHORING_HIGH"
+     ]
+    }
+   }
+  },
+  "rate_limit_stop": {
+   "checkpoint": [
+    {
+     "experiment_families": [],
+     "kind": "header",
+     "manifest_errors": [],
+     "manifest_keys": [
+      "authority",
+      "budget_enforcement",
+      "capabilities",
+      "errors",
+      "experiment_id",
+      "git_commit",
+      "implementation_hash",
+      "mode",
+      "parent_run",
+      "prior_art_command_timeout_seconds",
+      "provider",
+      "replay",
+      "replay_available",
+      "resume",
+      "run_id",
+      "schema",
+      "source_hashes",
+      "started_at",
+      "status",
+      "structured_template",
+      "structured_validator_timeout_seconds",
+      "template_hash",
+      "template_version",
+      "version",
+      "warnings"
+     ],
+     "manifest_status": "RUNNING",
+     "run_id": "<RUN1>",
+     "schema": "howldream.checkpoint/v1",
+     "wake_now": true
+    },
+    {
+     "group": "baseline",
+     "kind": "generation",
+     "record": {
+      "accepted": null,
+      "carried_from": null,
+      "carried_via": null,
+      "condition": "baseline",
+      "id": "<RUN1>/baseline/0/0",
+      "output_hash": "d8110f267d00",
+      "prior_art": null,
+      "prompt_hash": "c9e460f8bd3e",
+      "retries": 0,
+      "seed": null,
+      "slot": [
+       0,
+       0
+      ],
+      "status": "UNVERIFIED"
+     },
+     "redacted": null
+    },
+    {
+     "error": {
+      "candidate_id": "<RUN1>/candidates/0/0",
+      "code": "PROVIDER_FAILURE",
+      "execution": null,
+      "failure": {
+       "category": "RATE_LIMIT",
+       "exit_code": null,
+       "recovery": "RETRYABLE",
+       "retryable": true,
+       "sanitized_message": "rate limit reached"
+      }
+     },
+     "kind": "error",
+     "redacted": null
+    },
+    {
+     "error": {
+      "candidate_id": "<RUN1>/candidates/0/1",
+      "code": "PROVIDER_FAILURE",
+      "execution": null,
+      "failure": {
+       "category": "RATE_LIMIT",
+       "exit_code": null,
+       "recovery": "RETRYABLE",
+       "retryable": true,
+       "sanitized_message": "rate limit reached"
+      }
+     },
+     "kind": "error",
+     "redacted": null
+    }
+   ],
+   "live": {
+    "baseline": [
+     {
+      "accepted": null,
+      "carried_from": null,
+      "carried_via": null,
+      "condition": "baseline",
+      "id": "<RUN1>/baseline/0/0",
+      "output_hash": "d8110f267d00",
+      "prior_art": null,
+      "prompt_hash": "c9e460f8bd3e",
+      "retries": 0,
+      "seed": null,
+      "slot": [
+       0,
+       0
+      ],
+      "status": "UNVERIFIED"
+     }
+    ],
+    "candidates": [],
+    "explored_families": [],
+    "manifest": {
+     "call_count": 3,
+     "call_count_basis": "attempted_calls",
+     "errors": [
+      {
+       "candidate_id": "<RUN1>/candidates/0/0",
+       "code": "PROVIDER_FAILURE",
+       "execution": null,
+       "failure": {
+        "category": "RATE_LIMIT",
+        "exit_code": null,
+        "recovery": "RETRYABLE",
+        "retryable": true,
+        "sanitized_message": "rate limit reached"
+       }
+      },
+      {
+       "candidate_id": "<RUN1>/candidates/0/1",
+       "code": "PROVIDER_FAILURE",
+       "execution": null,
+       "failure": {
+        "category": "RATE_LIMIT",
+        "exit_code": null,
+        "recovery": "RETRYABLE",
+        "retryable": true,
+        "sanitized_message": "rate limit reached"
+       }
+      }
+     ],
+     "mode": "dream",
+     "parent_run": null,
+     "replay_available": true,
+     "resume": null,
+     "status": "PARTIAL",
+     "stop_reason": "PROVIDER_RATE_LIMIT",
+     "warnings": [
+      "Verification is scoped to supplied evidence; generated text has no authority.",
+      "EXPERIMENT_CONTROL_NOT_APPLIED: inspect sampling requested/supported/applied; condition differences are confounded"
+     ]
+    }
+   },
+   "recovered": {
+    "baseline": [
+     {
+      "accepted": null,
+      "carried_from": null,
+      "carried_via": null,
+      "condition": "baseline",
+      "id": "<RUN1>/baseline/0/0",
+      "output_hash": "d8110f267d00",
+      "prior_art": null,
+      "prompt_hash": "c9e460f8bd3e",
+      "retries": 0,
+      "seed": null,
+      "slot": [
+       0,
+       0
+      ],
+      "status": "UNVERIFIED"
+     }
+    ],
+    "candidates": [],
+    "explored_families": [],
+    "manifest": {
+     "call_count": 3,
+     "call_count_basis": "completed_calls_from_checkpoint",
+     "errors": [
+      {
+       "candidate_id": "<RUN1>/candidates/0/0",
+       "code": "PROVIDER_FAILURE",
+       "execution": null,
+       "failure": {
+        "category": "RATE_LIMIT",
+        "exit_code": null,
+        "recovery": "RETRYABLE",
+        "retryable": true,
+        "sanitized_message": "rate limit reached"
+       }
+      },
+      {
+       "candidate_id": "<RUN1>/candidates/0/1",
+       "code": "PROVIDER_FAILURE",
+       "execution": null,
+       "failure": {
+        "category": "RATE_LIMIT",
+        "exit_code": null,
+        "recovery": "RETRYABLE",
+        "retryable": true,
+        "sanitized_message": "rate limit reached"
+       }
+      },
+      {
+       "code": "INTERRUPTED",
+       "exception": "PROCESS_TERMINATED"
+      }
+     ],
+     "mode": "dream",
+     "parent_run": null,
+     "replay_available": true,
+     "resume": null,
+     "status": "PARTIAL",
+     "stop_reason": "INTERRUPTED",
+     "warnings": [
+      "Verification is scoped to supplied evidence; generated text has no authority.",
+      "RECOVERED_FROM_CHECKPOINT: completed calls only; any in-flight call was lost",
+      "EXPERIMENT_CONTROL_NOT_APPLIED: inspect sampling requested/supported/applied; condition differences are confounded"
+     ]
+    }
+   }
+  },
+  "repair_call_fails": {
+   "checkpoint": [
+    {
+     "experiment_families": [],
+     "kind": "header",
+     "manifest_errors": [],
+     "manifest_keys": [
+      "authority",
+      "budget_enforcement",
+      "capabilities",
+      "errors",
+      "experiment_id",
+      "git_commit",
+      "implementation_hash",
+      "mode",
+      "parent_run",
+      "prior_art_command_timeout_seconds",
+      "provider",
+      "replay",
+      "replay_available",
+      "resume",
+      "run_id",
+      "schema",
+      "source_hashes",
+      "started_at",
+      "status",
+      "structured_template",
+      "structured_validator_timeout_seconds",
+      "template_hash",
+      "template_version",
+      "version",
+      "warnings"
+     ],
+     "manifest_status": "RUNNING",
+     "run_id": "<RUN1>",
+     "schema": "howldream.checkpoint/v1",
+     "wake_now": true
+    },
+    {
+     "group": "baseline",
+     "kind": "generation",
+     "record": {
+      "accepted": null,
+      "carried_from": null,
+      "carried_via": null,
+      "condition": "baseline",
+      "id": "<RUN1>/baseline/0/0",
+      "output_hash": "2d6126f6c0d6",
+      "prior_art": null,
+      "prompt_hash": "bd163812423e",
+      "retries": 0,
+      "seed": null,
+      "slot": [
+       0,
+       0
+      ],
+      "status": "UNVERIFIED",
+      "structured": {
+       "errors": [],
+       "items": 1,
+       "original_errors": null,
+       "repair_model": null,
+       "repair_skipped": null,
+       "repaired": false
+      }
+     },
+     "redacted": null
+    },
+    {
+     "group": "candidates",
+     "kind": "generation",
+     "record": {
+      "accepted": null,
+      "carried_from": null,
+      "carried_via": null,
+      "condition": "dream",
+      "id": "<RUN1>/candidates/0/0",
+      "output_hash": "bf2fd2cb23ca",
+      "prior_art": null,
+      "prompt_hash": "f8795323ce28",
+      "retries": 0,
+      "seed": null,
+      "slot": [
+       0,
+       0
+      ],
+      "status": "UNVERIFIED",
+      "structured": {
+       "errors": [
+        "expected exactly one ```json block, found 0"
+       ],
+       "items": 0,
+       "original_errors": null,
+       "repair_model": null,
+       "repair_skipped": null,
+       "repaired": false
+      }
+     },
+     "redacted": null
+    },
+    {
+     "error": {
+      "candidate_id": "<RUN1>/candidates/0/0",
+      "code": "STRUCTURED_REPAIR_FAILURE",
+      "execution": null,
+      "failure": {
+       "category": "PROCESS_FAILURE",
+       "exit_code": null,
+       "recovery": "NON_RETRYABLE",
+       "retryable": false,
+       "sanitized_message": "provider process failed"
+      }
+     },
+     "kind": "error",
+     "redacted": null
+    }
+   ],
+   "live": {
+    "baseline": [
+     {
+      "accepted": null,
+      "carried_from": null,
+      "carried_via": null,
+      "condition": "baseline",
+      "id": "<RUN1>/baseline/0/0",
+      "output_hash": "2d6126f6c0d6",
+      "prior_art": null,
+      "prompt_hash": "bd163812423e",
+      "retries": 0,
+      "seed": null,
+      "slot": [
+       0,
+       0
+      ],
+      "status": "UNVERIFIED",
+      "structured": {
+       "errors": [],
+       "items": 1,
+       "original_errors": null,
+       "repair_model": null,
+       "repair_skipped": null,
+       "repaired": false
+      }
+     }
+    ],
+    "candidates": [
+     {
+      "accepted": null,
+      "carried_from": null,
+      "carried_via": null,
+      "condition": "dream",
+      "id": "<RUN1>/candidates/0/0",
+      "output_hash": "bf2fd2cb23ca",
+      "prior_art": null,
+      "prompt_hash": "f8795323ce28",
+      "retries": 0,
+      "seed": null,
+      "slot": [
+       0,
+       0
+      ],
+      "status": "UNVERIFIED",
+      "structured": {
+       "errors": [
+        "expected exactly one ```json block, found 0"
+       ],
+       "items": 0,
+       "original_errors": null,
+       "repair_model": null,
+       "repair_skipped": null,
+       "repaired": false
+      }
+     }
+    ],
+    "explored_families": [],
+    "manifest": {
+     "call_count": 3,
+     "call_count_basis": "attempted_calls",
+     "errors": [
+      {
+       "candidate_id": "<RUN1>/candidates/0/0",
+       "code": "STRUCTURED_REPAIR_FAILURE",
+       "execution": null,
+       "failure": {
+        "category": "PROCESS_FAILURE",
+        "exit_code": null,
+        "recovery": "NON_RETRYABLE",
+        "retryable": false,
+        "sanitized_message": "provider process failed"
+       }
+      }
+     ],
+     "mode": "dream",
+     "parent_run": null,
+     "replay_available": true,
+     "resume": null,
+     "status": "PARTIAL",
+     "stop_reason": null,
+     "warnings": [
+      "Verification is scoped to supplied evidence; generated text has no authority.",
+      "EXPERIMENT_CONTROL_NOT_APPLIED: inspect sampling requested/supported/applied; condition differences are confounded"
+     ]
+    }
+   },
+   "recovered": {
+    "baseline": [
+     {
+      "accepted": null,
+      "carried_from": null,
+      "carried_via": null,
+      "condition": "baseline",
+      "id": "<RUN1>/baseline/0/0",
+      "output_hash": "2d6126f6c0d6",
+      "prior_art": null,
+      "prompt_hash": "bd163812423e",
+      "retries": 0,
+      "seed": null,
+      "slot": [
+       0,
+       0
+      ],
+      "status": "UNVERIFIED",
+      "structured": {
+       "errors": [],
+       "items": 1,
+       "original_errors": null,
+       "repair_model": null,
+       "repair_skipped": null,
+       "repaired": false
+      }
+     }
+    ],
+    "candidates": [
+     {
+      "accepted": null,
+      "carried_from": null,
+      "carried_via": null,
+      "condition": "dream",
+      "id": "<RUN1>/candidates/0/0",
+      "output_hash": "bf2fd2cb23ca",
+      "prior_art": null,
+      "prompt_hash": "f8795323ce28",
+      "retries": 0,
+      "seed": null,
+      "slot": [
+       0,
+       0
+      ],
+      "status": "UNVERIFIED",
+      "structured": {
+       "errors": [
+        "expected exactly one ```json block, found 0"
+       ],
+       "items": 0,
+       "original_errors": null,
+       "repair_model": null,
+       "repair_skipped": null,
+       "repaired": false
+      }
+     }
+    ],
+    "explored_families": [],
+    "manifest": {
+     "call_count": 3,
+     "call_count_basis": "completed_calls_from_checkpoint",
+     "errors": [
+      {
+       "candidate_id": "<RUN1>/candidates/0/0",
+       "code": "STRUCTURED_REPAIR_FAILURE",
+       "execution": null,
+       "failure": {
+        "category": "PROCESS_FAILURE",
+        "exit_code": null,
+        "recovery": "NON_RETRYABLE",
+        "retryable": false,
+        "sanitized_message": "provider process failed"
+       }
+      },
+      {
+       "code": "INTERRUPTED",
+       "exception": "PROCESS_TERMINATED"
+      }
+     ],
+     "mode": "dream",
+     "parent_run": null,
+     "replay_available": true,
+     "resume": null,
+     "status": "PARTIAL",
+     "stop_reason": "INTERRUPTED",
+     "warnings": [
+      "Verification is scoped to supplied evidence; generated text has no authority.",
+      "RECOVERED_FROM_CHECKPOINT: completed calls only; any in-flight call was lost",
+      "EXPERIMENT_CONTROL_NOT_APPLIED: inspect sampling requested/supported/applied; condition differences are confounded"
+     ]
+    }
+   }
+  },
+  "repair_skipped_for_budget": {
+   "checkpoint": [
+    {
+     "experiment_families": [],
+     "kind": "header",
+     "manifest_errors": [],
+     "manifest_keys": [
+      "authority",
+      "budget_enforcement",
+      "capabilities",
+      "errors",
+      "experiment_id",
+      "git_commit",
+      "implementation_hash",
+      "mode",
+      "parent_run",
+      "prior_art_command_timeout_seconds",
+      "provider",
+      "replay",
+      "replay_available",
+      "resume",
+      "run_id",
+      "schema",
+      "source_hashes",
+      "started_at",
+      "status",
+      "structured_template",
+      "structured_validator_timeout_seconds",
+      "template_hash",
+      "template_version",
+      "version",
+      "warnings"
+     ],
+     "manifest_status": "RUNNING",
+     "run_id": "<RUN1>",
+     "schema": "howldream.checkpoint/v1",
+     "wake_now": true
+    },
+    {
+     "group": "baseline",
+     "kind": "generation",
+     "record": {
+      "accepted": null,
+      "carried_from": null,
+      "carried_via": null,
+      "condition": "baseline",
+      "id": "<RUN1>/baseline/0/0",
+      "output_hash": "2d6126f6c0d6",
+      "prior_art": null,
+      "prompt_hash": "bd163812423e",
+      "retries": 0,
+      "seed": null,
+      "slot": [
+       0,
+       0
+      ],
+      "status": "UNVERIFIED",
+      "structured": {
+       "errors": [],
+       "items": 1,
+       "original_errors": null,
+       "repair_model": null,
+       "repair_skipped": null,
+       "repaired": false
+      }
+     },
+     "redacted": null
+    },
+    {
+     "group": "candidates",
+     "kind": "generation",
+     "record": {
+      "accepted": null,
+      "carried_from": null,
+      "carried_via": null,
+      "condition": "dream",
+      "id": "<RUN1>/candidates/0/0",
+      "output_hash": "bf2fd2cb23ca",
+      "prior_art": null,
+      "prompt_hash": "f8795323ce28",
+      "retries": 0,
+      "seed": null,
+      "slot": [
+       0,
+       0
+      ],
+      "status": "UNVERIFIED",
+      "structured": {
+       "errors": [
+        "expected exactly one ```json block, found 0"
+       ],
+       "items": 0,
+       "original_errors": null,
+       "repair_model": null,
+       "repair_skipped": null,
+       "repaired": false
+      }
+     },
+     "redacted": null
+    },
+    {
+     "call": false,
+     "kind": "repair",
+     "record_id": "<RUN1>/candidates/0/0",
+     "redacted": null,
+     "structured_repaired": false,
+     "structured_skipped": "CALL_BUDGET_EXHAUSTED"
+    }
+   ],
+   "live": {
+    "baseline": [
+     {
+      "accepted": null,
+      "carried_from": null,
+      "carried_via": null,
+      "condition": "baseline",
+      "id": "<RUN1>/baseline/0/0",
+      "output_hash": "2d6126f6c0d6",
+      "prior_art": null,
+      "prompt_hash": "bd163812423e",
+      "retries": 0,
+      "seed": null,
+      "slot": [
+       0,
+       0
+      ],
+      "status": "UNVERIFIED",
+      "structured": {
+       "errors": [],
+       "items": 1,
+       "original_errors": null,
+       "repair_model": null,
+       "repair_skipped": null,
+       "repaired": false
+      }
+     }
+    ],
+    "candidates": [
+     {
+      "accepted": null,
+      "carried_from": null,
+      "carried_via": null,
+      "condition": "dream",
+      "id": "<RUN1>/candidates/0/0",
+      "output_hash": "bf2fd2cb23ca",
+      "prior_art": null,
+      "prompt_hash": "f8795323ce28",
+      "retries": 0,
+      "seed": null,
+      "slot": [
+       0,
+       0
+      ],
+      "status": "UNVERIFIED",
+      "structured": {
+       "errors": [
+        "expected exactly one ```json block, found 0"
+       ],
+       "items": 0,
+       "original_errors": null,
+       "repair_model": null,
+       "repair_skipped": "CALL_BUDGET_EXHAUSTED",
+       "repaired": false
+      }
+     }
+    ],
+    "explored_families": [],
+    "manifest": {
+     "call_count": 2,
+     "call_count_basis": "attempted_calls",
+     "errors": [],
+     "mode": "dream",
+     "parent_run": null,
+     "replay_available": true,
+     "resume": null,
+     "status": "COMPLETE",
+     "stop_reason": null,
+     "warnings": [
+      "Verification is scoped to supplied evidence; generated text has no authority.",
+      "EXPERIMENT_CONTROL_NOT_APPLIED: inspect sampling requested/supported/applied; condition differences are confounded"
+     ]
+    }
+   },
+   "recovered": {
+    "baseline": [
+     {
+      "accepted": null,
+      "carried_from": null,
+      "carried_via": null,
+      "condition": "baseline",
+      "id": "<RUN1>/baseline/0/0",
+      "output_hash": "2d6126f6c0d6",
+      "prior_art": null,
+      "prompt_hash": "bd163812423e",
+      "retries": 0,
+      "seed": null,
+      "slot": [
+       0,
+       0
+      ],
+      "status": "UNVERIFIED",
+      "structured": {
+       "errors": [],
+       "items": 1,
+       "original_errors": null,
+       "repair_model": null,
+       "repair_skipped": null,
+       "repaired": false
+      }
+     }
+    ],
+    "candidates": [
+     {
+      "accepted": null,
+      "carried_from": null,
+      "carried_via": null,
+      "condition": "dream",
+      "id": "<RUN1>/candidates/0/0",
+      "output_hash": "bf2fd2cb23ca",
+      "prior_art": null,
+      "prompt_hash": "f8795323ce28",
+      "retries": 0,
+      "seed": null,
+      "slot": [
+       0,
+       0
+      ],
+      "status": "UNVERIFIED",
+      "structured": {
+       "errors": [
+        "expected exactly one ```json block, found 0"
+       ],
+       "items": 0,
+       "original_errors": null,
+       "repair_model": null,
+       "repair_skipped": "CALL_BUDGET_EXHAUSTED",
+       "repaired": false
+      }
+     }
+    ],
+    "explored_families": [],
+    "manifest": {
+     "call_count": 2,
+     "call_count_basis": "completed_calls_from_checkpoint",
+     "errors": [
+      {
+       "code": "INTERRUPTED",
+       "exception": "PROCESS_TERMINATED"
+      }
+     ],
+     "mode": "dream",
+     "parent_run": null,
+     "replay_available": true,
+     "resume": null,
+     "status": "PARTIAL",
+     "stop_reason": "INTERRUPTED",
+     "warnings": [
+      "Verification is scoped to supplied evidence; generated text has no authority.",
+      "RECOVERED_FROM_CHECKPOINT: completed calls only; any in-flight call was lost",
+      "EXPERIMENT_CONTROL_NOT_APPLIED: inspect sampling requested/supported/applied; condition differences are confounded"
+     ]
+    }
+   }
+  },
+  "repair_succeeds": {
+   "checkpoint": [
+    {
+     "experiment_families": [],
+     "kind": "header",
+     "manifest_errors": [],
+     "manifest_keys": [
+      "authority",
+      "budget_enforcement",
+      "capabilities",
+      "errors",
+      "experiment_id",
+      "git_commit",
+      "implementation_hash",
+      "mode",
+      "parent_run",
+      "prior_art_command_timeout_seconds",
+      "provider",
+      "replay",
+      "replay_available",
+      "resume",
+      "run_id",
+      "schema",
+      "source_hashes",
+      "started_at",
+      "status",
+      "structured_template",
+      "structured_validator_timeout_seconds",
+      "template_hash",
+      "template_version",
+      "version",
+      "warnings"
+     ],
+     "manifest_status": "RUNNING",
+     "run_id": "<RUN1>",
+     "schema": "howldream.checkpoint/v1",
+     "wake_now": true
+    },
+    {
+     "group": "baseline",
+     "kind": "generation",
+     "record": {
+      "accepted": null,
+      "carried_from": null,
+      "carried_via": null,
+      "condition": "baseline",
+      "id": "<RUN1>/baseline/0/0",
+      "output_hash": "2d6126f6c0d6",
+      "prior_art": null,
+      "prompt_hash": "bd163812423e",
+      "retries": 0,
+      "seed": null,
+      "slot": [
+       0,
+       0
+      ],
+      "status": "UNVERIFIED",
+      "structured": {
+       "errors": [],
+       "items": 1,
+       "original_errors": null,
+       "repair_model": null,
+       "repair_skipped": null,
+       "repaired": false
+      }
+     },
+     "redacted": null
+    },
+    {
+     "group": "candidates",
+     "kind": "generation",
+     "record": {
+      "accepted": null,
+      "carried_from": null,
+      "carried_via": null,
+      "condition": "dream",
+      "id": "<RUN1>/candidates/0/0",
+      "output_hash": "bf2fd2cb23ca",
+      "prior_art": null,
+      "prompt_hash": "f8795323ce28",
+      "retries": 0,
+      "seed": null,
+      "slot": [
+       0,
+       0
+      ],
+      "status": "UNVERIFIED",
+      "structured": {
+       "errors": [
+        "expected exactly one ```json block, found 0"
+       ],
+       "items": 0,
+       "original_errors": null,
+       "repair_model": null,
+       "repair_skipped": null,
+       "repaired": false
+      }
+     },
+     "redacted": null
+    },
+    {
+     "call": true,
+     "kind": "repair",
+     "record_id": "<RUN1>/candidates/0/0",
+     "redacted": null,
+     "structured_repaired": true,
+     "structured_skipped": null
+    }
+   ],
+   "live": {
+    "baseline": [
+     {
+      "accepted": null,
+      "carried_from": null,
+      "carried_via": null,
+      "condition": "baseline",
+      "id": "<RUN1>/baseline/0/0",
+      "output_hash": "2d6126f6c0d6",
+      "prior_art": null,
+      "prompt_hash": "bd163812423e",
+      "retries": 0,
+      "seed": null,
+      "slot": [
+       0,
+       0
+      ],
+      "status": "UNVERIFIED",
+      "structured": {
+       "errors": [],
+       "items": 1,
+       "original_errors": null,
+       "repair_model": null,
+       "repair_skipped": null,
+       "repaired": false
+      }
+     }
+    ],
+    "candidates": [
+     {
+      "accepted": null,
+      "carried_from": null,
+      "carried_via": null,
+      "condition": "dream",
+      "id": "<RUN1>/candidates/0/0",
+      "output_hash": "bf2fd2cb23ca",
+      "prior_art": null,
+      "prompt_hash": "f8795323ce28",
+      "retries": 0,
+      "seed": null,
+      "slot": [
+       0,
+       0
+      ],
+      "status": "UNVERIFIED",
+      "structured": {
+       "errors": [],
+       "items": 1,
+       "original_errors": [
+        "expected exactly one ```json block, found 0"
+       ],
+       "repair_model": "fake",
+       "repair_skipped": null,
+       "repaired": true
+      }
+     }
+    ],
+    "explored_families": [],
+    "manifest": {
+     "call_count": 3,
+     "call_count_basis": "attempted_calls",
+     "errors": [],
+     "mode": "dream",
+     "parent_run": null,
+     "replay_available": true,
+     "resume": null,
+     "status": "COMPLETE",
+     "stop_reason": null,
+     "warnings": [
+      "Verification is scoped to supplied evidence; generated text has no authority.",
+      "EXPERIMENT_CONTROL_NOT_APPLIED: inspect sampling requested/supported/applied; condition differences are confounded"
+     ]
+    }
+   },
+   "recovered": {
+    "baseline": [
+     {
+      "accepted": null,
+      "carried_from": null,
+      "carried_via": null,
+      "condition": "baseline",
+      "id": "<RUN1>/baseline/0/0",
+      "output_hash": "2d6126f6c0d6",
+      "prior_art": null,
+      "prompt_hash": "bd163812423e",
+      "retries": 0,
+      "seed": null,
+      "slot": [
+       0,
+       0
+      ],
+      "status": "UNVERIFIED",
+      "structured": {
+       "errors": [],
+       "items": 1,
+       "original_errors": null,
+       "repair_model": null,
+       "repair_skipped": null,
+       "repaired": false
+      }
+     }
+    ],
+    "candidates": [
+     {
+      "accepted": null,
+      "carried_from": null,
+      "carried_via": null,
+      "condition": "dream",
+      "id": "<RUN1>/candidates/0/0",
+      "output_hash": "bf2fd2cb23ca",
+      "prior_art": null,
+      "prompt_hash": "f8795323ce28",
+      "retries": 0,
+      "seed": null,
+      "slot": [
+       0,
+       0
+      ],
+      "status": "UNVERIFIED",
+      "structured": {
+       "errors": [],
+       "items": 1,
+       "original_errors": [
+        "expected exactly one ```json block, found 0"
+       ],
+       "repair_model": "fake",
+       "repair_skipped": null,
+       "repaired": true
+      }
+     }
+    ],
+    "explored_families": [],
+    "manifest": {
+     "call_count": 3,
+     "call_count_basis": "completed_calls_from_checkpoint",
+     "errors": [
+      {
+       "code": "INTERRUPTED",
+       "exception": "PROCESS_TERMINATED"
+      }
+     ],
+     "mode": "dream",
+     "parent_run": null,
+     "replay_available": true,
+     "resume": null,
+     "status": "PARTIAL",
+     "stop_reason": "INTERRUPTED",
+     "warnings": [
+      "Verification is scoped to supplied evidence; generated text has no authority.",
+      "RECOVERED_FROM_CHECKPOINT: completed calls only; any in-flight call was lost",
+      "EXPERIMENT_CONTROL_NOT_APPLIED: inspect sampling requested/supported/applied; condition differences are confounded"
+     ]
+    }
+   }
+  }
+ }
+}
