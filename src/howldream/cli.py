@@ -4,6 +4,7 @@ import argparse
 import json
 import signal
 import sys
+from typing import Any
 from pathlib import Path
 
 import yaml
@@ -334,8 +335,8 @@ def main() -> int:
         if args.command == "audit-report":
             from howldream.evidence import ReportEvidence, audit_report
 
-            ledger = ReportEvidence.model_validate(json.loads(args.validation.read_text()))
-            result = audit_report(args.target.read_text(), ledger)
+            report_evidence = ReportEvidence.model_validate(json.loads(args.validation.read_text()))
+            result = audit_report(args.target.read_text(), report_evidence)
             print(json.dumps(scrub(result), indent=2))
             return 1 if result["findings"] else 0
         if args.command == "audit-attribution":
@@ -372,8 +373,10 @@ def main() -> int:
             from howldream.proof_bridge import export_proof
 
             candidate = CandidateHandoff.model_validate(json.loads(args.target.read_text()))
-            ledger = json.loads(args.evidence.read_text()) if args.evidence else []
-            bundle = export_proof(candidate, ledger, args.out)
+            evidence_rows: list[Any] = (
+                json.loads(args.evidence.read_text()) if args.evidence else []
+            )
+            bundle = export_proof(candidate, evidence_rows, args.out)
             print(
                 json.dumps(
                     {
