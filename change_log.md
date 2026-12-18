@@ -7,8 +7,9 @@ The root marker identifies canonical HowlDream planning. The historical
 
 ## Unreleased
 
+- **CI lint tools are pinned.** The `dev` extra now pins `mypy==2.5.0`, `ruff==0.17.8`, `flake8==7.5.0` and the `types-PyYAML==6.0.12.20261217` stubs mypy reads, instead of open or unbounded ranges, so a new upstream release can no longer fail `main` on unchanged code. The gates pass on this tree at these pins. Raising a pin is documented in CONTRIBUTING.md ("Raising the lint tool pins") and README.md. `tests/test_dev_lint_pins.py` guards the pins and checks that CI installs `.[dev]` and does not install any of them separately.
 - **Internal refactor, no behavior change: one call ledger and one slot runner.** `run`, `recover_run` and `resume` now record and read provider calls through a single `CallLedger` (`call_ledger.py`), and generation, prior-art checks, acceptance and structured repair run through one slot runner. Checkpoint entries, manifests, call counts, budget handling, CLI and file formats are unchanged; new characterization tests pin the artifacts `run`, `recover` and `resume` write.
-- Fix a mypy 2.5 type error in `cli.py`: the `audit-report` and `export-proof` branches reused one variable name for different types. CI installs the latest mypy, so `main` started failing without a code change.
+- Fix a mypy 2.5 type error in `cli.py`: the `audit-report` and `export-proof` branches reused one variable name for different types. CI installed the latest mypy, so `main` started failing without a code change.
 - **Behavior change: small cycles no longer drive novelty trend advice.** `catalog compare
   --cycle` summaries now record `judged` (candidates with a resolved comparison). `catalog
   cycles` (`novelty.trend`) ignores any cycle whose `judged` is below `min_judged` (default
