@@ -38,21 +38,39 @@ def _dev_extra() -> list[str]:
     return data["project"]["optional-dependencies"]["dev"]
 
 
-def _run_scripts() -> list[str]:
-    path = ROOT / ".github" / "workflows" / "ci.yml"
-    workflow = yaml.safe_load(path.read_text(encoding="utf-8"))
+def _workflows() -> dict[str, dict]:
+    workflows = {}
+    for path in sorted((ROOT / ".github" / "workflows").glob("*.yml")):
+        workflows[path.name] = yaml.safe_load(path.read_text(encoding="utf-8"))
+    return workflows
+
+
+def _steps(workflow: dict, job: str | None = None) -> list[str]:
+    jobs = workflow.get("jobs") or {}
+    selected = [jobs[job]] if job is not None else list(jobs.values())
     return [
         step["run"]
-        for job in workflow["jobs"].values()
-        for step in job.get("steps", [])
+        for spec in selected
+        for step in spec.get("steps", [])
         if isinstance(step, dict) and isinstance(step.get("run"), str)
     ]
 
 
+def _commands(script: str) -> list[list[str]]:
+    """Split a run script into simple commands (continuations joined, &&, ||, ;, | split)."""
+    joined = re.sub(r"\\\n", " ", script)
+    commands = []
+    for line in joined.splitlines():
+        for part in re.split(r"&&|\|\||;|\|", line):
+            words = part.split()
+            if words:
+                commands.append(words)
+    return commands
+
+
 def _installed_names(script: str) -> set[str]:
     names: set[str] = set()
-    for line in script.splitlines():
-        words = line.split()
+    for words in _commands(script):
         if "pip" not in " ".join(words[:3]) or "install" not in words:
             continue
         for word in words[words.index("install") + 1 :]:
@@ -76,14 +94,22 @@ def test_lint_tools_are_exactly_pinned_in_dev_extra():
         )
 
 
-def test_ci_installs_the_dev_extra():
-    assert any(".[dev]" in script for script in _run_scripts()), "CI must install '.[dev]'"
+def test_ci_verify_job_installs_the_dev_extra_before_linting():
+    steps = _steps(_workflows()["ci.yml"], "verify")
+    installs = [i for i, run in enumerate(steps) if "pip install" in run and ".[dev]" in run]
+    lints = [
+        i for i, run in enumerate(steps) if run.split()[:1] in (["ruff"], ["mypy"], ["flake8"])
+    ]
+    assert installs, "the verify job must pip install '.[dev]'"
+    assert lints, "the verify job must run the lint gates"
+    assert installs[0] < min(lints), "the verify job must install '.[dev]' before linting"
 
 
 def test_ci_does_not_install_lint_tools_outside_the_pins():
-    for script in _run_scripts():
-        leaked = _installed_names(script) & set(PINNED)
-        assert not leaked, f"CI installs {sorted(leaked)} outside the dev extra pins: {script!r}"
+    for name, workflow in _workflows().items():
+        for script in _steps(workflow):
+            leaked = _installed_names(script) & set(PINNED)
+            assert not leaked, f"{name} installs {sorted(leaked)} outside the dev extra: {script!r}"
 
 
 def test_install_scanner_matches_exact_names_only():
@@ -93,3 +119,5 @@ def test_install_scanner_matches_exact_names_only():
     script = "echo hi\npip install --upgrade pip setuptools\npip install 'ruff==1'"
     assert _installed_names(script) == {"pip", "setuptools", "ruff"}
     assert _installed_names("pip install -e '.[dev]'") == set()
+    assert _installed_names("pip install -U \\\n  ruff") == {"ruff"}
+    assert _installed_names("pip install foo && mypy") == {"foo"}

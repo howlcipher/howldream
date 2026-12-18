@@ -27,11 +27,11 @@ integration tests run instead of skipping (set `HOWLPROOF_BIN` and `HOWLPROOF_PY
 that venv's `howlproof` and `python`). `--local-provider-core` uses `../howl-provider-core`
 in editable mode instead of the pinned release. `create` never deletes an existing venv.
 
-
 ## Raising the lint tool pins
 
-`mypy`, `ruff`, `flake8` and the `types-PyYAML` stubs mypy reads are pinned with `==` in the `dev` extra of `pyproject.toml`, and CI
-installs them only through `pip install -e '.[dev]'`. An unpinned upgrade can fail `main`
+`mypy`, `ruff`, `flake8` and the `types-PyYAML` stubs mypy reads are pinned with `==` in
+the `dev` extra of `pyproject.toml`, and CI installs them only through
+`pip install -e '.[dev]'`. An unpinned upgrade can fail `main`
 on unchanged code, so new releases are adopted deliberately:
 
 1. Change the version in `pyproject.toml` (`mypy==X`, `ruff==Y`, `flake8==Z`, `types-PyYAML==W`) and keep it exact.
