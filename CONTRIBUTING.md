@@ -30,11 +30,11 @@ in editable mode instead of the pinned release. `create` never deletes an existi
 
 ## Raising the lint tool pins
 
-`mypy`, `ruff` and `flake8` are pinned with `==` in the `dev` extra of `pyproject.toml`, and CI
+`mypy`, `ruff`, `flake8` and the `types-PyYAML` stubs mypy reads are pinned with `==` in the `dev` extra of `pyproject.toml`, and CI
 installs them only through `pip install -e '.[dev]'`. An unpinned upgrade can fail `main`
 on unchanged code, so new releases are adopted deliberately:
 
-1. Change the version in `pyproject.toml` (`mypy==X`, `ruff==Y`, `flake8==Z`) and keep it exact.
+1. Change the version in `pyproject.toml` (`mypy==X`, `ruff==Y`, `flake8==Z`, `types-PyYAML==W`) and keep it exact.
 2. Install it locally in a clean venv: `pip install -e '.[dev]'`.
 3. Run the same gates CI runs and fix every finding in the same change:
 
