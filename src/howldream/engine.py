@@ -1152,6 +1152,330 @@ def _needs_repair(record: dict | None) -> bool:
     return bool(record) and bool(all_errors(record or {}))
 
 
+class _SlotRunner:
+    """Runs every slot of an experiment through one path.
+
+    A slot is generated, checked for prior art, accepted (or retried with the matched idea
+    to avoid) and, for structured output, repaired. Each completed call goes through the
+    shared `CallLedger`; carried slots from a resumed parent are reused without a call.
+    """
+
+    def __init__(
+        self,
+        *,
+        experiment: Experiment,
+        provider: Any,
+        ledger: CallLedger,
+        run_id: str,
+        parent: str | None,
+        prior_art_researcher: Any,
+        structured_validator: Any,
+        carried: dict[tuple[str, int, int], dict] | None,
+        progress: bool,
+    ):
+        self.experiment = experiment
+        self.provider = provider
+        self.ledger = ledger
+        self.run_id = run_id
+        self.parent = parent
+        self.researcher = prior_art_researcher
+        self.validator = structured_validator
+        self.carried = carried
+        self.progress = progress
+        self.stopped = False
+        self.consecutive_failures: dict[str, int] = {}
+        # Position within the slot being worked on.
+        self.index = 0
+        self.attempt = 0
+        self.avoidance: str | None = None
+
+    def _say(self, message: str) -> None:
+        if self.progress:
+            print(message, file=sys.stderr, flush=True)
+
+    def run(self) -> None:
+        experiment = self.experiment
+        for trial in range(experiment.trials):
+            for group, config, condition in (
+                ("baseline", experiment.baseline, "baseline"),
+                ("candidates", experiment.generation, experiment.mode),
+            ):
+                self._run_group(trial, group, config, condition)
+
+    def _run_group(self, trial: int, group: str, config: Generation, condition: str) -> None:
+        self.index = 0
+        self.attempt = 0
+        self.avoidance = None
+        while self.index < config.candidates:
+            if self.stopped:
+                break
+            key = (group, trial, self.index)
+            if self.carried and key in self.carried:
+                # Completed in the parent run: reuse it, no provider call, no budget.
+                self.ledger.carry(group, self.carried[key], self.parent)
+                self.index += 1
+                continue
+            if self.ledger.budget_exhausted():
+                self.ledger.mark_budget_exhausted()
+                break
+            self._attempt(trial, group, config, condition)
+
+    def _attempt(self, trial: int, group: str, config: Generation, condition: str) -> None:
+        """One provider call for the current slot, through to its acceptance and repair."""
+        experiment = self.experiment
+        index, attempt = self.index, self.attempt
+        candidate_id = f"{self.run_id}/{group}/{trial}/{index}"
+        prompt = prompt_for(
+            experiment,
+            condition,
+            index,
+            compact_families(self.ledger.artifacts["candidates"])
+            if experiment.diversity_memory and group == "candidates"
+            else [],
+            avoid_reinvention=self.avoidance if group == "candidates" else None,
+        )
+        seed = experiment.seed + trial * 100 + index + attempt
+        try:
+            response = self._generate(group, condition, index, config, prompt, seed)
+            structured_record = (
+                _structured_first_pass(experiment, response.text, self.validator)
+                if experiment.output_schema is not None
+                else None
+            )
+            match, research = self._check_prior_art(group, response.text)
+            record = self._candidate_record(
+                candidate_id,
+                trial,
+                condition,
+                config,
+                prompt,
+                seed,
+                response,
+                structured_record,
+                match,
+                research,
+            )
+            if (
+                match
+                and group == "candidates"
+                and attempt < MAX_REINVENTION_RETRIES
+                and not self.ledger.budget_exhausted()
+            ):
+                self._retry(group, record, match)
+                return
+            self._accept(group, record, match)
+            if experiment.structured_repairs and _needs_repair(structured_record):
+                self._repair(group, condition, config, prompt, seed, response.text, record, index)
+        except ValueError as error:
+            if self._record_failure(error, candidate_id):
+                self.stopped = True
+                return
+            self.index += 1
+            self.attempt = 0
+
+    def _generate(
+        self,
+        group: str,
+        condition: str,
+        index: int,
+        config: Generation,
+        prompt: str,
+        seed: int,
+    ) -> Any:
+        call_number = self.ledger.begin_call()
+        if self.progress:
+            self._say(
+                f"[howldream] call {call_number}/{self.experiment.max_calls} "
+                f"{group}[{index}] ({condition})"
+            )
+        started = time.monotonic()
+        response = self.provider.generate(prompt, condition, index, config.temperature, seed)
+        if self.progress:
+            ideas = sum(line.strip().startswith("IDEA:") for line in response.text.splitlines())
+            self._say(
+                f"[howldream] call {call_number} ok in "
+                f"{time.monotonic() - started:.0f}s ({ideas} IDEA lines)"
+            )
+        return response
+
+    def _check_prior_art(self, group: str, text: str) -> tuple[Any, dict[str, Any] | None]:
+        if self.researcher is not None and group == "candidates":
+            return _research(self.researcher, text, self.experiment.objective)
+        return None, None
+
+    def _candidate_record(
+        self,
+        candidate_id: str,
+        trial: int,
+        condition: str,
+        config: Generation,
+        prompt: str,
+        seed: int,
+        response: Any,
+        structured_record: dict | None,
+        match: Any,
+        research: dict[str, Any] | None,
+    ) -> dict:
+        provider = self.provider
+        record = {
+            "id": candidate_id if not match else f"{candidate_id}/wheel-attempt-{self.attempt}",
+            "trial": trial,
+            "index": self.index,
+            "condition": condition,
+            "text": response.text,
+            "trust": "UNVERIFIED",
+            "status": "WHEEL_REINVENTED" if match else "UNVERIFIED",
+            "prior_art_match": match.to_dict() if match else None,
+            "prompt": prompt,
+            "prompt_hash": digest(prompt),
+            "output_hash": digest(response.text),
+            "model": response.model,
+            "execution": response.execution,
+            "model_version": None,
+            "sampling": sampling_record(provider, config.temperature, seed),
+            "temperature": config.temperature
+            if provider.capabilities.get("supports_temperature", False)
+            else None,
+            "seed": seed if provider.capabilities["supports_seed"] else None,
+            "latency_seconds": response.latency_seconds,
+            "structured": structured_record,
+            "usage": response.usage,
+            "retries": self.attempt,
+        }
+        if research is not None:
+            record["prior_art_research"] = research
+        return record
+
+    def _retry(self, group: str, record: dict, match: Any) -> None:
+        """Keep a rejected prior-art attempt and try the same slot again, avoiding the match."""
+        label = f"PRIOR_ART:{match.title[:40]}"
+        # Record the exact family this retry adds, so recovery restores the same analysis
+        # context (and no label the run did not add).
+        self.ledger.record(
+            {"kind": "generation", "group": group, "record": record, "family": label}
+        )
+        self.avoidance = match.title
+        self.attempt += 1
+        self.consecutive_failures.clear()
+
+    def _accept(self, group: str, record: dict, match: Any) -> None:
+        if match:
+            # Accepted despite the match (retries or budget exhausted): resume must carry it,
+            # not regenerate the slot.
+            record["accepted"] = True
+        self.ledger.record({"kind": "generation", "group": group, "record": record})
+        self.index += 1
+        self.attempt = 0
+        self.avoidance = None
+        self.consecutive_failures.clear()
+
+    def _repair(
+        self,
+        group: str,
+        condition: str,
+        config: Generation,
+        prompt: str,
+        seed: int,
+        text: str,
+        record: dict,
+        slot_index: int,
+    ) -> None:
+        ledger = self.ledger
+        if ledger.budget_exhausted():
+            record["structured"]["repair_skipped"] = "CALL_BUDGET_EXHAUSTED"
+            ledger.record(
+                {
+                    "kind": "repair",
+                    "call": False,
+                    "record_id": record["id"],
+                    "structured": record["structured"],
+                }
+            )
+            return
+        # The original record is already persisted in the checkpoint; the repair is its own
+        # counted, failure-handled call.
+        call_number = ledger.begin_call()
+        if self.progress:
+            self._say(
+                f"[howldream] call {call_number}/{self.experiment.max_calls} "
+                f"{group}[{slot_index}] (structured repair)"
+            )
+        try:
+            repaired = self.provider.generate(
+                structured_repair_prompt(prompt, text, all_structured_errors(record["structured"])),
+                condition,
+                slot_index,
+                config.temperature,
+                seed,
+            )
+        except ValueError as error:
+            if self._record_failure(error, record["id"], "STRUCTURED_REPAIR_FAILURE"):
+                self.stopped = True
+            return
+        first = record["structured"]
+        second = _structured_first_pass(self.experiment, repaired.text, self.validator)
+        record["structured"] = {
+            **second,
+            "repaired": True,
+            "original": {k: first[k] for k in ("items", "invalid", "errors")},
+            "original_errors": all_structured_errors(first),
+            "repaired_text": repaired.text,
+            "repair_model": repaired.model,
+            "repair_execution": repaired.execution,
+        }
+        ledger.record(
+            {
+                "kind": "repair",
+                "call": True,
+                "record_id": record["id"],
+                "structured": record["structured"],
+            }
+        )
+        self.consecutive_failures.clear()
+
+    def _record_failure(
+        self, error: ValueError, candidate_id: str, code: str = "PROVIDER_FAILURE"
+    ) -> bool:
+        """Record a provider failure (generation or repair); return True when the run must stop."""
+        is_provider = isinstance(error, ProviderError)
+        failure_error: dict[str, Any] = {
+            "candidate_id": candidate_id,
+            "code": code,
+            "failure": error.failure  # type: ignore[attr-defined]
+            if is_provider
+            else {
+                "category": "UNKNOWN_PROVIDER_FAILURE",
+                "retryable": False,
+                "sanitized_message": "provider request failed",
+            },
+            "execution": error.execution if is_provider else None,  # type: ignore[attr-defined]
+        }
+        self.ledger.record({"kind": "error", "error": failure_error})
+        failure = failure_error["failure"]
+        if self.progress:
+            self._say(
+                f"[howldream] call {self.ledger.attempted} failed: {failure.get('category')} "
+                f"(retryable={failure.get('retryable')})"
+            )
+        category = failure.get("category") if is_provider else None
+        if category:
+            self.consecutive_failures = {category: self.consecutive_failures.get(category, 0) + 1}
+        else:
+            self.consecutive_failures = {}  # an unclassified failure breaks a run of rate limits
+        if category in PROVIDER_STOP_CATEGORIES and self.consecutive_failures[
+            category
+        ] >= CONSECUTIVE_FAILURES_TO_STOP.get(category, 1):
+            self.ledger.manifest["stop_reason"] = f"PROVIDER_{category}"
+            if self.progress:
+                self._say(
+                    f"[howldream] stopping: {category} "
+                    f"({self.consecutive_failures[category]} in a row); "
+                    "completed calls are kept, rerun later"
+                )
+            return True
+        return False
+
+
 def run(
     experiment: Experiment,
     root: Path,
@@ -1285,261 +1609,22 @@ def run(
         )
         if sent:
             artifacts["manifest"]["warnings"].extend(evidence_warnings(evidence_report))
-    provider_stopped = False
-    consecutive_failures: dict[str, int] = {}
-
-    def record_failure(
-        error: ValueError, candidate_id: str, code: str = "PROVIDER_FAILURE"
-    ) -> bool:
-        """Record a provider failure (generation or repair); return True when the run must stop."""
-        nonlocal consecutive_failures
-        is_provider = isinstance(error, ProviderError)
-        failure_error: dict[str, Any] = {
-            "candidate_id": candidate_id,
-            "code": code,
-            "failure": error.failure  # type: ignore[attr-defined]
-            if is_provider
-            else {
-                "category": "UNKNOWN_PROVIDER_FAILURE",
-                "retryable": False,
-                "sanitized_message": "provider request failed",
-            },
-            "execution": error.execution if is_provider else None,  # type: ignore[attr-defined]
-        }
-        ledger.record({"kind": "error", "error": failure_error})
-        failure = failure_error["failure"]
-        if progress:
-            print(
-                f"[howldream] call {ledger.attempted} failed: {failure.get('category')} "
-                f"(retryable={failure.get('retryable')})",
-                file=sys.stderr,
-                flush=True,
-            )
-        category = failure.get("category") if is_provider else None
-        if category:
-            consecutive_failures = {category: consecutive_failures.get(category, 0) + 1}
-        else:
-            consecutive_failures = {}  # an unclassified failure breaks a run of rate limits
-        if category in PROVIDER_STOP_CATEGORIES and consecutive_failures[
-            category
-        ] >= CONSECUTIVE_FAILURES_TO_STOP.get(category, 1):
-            artifacts["manifest"]["stop_reason"] = f"PROVIDER_{category}"
-            if progress:
-                print(
-                    f"[howldream] stopping: {category} "
-                    f"({consecutive_failures[category]} in a row); "
-                    "completed calls are kept, rerun later",
-                    file=sys.stderr,
-                    flush=True,
-                )
-            return True
-        return False
-
     checkpoint = _open_checkpoint(path, artifacts, experiment, wake_now)
     ledger = CallLedger(artifacts, experiment, sink=lambda entry: _checkpoint(checkpoint, entry))
+    slots = _SlotRunner(
+        experiment=experiment,
+        provider=provider,
+        ledger=ledger,
+        run_id=path.name,
+        parent=parent,
+        prior_art_researcher=prior_art_researcher,
+        structured_validator=structured_validator,
+        carried=carried,
+        progress=progress,
+    )
     interrupted: BaseException | None = None
     try:
-        for trial in range(experiment.trials):
-            for group, config, condition in (
-                ("baseline", experiment.baseline, "baseline"),
-                ("candidates", experiment.generation, experiment.mode),
-            ):
-                index = 0
-                attempt = 0
-                latest_avoidance: str | None = None
-                while index < config.candidates:
-                    if provider_stopped:
-                        break
-                    if carried and (group, trial, index) in carried:
-                        # Completed in the parent run: reuse it, no provider call, no budget.
-                        ledger.carry(group, carried[(group, trial, index)], parent)
-                        index += 1
-                        continue
-                    if ledger.budget_exhausted():
-                        ledger.mark_budget_exhausted()
-                        break
-                    candidate_id = f"{path.name}/{group}/{trial}/{index}"
-                    prompt = prompt_for(
-                        experiment,
-                        condition,
-                        index,
-                        compact_families(artifacts["candidates"])
-                        if experiment.diversity_memory and group == "candidates"
-                        else [],
-                        avoid_reinvention=latest_avoidance if group == "candidates" else None,
-                    )
-                    seed = experiment.seed + trial * 100 + index + attempt
-                    try:
-                        call_number = ledger.begin_call()
-                        if progress:
-                            print(
-                                f"[howldream] call {call_number}/{experiment.max_calls} "
-                                f"{group}[{index}] ({condition})",
-                                file=sys.stderr,
-                                flush=True,
-                            )
-                        started = time.monotonic()
-                        response = provider.generate(
-                            prompt, condition, index, config.temperature, seed
-                        )
-                        if progress:
-                            ideas = sum(
-                                line.strip().startswith("IDEA:")
-                                for line in response.text.splitlines()
-                            )
-                            print(
-                                f"[howldream] call {call_number} ok in "
-                                f"{time.monotonic() - started:.0f}s ({ideas} IDEA lines)",
-                                file=sys.stderr,
-                                flush=True,
-                            )
-
-                        structured_record = (
-                            _structured_first_pass(experiment, response.text, structured_validator)
-                            if experiment.output_schema is not None
-                            else None
-                        )
-
-                        prior_art_match = None
-                        prior_art_research = None
-                        if prior_art_researcher is not None and group == "candidates":
-                            prior_art_match, prior_art_research = _research(
-                                prior_art_researcher, response.text, experiment.objective
-                            )
-
-                        cand_rec = {
-                            "id": candidate_id
-                            if not prior_art_match
-                            else f"{candidate_id}/wheel-attempt-{attempt}",
-                            "trial": trial,
-                            "index": index,
-                            "condition": condition,
-                            "text": response.text,
-                            "trust": "UNVERIFIED",
-                            "status": "WHEEL_REINVENTED" if prior_art_match else "UNVERIFIED",
-                            "prior_art_match": prior_art_match.to_dict()
-                            if prior_art_match
-                            else None,
-                            "prompt": prompt,
-                            "prompt_hash": digest(prompt),
-                            "output_hash": digest(response.text),
-                            "model": response.model,
-                            "execution": response.execution,
-                            "model_version": None,
-                            "sampling": sampling_record(provider, config.temperature, seed),
-                            "temperature": config.temperature
-                            if provider.capabilities.get("supports_temperature", False)
-                            else None,
-                            "seed": seed if provider.capabilities["supports_seed"] else None,
-                            "latency_seconds": response.latency_seconds,
-                            "structured": structured_record,
-                            "usage": response.usage,
-                            "retries": attempt,
-                        }
-                        if prior_art_research is not None:
-                            cand_rec["prior_art_research"] = prior_art_research
-
-                        if (
-                            prior_art_match
-                            and group == "candidates"
-                            and attempt < MAX_REINVENTION_RETRIES
-                            and not ledger.budget_exhausted()
-                        ):
-                            matched_label = f"PRIOR_ART:{prior_art_match.title[:40]}"
-                            # Record the exact family this retry adds, so recovery restores
-                            # the same analysis context (and no label run() did not add).
-                            ledger.record(
-                                {
-                                    "kind": "generation",
-                                    "group": group,
-                                    "record": cand_rec,
-                                    "family": matched_label,
-                                }
-                            )
-                            latest_avoidance = prior_art_match.title
-                            attempt += 1
-                            consecutive_failures.clear()
-                            continue
-
-                        if prior_art_match:
-                            # Accepted despite the match (retries or budget exhausted): resume
-                            # must carry it, not regenerate the slot.
-                            cand_rec["accepted"] = True
-                        ledger.record({"kind": "generation", "group": group, "record": cand_rec})
-                        index += 1
-                        attempt = 0
-                        latest_avoidance = None
-                        consecutive_failures.clear()
-                        if experiment.structured_repairs and _needs_repair(structured_record):
-                            if ledger.budget_exhausted():
-                                cand_rec["structured"]["repair_skipped"] = "CALL_BUDGET_EXHAUSTED"
-                                ledger.record(
-                                    {
-                                        "kind": "repair",
-                                        "call": False,
-                                        "record_id": cand_rec["id"],
-                                        "structured": cand_rec["structured"],
-                                    }
-                                )
-                            else:
-                                # The original record is already persisted in the checkpoint;
-                                # the repair is its own counted, failure-handled call.
-                                call_number = ledger.begin_call()
-                                if progress:
-                                    print(
-                                        f"[howldream] call {call_number}/{experiment.max_calls} "
-                                        f"{group}[{index - 1}] (structured repair)",
-                                        file=sys.stderr,
-                                        flush=True,
-                                    )
-                                try:
-                                    repaired = provider.generate(
-                                        structured_repair_prompt(
-                                            prompt,
-                                            response.text,
-                                            all_structured_errors(cand_rec["structured"]),
-                                        ),
-                                        condition,
-                                        index - 1,
-                                        config.temperature,
-                                        seed,
-                                    )
-                                except ValueError as error:
-                                    if record_failure(
-                                        error, cand_rec["id"], "STRUCTURED_REPAIR_FAILURE"
-                                    ):
-                                        provider_stopped = True
-                                    continue
-                                first = cand_rec["structured"]
-                                second = _structured_first_pass(
-                                    experiment, repaired.text, structured_validator
-                                )
-                                cand_rec["structured"] = {
-                                    **second,
-                                    "repaired": True,
-                                    "original": {
-                                        k: first[k] for k in ("items", "invalid", "errors")
-                                    },
-                                    "original_errors": all_structured_errors(first),
-                                    "repaired_text": repaired.text,
-                                    "repair_model": repaired.model,
-                                    "repair_execution": repaired.execution,
-                                }
-                                ledger.record(
-                                    {
-                                        "kind": "repair",
-                                        "call": True,
-                                        "record_id": cand_rec["id"],
-                                        "structured": cand_rec["structured"],
-                                    }
-                                )
-                                consecutive_failures.clear()
-                    except ValueError as error:
-                        if record_failure(error, candidate_id):
-                            provider_stopped = True
-                            break
-                        index += 1
-                        attempt = 0
+        slots.run()
     except BaseException as exc:  # noqa: BLE001 - persist completed work, then re-raise
         interrupted = exc
         artifacts["manifest"]["stop_reason"] = "INTERRUPTED"
