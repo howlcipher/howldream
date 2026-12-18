@@ -18,6 +18,7 @@ from howl_provider_core import ProviderError
 
 from howldream import engine
 from howldream.artifacts import load_run
+from howldream.call_ledger import CallLedger
 from howldream.engine import CHECKPOINT_NAME, recover_run, resume_run, run
 from howldream.prior_art import PriorArtMatch, extract_idea_line
 from howldream.providers import MockProvider, Response
@@ -277,13 +278,19 @@ def _scenarios(tmp_path) -> dict:
         lambda: Sequence(),
         prior_art_researcher=AlwaysPriorArt(),
     )
+    built: list[Sequence] = []
+
+    def alternating() -> Sequence:
+        built.append(Sequence(failures={2: ProviderError("429"), 4: ValueError("odd")}))
+        return built[-1]
+
     case(
         "failures_between_successes",
-        plain,
-        lambda: Sequence(
-            failures={2: ProviderError("429"), 3: ValueError("odd"), 4: ProviderError("429")}
-        ),
+        lambda: _experiment(generation=Generation(candidates=4, temperature=1.1)),
+        alternating,
     )
+    # success, failure, success, failure, success: five slots, each provider call made
+    assert [p.calls for p in built] == [5, 5]
     case(
         "rate_limit_stop",
         plain,
@@ -380,3 +387,51 @@ def test_recovered_ledger_matches_the_live_ledger_where_nothing_was_in_flight(tm
         assert [
             e for e in recovered["manifest"]["errors"] if e.get("code") != "INTERRUPTED"
         ] == completed_errors, name
+
+
+def test_a_failing_checkpoint_write_leaves_the_prior_art_family_unrecorded():
+    """Order is append, checkpoint, then family: a failed write must not leave the family."""
+
+    def explode(entry):
+        raise OSError("disk full")
+
+    experiment = _experiment()
+    artifacts = {"manifest": {"errors": []}, "baseline": [], "candidates": []}
+    ledger = CallLedger(artifacts, experiment, sink=explode)
+    record = {"id": "r", "trial": 0, "index": 0, "status": "WHEEL_REINVENTED"}
+    entry = {"kind": "generation", "group": "candidates", "record": record, "family": "PRIOR_ART:x"}
+    with pytest.raises(OSError, match="disk full"):
+        ledger.record(entry)
+    assert artifacts["candidates"] == [record]
+    assert experiment.explored_families == []
+
+
+def test_an_interrupted_run_analyses_without_a_family_whose_checkpoint_write_failed(
+    tmp_path, monkeypatch
+):
+    seen = {}
+    real_analyze = engine.analyze
+    real_checkpoint = engine._checkpoint
+
+    def spy(artifacts, experiment):
+        seen["families"] = list(experiment.explored_families)
+        seen["candidates"] = [r["id"] for r in artifacts["candidates"]]
+        return real_analyze(artifacts, experiment)
+
+    def failing(target, entry):
+        if entry.get("family"):
+            raise MemoryError("checkpoint write failed")
+        return real_checkpoint(target, entry)
+
+    monkeypatch.setattr(engine, "analyze", spy)
+    monkeypatch.setattr(engine, "_checkpoint", failing)
+    experiment = _experiment(generation=Generation(candidates=1, temperature=1.1), max_calls=8)
+    with pytest.raises(MemoryError):
+        run(
+            experiment,
+            tmp_path,
+            provider_override=Sequence(),
+            prior_art_researcher=AlwaysPriorArt(),
+        )
+    assert seen["families"] == []
+    assert len(seen["candidates"]) == 1  # the attempt was appended before the write

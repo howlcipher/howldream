@@ -596,8 +596,30 @@
      "redacted": null
     },
     {
+     "group": "candidates",
+     "kind": "generation",
+     "record": {
+      "accepted": null,
+      "carried_from": null,
+      "carried_via": null,
+      "condition": "dream",
+      "id": "<RUN1>/candidates/0/1",
+      "output_hash": "767d290efef1",
+      "prior_art": null,
+      "prompt_hash": "c543fc32feeb",
+      "retries": 0,
+      "seed": null,
+      "slot": [
+       0,
+       1
+      ],
+      "status": "UNVERIFIED"
+     },
+     "redacted": null
+    },
+    {
      "error": {
-      "candidate_id": "<RUN1>/candidates/0/1",
+      "candidate_id": "<RUN1>/candidates/0/2",
       "code": "PROVIDER_FAILURE",
       "execution": null,
       "failure": {
@@ -607,6 +629,28 @@
       }
      },
      "kind": "error",
+     "redacted": null
+    },
+    {
+     "group": "candidates",
+     "kind": "generation",
+     "record": {
+      "accepted": null,
+      "carried_from": null,
+      "carried_via": null,
+      "condition": "dream",
+      "id": "<RUN1>/candidates/0/3",
+      "output_hash": "68048119437d",
+      "prior_art": null,
+      "prompt_hash": "c612ac2f1021",
+      "retries": 0,
+      "seed": null,
+      "slot": [
+       0,
+       3
+      ],
+      "status": "UNVERIFIED"
+     },
      "redacted": null
     }
    ],
@@ -630,10 +674,45 @@
       "status": "UNVERIFIED"
      }
     ],
-    "candidates": [],
+    "candidates": [
+     {
+      "accepted": null,
+      "carried_from": null,
+      "carried_via": null,
+      "condition": "dream",
+      "id": "<RUN1>/candidates/0/1",
+      "output_hash": "767d290efef1",
+      "prior_art": null,
+      "prompt_hash": "c543fc32feeb",
+      "retries": 0,
+      "seed": null,
+      "slot": [
+       0,
+       1
+      ],
+      "status": "UNVERIFIED"
+     },
+     {
+      "accepted": null,
+      "carried_from": null,
+      "carried_via": null,
+      "condition": "dream",
+      "id": "<RUN1>/candidates/0/3",
+      "output_hash": "68048119437d",
+      "prior_art": null,
+      "prompt_hash": "c612ac2f1021",
+      "retries": 0,
+      "seed": null,
+      "slot": [
+       0,
+       3
+      ],
+      "status": "UNVERIFIED"
+     }
+    ],
     "explored_families": [],
     "manifest": {
-     "call_count": 3,
+     "call_count": 5,
      "call_count_basis": "attempted_calls",
      "errors": [
       {
@@ -649,7 +728,7 @@
        }
       },
       {
-       "candidate_id": "<RUN1>/candidates/0/1",
+       "candidate_id": "<RUN1>/candidates/0/2",
        "code": "PROVIDER_FAILURE",
        "execution": null,
        "failure": {
@@ -691,10 +770,45 @@
       "status": "UNVERIFIED"
      }
     ],
-    "candidates": [],
+    "candidates": [
+     {
+      "accepted": null,
+      "carried_from": null,
+      "carried_via": null,
+      "condition": "dream",
+      "id": "<RUN1>/candidates/0/1",
+      "output_hash": "767d290efef1",
+      "prior_art": null,
+      "prompt_hash": "c543fc32feeb",
+      "retries": 0,
+      "seed": null,
+      "slot": [
+       0,
+       1
+      ],
+      "status": "UNVERIFIED"
+     },
+     {
+      "accepted": null,
+      "carried_from": null,
+      "carried_via": null,
+      "condition": "dream",
+      "id": "<RUN1>/candidates/0/3",
+      "output_hash": "68048119437d",
+      "prior_art": null,
+      "prompt_hash": "c612ac2f1021",
+      "retries": 0,
+      "seed": null,
+      "slot": [
+       0,
+       3
+      ],
+      "status": "UNVERIFIED"
+     }
+    ],
     "explored_families": [],
     "manifest": {
-     "call_count": 3,
+     "call_count": 5,
      "call_count_basis": "completed_calls_from_checkpoint",
      "errors": [
       {
@@ -710,7 +824,7 @@
        }
       },
       {
-       "candidate_id": "<RUN1>/candidates/0/1",
+       "candidate_id": "<RUN1>/candidates/0/2",
        "code": "PROVIDER_FAILURE",
        "execution": null,
        "failure": {

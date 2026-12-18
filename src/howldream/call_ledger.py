@@ -101,9 +101,15 @@ class CallLedger:
             self.manifest["errors"].append({"code": "BUDGET_EXHAUSTED"})
 
     def record(self, entry: dict) -> None:
-        self.apply(entry)
+        """Append, write the checkpoint, and only then note the explored family.
+
+        A failed checkpoint write must not leave a family in the run's analysis context that
+        the checkpoint (and so recovery) does not have.
+        """
+        self._apply(entry)
         if self.sink is not None:
             self.sink(entry)
+        self._note_family(entry)
 
     def carry(self, group: str, prior: dict, parent: str | None) -> None:
         """Reuse a slot completed in the parent run: no provider call, no budget."""
@@ -113,6 +119,17 @@ class CallLedger:
         self.record({"kind": "generation", "group": group, "record": reused, "carried": True})
 
     def apply(self, entry: dict) -> None:
+        """Replay one entry (recovery): record it and its family together."""
+        self._apply(entry)
+        self._note_family(entry)
+
+    def _note_family(self, entry: dict) -> None:
+        family = entry.get("family")
+        explored = self.experiment.explored_families
+        if entry.get("kind") == "generation" and isinstance(family, str) and family not in explored:
+            explored.append(family)
+
+    def _apply(self, entry: dict) -> None:
         self.redacted = self.redacted or entry.get("redacted") is True
         kind = entry.get("kind")
         if kind == "generation" and entry.get("group") in GROUPS:
@@ -120,10 +137,6 @@ class CallLedger:
             if self.validate:
                 validate_candidate(record)
             self.artifacts[entry["group"]].append(record)
-            family = entry.get("family")
-            explored = self.experiment.explored_families
-            if isinstance(family, str) and family not in explored:
-                explored.append(family)
         elif kind == "repair" and isinstance(entry.get("structured"), dict):
             repaired = next(
                 (r for g in GROUPS for r in self.artifacts[g] if r["id"] == entry.get("record_id")),
