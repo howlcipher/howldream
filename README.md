@@ -202,7 +202,7 @@ python -m playwright install chromium
 python scripts/check_site.py
 ```
 
-mypy and ruff are pinned to exact versions in the `dev` extra. To raise a pin, follow
+mypy, ruff and flake8 are pinned to exact versions in the `dev` extra. To raise a pin, follow
 [Raising the lint tool pins](CONTRIBUTING.md#raising-the-lint-tool-pins).
 
 The wheel smoke test installs the built distribution and its dependencies into a fresh

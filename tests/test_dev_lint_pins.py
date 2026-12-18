@@ -1,8 +1,8 @@
 """CI lint tools are pinned so a new upstream release cannot fail main on unchanged code.
 
 mypy 2.5 broke main on 2026-12-18 with no code change (fixed in PR 35). The dev extra and
-CI must keep mypy and ruff at exact versions, and CI must not install them outside the
-pins. To raise a pin deliberately, see README.md "Raising the lint tool pins".
+CI must keep mypy, ruff and flake8 at exact versions, and CI must not install them outside the
+pins. To raise a pin deliberately, see CONTRIBUTING.md "Raising the lint tool pins".
 """
 
 from pathlib import Path
@@ -13,7 +13,7 @@ except ImportError:  # pragma: no cover - Python 3.10 fallback
     import tomli as tomllib
 
 ROOT = Path(__file__).resolve().parents[1]
-PINNED = {"mypy": "2.5.0", "ruff": "0.17.8"}
+PINNED = {"mypy": "2.5.0", "ruff": "0.17.8", "flake8": "7.5.0"}
 
 
 def _dev_extra() -> list[str]:

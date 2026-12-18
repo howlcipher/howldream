@@ -30,11 +30,11 @@ in editable mode instead of the pinned release. `create` never deletes an existi
 
 ## Raising the lint tool pins
 
-`mypy` and `ruff` are pinned with `==` in the `dev` extra of `pyproject.toml`, and CI
+`mypy`, `ruff` and `flake8` are pinned with `==` in the `dev` extra of `pyproject.toml`, and CI
 installs them only through `pip install -e '.[dev]'`. An unpinned upgrade can fail `main`
 on unchanged code, so new releases are adopted deliberately:
 
-1. Change the version in `pyproject.toml` (`mypy==X`, `ruff==Y`) and keep it exact.
+1. Change the version in `pyproject.toml` (`mypy==X`, `ruff==Y`, `flake8==Z`) and keep it exact.
 2. Install it locally in a clean venv: `pip install -e '.[dev]'`.
 3. Run the same gates CI runs and fix every finding in the same change:
 
@@ -42,11 +42,12 @@ on unchanged code, so new releases are adopted deliberately:
    ruff format --check src tests scripts
    ruff check src tests scripts
    mypy
+   flake8 src tests --max-line-length=100 --extend-ignore=E203,W503
    ```
 
 4. Update the pinned versions in `tests/test_dev_lint_pins.py` to match, so the guard
    test keeps asserting the new pins.
 5. Note the bump in `change_log.md` under Unreleased.
 
-Do not add a separate `pip install mypy` or `pip install ruff` line to CI; it would bypass
+Do not add a separate `pip install` line for any of these tools to CI; it would bypass
 the pins.
