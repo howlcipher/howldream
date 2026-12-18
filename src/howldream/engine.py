@@ -26,7 +26,13 @@ from howldream.artifacts import (
     load_run,
     save_run,
     scrub,
-    validate_candidate,
+)
+from howldream.call_ledger import (
+    MAX_REINVENTION_RETRIES,
+    CallLedger,
+    carried_slots,
+    recorded_calls,
+    slot_completed,
 )
 from howldream.contracts import (
     CandidateHandoff,
@@ -564,7 +570,7 @@ def _finalize(artifacts: dict, experiment: Experiment, wake_now: bool) -> None:
         if warn not in artifacts["manifest"]["warnings"]:
             artifacts["manifest"]["warnings"].append(warn)
     completed_slots = {
-        (c["trial"], c["index"]) for c in artifacts["candidates"] if _slot_completed(c)
+        (c["trial"], c["index"]) for c in artifacts["candidates"] if slot_completed(c)
     }
     if (
         artifacts["manifest"].get("stop_reason") == "BUDGET_EXHAUSTED"
@@ -667,39 +673,10 @@ def _rebuild_from_checkpoint(path: Path, target: Path) -> Path:
         "metrics": {},
         "handoff": {},
     }
-    calls = 0
-    redacted = False
+    ledger = CallLedger(artifacts, experiment, validate=True)
     for entry in entries[1:]:
-        redacted = redacted or entry.get("redacted") is True
-        if entry.get("kind") == "generation" and entry.get("group") in {"baseline", "candidates"}:
-            record = entry.get("record")
-            validate_candidate(record)
-            artifacts[entry["group"]].append(record)
-            family = entry.get("family")
-            if isinstance(family, str) and family not in experiment.explored_families:
-                experiment.explored_families.append(family)
-            calls += 0 if entry.get("carried") is True else 1
-        elif entry.get("kind") == "repair" and isinstance(entry.get("structured"), dict):
-            repaired_record = next(
-                (
-                    r
-                    for g in ("baseline", "candidates")
-                    for r in artifacts[g]
-                    if r["id"] == entry.get("record_id")
-                ),
-                None,
-            )
-            if repaired_record is None:
-                raise ValueError("checkpoint repair refers to an unknown record")
-            repaired_record["structured"] = entry["structured"]
-            calls += 1 if entry.get("call") is True else 0
-        elif entry.get("kind") == "error" and isinstance(entry.get("error"), dict):
-            manifest["errors"].append(entry["error"])
-            calls += 1
-        else:
-            raise ValueError("unknown checkpoint entry")
-    manifest["call_count"] = calls
-    manifest["call_count_basis"] = "completed_calls_from_checkpoint"
+        ledger.apply(entry)
+    ledger.stamp_completed()
     manifest["stop_reason"] = "INTERRUPTED"
     manifest["errors"].append({"code": "INTERRUPTED", "exception": "PROCESS_TERMINATED"})
     manifest["warnings"].append(
@@ -709,7 +686,7 @@ def _rebuild_from_checkpoint(path: Path, target: Path) -> Path:
         manifest["warnings"].append(
             "CHECKPOINT_TRUNCATED_LINE: an incomplete final record was skipped"
         )
-    if redacted:
+    if ledger.redacted:
         manifest["replay_available"] = False
         if REDACTION_WARNING not in manifest["warnings"]:
             manifest["warnings"].append(REDACTION_WARNING)
@@ -1308,7 +1285,6 @@ def run(
         )
         if sent:
             artifacts["manifest"]["warnings"].extend(evidence_warnings(evidence_report))
-    call_count = 0
     provider_stopped = False
     consecutive_failures: dict[str, int] = {}
 
@@ -1318,25 +1294,23 @@ def run(
         """Record a provider failure (generation or repair); return True when the run must stop."""
         nonlocal consecutive_failures
         is_provider = isinstance(error, ProviderError)
-        artifacts["manifest"]["errors"].append(
-            {
-                "candidate_id": candidate_id,
-                "code": code,
-                "failure": error.failure  # type: ignore[attr-defined]
-                if is_provider
-                else {
-                    "category": "UNKNOWN_PROVIDER_FAILURE",
-                    "retryable": False,
-                    "sanitized_message": "provider request failed",
-                },
-                "execution": error.execution if is_provider else None,  # type: ignore[attr-defined]
-            }
-        )
-        _checkpoint(checkpoint, {"kind": "error", "error": artifacts["manifest"]["errors"][-1]})
-        failure = artifacts["manifest"]["errors"][-1]["failure"]
+        failure_error: dict[str, Any] = {
+            "candidate_id": candidate_id,
+            "code": code,
+            "failure": error.failure  # type: ignore[attr-defined]
+            if is_provider
+            else {
+                "category": "UNKNOWN_PROVIDER_FAILURE",
+                "retryable": False,
+                "sanitized_message": "provider request failed",
+            },
+            "execution": error.execution if is_provider else None,  # type: ignore[attr-defined]
+        }
+        ledger.record({"kind": "error", "error": failure_error})
+        failure = failure_error["failure"]
         if progress:
             print(
-                f"[howldream] call {call_count} failed: {failure.get('category')} "
+                f"[howldream] call {ledger.attempted} failed: {failure.get('category')} "
                 f"(retryable={failure.get('retryable')})",
                 file=sys.stderr,
                 flush=True,
@@ -1362,6 +1336,7 @@ def run(
         return False
 
     checkpoint = _open_checkpoint(path, artifacts, experiment, wake_now)
+    ledger = CallLedger(artifacts, experiment, sink=lambda entry: _checkpoint(checkpoint, entry))
     interrupted: BaseException | None = None
     try:
         for trial in range(experiment.trials):
@@ -1372,33 +1347,16 @@ def run(
                 index = 0
                 attempt = 0
                 latest_avoidance: str | None = None
-                max_reinvention_retries = 3
-
                 while index < config.candidates:
                     if provider_stopped:
                         break
                     if carried and (group, trial, index) in carried:
                         # Completed in the parent run: reuse it, no provider call, no budget.
-                        prior = carried[(group, trial, index)]
-                        reused = {**prior, "carried_from": prior.get("carried_from") or parent}
-                        if prior.get("carried_from"):
-                            reused["carried_via"] = parent
-                        artifacts[group].append(reused)
-                        _checkpoint(
-                            checkpoint,
-                            {
-                                "kind": "generation",
-                                "group": group,
-                                "record": reused,
-                                "carried": True,
-                            },
-                        )
+                        ledger.carry(group, carried[(group, trial, index)], parent)
                         index += 1
                         continue
-                    if call_count >= experiment.max_calls:
-                        if artifacts["manifest"].get("stop_reason") != "BUDGET_EXHAUSTED":
-                            artifacts["manifest"]["stop_reason"] = "BUDGET_EXHAUSTED"
-                            artifacts["manifest"]["errors"].append({"code": "BUDGET_EXHAUSTED"})
+                    if ledger.budget_exhausted():
+                        ledger.mark_budget_exhausted()
                         break
                     candidate_id = f"{path.name}/{group}/{trial}/{index}"
                     prompt = prompt_for(
@@ -1412,10 +1370,10 @@ def run(
                     )
                     seed = experiment.seed + trial * 100 + index + attempt
                     try:
-                        call_count += 1
+                        call_number = ledger.begin_call()
                         if progress:
                             print(
-                                f"[howldream] call {call_count}/{experiment.max_calls} "
+                                f"[howldream] call {call_number}/{experiment.max_calls} "
                                 f"{group}[{index}] ({condition})",
                                 file=sys.stderr,
                                 flush=True,
@@ -1430,7 +1388,7 @@ def run(
                                 for line in response.text.splitlines()
                             )
                             print(
-                                f"[howldream] call {call_count} ok in "
+                                f"[howldream] call {call_number} ok in "
                                 f"{time.monotonic() - started:.0f}s ({ideas} IDEA lines)",
                                 file=sys.stderr,
                                 flush=True,
@@ -1484,24 +1442,20 @@ def run(
                         if (
                             prior_art_match
                             and group == "candidates"
-                            and attempt < max_reinvention_retries
-                            and call_count < experiment.max_calls
+                            and attempt < MAX_REINVENTION_RETRIES
+                            and not ledger.budget_exhausted()
                         ):
-                            artifacts[group].append(cand_rec)
                             matched_label = f"PRIOR_ART:{prior_art_match.title[:40]}"
                             # Record the exact family this retry adds, so recovery restores
                             # the same analysis context (and no label run() did not add).
-                            _checkpoint(
-                                checkpoint,
+                            ledger.record(
                                 {
                                     "kind": "generation",
                                     "group": group,
                                     "record": cand_rec,
                                     "family": matched_label,
-                                },
+                                }
                             )
-                            if matched_label not in experiment.explored_families:
-                                experiment.explored_families.append(matched_label)
                             latest_avoidance = prior_art_match.title
                             attempt += 1
                             consecutive_failures.clear()
@@ -1511,33 +1465,29 @@ def run(
                             # Accepted despite the match (retries or budget exhausted): resume
                             # must carry it, not regenerate the slot.
                             cand_rec["accepted"] = True
-                        artifacts[group].append(cand_rec)
-                        _checkpoint(
-                            checkpoint, {"kind": "generation", "group": group, "record": cand_rec}
-                        )
+                        ledger.record({"kind": "generation", "group": group, "record": cand_rec})
                         index += 1
                         attempt = 0
                         latest_avoidance = None
                         consecutive_failures.clear()
                         if experiment.structured_repairs and _needs_repair(structured_record):
-                            if call_count >= experiment.max_calls:
+                            if ledger.budget_exhausted():
                                 cand_rec["structured"]["repair_skipped"] = "CALL_BUDGET_EXHAUSTED"
-                                _checkpoint(
-                                    checkpoint,
+                                ledger.record(
                                     {
                                         "kind": "repair",
                                         "call": False,
                                         "record_id": cand_rec["id"],
                                         "structured": cand_rec["structured"],
-                                    },
+                                    }
                                 )
                             else:
                                 # The original record is already persisted in the checkpoint;
                                 # the repair is its own counted, failure-handled call.
-                                call_count += 1
+                                call_number = ledger.begin_call()
                                 if progress:
                                     print(
-                                        f"[howldream] call {call_count}/{experiment.max_calls} "
+                                        f"[howldream] call {call_number}/{experiment.max_calls} "
                                         f"{group}[{index - 1}] (structured repair)",
                                         file=sys.stderr,
                                         flush=True,
@@ -1575,14 +1525,13 @@ def run(
                                     "repair_model": repaired.model,
                                     "repair_execution": repaired.execution,
                                 }
-                                _checkpoint(
-                                    checkpoint,
+                                ledger.record(
                                     {
                                         "kind": "repair",
                                         "call": True,
                                         "record_id": cand_rec["id"],
                                         "structured": cand_rec["structured"],
-                                    },
+                                    }
                                 )
                                 consecutive_failures.clear()
                     except ValueError as error:
@@ -1597,8 +1546,7 @@ def run(
         artifacts["manifest"]["errors"].append(
             {"code": "INTERRUPTED", "exception": type(exc).__name__}
         )
-    artifacts["manifest"]["call_count"] = call_count
-    artifacts["manifest"]["call_count_basis"] = "attempted_calls"
+    ledger.stamp_attempted()
     try:
         _finalize(artifacts, experiment, wake_now)
         persist(path, artifacts, experiment.retain_text)
@@ -1664,15 +1612,6 @@ def _recorded_timeout_cap(manifest: dict) -> int | None:
     enforcement = manifest.get("budget_enforcement")
     entry = enforcement.get("per_call_timeout_seconds") if isinstance(enforcement, dict) else None
     return budget_value(entry.get("budget_seconds") if isinstance(entry, dict) else None)
-
-
-def _slot_completed(record: dict) -> bool:
-    """A record that closed its slot (a rejected prior-art attempt did not)."""
-    return (
-        record.get("status") != "WHEEL_REINVENTED"
-        or record.get("accepted") is True
-        or record.get("retries", 0) >= 3
-    )
 
 
 def _prior_resumes(root: Path, parent: Path) -> list[dict[str, Any]]:
@@ -1768,11 +1707,7 @@ def resume_run(
             "pass --allow-changed to resume anyway"
         )
     experiment = Experiment.model_validate(artifacts["experiment"])
-    carried: dict[tuple[str, int, int], dict] = {}
-    for group in ("baseline", "candidates"):
-        for record in artifacts[group]:
-            if _slot_completed(record):
-                carried[(group, record["trial"], record["index"])] = record
+    carried = carried_slots(artifacts)
     slots = experiment.trials * (experiment.baseline.candidates + experiment.generation.candidates)
     missing = slots - len(carried)
     if missing <= 0:
@@ -1794,23 +1729,9 @@ def resume_run(
     remaining = max_calls if max_calls is not None else experiment.max_calls - spent
     if remaining < 1:
         raise ValueError("the parent used its whole call budget; pass --max-calls to grant more")
-    own_records = [
-        r
-        for group in ("baseline", "candidates")
-        for r in artifacts[group]
-        if not r.get("carried_from")
-    ]
-    recorded_calls = (
-        len(own_records)
-        + sum(1 for r in own_records if (r.get("structured") or {}).get("repaired") is True)
-        + sum(
-            1
-            for e in manifest.get("errors", [])
-            if e.get("code") in {"PROVIDER_FAILURE", "STRUCTURED_REPAIR_FAILURE"}
-        )
-    )
+    recorded = recorded_calls(artifacts)
     in_flight: int | str = (
-        max(used - recorded_calls, 0)
+        max(used - recorded, 0)
         if manifest.get("call_count_basis") == "attempted_calls" and stop == "INTERRUPTED"
         else "unknown"
         if stop == "INTERRUPTED"
