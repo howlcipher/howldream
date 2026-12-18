@@ -7,6 +7,7 @@ The root marker identifies canonical HowlDream planning. The historical
 
 ## Unreleased
 
+- **Internal refactor, no behavior change: one call ledger and one slot runner.** `run`, `recover_run` and `resume` now record and read provider calls through a single `CallLedger` (`call_ledger.py`), and generation, prior-art checks, acceptance and structured repair run through one slot runner. Checkpoint entries, manifests, call counts, budget handling, CLI and file formats are unchanged; new characterization tests pin the artifacts `run`, `recover` and `resume` write.
 - Fix a mypy 2.5 type error in `cli.py`: the `audit-report` and `export-proof` branches reused one variable name for different types. CI installs the latest mypy, so `main` started failing without a code change.
 - **Behavior change: small cycles no longer drive novelty trend advice.** `catalog compare
   --cycle` summaries now record `judged` (candidates with a resolved comparison). `catalog
